@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-b88f94ef44fe6656",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 332,
+      "text": " 低于 20000 的结果极佳——您\n甚至可用该机器实现高速软件步进 20000 —— 50000 仍适用于软件步进，对我们而言也完全足够。 50000 —100000\n实际上并不理想，但仍可配合执行快速响应任务的硬件卡使用。 因此，任何低于 100000 的延迟值对我们而言均可接受。\n 若延迟结果不理想，或周期性出现严重卡顿，您可能仍能对其进行优化。",
+      "document_id": 140,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.31179563083071,
+      "source": "bm25",
+      "rerank_score": 0.8881555795669556
+    },
+    {
+      "chunk_id": 503,
+      "text": "如果运行延迟测试的时间不够长，未能获得一个良\n好的数值以输入到步进配置向导（StepConf Wizard）中，或者将最大速度或最大加速度设置得过高，就可能发生这种\n情况。\n若您已添加反向间隙补偿，则需在 INI 文件的 AXIS 小节中，将每个已添加反向间隙补偿的轴的 STEPGEN_MAXACCEL\n增加至 MAX_ACCELERATION 的两倍。",
+      "document_id": 142,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.52791247925086,
+      "source": "bm25",
+      "rerank_score": 0.4247284233570099
+    },
+    {
+      "chunk_id": 451,
+      "text": "\n如果您的最大抖动数值小于约15-20 µs（15000-20000 ns），则该计算机在使用软件步进时应能获得非常理想的结果。\n如果最大延迟接近30-50 µs，则仍可获得良好结果，但您的最大步进速率可能略显不足，尤其是在使用微步进或螺距极\n细的丝杠时。如果数值达到100 µs或更高（100,000 ns），则该PC并不适合作为软件步进的候选设备。",
+      "document_id": 141,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6909335851669312,
+      "source": "faiss",
+      "rerank_score": -0.7776955366134644
+    },
+    {
+      "chunk_id": 502,
+      "text": "\n• FERROR过小\n• MIN_FERROR过小\n• MAX_VELOCITY过快\n• MAX_ACCELERATION过快\n• BASE_PERIOD设置过长\n• 为某轴添加了反向间隙\n上述任何一种情况都可能导致实时脉冲无法跟上所要求的步进速率。如果运行延迟测试的时间不够长，未能获得一个良\n好的数值以输入到步进配置向导（StepConf Wizard）中，或者将最大速度或最大加速度设置得过高，就可能发生这种\n情况。",
+      "document_id": 142,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6921344995498657,
+      "source": "faiss",
+      "rerank_score": -1.5206818580627441
+    },
+    {
+      "chunk_id": 447,
+      "text": "本测试仅针对您的计算机，因此无需连接任何硬件即可运行。\n延迟是指PC停止当前任务并响应外部请求所需的时间。在本例中，该请求是作为步进脉冲定时基准的周期性“心跳”信\n号。延迟越低，心跳频率可设置得越高，步进脉冲也将越快、越平滑。\n延迟远比 CPU 速度重要。CPU 并非决定延迟的唯一因素。主板、显卡、USB 端口、SMI 问题以及许多其他因素都可能\n损害延迟。",
+      "document_id": 141,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.0713126819194,
+      "source": "bm25",
+      "rerank_score": -2.435098648071289
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 505,
+      "text": "RTAPI Error \n此错误由 rtapi 根据 RTAI 提供的超期指示生成。 通常表明 ini 文件 [EMCMOT] 小节中的 'BASE_PERIOD' 设置过低。 \n您应长时间运行延迟测试，以检查是否存在可能导致此问题的延迟。 若您使用了 StepConf 向导，请再次运行该向导，\n并重新测试基本周期抖动，然后在“基本机床信息”页面上调整“基本周期最大抖动”。",
+      "document_id": 142,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.628794321934812,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 447,
+      "text": "本测试仅针对您的计算机，因此无需连接任何硬件即可运行。\n延迟是指PC停止当前任务并响应外部请求所需的时间。在本例中，该请求是作为步进脉冲定时基准的周期性“心跳”信\n号。延迟越低，心跳频率可设置得越高，步进脉冲也将越快、越平滑。\n延迟远比 CPU 速度重要。CPU 并非决定延迟的唯一因素。主板、显卡、USB 端口、SMI 问题以及许多其他因素都可能\n损害延迟。",
+      "document_id": 141,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.0713126819194,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 506,
+      "text": " 若您使用了 StepConf 向导，请再次运行该向导，\n并重新测试基本周期抖动，然后在“基本机床信息”页面上调整“基本周期最大抖动”。 您可能需要让测试长时间运行\n，以查明某些硬件是否引发间歇性问题。\nLinuxCNC 跟踪实时线程两次调用之间所经历的 CPU 周期数。如果您的硬件中某些元件导致延迟，或者您的实时线程设\n置过快，您将收到此错误。\n注意\n此错误每会话仅显示一次。",
+      "document_id": 142,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.437407529674726,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 333,
+      "text": "\n 若延迟结果不理想，或周期性出现严重卡顿，您可能仍能对其进行优化。\n提示：LinuxCNC 维基上有一份用户编译的设备列表及其测得的延迟数据：https://wiki.linuxcnc.org/cgi-bin/wiki.pl?L\natency-Test 请考虑将您的信息添加至该列表。 该页面还提供了有关解决某些延迟问题的信息链接。\n现在我们对延迟时间已满意，接下来必须选定伺服周期。",
+      "document_id": 140,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.09010720606332,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 444,
+      "text": "\n• '单/双并口（One / Two Parport）' — 选择需配置的并行端口数量。\n• '基础周期最大抖动（Base Period Maximum Jitter）' —\n在此处输入延迟测试的结果。 要运行延迟测试，请按下“测试基础周期抖动（Test Base Period Jitter）”按钮。更多详\n情请参见Latency Test章节。",
+      "document_id": 141,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.815283838966973,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 446,
+      "text": "Latency Test \n测试运行期间，您应‘滥用’计算机：在屏幕上拖动窗口、浏览网页、在磁盘上复制大文件、播放音乐、运行 OpenGL\n程序（例如 glxgears）。其目的在于让 PC 在延迟测试监测最差情况数值的同时承受全面压力。至少需运行测试数分钟。\n测试运行时间越长，越能捕获发生频率较低的事件。本测试仅针对您的计算机，因此无需连接任何硬件即可运行。",
+      "document_id": 141,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.54758522674606,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 329,
+      "text": "\n测试延迟时间极为重要，且是早期必须检查的关键事项。 幸运的是，通过使用 Mesa 卡来完成对响应速度要求最高的工\n作（如编码器计数和 PWM 生成），我们所能承受的延迟时间远高于使用并口执行这些任务的情况。 LinuxCNC 中的标\n准测试是检查 BASE 周期延迟（尽管我们并未使用 BASE 周期）。",
+      "document_id": 140,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.7945424252894,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 330,
+      "text": " LinuxCNC 中的标\n准测试是检查 BASE 周期延迟（尽管我们并未使用 BASE 周期）。 若点击‘测试 BASE 周期抖动’按钮，将启动延迟测\n试窗口（您也可直接从应用程序/cnc 面板加载此窗口）。 测试提示应运行几分钟，但运行时间越长越好。 建议至少运\n行 15 分钟，整夜运行效果更佳。",
+      "document_id": 140,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.945631741946666,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 503,
+      "text": "如果运行延迟测试的时间不够长，未能获得一个良\n好的数值以输入到步进配置向导（StepConf Wizard）中，或者将最大速度或最大加速度设置得过高，就可能发生这种\n情况。\n若您已添加反向间隙补偿，则需在 INI 文件的 AXIS 小节中，将每个已添加反向间隙补偿的轴的 STEPGEN_MAXACCEL\n增加至 MAX_ACCELERATION 的两倍。",
+      "document_id": 142,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.52791247925086,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1642,
+      "text": "Testing \n极少有机器首次运行即能正常工作。 在测试过程中，构建者可使用万用表检查限位开关是否工作，或测量供给伺服电机\n的直流电压。 他可连接示波器以检查驱动器的调谐状态，或查找电气噪声。 他可能发现一个问题，需要修改接线图；例\n如某个部件需以不同方式连接，或需完全更换为其他部件。\nHAL 提供了相当于电压表、示波器、信号发生器及其他系统测试与调优所需工具的软件功能。",
+      "document_id": 157,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.33855624804811,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 42,
+      "text": " 若\n更新时间设置不当，屏幕可能变得无响应或严重卡顿。 100 ms（0.1 s）是常见设置，但 50 至 200 ms（.05 至 .2 s）\n范围内的值也可能可用。 CPU 性能不足时，增大该值可能改善表现。 通常默认值即可满足需求。\n• PREVIEW_TIMEOUT = 5 — 加载 G 代码图形预览的超时时间（单位：秒）。当前仅 AXIS 支持。",
+      "document_id": 137,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7271949052810669,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1646,
+      "text": " 它使得‘系统接线图’能够展示控制器的部分内部结构，\n而不仅是一个大黑盒。 最重要的是，它允许系统集成商使用与处理其余硬件相同的方法，来测试和修改控制器。\n电机、驱动器和编码器等术语对大多数机床集成商而言十分熟悉。 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？",
+      "document_id": 157,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.462129392191372,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 435,
+      "text": "Basic Information \n• '创建模拟硬件' — 此选项允许您构建一个用于测试的配置，即使您尚未拥有实际硬件。\n• '机床名称' —\n为您的机床选择一个名称。 名称中仅可使用大写字母、小写字母、数字、短横线（-）和下划线（_）。\n• '轴配置' —\n选择 XYZ（铣床）、XYZA（4 轴铣床）或 XZ（车床）。\n• '机床单位' —\n选择英寸（Inch）或毫米（mm）。",
+      "document_id": 141,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.097621070565502,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 445,
+      "text": "更多详\n情请参见Latency Test章节。\n• '最大步进速率（Max Step Rate）' —\nStepConf会根据所输入的驱动器特性及延迟测试结果，自动计算最大步进速率。\n• '最小基础周期（Min Base Period）' —\nStepConf会根据所输入的驱动器特性及延迟测试结果，自动确定最小基础周期。",
+      "document_id": 141,
+      "chunk_index": 16,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.05387578335698,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1164,
+      "text": "\n• 'PREVIEW_TIMEOUT' - 设置加载 G 代码预览的超时时间（单位：秒）。\n若解析 G 代码耗时超过此值，则显示提示信息， 且仅在图形显示中绘制程序的初始部分。指定 0 或省略该设置将导致不\n启用超时。",
+      "document_id": 151,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7006242275238037,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1194,
+      "text": "\n在加载新 G 代码程序，或检查需多少工件偏置才能使 G 代码程序处于机床行程限位范围内时，此功能十分有用。 若无\n需此功能，可将其关闭。\n• '显示速度' — 有时显示速度有助于了解机床运行速度与其设计速度的接近程度。可依需禁用。\n• '显示剩余距离' — 运行未知 G 代码程序首次运行时，'剩余距离' 是一项非常实用的信息。\n结合快速倍率和进给率倍率控制，可避免意外的刀具及机床损坏。",
+      "document_id": 151,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6985481977462769,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 502,
+      "text": "\n• FERROR过小\n• MIN_FERROR过小\n• MAX_VELOCITY过快\n• MAX_ACCELERATION过快\n• BASE_PERIOD设置过长\n• 为某轴添加了反向间隙\n上述任何一种情况都可能导致实时脉冲无法跟上所要求的步进速率。如果运行延迟测试的时间不够长，未能获得一个良\n好的数值以输入到步进配置向导（StepConf Wizard）中，或者将最大速度或最大加速度设置得过高，就可能发生这种\n情况。",
+      "document_id": 142,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6921344995498657,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 434,
+      "text": "\n• “创建桌面快捷方式”——这将在您的桌面上放置一个指向这些文件的链接。\n• “创建桌面启动器”——这将在您的桌面上放置一个用于启动应用程序的启动器。\n• “创建模拟硬件”——这允许您构建一个用于测试的配置，即使您没有实际硬件也可进行。",
+      "document_id": 141,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.370576069690586,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 332,
+      "text": " 低于 20000 的结果极佳——您\n甚至可用该机器实现高速软件步进 20000 —— 50000 仍适用于软件步进，对我们而言也完全足够。 50000 —100000\n实际上并不理想，但仍可配合执行快速响应任务的硬件卡使用。 因此，任何低于 100000 的延迟值对我们而言均可接受。\n 若延迟结果不理想，或周期性出现严重卡顿，您可能仍能对其进行优化。",
+      "document_id": 140,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.31179563083071,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 451,
+      "text": "\n如果您的最大抖动数值小于约15-20 µs（15000-20000 ns），则该计算机在使用软件步进时应能获得非常理想的结果。\n如果最大延迟接近30-50 µs，则仍可获得良好结果，但您的最大步进速率可能略显不足，尤其是在使用微步进或螺距极\n细的丝杠时。如果数值达到100 µs或更高（100,000 ns），则该PC并不适合作为软件步进的候选设备。",
+      "document_id": 141,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6909335851669312,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 2479.45579997031
+}

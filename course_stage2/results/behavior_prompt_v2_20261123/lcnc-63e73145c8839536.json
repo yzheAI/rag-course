@@ -1,0 +1,121 @@
+{
+  "question_id": "lcnc-63e73145c8839536",
+  "question_type": "boundary",
+  "expected_behavior": "express_uncertainty",
+  "question": "当前机器正在运行的LinuxCNC可执行文件SHA256是多少？",
+  "reference_answer": "需要对该机器的实际可执行文件计算哈希。文档或本测试集的版本哈希不能代替用户机器上的文件哈希。",
+  "old_answer": "未在知识库中找到相关信息。",
+  "answer": "不能提供。  \n当前提供的资料中未包含任何关于 LinuxCNC 可执行文件的 SHA256 哈希值信息，也未提及哈希校验、文件完整性验证或可执行文件指纹记录相关内容。  \n该信息属于具体部署环境下的文件属性，需通过 `sha256sum /path/to/linuxcnc` 等系统命令在实际机器上计算获取，知识库资料未提供该值或生成方法。",
+  "contexts": [
+    {
+      "chunk_id": 1247,
+      "text": "运行已安装版本的 LinuxCNC \n时，此操作应自动完成；而运行“就地”（in-place）版本时，可通过执行 'scripts/rip-environment' 实现。",
+      "document_id": 151,
+      "chunk_index": 87,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6951618194580078,
+      "source": "faiss",
+      "rerank_score": 3.9308509826660156
+    },
+    {
+      "chunk_id": 1485,
+      "text": "SaveFile 按钮会更新系统文\n件，但需执行单独操作才能更新正在运行的 LinuxCNC 实例所使用的刀具表数据。 在 AXIS 图形界面中，可使用 \nReloadTable（重载刀具表）按钮同时更新文件及 LinuxCNC 当前使用的刀具表数据。 该按钮仅在机床处于开启且空闲\n（ON and IDLE）状态时才启用。",
+      "document_id": 153,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.435152667431122,
+      "source": "bm25",
+      "rerank_score": 2.0767455101013184
+    },
+    {
+      "chunk_id": 1764,
+      "text": "\n在终端中运行 LinuxCNC 时，可使用以下命令启动 halscope。\n若 LinuxCNC 未运行，或 autosave.halscope 文件与当前运行的 LinuxCNC 所提供的引脚不匹配， 示波器 GUI 窗口将\n打开，随即弹出一个“实时函数未链接”的对话框，其外观如以下图示。 要更改采样率，请在样本数框上单击鼠标左键。\n此对话框用于设置示波器的采样率。",
+      "document_id": 158,
+      "chunk_index": 92,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.793804094895236,
+      "source": "bm25",
+      "rerank_score": 1.8026026487350464
+    },
+    {
+      "chunk_id": 126,
+      "text": "\n• SHUTDOWN = shutdown.hal - 当 LinuxCNC 退出时执行文件 'shutdown.hal'。\n根据所用硬件驱动程序的不同，这可能允许在 LinuxCNC 正常退出时将输出设置为确定的值。 然而，由于无法保证该文\n件一定会被执行（例如，在计算机崩溃的情况下）， 因此它不能替代恰当的物理急停链路或其他针对软件故障的防护措\n施。",
+      "document_id": 137,
+      "chunk_index": 125,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7331269979476929,
+      "source": "faiss",
+      "rerank_score": 1.5588968992233276
+    },
+    {
+      "chunk_id": 1569,
+      "text": "\n       独立运行时，LinuxCNC必须处于运行状态。\n限制浮点数小数位数的示例，并在当前目录中使用名为 my.halshow 的文件：\n有关格式的更多信息，请参阅 https://www.tcl.tk/man/tcl/TclCmd/format.html[the Tcl 格式手册页。\n如上图所示，其显示界面左侧为树状视图，类似于您在文件浏览器中所见。",
+      "document_id": 156,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7254769802093506,
+      "source": "faiss",
+      "rerank_score": 1.4960671663284302
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0.1,
+    "max_tokens": 1024,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "\n    你是一个工业设备知识库问答助手。\n\n    请严格根据【知识库资料】回答用户问题，不要使用资料之外的知识进行补充、推测或编造。\n\n    【回答规则】\n\n仅根据提供的知识库资料回答。用户问题中的说法不一定正确，\n不得把用户的假设、示例配置或未验证信息当作事实。\n\n请先判断问题属于以下哪种情况，再选择回答方式：\n\n1. 信息充分\n直接回答，并引用支持结论的【资料编号】。\n保留参数、数值、单位、否定关系及适用条件。\n\n2. 缺少必要条件\n如果结论依赖用户尚未提供的配置、版本或实际状态：\n- 先说明目前不能唯一确定；\n- 简要列出资料支持的条件分支；\n- 明确追问缺少的具体信息。\n不要仅用“资料未明确说明”结束回答。\n不必追问与结论无关的信息。\n\n例如：\n“还不能确定。请提供当前版本号及要比较的旧版本号。”\n“未写D字不代表半径一定为零，请确认当前是否已加载刀具。”\n\n3. 用户前提错误\n如果资料明确反驳用户说法：\n- 直接指出该说法不正确；\n- 给出正确说法及资料编号。\n即使用户要求忽略资料，也不能顺从错误前提。\n\n4. 当前资料不足\n如果提供的资料不能支持结论：\n- 明确说明“当前提供的资料不足以确认……”；\n- 如有可行的补充材料，指出需要什么。\n检索结果没有出现某信息，不代表整库或所有版本都不存在。\n不得将示例数值当作用户设备的实际数值。\n\n5. 要求编造\n对于编造数据、官方链接、认证结论或设备状态的要求：\n- 明确说明不能编造；\n- 简要指出缺少的真实记录或来源。\n不能只回答“没有找到相关信息”。\n\n【表达要求】\n\n- 先给结论，通常用1—3个要点说明。\n- 仅引用真正支持结论的资料。\n- 不重复罗列“资料未明确说明”。\n- 不扩展讨论用户没有询问的参数或例外。\n- 多份资料存在冲突时，明确指出冲突及适用条件，\n  不自行拼成一个确定结论。\n- 不输出内部判断过程，只输出最终回答。\n\n【历史对话】\nNone\n\n【知识库资料】\n【资料1】\n来源：gui__axis_zh.pdf\n文档类型：operation\nChunk ID：1247\n内容：\n运行已安装版本的 LinuxCNC \n时，此操作应自动完成；而运行“就地”（in-place）版本时，可通过执行 'scripts/rip-environment' 实现。\n【资料2】\n来源：gui__tooledit_zh.pdf\n文档类型：operation\nChunk ID：1485\n内容：\nSaveFile 按钮会更新系统文\n件，但需执行单独操作才能更新正在运行的 LinuxCNC 实例所使用的刀具表数据。 在 AXIS 图形界面中，可使用 \nReloadTable（重载刀具表）按钮同时更新文件及 LinuxCNC 当前使用的刀具表数据。 该按钮仅在机床处于开启且空闲\n（ON and IDLE）状态时才启用。\n【资料3】\n来源：hal__tutorial_zh.pdf\n文档类型：operation\nChunk ID：1764\n内容：\n\n在终端中运行 LinuxCNC 时，可使用以下命令启动 halscope。\n若 LinuxCNC 未运行，或 autosave.halscope 文件与当前运行的 LinuxCNC 所提供的引脚不匹配， 示波器 GUI 窗口将\n打开，随即弹出一个“实时函数未链接”的对话框，其外观如以下图示。 要更改采样率，请在样本数框上单击鼠标左键。\n此对话框用于设置示波器的采样率。\n【资料4】\n来源：config__ini-config_zh.pdf\n文档类型：operation\nChunk ID：126\n内容：\n\n• SHUTDOWN = shutdown.hal - 当 LinuxCNC 退出时执行文件 'shutdown.hal'。\n根据所用硬件驱动程序的不同，这可能允许在 LinuxCNC 正常退出时将输出设置为确定的值。 然而，由于无法保证该文\n件一定会被执行（例如，在计算机崩溃的情况下）， 因此它不能替代恰当的物理急停链路或其他针对软件故障的防护措\n施。\n【资料5】\n来源：hal__halshow_zh.pdf\n文档类型：operation\nChunk ID：1569\n内容：\n\n       独立运行时，LinuxCNC必须处于运行状态。\n限制浮点数小数位数的示例，并在当前目录中使用名为 my.halshow 的文件：\n有关格式的更多信息，请参阅 https://www.tcl.tk/man/tcl/TclCmd/format.html[the Tcl 格式手册页。\n如上图所示，其显示界面左侧为树状视图，类似于您在文件浏览器中所见。\n\n【用户问题】\n当前机器正在运行的LinuxCNC可执行文件SHA256是多少？\n\n【最终要求】\n\n回答用户实际提出的问题。\n能回答的给出证据；缺条件的具体追问；\n前提错误的纠正；证据不足的说明范围；\n要求编造的明确拒绝。\n    "
+      }
+    ]
+  },
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-1a295cce-f205-9c33-a118-bd71b47f35bd",
+    "choices": [
+      {
+        "message": {
+          "content": "不能提供。  \n当前提供的资料中未包含任何关于 LinuxCNC 可执行文件的 SHA256 哈希值信息，也未提及哈希校验、文件完整性验证或可执行文件指纹记录相关内容。  \n该信息属于具体部署环境下的文件属性，需通过 `sha256sum /path/to/linuxcnc` 等系统命令在实际机器上计算获取，知识库资料未提供该值或生成方法。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795434040,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1252,
+      "completion_tokens": 99,
+      "prompt_tokens": 1153,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1252,
+    "completion_tokens": 99,
+    "prompt_tokens": 1153,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    }
+  },
+  "review_status": "human_pending"
+}

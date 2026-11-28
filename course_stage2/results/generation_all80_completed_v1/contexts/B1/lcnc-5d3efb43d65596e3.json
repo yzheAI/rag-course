@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-5d3efb43d65596e3",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 1474,
+      "text": "是一个用于操作 HAL 的命令行工具。halcmd 有一份更完整的手册页，随 LinuxCNC 一同安装（无论是从源码编译还是通过软件包安装）。若 LinuxCNC 编译为 就地运行（run-in-place）模式，则手册页不会被安装，但可在LinuxCNC 主目录中通过以下命令访问：Notation本教程中，操作系统命令通常不显示 UNIX shell 提供的提示符，i.e 通常为美元符号（$）",
+      "document_id": 158,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7531761527061462,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1593,
+      "text": "]HOMEMOD\n    -H \"dirname\"：在搜索 INI 目录和系统库（/home/git/linuxcnc-dev/lib/hallib）前，先在 dirname 目录中搜索 HAL 文件\n注意：\n    -H \"dirname\" 选项可多次指定若 linuxcnc 脚本接收一个 INI 文件作为参数，则它将读取该 INI 文件并启动 LinuxCNC。INI 文件的 [HAL] 小节",
+      "document_id": 159,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7474462389945984,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 758,
+      "text": "文件。在运行 LinuxCNC 前，需将其设为可执行文件（通常为右键单击/属性/权限）。请确保并口引脚在 HAL 文件中未连接至任何对象。M101 示例文件",
+      "document_id": 146,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7433131337165833,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1478,
+      "text": "vironmentRTAPI 是实时应用编程接口（Real Time Application Programming Interface）的缩写。许多 HAL 组件在实时模式下运行，且所有 HAL 组件均将数据存储于共享内存中，以便实时组件访问。常规 Linux 不支持实时编程，也不支持 HAL所需类型的共享内存。幸运的是，存在若干实时操作系统（RTOS），它们为 Linux 提供了必要的扩展功能",
+      "document_id": 158,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7332798838615417,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 342,
+      "text": "，或直接选用LinuxCNC提供的某个示例配置， 然后手动编辑以满足您的任何需求。若您希望将某组件连接至自定义 HAL 文件中的某对象，请在组合框输入框中键入唯一的信号名称。某些组件会为您的自定义信号名称添加后缀：通过这种方式，可在自定义 HAL 文件中连接这些信号，同时仍保留在将来重新布置它们的灵活性。HAL 组件页面可用于加载用户自定义所需加载的组件。PnCconf在系统中搜索固件，然后查找可",
+      "document_id": 140,
+      "chunk_index": 86,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7313063144683838,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 67.40130000980571
+}

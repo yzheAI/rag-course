@@ -1,0 +1,370 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-078cec7313e17bbb",
+  "question": "我安装的那个版本中，工具表格式的必填字段与以前完全一样吗？我没有记录当前或以前的版本号。",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请先提供当前版本与要比较的旧版本。本库只锁定2.9.10对应的一个commit，不能据此断言未知版本之间行为完全相同，也不能编造版本差异。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gcode__machining-center_zh.pdf\nTool Table \n使用解释器必须提供刀具表。该文件说明了各刀具在刀库中的槽位，以及每把刀具的尺寸与类型。刀具表的名称在 INI\n文件中定义：\n默认文件名可能类似于上述形式，但 您可能更倾向于为您的机床单独建立一个刀具表，其名称与您的 INI 文件相同，但\n扩展名为 tbl：\n有关刀具表格式具体细节的更多信息，请参阅Tool Table Format小节。\n\n【资料2】\n来源：gui__axis_zh.pdf\n 工具栏中的重新加载功能与菜单中功能相同。\n• '另存为 G 代码...' — 以新名称保存当前文件。\n• '属性' — 快速移动与进给移动的总和。未计入加速度、路径平滑或路径模式，因此报告的时间永远不会少于实际运行\n时间。\n• '编辑刀具表...' — 若您已定义编辑器，则其功能与“编辑”相同，可打开并编辑刀具表。\n• '重新加载刀具表' — 编辑刀具表后，必须重新加载它。\n\n【资料3】\n来源：gcode__tool-compensation_zh.pdf\nTool Table \n“刀具表”是一个文本文件，其中包含每把刀具的信息。 该文件位于您的配置文件所在目录，默认文件名为‘tool.tbl’。\n可通过INI文件[EMCIO]节下的TOOL_TABLE设置指定文件名。 刀具可能安装在刀库中，也可能手动更换。 该文件可用\n文本编辑器编辑，或使用G10 L1进行更新。 有关车床刀具表格式的示例，请参阅Lathe Tool Table章节。\n\n【资料4】\n来源：hal__tutorial_zh.pdf\n电平可在屏幕顶部至底部范围内调节，并\n在滑块下方显示。位置指触发点在整个记录中的位置。当滑块完全拉至底部时，触发点位于记录末尾，halscope显示触\n发点之前发生的情况；当滑块完全拉至顶部时，触发点位于记录开头，显示触发之后发生的情况。触发点在屏幕上方的\n进度框中以一条垂直线显示。可通过点击触发电平显示正下方的按钮来改变触发极性，此时将变为“下降沿”。 注意：\n更改触发位置会使示波器停止运行；\n\n【资料5】\n来源：gui__gmoccapy_zh.pdf\nVideos on YouTube \n以下是展示 GMOCCAPY 实际运行效果的一系列视频。 遗憾的是，这些视频并未展示 GMOCCAPY 的最新版本，但其\n使用方式与当前版本仍完全一致。 我将尽快更新这些视频。\n【用户问题】\n我安装的那个版本中，工具表格式的必填字段与以前完全一样吗？我没有记录当前或以前的版本号。\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 838,
+      "text": "Tool Table \n使用解释器必须提供刀具表。该文件说明了各刀具在刀库中的槽位，以及每把刀具的尺寸与类型。刀具表的名称在 INI\n文件中定义：\n默认文件名可能类似于上述形式，但 您可能更倾向于为您的机床单独建立一个刀具表，其名称与您的 INI 文件相同，但\n扩展名为 tbl：\n有关刀具表格式具体细节的更多信息，请参阅Tool Table Format小节。",
+      "document_id": 145,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.3859756581868,
+      "source": "bm25",
+      "rerank_score": -2.637786865234375
+    },
+    {
+      "chunk_id": 1174,
+      "text": " 工具栏中的重新加载功能与菜单中功能相同。\n• '另存为 G 代码...' — 以新名称保存当前文件。\n• '属性' — 快速移动与进给移动的总和。未计入加速度、路径平滑或路径模式，因此报告的时间永远不会少于实际运行\n时间。\n• '编辑刀具表...' — 若您已定义编辑器，则其功能与“编辑”相同，可打开并编辑刀具表。\n• '重新加载刀具表' — 编辑刀具表后，必须重新加载它。",
+      "document_id": 151,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.930787185591115,
+      "source": "bm25",
+      "rerank_score": -3.860321521759033
+    },
+    {
+      "chunk_id": 1116,
+      "text": "Tool Table \n“刀具表”是一个文本文件，其中包含每把刀具的信息。 该文件位于您的配置文件所在目录，默认文件名为‘tool.tbl’。\n可通过INI文件[EMCIO]节下的TOOL_TABLE设置指定文件名。 刀具可能安装在刀库中，也可能手动更换。 该文件可用\n文本编辑器编辑，或使用G10 L1进行更新。 有关车床刀具表格式的示例，请参阅Lathe Tool Table章节。",
+      "document_id": 150,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.15323752235348,
+      "source": "bm25",
+      "rerank_score": -4.268245697021484
+    },
+    {
+      "chunk_id": 1776,
+      "text": "电平可在屏幕顶部至底部范围内调节，并\n在滑块下方显示。位置指触发点在整个记录中的位置。当滑块完全拉至底部时，触发点位于记录末尾，halscope显示触\n发点之前发生的情况；当滑块完全拉至顶部时，触发点位于记录开头，显示触发之后发生的情况。触发点在屏幕上方的\n进度框中以一条垂直线显示。可通过点击触发电平显示正下方的按钮来改变触发极性，此时将变为“下降沿”。 注意：\n更改触发位置会使示波器停止运行；",
+      "document_id": 158,
+      "chunk_index": 104,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.03906095723668,
+      "source": "bm25",
+      "rerank_score": -4.767526149749756
+    },
+    {
+      "chunk_id": 1478,
+      "text": "Videos on YouTube \n以下是展示 GMOCCAPY 实际运行效果的一系列视频。 遗憾的是，这些视频并未展示 GMOCCAPY 的最新版本，但其\n使用方式与当前版本仍完全一致。 我将尽快更新这些视频。",
+      "document_id": 152,
+      "chunk_index": 175,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 38.28565345295667,
+      "source": "bm25",
+      "rerank_score": -4.90866231918335
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1174,
+      "text": " 工具栏中的重新加载功能与菜单中功能相同。\n• '另存为 G 代码...' — 以新名称保存当前文件。\n• '属性' — 快速移动与进给移动的总和。未计入加速度、路径平滑或路径模式，因此报告的时间永远不会少于实际运行\n时间。\n• '编辑刀具表...' — 若您已定义编辑器，则其功能与“编辑”相同，可打开并编辑刀具表。\n• '重新加载刀具表' — 编辑刀具表后，必须重新加载它。",
+      "document_id": 151,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.930787185591115,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1478,
+      "text": "Videos on YouTube \n以下是展示 GMOCCAPY 实际运行效果的一系列视频。 遗憾的是，这些视频并未展示 GMOCCAPY 的最新版本，但其\n使用方式与当前版本仍完全一致。 我将尽快更新这些视频。",
+      "document_id": 152,
+      "chunk_index": 175,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 38.28565345295667,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1453,
+      "text": " 刀具将在所有坐标轴完成回零后加载，因为在此之前不允许执行 MDI 命令。如果您使用 NO_FORCE_HOMING，\n则无法使用此功能，因为所需的 all_homed_signal 信号永远不会发出。\n选择您希望在启动时加载的文件。 若已加载某文件，可通过按“当前”按钮设定该文件。 为避免启动时加载任何程序，\n只需按“无”按钮即可。\n文件选择界面将使用您在 INI 文件中设定的过滤器；",
+      "document_id": 152,
+      "chunk_index": 150,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7339010834693909,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1127,
+      "text": " 此列仅为便于人工阅读而设。注释必须以分号开头。\n注意\n早期版本的 LinuxCNC 为铣床和车床分别采用两种不同的刀具表格式，但自 2.4.x 版本起，所有机床均采用统一的刀具\n表格式。",
+      "document_id": 150,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.97164537706716,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 980,
+      "text": "Format of a line \n一条合法的输入代码行按如下顺序组成，且每行字符数上限（当前为 256）受到限制。\n• 一个可选的程序段删除字符，即斜杠 '/'。\n• 一个可选的行号。\n• 任意数量的字（words）、参数设定及注释。\n• 一个行结束标记（回车符、换行符，或二者兼有）。\n任何未明确允许的输入均为非法输入，将导致解释器报错。",
+      "document_id": 149,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7331258654594421,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1646,
+      "text": " 它使得‘系统接线图’能够展示控制器的部分内部结构，\n而不仅是一个大黑盒。 最重要的是，它允许系统集成商使用与处理其余硬件相同的方法，来测试和修改控制器。\n电机、驱动器和编码器等术语对大多数机床集成商而言十分熟悉。 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？",
+      "document_id": 157,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.580048771725334,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1693,
+      "text": " 目前，各参数均保持其组件加载时赋予的默认值。 注意标有“Dir”的列。\n标记为“-W”的参数为可写参数，组件自身绝不会修改它们，而是供用户修改以控制组件。 我们将在后续介绍如何执\n行此操作。 标记为“R-”的参数为只读参数，仅可由组件自身修改。 最后，标记为“RW”的参数为读写参数，意味着\n它们既可由组件修改，也可由用户修改。",
+      "document_id": 158,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7329281568527222,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1647,
+      "text": " 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？”\nHAL 的使用同样需要此类思维方式，但具体的思维路径可能需要稍加适应才能理顺。 初看 HAL 术语或许略显陌生，但\n“从一个连接推进至下一个连接”的概念是相同的。\n将接线图扩展至控制器内部这一理念，正是 HAL 的核心所在。",
+      "document_id": 157,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.209664157730995,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1821,
+      "text": " 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。 最佳实践是在G代码文件的\n序言部分设置作业所需的所有默认值， 而不要假定默认值未被更改。 打印G代码Quick Reference页面有助于您记住每\n个代码的含义。",
+      "document_id": 160,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7232190370559692,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1116,
+      "text": "Tool Table \n“刀具表”是一个文本文件，其中包含每把刀具的信息。 该文件位于您的配置文件所在目录，默认文件名为‘tool.tbl’。\n可通过INI文件[EMCIO]节下的TOOL_TABLE设置指定文件名。 刀具可能安装在刀库中，也可能手动更换。 该文件可用\n文本编辑器编辑，或使用G10 L1进行更新。 有关车床刀具表格式的示例，请参阅Lathe Tool Table章节。",
+      "document_id": 150,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.15323752235348,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1107,
+      "text": "其他设置（例如\n固定循环中的返回模式）也可能很重要。\n• 不要在一行中写入过多内容\n忽略第 Order of Execution 节中的全部内容，转而 确保每一行代码都绝无丝毫歧义。\n不要在同一行中既设置又使用参数 即使语义已明确定义，也不要同一行中既使用又设置参数。将变量更新为新值（例如'\n#1=[#1+#2]'）是允许的。\n请勿使用行号\n行号并无益处。",
+      "document_id": 149,
+      "chunk_index": 132,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7220062613487244,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1776,
+      "text": "电平可在屏幕顶部至底部范围内调节，并\n在滑块下方显示。位置指触发点在整个记录中的位置。当滑块完全拉至底部时，触发点位于记录末尾，halscope显示触\n发点之前发生的情况；当滑块完全拉至顶部时，触发点位于记录开头，显示触发之后发生的情况。触发点在屏幕上方的\n进度框中以一条垂直线显示。可通过点击触发电平显示正下方的按钮来改变触发极性，此时将变为“下降沿”。 注意：\n更改触发位置会使示波器停止运行；",
+      "document_id": 158,
+      "chunk_index": 104,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.03906095723668,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1087,
+      "text": "\n• '(LOG,)' — 若日志文件已打开，则逗号之后的所有内容均写入该日志文件。\n支持如下文所述的参数展开。\n日志记录示例位于 'nc_files/examples/smartprobe.ngc' 和 'nc_files/ngcgui_lib/rectange_probe.ngc' 示例 G 代码文\n件中。",
+      "document_id": 149,
+      "chunk_index": 112,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.717178225517273,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 838,
+      "text": "Tool Table \n使用解释器必须提供刀具表。该文件说明了各刀具在刀库中的槽位，以及每把刀具的尺寸与类型。刀具表的名称在 INI\n文件中定义：\n默认文件名可能类似于上述形式，但 您可能更倾向于为您的机床单独建立一个刀具表，其名称与您的 INI 文件相同，但\n扩展名为 tbl：\n有关刀具表格式具体细节的更多信息，请参阅Tool Table Format小节。",
+      "document_id": 145,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.3859756581868,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1173,
+      "text": "\n• '编辑...' — 若您已在 INI 文件中配置了编辑器，则可打开当前 G 代码文件进行编辑。\n有关指定所用编辑器的更多信息，请参阅 DISPLAY Section。\n• '重新加载' — 重新加载当前 G 代码文件。若您已编辑该文件，则必须重新加载才能使更改生效。\n若您已停止运行某文件并希望从头开始运行，则需重新加载该文件。 工具栏中的重新加载功能与菜单中功能相同。",
+      "document_id": 151,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7163326740264893,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1718,
+      "text": "Halmeter \n您可以完全不使用图形界面而构建非常复杂的 HAL 系统。然而，亲眼看到自己工作的成果总有一种令人满足的感觉。\nHAL 的第一个也是最简单的 GUI 工具是 halmeter。它是一个非常简单的程序，相当于 HAL 领域中便捷的万用表（或对\n老一辈人而言，就是模拟式电表）。\n它可通过显示这些实体的当前值来观察引脚、信号或参数。 这是一个在图形环境中非常易于使用的应用程序。",
+      "document_id": 158,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.308977112228632,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 843,
+      "text": "若未按升序排列，将报告错误。解释\n器所读取的文件中包含的任何参数，均会包含于解释器退出时所写入的文件中。当新文件被写入时，原始文件将被保存\n为备份文件。写入文件时，注释不会被保留。\n参数文件格式\n参数编号\n参数值\n注释\n5161\n0.0\nG28 X 轴回零\n5162\n0.0\nG28 Y 轴回零",
+      "document_id": 145,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.714935302734375,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1483,
+      "text": "Tool Edit GUI \nOverview \n注意\n此处描述的 tooledit 元素自版本 2.5.1 起可用。 在版本 2.5.0 中，图形界面不支持这些调整。\n工具编辑图形界面 - 概述\nTool Edit GUI - Overview\n'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。",
+      "document_id": 153,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.249479961708033,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1722,
+      "text": "如果所指定的项不存在，则将正常启动。\n最后，若指定了待显示的项目，则可在 pin|sig|param 前添加 -s，以指示 halmeter 使用更小的窗口。项目名称将显示\n在标题栏中，而非数值下方，且不显示按钮。 此功能适用于在有限空间内同时显示大量 halmeter。\n我们将再次使用 siggen 组件来测试 halmeter。若您刚完成前一示例，则可使用已保存的文件加载 siggen。",
+      "document_id": 158,
+      "chunk_index": 50,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7145622372627258,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 580,
+      "text": "Center Format Arcs \n圆心格式圆弧比半径格式圆弧更精确，且为推荐使用的格式。\n圆弧终点位置以及当前点至圆弧中心的偏移量，共同用于编程小于整圆的圆弧。允许圆弧终点与当前点位置相同。\n使用当前坐标位置到圆弧中心的偏移量，以及可选的旋转圈数，来编程整圆。",
+      "document_id": 144,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.093867041950414,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 2666.35099996347,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。  \n问题中未提供“以前的版本”具体指哪个版本，也未说明当前安装的LinuxCNC 2.9.10是否与“以前”存在格式变更；且【资料1】【资料3】仅描述2.9.10中刀具表的功能定位与路径约定（如默认名`tool.tbl`、INI中通过`[EMCIO] TOOL_TABLE`指定），但未列出字段定义、必填项或版本间格式兼容性声明。  \nLinuxCNC官方文档未在所给资料中说明2.9.10刀具表格式相对于其他版本（如2.8.x或2.7.x）是否变更，亦未明示“必填字段”清单。  \n需明确对比的具体历史版本号及对应文档，方可判断。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-ec4cce08-d1d2-9d41-95e1-642fc5876847",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。  \n问题中未提供“以前的版本”具体指哪个版本，也未说明当前安装的LinuxCNC 2.9.10是否与“以前”存在格式变更；且【资料1】【资料3】仅描述2.9.10中刀具表的功能定位与路径约定（如默认名`tool.tbl`、INI中通过`[EMCIO] TOOL_TABLE`指定），但未列出字段定义、必填项或版本间格式兼容性声明。  \nLinuxCNC官方文档未在所给资料中说明2.9.10刀具表格式相对于其他版本（如2.8.x或2.7.x）是否变更，亦未明示“必填字段”清单。  \n需明确对比的具体历史版本号及对应文档，方可判断。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853558,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 992,
+      "completion_tokens": 175,
+      "prompt_tokens": 817,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 992,
+    "completion_tokens": 175,
+    "prompt_tokens": 817,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 9140.370399982203,
+  "finished_at": "2026-11-28 16:12:43"
+}

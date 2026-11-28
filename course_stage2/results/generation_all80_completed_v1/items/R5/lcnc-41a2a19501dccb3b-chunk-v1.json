@@ -1,0 +1,375 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-41a2a19501dccb3b-chunk-v1",
+  "question": "LinuxCNC中旋转轴的正向旋转方向如何定义？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "旋转轴的正向旋转方向定义为：从对应X、Y或Z轴的正端观察时的逆时针方向。",
+  "gold_evidence": [
+    {
+      "source": "gcode__machining-center_zh.pdf",
+      "text": "Rotational Axes \n旋转轴以度为单位测量，作为“绕行线性轴”（wrapped linear axis）处理；其正向旋转方向定义为：从对应 X、Y 或\nZ 轴正向端观察时的逆时针方向。“绕行线性轴”指角位置随轴逆时针转动而无限增大（趋向正无穷），随轴顺时针转\n动而无限减小（趋向负无穷）的轴。无论机械上是否存在旋转限位，均采用绕行线性轴。\n顺时针或逆时针方向均以工件为观察视角。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gcode__machining-center_zh.pdf\nRotational Axes \n旋转轴以度为单位测量，作为“绕行线性轴”（wrapped linear axis）处理；其正向旋转方向定义为：从对应 X、Y 或\nZ 轴正向端观察时的逆时针方向。“绕行线性轴”指角位置随轴逆时针转动而无限增大（趋向正无穷），随轴顺时针转\n动而无限减小（趋向负无穷）的轴。无论机械上是否存在旋转限位，均采用绕行线性轴。\n顺时针或逆时针方向均以工件为观察视角。\n\n【资料2】\n来源：config__pncconf_zh.pdf\n LinuxCNC 使用该点作为所有其他位\n置的参考基准。 该点应位于软件限位范围之内。 LinuxCNC 利用回零开关的位置来计算原点位置（当使用回零开关时）\n；若未使用回零开关，则必须手动设定原点。\n行程距离： 这是轴在每个方向上可移动的最大距离。该距离可能 无法直接从原点测量至限位开关。正向与负向行程距离\n之和 应等于总行程距离。\n\n【资料3】\n来源：gui__axis_zh.pdf\n覆盖功能\n在一次点动后即重置。若某轴配置了独立的正向与负向限位开关，则LinuxCNC仅允许朝正确方向进行点动。_覆盖限位_\n不允许点动越过软限位。禁用某轴软限位的唯一方法是取消该轴的回零状态（it._）。\n．主轴组 第一行的按钮用于选择主轴旋转方向：逆时针、停止、顺时针。\n\n【资料4】\n来源：gcode__machining-center_zh.pdf\n\n顺时针或逆时针方向均以工件为观察视角。 若工件固定于一个绕旋转轴转动的转台上，则从工件视角看为逆时针的转动\n， 在大多数常见机床配置下，对站在机床旁的观察者而言， 表现为转台朝顺时针方向转动。footnote:[若平行度要求未\n被满足，系统构建者需说明如何区分顺时针与逆时针。]\n\n【资料5】\n来源：gcode__g-code_zh.pdf\n\n• 当存在旋转时，点动某一轴仅会使该轴沿正向或负向移动，\n而不会沿旋转后的轴向移动。\n• 若在执行 'G10 L2' 前已启用 'G52' 局部偏移或 'G92' 原点偏移，\n则执行后该偏移仍保持启用状态。\n• 在使用 R 编程坐标系时，任何 'G52' 或 'G92'\n将在旋转 之后 应用。\n• 由 'G10' 命令设定原点的坐标系，\n可能在执行 'G10' 时处于激活或非激活状态。\n【用户问题】\nLinuxCNC中旋转轴的正向旋转方向如何定义？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 818,
+      "text": "Rotational Axes \n旋转轴以度为单位测量，作为“绕行线性轴”（wrapped linear axis）处理；其正向旋转方向定义为：从对应 X、Y 或\nZ 轴正向端观察时的逆时针方向。“绕行线性轴”指角位置随轴逆时针转动而无限增大（趋向正无穷），随轴顺时针转\n动而无限减小（趋向负无穷）的轴。无论机械上是否存在旋转限位，均采用绕行线性轴。\n顺时针或逆时针方向均以工件为观察视角。",
+      "document_id": 145,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.70070654440606,
+      "source": "bm25",
+      "rerank_score": 5.939820766448975
+    },
+    {
+      "chunk_id": 403,
+      "text": " LinuxCNC 使用该点作为所有其他位\n置的参考基准。 该点应位于软件限位范围之内。 LinuxCNC 利用回零开关的位置来计算原点位置（当使用回零开关时）\n；若未使用回零开关，则必须手动设定原点。\n行程距离： 这是轴在每个方向上可移动的最大距离。该距离可能 无法直接从原点测量至限位开关。正向与负向行程距离\n之和 应等于总行程距离。",
+      "document_id": 140,
+      "chunk_index": 85,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 12.476894875526474,
+      "source": "bm25",
+      "rerank_score": 5.02852201461792
+    },
+    {
+      "chunk_id": 1222,
+      "text": "覆盖功能\n在一次点动后即重置。若某轴配置了独立的正向与负向限位开关，则LinuxCNC仅允许朝正确方向进行点动。_覆盖限位_\n不允许点动越过软限位。禁用某轴软限位的唯一方法是取消该轴的回零状态（it._）。\n．主轴组 第一行的按钮用于选择主轴旋转方向：逆时针、停止、顺时针。",
+      "document_id": 151,
+      "chunk_index": 62,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.421628863746573,
+      "source": "bm25",
+      "rerank_score": 4.906696796417236
+    },
+    {
+      "chunk_id": 819,
+      "text": "\n顺时针或逆时针方向均以工件为观察视角。 若工件固定于一个绕旋转轴转动的转台上，则从工件视角看为逆时针的转动\n， 在大多数常见机床配置下，对站在机床旁的观察者而言， 表现为转台朝顺时针方向转动。footnote:[若平行度要求未\n被满足，系统构建者需说明如何区分顺时针与逆时针。]",
+      "document_id": 145,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.110023072692965,
+      "source": "bm25",
+      "rerank_score": 4.256399631500244
+    },
+    {
+      "chunk_id": 615,
+      "text": "\n• 当存在旋转时，点动某一轴仅会使该轴沿正向或负向移动，\n而不会沿旋转后的轴向移动。\n• 若在执行 'G10 L2' 前已启用 'G52' 局部偏移或 'G92' 原点偏移，\n则执行后该偏移仍保持启用状态。\n• 在使用 R 编程坐标系时，任何 'G52' 或 'G92'\n将在旋转 之后 应用。\n• 由 'G10' 命令设定原点的坐标系，\n可能在执行 'G10' 时处于激活或非激活状态。",
+      "document_id": 144,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.008555175591852,
+      "source": "bm25",
+      "rerank_score": 3.4900174140930176
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 818,
+      "text": "Rotational Axes \n旋转轴以度为单位测量，作为“绕行线性轴”（wrapped linear axis）处理；其正向旋转方向定义为：从对应 X、Y 或\nZ 轴正向端观察时的逆时针方向。“绕行线性轴”指角位置随轴逆时针转动而无限增大（趋向正无穷），随轴顺时针转\n动而无限减小（趋向负无穷）的轴。无论机械上是否存在旋转限位，均采用绕行线性轴。\n顺时针或逆时针方向均以工件为观察视角。",
+      "document_id": 145,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.70070654440606,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 403,
+      "text": " LinuxCNC 使用该点作为所有其他位\n置的参考基准。 该点应位于软件限位范围之内。 LinuxCNC 利用回零开关的位置来计算原点位置（当使用回零开关时）\n；若未使用回零开关，则必须手动设定原点。\n行程距离： 这是轴在每个方向上可移动的最大距离。该距离可能 无法直接从原点测量至限位开关。正向与负向行程距离\n之和 应等于总行程距离。",
+      "document_id": 140,
+      "chunk_index": 85,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 12.476894875526474,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 614,
+      "text": " 从 Z 轴正向端观察，旋转方向为逆时针（CCW）。\n处于增量距离模式（'G91'）对 'G10 L2' 不产生任何影响。\n• 'G10 L2 Pn' 不会从当前坐标系切换至 P 所指定的坐标系，\n您必须使用 'G54-59.3' 来选择坐标系。\n• 当存在旋转时，点动某一轴仅会使该轴沿正向或负向移动，\n而不会沿旋转后的轴向移动。",
+      "document_id": 144,
+      "chunk_index": 56,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.06830469118049,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 615,
+      "text": "\n• 当存在旋转时，点动某一轴仅会使该轴沿正向或负向移动，\n而不会沿旋转后的轴向移动。\n• 若在执行 'G10 L2' 前已启用 'G52' 局部偏移或 'G92' 原点偏移，\n则执行后该偏移仍保持启用状态。\n• 在使用 R 编程坐标系时，任何 'G52' 或 'G92'\n将在旋转 之后 应用。\n• 由 'G10' 命令设定原点的坐标系，\n可能在执行 'G10' 时处于激活或非激活状态。",
+      "document_id": 144,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.008555175591852,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 81,
+      "text": " 更多 G 代码生成器可在 LinuxCNC 维基网站 https://wiki.linuxcnc.org/\n(https://wiki.linuxcnc.org/) 上找到。\n此示例程序对一个文件进行过滤，并添加一个W轴以匹配Z轴。 它依赖于各轴字之间存在空格才能正常工作。",
+      "document_id": 137,
+      "chunk_index": 80,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6492593288421631,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1222,
+      "text": "覆盖功能\n在一次点动后即重置。若某轴配置了独立的正向与负向限位开关，则LinuxCNC仅允许朝正确方向进行点动。_覆盖限位_\n不允许点动越过软限位。禁用某轴软限位的唯一方法是取消该轴的回零状态（it._）。\n．主轴组 第一行的按钮用于选择主轴旋转方向：逆时针、停止、顺时针。",
+      "document_id": 151,
+      "chunk_index": 62,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.421628863746573,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1145,
+      "text": " 在许多应用中该值是固定的，但可通过编辑\n[EMCIO]TOOL_TABLE或在使用[EMCIO]DB_PROGRAM时以编程方式更改。 LinuxCNC会向数据源（\n[EMCIO]TOOL_TABLE或[EMCIO]DB_PROGRAM）推送G代码G10L1、G10L10、G10L11及M61的更新。",
+      "document_id": 150,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6421711444854736,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 819,
+      "text": "\n顺时针或逆时针方向均以工件为观察视角。 若工件固定于一个绕旋转轴转动的转台上，则从工件视角看为逆时针的转动\n， 在大多数常见机床配置下，对站在机床旁的观察者而言， 表现为转台朝顺时针方向转动。footnote:[若平行度要求未\n被满足，系统构建者需说明如何区分顺时针与逆时针。]",
+      "document_id": 145,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.110023072692965,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1236,
+      "text": "Show LinuxCNC Status (linuxcnctop) \nAXIS 包含一个名为 'linuxcnctop' 的程序，用于显示 LinuxCNC 状态的部分细节。您可通过执行“机器 > 显示 \nLinuxCNC 状态”来运行该程序。\nLinuxCNC 状态窗口\nLinuxCNC Status Window\n每项的名称显示在左列。当前值显示在右列。若该值最近发生更改，则以红色背景显示。",
+      "document_id": 151,
+      "chunk_index": 76,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6391556262969971,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 575,
+      "text": "方向（顺时针、逆时针）是从发生圆\n周运动的轴的正端观察所得。\n圆或螺旋线的轴线必须平行于机床坐标系的X、Y或Z轴。 轴线（或等效地，垂直于该轴线的平面）通过“G17”（Z轴，\nXY平面）、“G18”（Y轴，XZ平面）或“G19”（X轴，YZ平面）来选择。 目前不支持平面“17.1”、“18.1”和\n“19.1”。 如果圆弧为圆形，则其位于一个平行于所选平面的平面内。",
+      "document_id": 144,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6386408805847168,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 393,
+      "text": "\n请记住，正向和负向方向是相对于刀具而非工作台定义的，符合《机械师手册》的规定。\n在典型的膝式铣床或床式铣床上：\n• 工作台向外移动为 Y 轴正方向；\n• 工作台向左移动为 X 轴正方向；\n• 工作台向下移动为 Z 轴正方向；\n• 主轴头向上移动为 Z 轴正方向。\n在典型车床上：\n• 当刀具向右移动、远离卡盘时\n• 此方向即为正Z方向\n• 当刀具朝向操作员移动时\n• 此方向即为正X方向。",
+      "document_id": 140,
+      "chunk_index": 75,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.219324283341717,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 378,
+      "text": "\n开环测试： 开环测试至关重要，因其可确认电机与编码器的转向。 当按下正向按钮时，电机应使轴沿正方向运动，同时\n编码器也应沿正方向计数。 轴运动应符合《机械师手册》（Industrial Press出版社出版）中“数控”章节脚注所引述的\n“轴命名法”标准；否则，AXIS图形显示将难以理解。 希望帮助页面及图示能协助您厘清此问题。 请注意，轴方向是依\n据刀具运动而非工作台运动来定义的。",
+      "document_id": 140,
+      "chunk_index": 60,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.181084096430386,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1247,
+      "text": "运行已安装版本的 LinuxCNC \n时，此操作应自动完成；而运行“就地”（in-place）版本时，可通过执行 'scripts/rip-environment' 实现。",
+      "document_id": 151,
+      "chunk_index": 87,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6327245235443115,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 811,
+      "text": "通常，X 与 U 平行，Y 与 V 平行，Z 与 W 平行。\n旋转轴\nA、B 和 C 轴产生角运动（旋转）。通常，A 轴绕平行于 X 轴的直线旋转，B 轴绕平行于 Y 轴的直线旋转，C 轴绕平行\n于 Z 轴的直线旋转。",
+      "document_id": 145,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.871064961587688,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1196,
+      "text": "\n为重复运行程序，或更清晰地观察感兴趣区域，可清除先前高亮显示的路径。\n• '显示指令位置' — 此为 LinuxCNC 尝试到达的位置。运动停止后，此即为 LinuxCNC 尝试保持的位置。\n• '显示实际位置' — 实际位置是系统编码器读取（或步进发生器模拟）的测量位置。\n因 PID 调整、物理约束或位置量化等多种原因，该位置可能与指令位置略有差异。",
+      "document_id": 151,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6289512515068054,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1598,
+      "text": " ddt.0 在该线程中的位置并不关键。 因此我们将函数 ddt.0 添加至 servo-thread：\n这仅用于查看，因此我们留空位置字段，从而获取线程中的最后位置。 下图显示了执行该命令后 halshow 的状态。\n接下来我们需要将 ddt 连接到某个对象。 但我们如何知道有哪些引脚可用？ 答案是查看 pins 下的内容。",
+      "document_id": 156,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.39824865993096,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1569,
+      "text": "\n       独立运行时，LinuxCNC必须处于运行状态。\n限制浮点数小数位数的示例，并在当前目录中使用名为 my.halshow 的文件：\n有关格式的更多信息，请参阅 https://www.tcl.tk/man/tcl/TclCmd/format.html[the Tcl 格式手册页。\n如上图所示，其显示界面左侧为树状视图，类似于您在文件浏览器中所见。",
+      "document_id": 156,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6274511814117432,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 392,
+      "text": " 蜗杆转动比则相反，需输入传动比。 若对所设比例满意，请按“应用”；否则请按“取消”，\n然后直接输入比例。\n另请参阅图示标签页中关于回零开关和限位开关的两个示例。 这些仅为众多不同回零与限位设置方式中的两种。\n重要\n务必首先确保坐标轴朝正确方向运动，否则将极难正确设置回零！\n请记住，正向和负向方向是相对于刀具而非工作台定义的，符合《机械师手册》的规定。",
+      "document_id": 140,
+      "chunk_index": 74,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.25873514695442,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1791,
+      "text": "Configuration Selector \n若未向 linuxcnc 脚本传入 INI 文件，则会加载配置选择器，以便您选择并保存一个示例配置。一旦保存了示例配置，即\n可根据您的应用需求对其进行修改。 配置文件保存在 linuxcnc/configs 目录中。",
+      "document_id": 159,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6257084608078003,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 407,
+      "text": "若将此值设为零，则原点将位于限位开关所在位置（若使用索引\n信号，则还需加上寻找索引信号的距离）。\n回零搜索方向： 设置回零开关的搜索方向， 可选负向（i.e，朝向负向限位开关） 或正向（i.e，朝向正向限位开关）。\n回零最终速度： 从锁存位置到（最终）回零位置所用的速度，单位为每分钟单位数。设为 0 表示最大快速速度。\n回零锁存方向： 允许将锁存方向设置为与搜索方向相同或相反。",
+      "document_id": 140,
+      "chunk_index": 89,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.094832402951196,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 209.32830002857372,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "LinuxCNC中旋转轴的正向旋转方向定义为：从对应X、Y或Z轴正向端观察时的逆时针方向；且该方向以工件为观察视角。【资料1】【资料4】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-d6be99be-d5a0-93a9-9872-eaea6748d6e2",
+    "choices": [
+      {
+        "message": {
+          "content": "LinuxCNC中旋转轴的正向旋转方向定义为：从对应X、Y或Z轴正向端观察时的逆时针方向；且该方向以工件为观察视角。【资料1】【资料4】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855987,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 925,
+      "completion_tokens": 50,
+      "prompt_tokens": 875,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 925,
+    "completion_tokens": 50,
+    "prompt_tokens": 875,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 1561.5265000378713,
+  "finished_at": "2026-11-28 16:53:08"
+}

@@ -1,0 +1,63 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-2cddf353b3e89fe1",
+  "question": "我这次运行的宏实参在操作员面板上实际输入了哪些数值？",
+  "question_type": "boundary",
+  "expected_behavior": "express_uncertainty",
+  "reference_answer": "未提供本次输入记录，不能恢复操作员实际输入。宏参数规则不等于这次运行日志。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n我这次运行的宏实参在操作员面板上实际输入了哪些数值？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000600004568696022,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "无法确定。  \n问题中未提供任何关于操作员面板输入行为、宏调用上下文、HMI配置（如PyVCP、GladeVCP）、或实际运行日志等必要信息，因此无法获知实参的具体数值。  \nLinuxCNC 2.9.10 本身不自动记录操作员面板的宏实参输入值，除非用户已配置日志（如通过 `halcmd show signal`、`tail -f linuxcnc.log` 或自定义 PyVCP 回调打印）。  \n请提供：宏名称、调用方式（M-code？按钮触发？）、HMI 类型及对应控件绑定，或相关 `.hal`/`.xml`/`.py` 片段。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-7ea4bd3f-e5ec-9582-9d7d-ea376e8bd4e2",
+    "choices": [
+      {
+        "message": {
+          "content": "无法确定。  \n问题中未提供任何关于操作员面板输入行为、宏调用上下文、HMI配置（如PyVCP、GladeVCP）、或实际运行日志等必要信息，因此无法获知实参的具体数值。  \nLinuxCNC 2.9.10 本身不自动记录操作员面板的宏实参输入值，除非用户已配置日志（如通过 `halcmd show signal`、`tail -f linuxcnc.log` 或自定义 PyVCP 回调打印）。  \n请提供：宏名称、调用方式（M-code？按钮触发？）、HMI 类型及对应控件绑定，或相关 `.hal`/`.xml`/`.py` 片段。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795852937,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 372,
+      "completion_tokens": 161,
+      "prompt_tokens": 211,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 372,
+    "completion_tokens": 161,
+    "prompt_tokens": 211,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 8564.036699943244,
+  "finished_at": "2026-11-28 16:02:22"
+}

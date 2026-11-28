@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-f22703c9640de01c-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 326,
+      "text": "每个方向上可移动的最大距离。该距离可能 无法直接从原点测量至限位开关。正向与负向行程距离之和 应等于总行程距离。正向行程距离： 该距离指轴从原点移动至正向行程极限的距离，或总行程减去负向行程距离。若原点位于正向极限处，则应将此项设为零。 该值始终为零或正数。负向行程距离： 该值表示轴从原点移动至负向行程极限的距离， 或总行程减去正向行程距离。 若原点位于负向限位处，则应将此项设为零。 该值始终为零",
+      "document_id": 140,
+      "chunk_index": 70,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6953093409538269,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1600,
+      "text": "度）必须由轨迹规划器遵守。有关轨迹规划器INI选项的更多信息，请参阅INI章节中的Trajectory Section。Path Following一个较不直接的问题是路径跟随。 当您在 G 代码中编程一个拐角时，轨迹规划器可采取若干种方式， 而所有这些方式在某些情况下都是正确的：• 它可在拐角处精确减速至停止，然后在新方向上加速。• 它还可执行所谓的“平滑过渡（blending）”，即在通过拐角",
+      "document_id": 160,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6468185782432556,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1008,
+      "text": "中间，显示坐标值之间的差值。当某些坐标超出 INI 文件中设定的“软限位”时，对应维度将以不同颜色显示，并被方框包围。 如下图所示，X 轴坐标值被方框包围，表明其超出了最大软限位。 程序的 X 轴最小行程为 -1.95， X 轴最大行程为 1.88， 而程序所需的 X 轴行程为 3.83 inches。 在此情况下，若要使程序位于机床行程范围内，可向左点动，并再次对 X 轴执行“触碰设零”。软限位",
+      "document_id": 151,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6293612718582153,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 157,
+      "text": "o 0.0, and disables theamplifiers. If MIN_FERROR is present in the INI file, velocity-proportional following errors are used. 此处，最大允许跟随误差与速度成正比， 其中 FERROR 适用于由 [TRAJ]MAX_VELOCITY 设定的快速移动速率，并随速度降低而成比例减",
+      "document_id": 137,
+      "chunk_index": 156,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6238311529159546,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 406,
+      "text": "未移动该距离，则说明您的比例设置有误。Error MessagesFollowing Error在讨论步进电机时，“跟随误差”这一概念显得较为奇特。由于步进电机属于开环系统，没有位置反馈来告知您是否实际超出了范围。LinuxCNC 会计算其是否能跟上所要求的运动，若无法跟上，则报出跟随误差。在步进系统中，跟随误差通常由以下原因之一导致。• FERROR过小• MIN_FERROR过小• MAX_V",
+      "document_id": 142,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6186779737472534,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.89800000935793
+}

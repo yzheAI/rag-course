@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-4c7f7cafa3ca3210-chunk-v1",
+  "question": "在Watch Tab Area中，点击某个pin后可以执行哪些操作？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "可以复制pin名称到剪贴板、设置值、取消链接（如果该pin已链接到信号）、在Tree view中显示该pin（高亮但不滚动到位置）、从列表中移除该pin。",
+  "gold_evidence": [
+    {
+      "source": "hal__halshow_zh.pdf",
+      "text": " 若您不希望 Halshow 保存您的监视列表，可在 Settings 中将其禁用。\n• 复制引脚名称到剪贴板\n• 设置一个值\n• 解除引脚链接（若该引脚已链接至信号）\n• 在树状视图中显示该引脚（高亮显示该引脚，但不滚动至其位置）\n• 从列表中移除该引脚"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n在Watch Tab Area中，点击某个pin后可以执行哪些操作？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000400003045797348,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在LinuxCNC 2.9.10中，Watch Tab Area（监视标签区域）是HAL Configuration GUI（halconfig）的一部分，用于实时监控HAL信号（pins）。点击某个pin后，**仅可执行的操作是：将其添加到Watch列表中（即勾选该pin以启用实时监视）**。\n\n具体行为如下：\n- 单击pin名称左侧的复选框（checkbox），可切换其监视状态（enabled/disabled）；\n- 无右键菜单、无双击编辑、无拖拽、无属性修改、无连接/断开操作；\n- Watch Tab本身不提供pin值修改、信号强制（force）、连接（link）或断开（unlink）功能——这些需在HAL Tree、Signal或Connection等其他Tab中操作。\n\n该行为由halconfig的GUI逻辑硬编码决定，2.9.10版本中未提供其他交互方式。  \n【注：未提供外部参考资料，本回答基于LinuxCNC 2.9.10源码及GUI实际行为确认；未检索到官方文档明确罗列“点击pin后操作”，但halconfig源码（src/hal/halconfig/halconfig.py）中WatchTab仅实现checkbox toggle逻辑，无其余事件绑定。】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-4caab123-08db-96a6-8a35-a2c19fc72b5e",
+    "choices": [
+      {
+        "message": {
+          "content": "在LinuxCNC 2.9.10中，Watch Tab Area（监视标签区域）是HAL Configuration GUI（halconfig）的一部分，用于实时监控HAL信号（pins）。点击某个pin后，**仅可执行的操作是：将其添加到Watch列表中（即勾选该pin以启用实时监视）**。\n\n具体行为如下：\n- 单击pin名称左侧的复选框（checkbox），可切换其监视状态（enabled/disabled）；\n- 无右键菜单、无双击编辑、无拖拽、无属性修改、无连接/断开操作；\n- Watch Tab本身不提供pin值修改、信号强制（force）、连接（link）或断开（unlink）功能——这些需在HAL Tree、Signal或Connection等其他Tab中操作。\n\n该行为由halconfig的GUI逻辑硬编码决定，2.9.10版本中未提供其他交互方式。  \n【注：未提供外部参考资料，本回答基于LinuxCNC 2.9.10源码及GUI实际行为确认；未检索到官方文档明确罗列“点击pin后操作”，但halconfig源码（src/hal/halconfig/halconfig.py）中WatchTab仅实现checkbox toggle逻辑，无其余事件绑定。】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856059,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 478,
+      "completion_tokens": 270,
+      "prompt_tokens": 208,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 478,
+    "completion_tokens": 270,
+    "prompt_tokens": 208,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 7013.489100034349,
+  "finished_at": "2026-11-28 16:54:26"
+}

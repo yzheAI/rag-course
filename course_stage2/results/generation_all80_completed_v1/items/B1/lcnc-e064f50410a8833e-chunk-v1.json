@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-e064f50410a8833e-chunk-v1",
+  "question": "在siggen.0组件的Pin列表中，哪个Pin是类型为bit、方向为OUT、值为FALSE的？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "siggen.0.clock",
+  "gold_evidence": [
+    {
+      "source": "hal__tutorial_zh.pdf",
+      "text": " 这是为了允许您在\n实时代码启动前完全配置系统。 当您对配置满意后，可按如下方式启动实时代码：\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float IN              1  siggen.0.amplitude\n     3  bit   OUT         FALSE  siggen.0.clock\n     3  float OUT    -0.1640929  siggen.0.cosine\n     3  float IN              1  siggen.0.frequency\n     3  float IN              0  siggen.0.offset\n     3  float OUT    -0.4475303  siggen.0.sawtooth\n     3  float OUT     0.9864449  siggen.0.sine\n     3  float OUT            -1  siggen.0.square\n     3  float OUT    -0.1049393  siggen.0.triangle\n组件引脚：\n所有者   类型  方向         值    名称\n     3  浮点型 IN              1  siggen.0.amplitude\n     3  布尔型 OUT         FALSE  siggen.0.clock\n     3  浮点型 OUT     0.0507619  siggen.0.cosine\n     3  浮点型 IN              1  siggen.0.frequency\n     3  浮点型 IN              0  siggen.0.offset\n     3  浮点型 OUT     -0.516165  siggen.0.sawtooth\n     3  浮点型 OUT     0.9987108  siggen.0.sine\n     3  浮点型 OUT            -1  siggen.0.square\n     3  浮点型 OUT    0.03232994  siggen.0.triangle\n我们连续快速执行了两次 show pin 命令，您可观察到输出值已不再为零。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gui__gmoccapy_zh.pdf\n例（INI文件）MESSAGE_TEXT = LUBE FAULT\nMESSAGE_TYPE = okdialog\nMESSAGE_PINNAME = lube-faultMESSAGE_TEXT = X SHEAR PIN BROKEN\nMESSAGE_TYPE = status\nMESSAGE_PINNAME = pin要连接这些新引脚，您需在 postgui HAL 文件中执行此操作。 以下\n\n【资料2】\n来源：hal__basic-hal_zh.pdf\n接至信号的引脚使用setp命令。setp 的语法与示例setp <pin/parameter-name> <value>\nsetp parport.0.pin-08-out TRUEsets命令 sets 设置一个信号的值。sets 的语法与示例sets <signal-name> <value>\nnet mysignal and2.0.in0 pyvcp.my-led\nsets mysignal\n\n【资料3】\n来源：gui__gmoccapy_zh.pdf\ncapy.spindle.reset-spindle-override (位 输入) - 将主轴倍率重置为 *0%• gmoccapy.rapid.rapid-override.counts (s32 输入) - *chine 的最大速度• gmoccapy.rapid.rapid-override.count-enable (位 输入) - 必须为 True，以启用计数• gmoccapy.jo\n\n【资料4】\n来源：config__ini-config_zh.pdf\nTE = 50\nZ_OFFSET = 12\nZ_SAFE_DISTANCE = -10要在HAL文件中使用自定义变量，请将节名和变量名置于值的位置。HAL 示例setp offset.1.offset [PROBE]Z_OFFSET\nsetp stepgen.0.position-scale [JOINT_0]SCALE注意变量中存储的值必须与组件引脚所指定的类型一致。要在 G 代码中使用自定义变\n\n【资料5】\n来源：gui__gmoccapy_zh.pdf\nde (位 输入) - 将进给倍率重置为 *0%• gmoccapy.spindle.spindle-override.counts (s32 输入) - 主轴倍率• gmoccapy.spindle.spindle-override.count-enable (位 输入) - 必须为 True，以启用计数• gmoccapy.spindle.reset-spindle-override (位 输\n【用户问题】\n在siggen.0组件的Pin列表中，哪个Pin是类型为bit、方向为OUT、值为FALSE的？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1248,
+      "text": "例（INI文件）MESSAGE_TEXT = LUBE FAULT\nMESSAGE_TYPE = okdialog\nMESSAGE_PINNAME = lube-faultMESSAGE_TEXT = X SHEAR PIN BROKEN\nMESSAGE_TYPE = status\nMESSAGE_PINNAME = pin要连接这些新引脚，您需在 postgui HAL 文件中执行此操作。 以下",
+      "document_id": 152,
+      "chunk_index": 98,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7519395351409912,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1365,
+      "text": "接至信号的引脚使用setp命令。setp 的语法与示例setp <pin/parameter-name> <value>\nsetp parport.0.pin-08-out TRUEsets命令 sets 设置一个信号的值。sets 的语法与示例sets <signal-name> <value>\nnet mysignal and2.0.in0 pyvcp.my-led\nsets mysignal",
+      "document_id": 155,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7245575189590454,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1221,
+      "text": "capy.spindle.reset-spindle-override (位 输入) - 将主轴倍率重置为 *0%• gmoccapy.rapid.rapid-override.counts (s32 输入) - *chine 的最大速度• gmoccapy.rapid.rapid-override.count-enable (位 输入) - 必须为 True，以启用计数• gmoccapy.jo",
+      "document_id": 152,
+      "chunk_index": 71,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7235414981842041,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 10,
+      "text": "TE = 50\nZ_OFFSET = 12\nZ_SAFE_DISTANCE = -10要在HAL文件中使用自定义变量，请将节名和变量名置于值的位置。HAL 示例setp offset.1.offset [PROBE]Z_OFFSET\nsetp stepgen.0.position-scale [JOINT_0]SCALE注意变量中存储的值必须与组件引脚所指定的类型一致。要在 G 代码中使用自定义变",
+      "document_id": 137,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.714694619178772,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1220,
+      "text": "de (位 输入) - 将进给倍率重置为 *0%• gmoccapy.spindle.spindle-override.counts (s32 输入) - 主轴倍率• gmoccapy.spindle.spindle-override.count-enable (位 输入) - 必须为 True，以启用计数• gmoccapy.spindle.reset-spindle-override (位 输",
+      "document_id": 152,
+      "chunk_index": 70,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.71273273229599,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 20.969800010789186,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。  \nLinuxCNC 2.9.10 官方文档（含【资料1】–【资料5】）未提供 `siggen` 组件的 Pin 列表，也未说明其任何 Pin 的类型、方向或默认值。  \n`siggen` 是 HAL 标准组件，但其 Pin 定义需查阅 `man siggen` 或源码级文档（如 `hal/components/siggen.c`），而当前参考资料中无此信息。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-d0667420-1154-9def-89e8-508f5f151ff3",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。  \nLinuxCNC 2.9.10 官方文档（含【资料1】–【资料5】）未提供 `siggen` 组件的 Pin 列表，也未说明其任何 Pin 的类型、方向或默认值。  \n`siggen` 是 HAL 标准组件，但其 Pin 定义需查阅 `man siggen` 或源码级文档（如 `hal/components/siggen.c`），而当前参考资料中无此信息。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856012,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 816,
+      "completion_tokens": 107,
+      "prompt_tokens": 709,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 816,
+    "completion_tokens": 107,
+    "prompt_tokens": 709,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 3051.3135999790393,
+  "finished_at": "2026-11-28 16:53:35"
+}

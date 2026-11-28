@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-06857f593822b431-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 266,
+      "text": " 换言之，回零开关的状态必须反映挡块相对于开关的位置（即挡块在开\n关的 前方 或 后方）， 并且即使挡块沿同一方向越过开关，该状态也必须保持不变。\n注意\n虽然可以将LinuxCNC与G53机床原点设置在软限位范围之外，但若未设置参数而直接使用G28或G30，系统将默认返回\n原点。 这将在到达目标位置前触发限位开关。",
+      "document_id": 138,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 51.16693179861132,
+      "source": "bm25",
+      "rerank_score": 7.2151079177856445
+    },
+    {
+      "chunk_id": 287,
+      "text": "HOME_OFFSET \n此参数定义G53机床坐标系原点零点的位置。 它是从机床原点到回零开关触发点或索引脉冲位置的距离（偏移量），单\n位为关节单位。 在检测到开关触发点/索引脉冲后，LinuxCNC将关节坐标位置设为HOME_OFFSET，从而定义原点，软\n限位即以此原点为参考。 默认值为零。\n注意：由 HOME_OFFSET 变量指示的回零开关位置，可位于软限位之内或之外。",
+      "document_id": 138,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 37.9030309077509,
+      "source": "bm25",
+      "rerank_score": 5.432182788848877
+    },
+    {
+      "chunk_id": 261,
+      "text": "Prerequisite \n• 负方向与正方向基于 Tool Movement，其可能与机床的实际运动方向不同。\n即，在铣床上通常工作台移动而非刀具移动。\n• 所有坐标均以 G53 机床零点为参考原点，该原点可位于任意位置（甚至可能位于可移动范围之外）\n• G53 机床零点原点通常位于软限位区域内，但并非必然如此。\n• 回零开关偏置决定了原点的位置，但该偏置本身亦以原点为参考。",
+      "document_id": 138,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 40.100354104998814,
+      "source": "bm25",
+      "rerank_score": 3.7068676948547363
+    },
+    {
+      "chunk_id": 401,
+      "text": "\n机床原点是LinuxCNC用于参考所有用户坐标系的基准点。 我几乎想不出它必须位于某个特定位置的理由。仅有少数几\n个G代码能够访问机床坐标系。（G53、G30 和 G28） 若使用在G30处换刀的选项，则将原点设在换刀位置可能较为方\n便。按惯例，将原点设在回零开关处可能是最简便的做法。\n这仅是在 LinuxCNC 确定原点位置后，将滑板置于一个一致且方便的位置。\n将轴移至原点。",
+      "document_id": 140,
+      "chunk_index": 83,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.83058059000853,
+      "source": "bm25",
+      "rerank_score": 3.2133679389953613
+    },
+    {
+      "chunk_id": 288,
+      "text": "\n注意：由 HOME_OFFSET 变量指示的回零开关位置，可位于软限位之内或之外。 它们将与硬限位开关共享，或位于硬\n限位开关之内。",
+      "document_id": 138,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.031695077653794,
+      "source": "bm25",
+      "rerank_score": 3.103595018386841
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 266,
+      "text": " 换言之，回零开关的状态必须反映挡块相对于开关的位置（即挡块在开\n关的 前方 或 后方）， 并且即使挡块沿同一方向越过开关，该状态也必须保持不变。\n注意\n虽然可以将LinuxCNC与G53机床原点设置在软限位范围之外，但若未设置参数而直接使用G28或G30，系统将默认返回\n原点。 这将在到达目标位置前触发限位开关。",
+      "document_id": 138,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 51.16693179861132,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 401,
+      "text": "\n机床原点是LinuxCNC用于参考所有用户坐标系的基准点。 我几乎想不出它必须位于某个特定位置的理由。仅有少数几\n个G代码能够访问机床坐标系。（G53、G30 和 G28） 若使用在G30处换刀的选项，则将原点设在换刀位置可能较为方\n便。按惯例，将原点设在回零开关处可能是最简便的做法。\n这仅是在 LinuxCNC 确定原点位置后，将滑板置于一个一致且方便的位置。\n将轴移至原点。",
+      "document_id": 140,
+      "chunk_index": 83,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.83058059000853,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 635,
+      "text": "参数值为原生机床“单位”下的“绝对”机床坐标，该单位由INI文件指定。 当发出G30指令时，INI文件中定义的\n所有轴都将移动。若未使用G30.1存储任何位置，则所有轴将移至machine origin。\n注意\n当程序中指定了 M6 时，将使用 G30 参数来移动刀具；前提是 TOOL_CHANGE_AT_G30=1 出现在 INI 文件的\n[EMCIO] 小节中。",
+      "document_id": 144,
+      "chunk_index": 77,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.471303902797654,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 631,
+      "text": "这些参数值\n为原生机床单位下的“绝对”机床坐标，单位由 INI 文件指定。当发出 G28 指令时，INI 文件中定义的所有轴都将移动。\n若未使用 G28.1 存储任何位置，则所有轴将移至 machine origin。\n• 'G28' —— 从当前位置到参数 5161-5166 中值的“绝对”位置，执行一次 rapid move 运动。",
+      "document_id": 144,
+      "chunk_index": 73,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.212439736441446,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 257,
+      "text": "\n• TOOL_CHANGE_QUILL_UP = 1 -\n当该值为 1 时，换刀前 Z 轴将移至机床零点。 此操作等效于发出 G0 G53 Z0 指令。\n• TOOL_CHANGE_AT_G30 = 1 -\n若该值为 1，则机床将移至由参数 5181-5186 所定义的参考点（针对 G30）。 更多信息请参见 G-code Parameters\n和 G-code G30-G30.1。",
+      "document_id": 137,
+      "chunk_index": 256,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.520149419161992,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 563,
+      "text": "G-Code Quick Reference Table \n代码\n说明\nG0\n快速进给速率下的联动运动\nG1\n进给速率下的联动运动\nG2 G3\n进给速率下的联动螺旋运动\nG4\n暂停\nG5\n三次样条曲线\nG5.1\n二次 B 样条曲线\nG5.2,G5.3\nNURBS，添加控制点\nG7\n直径模式（车床）\nG8\n半径模式（车床）\nG10 L0\n重载刀具表数据\nG10 L1\n设置刀具表条目\nG10 L10\n设置刀具表，计算型，工件\nG10 L11\n设置刀具表，计算型，夹具\nG10 L2\n坐标系原点设定\nG10 L20\n坐标系原点设定（计算型）\nG17 - G19.1\n平面选择\n代码\n说明\nG20 G21\n设置测量单位\nG28 - G28.1\n移动至预定义位置\nG30 - G30.1\n移动至预定义位置\nG33\n主轴同步运动\nG33.1\n刚性攻丝\nG38.2 - G38.5\n探针测量\nG40\n取消刀具半径补偿\nG41 G42\n刀具半径补偿\nG41.1 G42.1\n动态刀具半径补偿\nG43\n使用刀具表中的刀具长度偏置\nG43.1\n动态刀具长度偏置\nG43.2\n应用附加刀具长度偏置\nG49\n取消刀具长度偏置\nG52\n局部坐标系偏置\nG53\n以机床坐标系移动\nG54-G59.3\n选择坐标系（1 - 9）\nG61\n精确路径模式\nG61.1\n精确停止模式\nG64\n带可选公差的路径控制模式\nG70\n车床精加工循环\nG71-G72\n车床粗加工循环\nG73\n带断屑功能的钻孔循环\nG74\n带暂停的左旋攻丝循环\nG76\n多道次螺纹切削循环（车床）\nG80\n取消运动模式\nG81\n钻孔循环\nG82\n带暂停的钻孔循环\nG83\n带啄钻的钻孔循环\nG84\n带暂停的右旋攻丝循环\nG85\n镗孔循环，无暂停，进给退出\nG86\n镗孔循环，暂停，快速退出\nG87\n反向镗孔循环（尚未实现）\nG88\n镗孔循环，暂停，手动退出（尚未实现）\nG89\n镗孔循环，暂停，进给退出\nG90 G91\n距离模式\n代码\n说明\nG90.1 G91.1\n圆弧距离模式\nG92\n坐标系偏置\nG92.1 G92.2\n取消 G92 偏置\nG92.3\n恢复 G92 偏置\nG93 G94 G95\n进给模式\nG96 G97\n主轴控制模式：恒定表面速度 vs 恒定转速（英寸/分钟或米/分钟 vs 转/分钟）\nG98 G99\n固定循环 Z 轴回退模式\nG0 Rapid Move\n对于快速移动，编写 'G0 坐标轴'，其中所有坐标轴字均为可选项。若当前运动模式为 'G0'，则 'G0' 为可选项。",
+      "document_id": 144,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8004478216171265,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 261,
+      "text": "Prerequisite \n• 负方向与正方向基于 Tool Movement，其可能与机床的实际运动方向不同。\n即，在铣床上通常工作台移动而非刀具移动。\n• 所有坐标均以 G53 机床零点为参考原点，该原点可位于任意位置（甚至可能位于可移动范围之外）\n• G53 机床零点原点通常位于软限位区域内，但并非必然如此。\n• 回零开关偏置决定了原点的位置，但该偏置本身亦以原点为参考。",
+      "document_id": 138,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 40.100354104998814,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 562,
+      "text": "G-Code Quick Reference Table \n代码\n说明\nG0\n快速进给速率下的联动运动\nG1\n进给速率下的联动运动\nG2 G3\n进给速率下的联动螺旋运动\nG4\n暂停\nG5\n三次样条曲线\nG5.1\n二次 B 样条曲线\nG5.2,G5.3\nNURBS，添加控制点\nG7\n直径模式（车床）\nG8\n半径模式（车床）\nG10 L0\n重载刀具表数据\nG10 L1\n设置刀具表条目\nG10 L10\n设置刀具表，计算型，工件\nG10 L11\n设置刀具表，计算型，夹具\nG10 L2\n坐标系原点设定\nG10 L20\n坐标系原点设定（计算型）\nG17 - G19.1\n平面选择\n代码\n说明\nG20 G21\n设置测量单位\nG28 - G28.1\n移动至预定义位置\nG30 - G30.1\n移动至预定义位置\nG33\n主轴同步运动\nG33.1\n刚性攻丝\nG38.2 - G38.5\n探针测量\nG40\n取消刀具半径补偿\nG41 G42\n刀具半径补偿\nG41.1 G42.1\n动态刀具半径补偿\nG43\n使用刀具表中的刀具长度偏置\nG43.1\n动态刀具长度偏置\nG43.2\n应用附加刀具长度偏置\nG49\n取消刀具长度偏置\nG52\n局部坐标系偏置\nG53\n以机床坐标系移动\nG54-G59.3\n选择坐标系（1 - 9）\nG61\n精确路径模式\nG61.1\n精确停止模式\nG64\n带可选公差的路径控制模式\nG70\n车床精加工循环\nG71-G72\n车床粗加工循环\nG73\n带断屑功能的钻孔循环\nG74\n带暂停的左旋攻丝循环\nG76\n多道次螺纹切削循环（车床）\nG80\n取消运动模式\nG81\n钻孔循环\nG82\n带暂停的钻孔循环\nG83\n带啄钻的钻孔循环\nG84\n带暂停的右旋攻丝循环\nG85\n镗孔循环，无暂停，进给退出\nG86\n镗孔循环，暂停，快速退出\nG87\n反向镗孔循环（尚未实现）\nG88\n镗孔循环，暂停，手动退出（尚未实现）\nG89\n镗孔循环，暂停，进给退出\nG90 G91\n距离模式\n代码\n说明\nG90.1 G91.1\n圆弧距离模式\nG92\n坐标系偏置\nG92.1 G92.2\n取消 G92 偏置\nG92.3\n恢复 G92 偏置\nG93 G94 G95\n进给模式\nG96 G97\n主轴控制模式：恒定表面速度 vs 恒定转速（英寸/分钟或米/分钟 vs 转/分钟）\nG98 G99\n固定循环 Z 轴回退模式\nG0 Rapid Move\n对于快速移动，编写 'G0 坐标轴'，其中所有坐标轴字均为可选项。",
+      "document_id": 144,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8004478216171265,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 287,
+      "text": "HOME_OFFSET \n此参数定义G53机床坐标系原点零点的位置。 它是从机床原点到回零开关触发点或索引脉冲位置的距离（偏移量），单\n位为关节单位。 在检测到开关触发点/索引脉冲后，LinuxCNC将关节坐标位置设为HOME_OFFSET，从而定义原点，软\n限位即以此原点为参考。 默认值为零。\n注意：由 HOME_OFFSET 变量指示的回零开关位置，可位于软限位之内或之外。",
+      "document_id": 138,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 37.9030309077509,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 514,
+      "text": "\n一旦已分配数值，在程序块中调用G55将使零点参考位置按所存储的数值发生偏移。随后的程序行将使各坐标轴移动至\n新的零点位置。与G53不同，G54至G59.3为模态指令。其中任一指令一经设定，即对之后所有程序块生效。使用工件坐\n标系偏置（fixture offsets）运行的程序，仅需为每个位置指定一个坐标系参考，即可完成该位置上的全部加工任务。",
+      "document_id": 143,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "gcode__coordinates_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7939358949661255,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1106,
+      "text": "模态设置可能从先前的程序或MDI命令\n中继承下来。\nG17 使用 XY 平面，G20 英寸模式，G40 取消直径补偿， G49 取消长度偏置，G54 使用坐标系 1，G80 取消固定循环\n， G90 绝对距离模式，G94 每分钟进给模式。\n或许最重要的模态设置是距离单位——如果您未包含 G20 或 G21，则不同机床将以不同比例加工程序。其他设置（例如\n固定循环中的返回模式）也可能很重要。",
+      "document_id": 149,
+      "chunk_index": 131,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7931779026985168,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 259,
+      "text": "Homing Configuration \nOverview \n回零操作设定G53机床坐标的零点原点。 软限位相对于机床原点定义。 软限位会在各轴抵达限位开关前自动使其减速并\n停止。 配置正确且运行正常的机床不会超出软（件）限位范围，且其机床原点的重复精度与回零开关/索引机构的精度一\n致。 LinuxCNC可通过目测（对齐标记）、开关、开关加编码器索引，或使用绝对编码器进行回零。",
+      "document_id": 138,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.67381111612838,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 694,
+      "text": "\n例如 'G53 G0 X0 Y0 Z0' 将使各轴移动至回零位置，即使当前选定的坐标系已启用偏移。\nG53 示例\nG53 G0 X0 Y0 Z0 (rapid linear move to the machine origin)\nG53 X2 (rapid linear move to absolute coordinate X2)\n• 在未启用G0或G1的情况下使用G53，\n• 或在刀具补偿启用时使用G53。",
+      "document_id": 144,
+      "chunk_index": 136,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.789089024066925,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 400,
+      "text": "若您的某根轴较长，在实际使用中通常远离限位开关，或移动该轴\n至端点会引发与工件干涉等问题，则单独设置一个回零开关将更为实用。 注意：车床上的长轴使得在不使刀具撞击主轴\n的情况下难以通过限位开关回零，因此在靠近中间位置处单独设置一个回零开关可能更佳。 若您使用带索引脉冲的编码\n器，则回零开关仅起粗略回零作用，而索引脉冲将作为实际回零位置。\n机床原点是LinuxCNC用于参考所有用户坐标系的基准点。",
+      "document_id": 140,
+      "chunk_index": 82,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.906436774671796,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 630,
+      "text": "G28, G28.1 Go/Set Predefined Position \n警告\n仅当您的机床已回零至可重复位置，且所需 G28 位置已使用 G28.1 存储时，才可使用 G28。\nG28 使用存储在 parameters 5161-5169 中的值作为 X、Y、Z、A、B、C、U、V、W 轴的最终目标位置。这些参数值\n为原生机床单位下的“绝对”机床坐标，单位由 INI 文件指定。",
+      "document_id": 144,
+      "chunk_index": 72,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7890017032623291,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 288,
+      "text": "\n注意：由 HOME_OFFSET 变量指示的回零开关位置，可位于软限位之内或之外。 它们将与硬限位开关共享，或位于硬\n限位开关之内。",
+      "document_id": 138,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.031695077653794,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 900,
+      "text": "\n一对 'M70' 和 'M72' 指令通常用于 防止子程序内意外发生模态变更。\n• 当前 G20/G21 设置（英制/公制）\n• 选定平面（G17/G18/G19 G17.1,G18.1,G19.1）\n• 刀具半径补偿状态（G40,G41,G42,G41.1,G42,1）\n• 距离模式 — 增量/绝对（G90/G91）\n• 进给模式（G93/G94,G95）\n• 当前坐标系（G54-G59.3）\n• 刀具长度补偿状态（G43,G43.1,G49）\n• 退刀模式（G98,G99）\n• 主轴模式（G96-恒表面速度 或 G97-转每分钟）\n• 圆弧距离模式（G90.1、G91.1）\n• 车床半径/直径模式（G7,G8）\n• 路径控制模式（G61、G61.1、G64）\n• 当前进给与主轴转速（'F' 和 'S' 值）\n• 主轴状态（M3,M4,M5）— 开/关及旋转方向\n• 雾状冷却液（M7）与淹没式冷却液（M8）状态\n• 主轴转速倍率（M51）与进给倍率（M50）设置\n• 自适应进给设置（M52）\n• 进给保持设置（M53）\n• 在主程序中执行。",
+      "document_id": 146,
+      "chunk_index": 56,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7869469523429871,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 399,
+      "text": "（可使用 HALMETER 检查对应\n HAL 信号，例如：joint.0.pos-lim-sw-in X 轴正向限位开关）\n若您使用限位开关，则不妨同时将其用作回零开关。若您的某根轴较长，在实际使用中通常远离限位开关，或移动该轴\n至端点会引发与工件干涉等问题，则单独设置一个回零开关将更为实用。",
+      "document_id": 140,
+      "chunk_index": 81,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.22252982458205,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 987,
+      "text": "\n主轴-运动比，用于 G33 同步运动。\nL\n用于 G10、M66 及其他功能的通用参数字\nM\n杂项功能（参见表 M-code Modal Groups）\nN\n行号\nP\n固定循环中及与 G4 一起使用的暂停时间。\n与 G10 配合使用的关键字。",
+      "document_id": 149,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7868823409080505,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 263,
+      "text": "\n（但其在绝对意义上未必为负）\n• 正软（件）限位表示回零后可在正方向上移动的最大距离。\n（但其在绝对意义上未必为正，尽管通常将其设为正值）\n• 软（件）限位位于限位开关区域之内。\n• （最终）回零位置位于软限位区域内\n• （若采用基于开关的回零方式）回零开关要么复用限位开关（共用回零/限位开关），\n要么在使用独立回零开关时，该开关位于限位开关区域之内。",
+      "document_id": 138,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.111909803382154,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 634.4723000074737
+}

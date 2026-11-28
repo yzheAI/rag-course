@@ -1,0 +1,375 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-c2b39d5accd430bc-chunk-v1",
+  "question": "在AXIS界面中，有哪些方式可以缩放预览图？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "滚动鼠标滚轮、按住鼠标右键拖拽、或按住Ctrl键并按住鼠标左键拖拽。",
+  "gold_evidence": [
+    {
+      "source": "gui__axis_zh.pdf",
+      "text": "\n按住鼠标左键并拖动，即可平移预览图。\n按住Shift键并按下鼠标左键拖动，或按下鼠标滚轮拖动，即可旋转预览图。当某条线段被高亮显示时，旋转中心为该线\n段的中心；否则，旋转中心为整个程序的中心。\n通过滚动鼠标滚轮、按住鼠标右键拖动，或按住 Ctrl 键并按住鼠标左键拖动，可对预览图进行缩放。\n通过单击某个“预设视图”图标，或按“V”键，可选择若干预设视图。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gui__gmoccapy_zh.pdf\n 鼠标滚轮在所有模式下仍用于缩放预览。\n提示\n若在预览中选择某个元素，则所选元素将被用作旋转中心点；在自动模式下，对应代码行将被高亮显示。\n这将显示小型弹出窗口，用于显示消息或错误文本，其样式与 AXIS 中已知的弹出窗口类似。 您可通过点击其关闭按钮\n来删除特定消息。 若要删除最后一条消息，只需按键盘上的 WINDOWS 键；或使用 Control + Space 一键删除全部消\n息。\n\n【资料2】\n来源：gui__axis_zh.pdf\n 因此请熟悉您机床的设计，并据此正确解读显示信息。\n• '以英寸显示' — 设置 AXIS 对英寸单位的显示缩放比例。\n• '以毫米显示' — 设置 AXIS 对毫米单位的显示缩放比例。\n• '显示程序' — 如需，可完全禁用已加载 G 代码程序的预览显示。\n• '显示程序快速移动' — 已加载 G 代码程序的预览显示始终以白色显示进给率移动 (G1,G2,G3)。\n\n【资料3】\n来源：gcode__overview_zh.pdf\n可在 Axis 中关闭预览功能以加快大型零件程序的加载速度。在 Axis 中，可使用 preview control 注释关\n闭预览的某些部分。\n\n【资料4】\n来源：gui__gmoccapy_zh.pdf\n\n• 鼠标按钮模式 - 此组合框允许您选择鼠标按钮的行为，以在预览中实现旋转、平移或缩放：\n• 左键：旋转，中键：移动，右键：缩放\n• 左键：缩放，中键：移动，右键：旋转\n• 左键：移动，中键：旋转，右键：缩放\n• 左键：缩放，中键：旋转，右键：移动\n• 左键：移动，中键：缩放，右键：旋转\n• 左键：旋转，中键：缩放，右键：移动\n默认为：左键平移、中键缩放、右键旋转。 鼠标滚轮在所有模式下仍用于缩放预览。\n\n【资料5】\n来源：gui__axis_zh.pdf\nPreview Control \n可在 G 代码文件中插入特殊注释，以控制 AXIS 预览行为。当您希望限制预览绘图时，请使用这些特殊注释。位于\n(AXIS,hide) 和 (AXIS,show) 之间的内容在预览过程中不会被绘制。(AXIS,hide) 和 (AXIS,show) 必须成对使用，且\n(AXIS,hide) 必须在前。位于 (AXIS,stop) 之后的内容在预览过程中不会被绘制。\n【用户问题】\n在AXIS界面中，有哪些方式可以缩放预览图？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1439,
+      "text": " 鼠标滚轮在所有模式下仍用于缩放预览。\n提示\n若在预览中选择某个元素，则所选元素将被用作旋转中心点；在自动模式下，对应代码行将被高亮显示。\n这将显示小型弹出窗口，用于显示消息或错误文本，其样式与 AXIS 中已知的弹出窗口类似。 您可通过点击其关闭按钮\n来删除特定消息。 若要删除最后一条消息，只需按键盘上的 WINDOWS 键；或使用 Control + Space 一键删除全部消\n息。",
+      "document_id": 152,
+      "chunk_index": 136,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.14849754514596,
+      "source": "bm25",
+      "rerank_score": 7.2528157234191895
+    },
+    {
+      "chunk_id": 1190,
+      "text": " 因此请熟悉您机床的设计，并据此正确解读显示信息。\n• '以英寸显示' — 设置 AXIS 对英寸单位的显示缩放比例。\n• '以毫米显示' — 设置 AXIS 对毫米单位的显示缩放比例。\n• '显示程序' — 如需，可完全禁用已加载 G 代码程序的预览显示。\n• '显示程序快速移动' — 已加载 G 代码程序的预览显示始终以白色显示进给率移动 (G1,G2,G3)。",
+      "document_id": 151,
+      "chunk_index": 30,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.171242801159295,
+      "source": "bm25",
+      "rerank_score": 6.429508686065674
+    },
+    {
+      "chunk_id": 1098,
+      "text": "可在 Axis 中关闭预览功能以加快大型零件程序的加载速度。在 Axis 中，可使用 preview control 注释关\n闭预览的某些部分。",
+      "document_id": 149,
+      "chunk_index": 123,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7114284038543701,
+      "source": "faiss",
+      "rerank_score": 5.359607219696045
+    },
+    {
+      "chunk_id": 1438,
+      "text": "\n• 鼠标按钮模式 - 此组合框允许您选择鼠标按钮的行为，以在预览中实现旋转、平移或缩放：\n• 左键：旋转，中键：移动，右键：缩放\n• 左键：缩放，中键：移动，右键：旋转\n• 左键：移动，中键：旋转，右键：缩放\n• 左键：缩放，中键：旋转，右键：移动\n• 左键：移动，中键：缩放，右键：旋转\n• 左键：旋转，中键：缩放，右键：移动\n默认为：左键平移、中键缩放、右键旋转。 鼠标滚轮在所有模式下仍用于缩放预览。",
+      "document_id": 152,
+      "chunk_index": 135,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.86083959936187,
+      "source": "bm25",
+      "rerank_score": 5.284036159515381
+    },
+    {
+      "chunk_id": 1275,
+      "text": "Preview Control \n可在 G 代码文件中插入特殊注释，以控制 AXIS 预览行为。当您希望限制预览绘图时，请使用这些特殊注释。位于\n(AXIS,hide) 和 (AXIS,show) 之间的内容在预览过程中不会被绘制。(AXIS,hide) 和 (AXIS,show) 必须成对使用，且\n(AXIS,hide) 必须在前。位于 (AXIS,stop) 之后的内容在预览过程中不会被绘制。",
+      "document_id": 151,
+      "chunk_index": 115,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.71906659879448,
+      "source": "bm25",
+      "rerank_score": 5.062099933624268
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1275,
+      "text": "Preview Control \n可在 G 代码文件中插入特殊注释，以控制 AXIS 预览行为。当您希望限制预览绘图时，请使用这些特殊注释。位于\n(AXIS,hide) 和 (AXIS,show) 之间的内容在预览过程中不会被绘制。(AXIS,hide) 和 (AXIS,show) 必须成对使用，且\n(AXIS,hide) 必须在前。位于 (AXIS,stop) 之后的内容在预览过程中不会被绘制。",
+      "document_id": 151,
+      "chunk_index": 115,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.71906659879448,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1097,
+      "text": "File Size \n解释器和任务程序经过精心编写，因此零件程序大小的唯一限制仅为磁盘容量。TkLinuxCNC 和 Axis 界面均需将程序文\n本加载至内存以向用户显示，因此 RAM 成为限制因素。在 Axis 中，由于默认会绘制预览图，重绘时间也成为程序大小\n的实际限制。可在 Axis 中关闭预览功能以加快大型零件程序的加载速度。",
+      "document_id": 149,
+      "chunk_index": 122,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.861712494224065,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 356,
+      "text": " 若未使用 AXIS，则面板\n将作为独立的“单机”面板，与前端界面分离。\n您可以使用几何选项来调整面板尺寸和位置，例如在系统支持的情况下将其移至第二块屏幕。 如果您按下“显示示例面\n板”按钮，则尺寸和位置选项将被应用。\nGladeVCP： GladeVCP 可自然嵌入 Touchy 界面中，因为二者均使用 GTK 进行绘制；",
+      "document_id": 140,
+      "chunk_index": 38,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.416908782248516,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1190,
+      "text": " 因此请熟悉您机床的设计，并据此正确解读显示信息。\n• '以英寸显示' — 设置 AXIS 对英寸单位的显示缩放比例。\n• '以毫米显示' — 设置 AXIS 对毫米单位的显示缩放比例。\n• '显示程序' — 如需，可完全禁用已加载 G 代码程序的预览显示。\n• '显示程序快速移动' — 已加载 G 代码程序的预览显示始终以白色显示进给率移动 (G1,G2,G3)。",
+      "document_id": 151,
+      "chunk_index": 30,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.171242801159295,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1277,
+      "text": "\n• (AXIS,hide) 停止预览（必须为第一条）\n• (AXIS,show) 恢复预览（必须紧随 hide 后）\n• (AXIS,stop) 从当前位置起停止预览直至文件末尾。\n• (AXIS,notify,the_text) 将 the_text 作为信息提示显示\n当（调试，消息）注释未显示时，此显示在 AXIS 预览中可能有用。",
+      "document_id": 151,
+      "chunk_index": 117,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.07463692830949,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1276,
+      "text": "位于 (AXIS,stop) 之后的内容在预览过程中不会被绘制。\n这些注释有助于简化预览显示（例如，在调试较大G代码文件时，可对已正常工作的部分禁用预览）。\n• (AXIS,hide) 停止预览（必须为第一条）\n• (AXIS,show) 恢复预览（必须紧随 hide 后）\n• (AXIS,stop) 从当前位置起停止预览直至文件末尾。",
+      "document_id": 151,
+      "chunk_index": 116,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.0140594774223,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1211,
+      "text": "\n按住鼠标左键并拖动，即可平移预览图。\n按住Shift键并按下鼠标左键拖动，或按下鼠标滚轮拖动，即可旋转预览图。当某条线段被高亮显示时，旋转中心为该线\n段的中心；否则，旋转中心为整个程序的中心。\n通过滚动鼠标滚轮、按住鼠标右键拖动，或按住 Ctrl 键并按住鼠标左键拖动，可对预览图进行缩放。\n通过单击某个“预设视图”图标，或按“V”键，可选择若干预设视图。",
+      "document_id": 151,
+      "chunk_index": 51,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.608385210293424,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1098,
+      "text": "可在 Axis 中关闭预览功能以加快大型零件程序的加载速度。在 Axis 中，可使用 preview control 注释关\n闭预览的某些部分。",
+      "document_id": 149,
+      "chunk_index": 123,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7114284038543701,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1261,
+      "text": "The X Resource Database \nAXIS 用户界面中大多数元素的颜色可通过 X 资源数据库进行自定义。示例文件 'axis_light_background' 将背投窗口（\nbackplot window）的颜色更改为“深色线条配白色背景”方案，同时也作为显示区域中可配置项目的参考。 示例文件 '\naxis_big_dro' 将位置读数的字体大小调大。",
+      "document_id": 151,
+      "chunk_index": 101,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6918478608131409,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1598,
+      "text": " ddt.0 在该线程中的位置并不关键。 因此我们将函数 ddt.0 添加至 servo-thread：\n这仅用于查看，因此我们留空位置字段，从而获取线程中的最后位置。 下图显示了执行该命令后 halshow 的状态。\n接下来我们需要将 ddt 连接到某个对象。 但我们如何知道有哪些引脚可用？ 答案是查看 pins 下的内容。",
+      "document_id": 156,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.96698660085463,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1359,
+      "text": "Preview Control \n魔法注释可用于控制 G 代码预览。 对于非常大的程序，预览加载可能需要很长时间。 您可通过在 G 代码中添加本列表\n中的相应注释，来控制图形界面上显示或隐藏的内容：",
+      "document_id": 152,
+      "chunk_index": 56,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6891505122184753,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1438,
+      "text": "\n• 鼠标按钮模式 - 此组合框允许您选择鼠标按钮的行为，以在预览中实现旋转、平移或缩放：\n• 左键：旋转，中键：移动，右键：缩放\n• 左键：缩放，中键：移动，右键：旋转\n• 左键：移动，中键：旋转，右键：缩放\n• 左键：缩放，中键：旋转，右键：移动\n• 左键：移动，中键：缩放，右键：旋转\n• 左键：旋转，中键：缩放，右键：移动\n默认为：左键平移、中键缩放、右键旋转。 鼠标滚轮在所有模式下仍用于缩放预览。",
+      "document_id": 152,
+      "chunk_index": 135,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.86083959936187,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 350,
+      "text": "GUI Configuration \n在此处可设置显示屏幕的默认值、添加虚拟控制面板（VCP），以及设定部分 LinuxCNC 选项。\n默认选项允许为任意显示界面屏幕选择通用默认值。\nAXIS 默认值是专属于 AXIS 的选项。 若您选择了尺寸、位置或强制最大化选项，则 PnCconf 将询问是否允许覆盖偏好\n文件（.axisrc）。 除非您已手动向该文件中添加了命令，否则允许覆盖是安全的。",
+      "document_id": 140,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6803730726242065,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1437,
+      "text": "否则仅在全尺寸预览中显示。\n• 鼠标按钮模式 - 此组合框允许您选择鼠标按钮的行为，以在预览中实现旋转、平移或缩放：\n• 左键：旋转，中键：移动，右键：缩放\n• 左键：缩放，中键：移动，右键：旋转\n• 左键：移动，中键：旋转，右键：缩放\n• 左键：缩放，中键：旋转，右键：移动\n• 左键：移动，中键：缩放，右键：旋转\n• 左键：旋转，中键：缩放，右键：移动\n默认为：左键平移、中键缩放、右键旋转。",
+      "document_id": 152,
+      "chunk_index": 134,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.78827381033839,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1262,
+      "text": " 示例文件 '\naxis_big_dro' 将位置读数的字体大小调大。 使用这些文件的方法如下：\n有关 Tk 应用程序中其他可配置项的信息，请参阅 Tk 手册页。\n由于现代桌面环境会自动在X资源数据库中设置某些影响AXIS的参数，因此默认情况下这些设置将被忽略。",
+      "document_id": 151,
+      "chunk_index": 102,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6792169809341431,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1363,
+      "text": "User CSS File \n与用户命令文件类似，可通过层叠样式表（CSS）级联方式影响外观。 若存在文件 ~/.gmoccapy_css，其内容将被载入\n样式表提供器，并由此应用于图形用户界面。",
+      "document_id": 152,
+      "chunk_index": 60,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6658540964126587,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1210,
+      "text": " 当坐标系未旋转时，网格亦将在前视图及侧视图中显示。 ‘网格’菜单中的预设值由INI文\n件项[DISPLAY]GRIDS控制。 若未指定，其默认值为10mm 20mm 50mm 100mm 1in 2in 5in 10in。\n交互操作\n在预览图的某一部分上左键单击，该行将在图形显示和文本显示中同时高亮显示。 在空白区域左键单击，将取消高亮显\n示。\n按住鼠标左键并拖动，即可平移预览图。",
+      "document_id": 151,
+      "chunk_index": 50,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.715709300186944,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1283,
+      "text": "AXIS Customization Hints \nAXIS 是一个相当庞大且难以深入理解的代码库，这有助于 保持代码稳定，但也使定制变得困难。 此处我们将展示用于\n修改界面行为或视觉效果的代码片段。 请注意，AXIS 的内部代码可能随时间而变化。 这些片段不能保证持续有效——\n可能需要进行调整。",
+      "document_id": 151,
+      "chunk_index": 123,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6642723083496094,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1439,
+      "text": " 鼠标滚轮在所有模式下仍用于缩放预览。\n提示\n若在预览中选择某个元素，则所选元素将被用作旋转中心点；在自动模式下，对应代码行将被高亮显示。\n这将显示小型弹出窗口，用于显示消息或错误文本，其样式与 AXIS 中已知的弹出窗口类似。 您可通过点击其关闭按钮\n来删除特定消息。 若要删除最后一条消息，只需按键盘上的 WINDOWS 键；或使用 Control + Space 一键删除全部消\n息。",
+      "document_id": 152,
+      "chunk_index": 136,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.14849754514596,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 43,
+      "text": "当前仅 AXIS 支持。\n注意\n以下 [DISPLAY] 项由 GladeVCP 和 PyVCP 使用， 更多信息请参见 GladeVCP 章节中的 embedding a tab 小节或\nPyVCP Chapter。",
+      "document_id": 137,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6633970141410828,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 252.44240002939478,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在AXIS界面中，缩放预览图的方式有以下三种：\n\n1. **鼠标滚轮**：在所有鼠标按钮模式下均有效，向上滚动放大，向下滚动缩小【资料4】；  \n2. **鼠标右键拖拽**（当鼠标按钮模式设为“左键：旋转，中键：移动，右键：缩放”时）【资料4】；  \n3. **鼠标中键拖拽**（当鼠标按钮模式设为“左键：旋转，中键：缩放，右键：移动”时）【资料4】。  \n\n注：默认鼠标按钮模式为“左键平移、中键缩放、右键旋转”，即默认使用**中键拖拽**缩放【资料4】。  \n其他缩放方式（如键盘快捷键、工具栏按钮）在提供的资料中未提及，故不确认存在。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-0c1f751a-8a16-9cc4-b0f0-05faf569bcf9",
+    "choices": [
+      {
+        "message": {
+          "content": "在AXIS界面中，缩放预览图的方式有以下三种：\n\n1. **鼠标滚轮**：在所有鼠标按钮模式下均有效，向上滚动放大，向下滚动缩小【资料4】；  \n2. **鼠标右键拖拽**（当鼠标按钮模式设为“左键：旋转，中键：移动，右键：缩放”时）【资料4】；  \n3. **鼠标中键拖拽**（当鼠标按钮模式设为“左键：旋转，中键：缩放，右键：移动”时）【资料4】。  \n\n注：默认鼠标按钮模式为“左键平移、中键缩放、右键旋转”，即默认使用**中键拖拽**缩放【资料4】。  \n其他缩放方式（如键盘快捷键、工具栏按钮）在提供的资料中未提及，故不确认存在。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855919,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1029,
+      "completion_tokens": 193,
+      "prompt_tokens": 836,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1029,
+    "completion_tokens": 193,
+    "prompt_tokens": 836,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 4710.121899959631,
+  "finished_at": "2026-11-28 16:52:04"
+}

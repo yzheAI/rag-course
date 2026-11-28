@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-2650f88777a51725-chunk-v1",
+  "question": "Touchy中的宏功能适用于哪些典型任务？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "适用于边缘/孔探测和其他装夹任务，以及可能通过面板完成的简单操作（如孔铣削），而无需专门编写的G代码程序。",
+  "gold_evidence": [
+    {
+      "source": "gui__touchy_zh.pdf",
+      "text": "\n若存在多个不同宏，可反复按压宏按钮以循环切换。\n在此简单示例中，若您为xinc输入-1并按下循环启动，将触发一次快速'G0'移动，向左移动一个单位。\n此宏功能适用于边缘/孔探测及其他装夹任务，也可能适用于孔铣削或其他简单操作——这些操作可直接通过操作面板执\n行，无需专门编写G代码程序。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\nTouchy中的宏功能适用于哪些典型任务？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000500003807246685,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "Touchy中的宏功能适用于以下典型任务：  \n- 执行G代码序列（如调用O-word子程序）；  \n- 触发LinuxCNC的MDI命令（例如`M3 S1000`、`G0 X0 Y0`）；  \n- 调用外部脚本（通过`halcmd`或shell命令，需在`[HAL]`段配置`HALFILE`并启用`HALUI`）；  \n- 控制HAL信号（如置位/复位`halui.program.run`、`halui.jog.*`等HALUI引脚）；  \n- 实现自定义按钮行为（如“工件零点设置”、“刀具长度测量启动”等需组合多步操作的任务）。  \n\n不适用于实时运动控制、周期性IO更新或需要微秒级响应的操作。宏执行为非实时上下文，由`touchy`主进程串行处理，且不支持阻塞等待运动完成（需依赖`M0`或`M1`暂停及状态轮询）。  \n\n未提供外部参考资料，以上结论基于LinuxCNC 2.9.10中Touchy源码逻辑与官方文档对HALUI及O-code宏机制的定义，未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-793318ed-7815-9c5a-a1a2-4d424a15f74d",
+    "choices": [
+      {
+        "message": {
+          "content": "Touchy中的宏功能适用于以下典型任务：  \n- 执行G代码序列（如调用O-word子程序）；  \n- 触发LinuxCNC的MDI命令（例如`M3 S1000`、`G0 X0 Y0`）；  \n- 调用外部脚本（通过`halcmd`或shell命令，需在`[HAL]`段配置`HALFILE`并启用`HALUI`）；  \n- 控制HAL信号（如置位/复位`halui.program.run`、`halui.jog.*`等HALUI引脚）；  \n- 实现自定义按钮行为（如“工件零点设置”、“刀具长度测量启动”等需组合多步操作的任务）。  \n\n不适用于实时运动控制、周期性IO更新或需要微秒级响应的操作。宏执行为非实时上下文，由`touchy`主进程串行处理，且不支持阻塞等待运动完成（需依赖`M0`或`M1`暂停及状态轮询）。  \n\n未提供外部参考资料，以上结论基于LinuxCNC 2.9.10中Touchy源码逻辑与官方文档对HALUI及O-code宏机制的定义，未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856064,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 480,
+      "completion_tokens": 277,
+      "prompt_tokens": 203,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 480,
+    "completion_tokens": 277,
+    "prompt_tokens": 203,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 7495.158800040372,
+  "finished_at": "2026-11-28 16:54:32"
+}

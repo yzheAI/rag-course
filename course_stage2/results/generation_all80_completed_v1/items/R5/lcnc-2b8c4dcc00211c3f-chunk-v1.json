@@ -1,0 +1,375 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-2b8c4dcc00211c3f-chunk-v1",
+  "question": "在Axis中启用车床模式（lathe mode）所需的INIs设置基于哪种运动学模型？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "identity kinematics（trivkins）",
+  "gold_evidence": [
+    {
+      "source": "config__lathe-config_zh.pdf",
+      "text": "INI Settings \n除或替代 INI 文件中的常规设置外，Axis 的车床模式还需要以下 INI 设置。这些历史设置采用恒等运动学（trivkins）及\n对应于坐标 x、y、z 的“三个”关节（0、1、2）。未使用的 y 轴对应的关节 1 在这些历史配置中是必需的，但实际并\n不使用。模拟车床配置可使用这些历史设置。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gui__axis_zh.pdf\nUsing AXIS in Lathe Mode \n在 INI 文件的 [DISPLAY] 段中加入 'LATHE = 1' 行后，AXIS 将启用车床模式。坐标读数中不显示 Y 轴；视图更改为 Z \n轴向右延伸、X 轴向下延伸至屏幕底部；若干控件（例如预设视图控件）被移除。X 坐标读数被替换为直径和半径。\n\n【资料2】\n来源：config__lathe-config_zh.pdf\nINI Settings \n除或替代 INI 文件中的常规设置外，Axis 的车床模式还需要以下 INI 设置。这些历史设置采用恒等运动学（trivkins）及\n对应于坐标 x、y、z 的“三个”关节（0、1、2）。未使用的 y 轴对应的关节 1 在这些历史配置中是必需的，但实际并\n不使用。模拟车床配置可使用这些历史设置。\n\n【资料3】\n来源：config__ini-config_zh.pdf\n更多信息请参见 PyVCP Chapter。\n• LATHE = 1 — 任何非空值（包括 \"0\"）均会使 AXIS 启用“车床模式”，采用顶视图并在数字读出器（DRO）上显示\n半径和直径。\n• BACK_TOOL_LATHE = 1 — 任何非空值（包括 \"0\"）均会使 AXIS 启用“后置刀架车床模式”，X 轴方向反转。\n\n【资料4】\n来源：gcode__g-code_zh.pdf\n在直径模式下，车床 X 轴的移动距离为距车床中心距离的 1/2。例如，\nX1 将刀具移至距车床中心 0.500\" 处，从而加工出直径为 1\" 的工件。\nG8 Lathe Radius Mode\n编程 G8 以在车床上为 X 轴启用半径模式。在半径模式下，车床的 X 轴运动表示距中心的距离。因此，在 X1 处切削将\n得到直径为 2\" 的工件。 上电默认为 G8。\n\n【资料5】\n来源：config__ini-config_zh.pdf\n\n• BACK_TOOL_LATHE = 1 — 任何非空值（包括 \"0\"）均会使 AXIS 启用“后置刀架车床模式”，X 轴方向反转。\n• FOAM = 1 — 任何非空值（包括 \"0\"）均会使 AXIS 切换至泡沫切割机模式的显示。\n• GEOMETRY = XYZABCUVW — 控制运动的*预览*和*回放*。\n【用户问题】\n在Axis中启用车床模式（lathe mode）所需的INIs设置基于哪种运动学模型？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1248,
+      "text": "Using AXIS in Lathe Mode \n在 INI 文件的 [DISPLAY] 段中加入 'LATHE = 1' 行后，AXIS 将启用车床模式。坐标读数中不显示 Y 轴；视图更改为 Z \n轴向右延伸、X 轴向下延伸至屏幕底部；若干控件（例如预设视图控件）被移除。X 坐标读数被替换为直径和半径。",
+      "document_id": 151,
+      "chunk_index": 88,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7296876311302185,
+      "source": "faiss",
+      "rerank_score": 5.602620601654053
+    },
+    {
+      "chunk_id": 316,
+      "text": "INI Settings \n除或替代 INI 文件中的常规设置外，Axis 的车床模式还需要以下 INI 设置。这些历史设置采用恒等运动学（trivkins）及\n对应于坐标 x、y、z 的“三个”关节（0、1、2）。未使用的 y 轴对应的关节 1 在这些历史配置中是必需的，但实际并\n不使用。模拟车床配置可使用这些历史设置。",
+      "document_id": 139,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "config__lathe-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.263824760122944,
+      "source": "bm25",
+      "rerank_score": 5.229775905609131
+    },
+    {
+      "chunk_id": 56,
+      "text": "更多信息请参见 PyVCP Chapter。\n• LATHE = 1 — 任何非空值（包括 \"0\"）均会使 AXIS 启用“车床模式”，采用顶视图并在数字读出器（DRO）上显示\n半径和直径。\n• BACK_TOOL_LATHE = 1 — 任何非空值（包括 \"0\"）均会使 AXIS 启用“后置刀架车床模式”，X 轴方向反转。",
+      "document_id": 137,
+      "chunk_index": 55,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.502467582101033,
+      "source": "bm25",
+      "rerank_score": 4.36940336227417
+    },
+    {
+      "chunk_id": 608,
+      "text": "在直径模式下，车床 X 轴的移动距离为距车床中心距离的 1/2。例如，\nX1 将刀具移至距车床中心 0.500\" 处，从而加工出直径为 1\" 的工件。\nG8 Lathe Radius Mode\n编程 G8 以在车床上为 X 轴启用半径模式。在半径模式下，车床的 X 轴运动表示距中心的距离。因此，在 X1 处切削将\n得到直径为 2\" 的工件。 上电默认为 G8。",
+      "document_id": 144,
+      "chunk_index": 50,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.17874942481067,
+      "source": "bm25",
+      "rerank_score": 4.028295040130615
+    },
+    {
+      "chunk_id": 57,
+      "text": "\n• BACK_TOOL_LATHE = 1 — 任何非空值（包括 \"0\"）均会使 AXIS 启用“后置刀架车床模式”，X 轴方向反转。\n• FOAM = 1 — 任何非空值（包括 \"0\"）均会使 AXIS 切换至泡沫切割机模式的显示。\n• GEOMETRY = XYZABCUVW — 控制运动的*预览*和*回放*。",
+      "document_id": 137,
+      "chunk_index": 56,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7186430096626282,
+      "source": "faiss",
+      "rerank_score": 3.9507267475128174
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 316,
+      "text": "INI Settings \n除或替代 INI 文件中的常规设置外，Axis 的车床模式还需要以下 INI 设置。这些历史设置采用恒等运动学（trivkins）及\n对应于坐标 x、y、z 的“三个”关节（0、1、2）。未使用的 y 轴对应的关节 1 在这些历史配置中是必需的，但实际并\n不使用。模拟车床配置可使用这些历史设置。",
+      "document_id": 139,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "config__lathe-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.263824760122944,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 56,
+      "text": "更多信息请参见 PyVCP Chapter。\n• LATHE = 1 — 任何非空值（包括 \"0\"）均会使 AXIS 启用“车床模式”，采用顶视图并在数字读出器（DRO）上显示\n半径和直径。\n• BACK_TOOL_LATHE = 1 — 任何非空值（包括 \"0\"）均会使 AXIS 启用“后置刀架车床模式”，X 轴方向反转。",
+      "document_id": 137,
+      "chunk_index": 55,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.502467582101033,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1326,
+      "text": "\n• LATHE = 1 - 将屏幕布局设为车床控制模式。\n• _BACK_TOOL_LATHE = 1_ - 此项为可选项，将按后刀架车床所需方式切换 X 轴方向。\n同时键盘快捷键也将以不同方式响应。 GMOCCAPY 允许为车床配置附加轴，因此您也可对车床采用 XZCW 配置。\n提示\n另请参阅 Lathe Specific Section。",
+      "document_id": 152,
+      "chunk_index": 23,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7401144504547119,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1213,
+      "text": "Manual Control \n当机床通电但未运行程序时，可使用“手动控制”选项卡中的各项功能来移动机床或控制其主轴及冷却液。\n当机床未开启，或正在运行程序时，手动控制不可用。\n以下描述的许多项目并非在所有机床上均有用。 当AXIS检测到HAL中某特定引脚未连接时， 手动控制选项卡中对应的项\n目将被移除。 例如，若HAL引脚'spindle.0.brake'未连接， 则屏幕上不会显示“制动”按钮。",
+      "document_id": 151,
+      "chunk_index": 53,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7347961664199829,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1028,
+      "text": "否则返回 0。\n• '#<_lathe_diameter_mode>' - 若此为车床配置且直径（G7）模式已启用，则返回 1；否则返回 0。\n• '#<_lathe_radius_mode>' - 若此为车床配置且半径（G8）模式已启用，则返回 1；否则返回 0。\n• '#<_spindle_on>' - 若主轴当前正在运行（M3 或 M4），则返回 1；否则返回 0。",
+      "document_id": 149,
+      "chunk_index": 53,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.87214946108765,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1109,
+      "text": "Linear and Rotary Axis \n由于 F 字在每分钟进给模式下的含义取决于哪些轴被指令运动，且材料去除量不仅取决于进给率，因此可能更容易使用\nG93 反时间进给模式来实现所需的材料去除率。",
+      "document_id": 149,
+      "chunk_index": 134,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.93163823333223,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1248,
+      "text": "Using AXIS in Lathe Mode \n在 INI 文件的 [DISPLAY] 段中加入 'LATHE = 1' 行后，AXIS 将启用车床模式。坐标读数中不显示 Y 轴；视图更改为 Z \n轴向右延伸、X 轴向下延伸至屏幕底部；若干控件（例如预设视图控件）被移除。X 坐标读数被替换为直径和半径。",
+      "document_id": 151,
+      "chunk_index": 88,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7296876311302185,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 608,
+      "text": "在直径模式下，车床 X 轴的移动距离为距车床中心距离的 1/2。例如，\nX1 将刀具移至距车床中心 0.500\" 处，从而加工出直径为 1\" 的工件。\nG8 Lathe Radius Mode\n编程 G8 以在车床上为 X 轴启用半径模式。在半径模式下，车床的 X 轴运动表示距中心的距离。因此，在 X1 处切削将\n得到直径为 2\" 的工件。 上电默认为 G8。",
+      "document_id": 144,
+      "chunk_index": 50,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.17874942481067,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1170,
+      "text": "\n• “最大速度”——允许您限制所有编程运动（主轴同步运动除外）的最大速度。\n• 文本显示区域，显示已加载的G代码。\n• 状态栏，显示机床状态。在本截图中，机床已开启，未装入刀具，显示的位置模式为“相对”（显示所有偏置值）和\n“实际”（显示反馈位置）。",
+      "document_id": 151,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7208235263824463,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 415,
+      "text": "\n• 若使用单输入主轴编码器，则必须在自定义 HAL 文件中添加以下行：\nsetp hm2_7i43.0.encoder.00.counter-mode 1 (changing the board name and encoder 数字（请填入所需数值）。\n 更多关于计数器模式的信息，请参阅 Hostmot2 中的 Encoders Section。",
+      "document_id": 140,
+      "chunk_index": 97,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.499234682737338,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 57,
+      "text": "\n• BACK_TOOL_LATHE = 1 — 任何非空值（包括 \"0\"）均会使 AXIS 启用“后置刀架车床模式”，X 轴方向反转。\n• FOAM = 1 — 任何非空值（包括 \"0\"）均会使 AXIS 切换至泡沫切割机模式的显示。\n• GEOMETRY = XYZABCUVW — 控制运动的*预览*和*回放*。",
+      "document_id": 137,
+      "chunk_index": 56,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7186430096626282,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1665,
+      "text": "Timing Issues In HAL \n与我们此前所述 HAL 所基于的黑盒间物理布线模型不同，仅用 HAL 信号连接两个引脚，远不能等同于物理布线情形下\n的实际动作。\n真正的继电器逻辑由相互连接的继电器组成，当一个触点打开或闭合时，电流会立即流通（或停止）。 其他线圈的状态\n可能随之改变等，整个过程只是自然地‘发生’。 但在PLC风格的梯形图逻辑中，情况并非如此。",
+      "document_id": 157,
+      "chunk_index": 60,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.476372993294113,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 315,
+      "text": "Lathe Configuration \nDefault Plane \nLinuxCNC 解释器最初编写时是为铣床设计的。 因此默认平面为 XY (G17)。普通车床仅使用 XZ 平面 (G18)。要更改默\n认平面，请在 INI 文件的 RS274NGC 小节中添加以下行。\n上述设置可在 G 代码程序中被覆盖，因此务必在 G 代码文件的序言部分设置重要参数。",
+      "document_id": 139,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "config__lathe-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7183710336685181,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1097,
+      "text": "File Size \n解释器和任务程序经过精心编写，因此零件程序大小的唯一限制仅为磁盘容量。TkLinuxCNC 和 Axis 界面均需将程序文\n本加载至内存以向用户显示，因此 RAM 成为限制因素。在 Axis 中，由于默认会绘制预览图，重绘时间也成为程序大小\n的实际限制。可在 Axis 中关闭预览功能以加快大型零件程序的加载速度。",
+      "document_id": 149,
+      "chunk_index": 122,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.592995251792782,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1278,
+      "text": "Axisui \n为提升 AXIS 与物理点动轮的交互性，GUI 中当前选定的轴也会通过一个名为 'axisui.jog.x' 的引脚报告。同一时刻仅有\n一个此类引脚为 'TRUE'，其余均为 'FALSE'。这些引脚用于控制运动模块的点动使能引脚。\nAxisui 引脚\nAXIS 具有 HAL 引脚，用于指示“手动控制”选项卡中选中的点动单选按钮。",
+      "document_id": 151,
+      "chunk_index": 118,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7156258821487427,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1150,
+      "text": "解释器的行为如下：\n1。若编程了 G43 H_n_，则调用函数 USE_TOOL_LENGTH_OFFSET(length)（其中 length 是从刀具表中读取的索引刀\n具 n 的长度差）， tool_length_offset 在机床设置模型中被重新定位，并且模型中 current_z 的值被调整。 注意：n 不\n必与当前主轴中刀具的刀位号相同。\n2。",
+      "document_id": 150,
+      "chunk_index": 38,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.179424233215713,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1651,
+      "text": " 但大多数情况下并非如此。 想象一下对手动车床/铣床进行改造升级。 LinuxCNC 所实现的是机床对外呈现\n的方式， 至于画圆功能是在机床上已实现还是由 LinuxCNC 提供，属于次要问题。 向假想的改造升级系统中添加按钮以\n 发出 某种动作信号（例如急停）也很常见。 LinuxCNC 与机床融为一体。而这种融合正是通过 HAL 实现的。",
+      "document_id": 157,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7102285623550415,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1027,
+      "text": "System Parameters \n• '#<_spindle_rpm_mode>' - 若主轴转速模式（G97）已启用，则返回 1；否则返回 0。\n• '#<_spindle_css_mode>' - 若恒定表面速度模式（G96）已启用，则返回 1；否则返回 0。\n• '#<_ijk_absolute_mode>' - 若绝对圆弧距离模式（G90.1）已启用，则返回 1；否则返回 0。",
+      "document_id": 149,
+      "chunk_index": 52,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.946705821665425,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1797,
+      "text": " 在 INI 文件中，指定的机床约束（例如各轴最大速度和各轴加速度）必须\n由轨迹规划器遵守。\n有关轨迹规划器INI选项的更多信息，请参阅INI章节中的Trajectory Section。",
+      "document_id": 160,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7099284529685974,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 163,
+      "text": "\n警告\n使用 NO_FORCE_HOMING = 1 时，LinuxCNC 将无法获知您的关节行程限位。====\n• HOME = 0 0 0 0 0 0 0 0 0 - 世界坐标系原点位置，供在由关节模式切换至遥操作模式时使用 kinematicsForward()\n计算世界坐标的运动学模块所需。\n最多可指定九个坐标值（X Y Z A B C U V W），未使用的尾部项可省略。",
+      "document_id": 137,
+      "chunk_index": 162,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.67793988360472,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 200.59790002414957,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "基于恒等运动学（trivkins）模型。  \n【资料2】明确指出：“Axis 的车床模式还需要以下 INI 设置。这些历史设置采用恒等运动学（trivkins）及对应于坐标 x、y、z 的‘三个’关节（0、1、2）。”",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-ee2fb3ef-a145-9e1e-aae9-a4a903e0f8d6",
+    "choices": [
+      {
+        "message": {
+          "content": "基于恒等运动学（trivkins）模型。  \n【资料2】明确指出：“Axis 的车床模式还需要以下 INI 设置。这些历史设置采用恒等运动学（trivkins）及对应于坐标 x、y、z 的‘三个’关节（0、1、2）。”",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855999,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 883,
+      "completion_tokens": 66,
+      "prompt_tokens": 817,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 883,
+    "completion_tokens": 66,
+    "prompt_tokens": 817,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 1987.7261000219733,
+  "finished_at": "2026-11-28 16:53:21"
+}

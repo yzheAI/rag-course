@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-d0f7ca3371f104e9-chunk-v1",
+  "question": "当工具长度偏置为零时，'受控点'（controlled point）位于机床的什么位置？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "位于主轴轴线上、距主轴末端固定距离的一点（常称量规点），通常靠近装入主轴的刀柄末端。",
+  "gold_evidence": [
+    {
+      "source": "gcode__machining-center_zh.pdf",
+      "text": "该值通常为正在使用的切削刀具的长度，从而使受控点位于切削刀具的末端。在车床上，可为 X\n和 Z 轴分别指定刀具长度偏置，此时受控点位于刀尖处或略超出刀尖处（即由刀具‘正面’与‘侧面’所接触的垂直于\n坐标轴的直线交点所在位置）。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__stepconf_zh.pdf\n硬件在触达限位开关时未使电机放大器失能，则任一限位开关皆可用作回零开关。‘零位’是轴上在机床坐标系中为 0 的位置。 通常，‘零位’位于‘软限位’范围内。 在车床上，恒定表面速度模式要求：当未启用刀具偏置时，机床的 ‘X=0’ 对应主轴旋转中心。‘回零位置’是轴在回零序列结束时将移动到的行程内位置。 该值必须位于‘软限位’范围内。 特别地，‘回零位置’绝不可恰好等于任一‘软限位’。Operatin\n\n【资料2】\n来源：config__ini-config_zh.pdf\n2 - 此轴的最大速度，单位为每秒 machine units。• MAX_ACCELERATION = 20.0 - 此轴的最大加速度，单位为每秒平方的机床单位。• MIN_LIMIT = -1000 - 轴运动的最小限位（软限位），单位为机床单位。当超出此限位时，控制器将中止该轴运动。 在 MIN_LIMIT 生效前，该轴必须已完成回零操作。 对于无旋转限制的旋转轴（A、B、C 类型），若其在\n\n【资料3】\n来源：config__stepconf_zh.pdf\nFinding MaximumAcceleration 设置加速度。• “回零位置” —该轴完成回零操作后机床所移动至的位置。对于无回零开关的机床，此即操作员在按下“回零”按钮前手动将机床移至的位置。若回零开关与限位开关共用，则必须从开关上移开至回零位置，否则将触发关节限位错误。• “工作台行程” —基于机床原点，该轴的行程范围。 回零位置必须位于“工作台行程”范围内，且不得等于“工作台行程”的任\n\n【资料4】\n来源：config__stepconf_zh.pdf\n的行程范围。 回零位置必须位于“工作台行程”范围内，且不得等于“工作台行程”的任一端点值。• “回零开关位置” —回零开关触发或释放位置相对于机床原点的坐标。当在并口引脚配置中选择了回零开关时，此项及以下两项才会显示。若回零开关与限位开关共用，则回零开关位置不得与回零位置相同，否则将触发关节限位错误。• “回零搜索速度” —搜索回零开关时所采用的速度。若开关靠近行程末端，则必须选择合适的速度，确保\n\n【资料5】\n来源：config__ini-config_zh.pdf\nAX_LINEAR_VELOCITY = 5.0 — 任意轴或联动运动的最大速度，单位为“机床单位/秒”。所显示的值等于 300 单位/分钟。• MAX_LINEAR_ACCELERATION = 20.0 — 任意轴或联动轴运动的最大加速度，单位为“机床单位/秒²”。• POSITION_FILE = position.txt — 若设为非空值，则关节位置将在各次运行之间保存至该文件中。这使得机\n【用户问题】\n当工具长度偏置为零时，'受控点'（controlled point）位于机床的什么位置？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 397,
+      "text": "硬件在触达限位开关时未使电机放大器失能，则任一限位开关皆可用作回零开关。‘零位’是轴上在机床坐标系中为 0 的位置。 通常，‘零位’位于‘软限位’范围内。 在车床上，恒定表面速度模式要求：当未启用刀具偏置时，机床的 ‘X=0’ 对应主轴旋转中心。‘回零位置’是轴在回零序列结束时将移动到的行程内位置。 该值必须位于‘软限位’范围内。 特别地，‘回零位置’绝不可恰好等于任一‘软限位’。Operatin",
+      "document_id": 141,
+      "chunk_index": 50,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7691927552223206,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 134,
+      "text": "2 - 此轴的最大速度，单位为每秒 machine units。• MAX_ACCELERATION = 20.0 - 此轴的最大加速度，单位为每秒平方的机床单位。• MIN_LIMIT = -1000 - 轴运动的最小限位（软限位），单位为机床单位。当超出此限位时，控制器将中止该轴运动。 在 MIN_LIMIT 生效前，该轴必须已完成回零操作。 对于无旋转限制的旋转轴（A、B、C 类型），若其在",
+      "document_id": 137,
+      "chunk_index": 133,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7650147676467896,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 373,
+      "text": "Finding MaximumAcceleration 设置加速度。• “回零位置” —该轴完成回零操作后机床所移动至的位置。对于无回零开关的机床，此即操作员在按下“回零”按钮前手动将机床移至的位置。若回零开关与限位开关共用，则必须从开关上移开至回零位置，否则将触发关节限位错误。• “工作台行程” —基于机床原点，该轴的行程范围。 回零位置必须位于“工作台行程”范围内，且不得等于“工作台行程”的任",
+      "document_id": 141,
+      "chunk_index": 26,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7621512413024902,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 374,
+      "text": "的行程范围。 回零位置必须位于“工作台行程”范围内，且不得等于“工作台行程”的任一端点值。• “回零开关位置” —回零开关触发或释放位置相对于机床原点的坐标。当在并口引脚配置中选择了回零开关时，此项及以下两项才会显示。若回零开关与限位开关共用，则回零开关位置不得与回零位置相同，否则将触发关节限位错误。• “回零搜索速度” —搜索回零开关时所采用的速度。若开关靠近行程末端，则必须选择合适的速度，确保",
+      "document_id": 141,
+      "chunk_index": 27,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7546869516372681,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 124,
+      "text": "AX_LINEAR_VELOCITY = 5.0 — 任意轴或联动运动的最大速度，单位为“机床单位/秒”。所显示的值等于 300 单位/分钟。• MAX_LINEAR_ACCELERATION = 20.0 — 任意轴或联动轴运动的最大加速度，单位为“机床单位/秒²”。• POSITION_FILE = position.txt — 若设为非空值，则关节位置将在各次运行之间保存至该文件中。这使得机",
+      "document_id": 137,
+      "chunk_index": 123,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7510523796081543,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.701199976727366,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。  \nLinuxCNC 2.9.10 官方文档中未定义“受控点”（controlled point）这一术语，亦未在【资料1】–【资料5】中出现该词或其等效描述；无技术标识符、坐标关系或适用条件支持对该位置的定位。  \n需明确“受控点”在具体上下文（如G代码执行点、TCP、工具中心点、主轴端面、卡盘中心等）中的准确定义，方可作答。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-eac2d767-599c-9711-ae1f-4b88489fa761",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。  \nLinuxCNC 2.9.10 官方文档中未定义“受控点”（controlled point）这一术语，亦未在【资料1】–【资料5】中出现该词或其等效描述；无技术标识符、坐标关系或适用条件支持对该位置的定位。  \n需明确“受控点”在具体上下文（如G代码执行点、TCP、工具中心点、主轴端面、卡盘中心等）中的准确定义，方可作答。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856043,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1042,
+      "completion_tokens": 115,
+      "prompt_tokens": 927,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1042,
+    "completion_tokens": 115,
+    "prompt_tokens": 927,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 3044.4526000064798,
+  "finished_at": "2026-11-28 16:54:06"
+}

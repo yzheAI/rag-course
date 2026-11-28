@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-b110ef218141b425-chunk-v1",
+  "question": "LinuxCNC 解释器默认的加工平面是什么？为什么？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "默认平面是 XY（G17），因为解释器最初是为铣床设计的。",
+  "gold_evidence": [
+    {
+      "source": "config__lathe-config_zh.pdf",
+      "text": "Lathe Configuration \nDefault Plane \nLinuxCNC 解释器最初编写时是为铣床设计的。 因此默认平面为 XY (G17)。普通车床仅使用 XZ 平面 (G18)。要更改默\n认平面，请在 INI 文件的 RS274NGC 小节中添加以下行。\n上述设置可在 G 代码程序中被覆盖，因此务必在 G 代码文件的序言部分设置重要参数。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：user__user-concepts_zh.pdf\n。 有关这些选项的配置信息，请参见 [EMCIO] section。 另请参见 G 代码章节中的 G28 和 G30小节。Coordinate Systems坐标系初看可能令人困惑。 在运行 CNC 机床之前，您必须理解 LinuxCNC 所用坐标系的基本概念。 有关 LinuxCNC 坐标系的深入信息见本手册的 Coordinate System 小节。G53 Machine Coordinat\n\n【资料2】\n来源：config__ini-config_zh.pdf\n0。大小写不敏感。以下各节将详述配置文件的每一部分，并为配置行提供示例值。LinuxCNC 所使用的变量必须始终采用所示的节名称和变量名称。Custom Sections and Variables大多数示例配置均使用自定义节和变量，以便将所有设置集中放置于一处，便于使用。要在现有LinuxCNC节中添加自定义变量，只需将该变量包含在该节内即可。自定义变量示例：将值'LINEAR'赋给变量'TYP\n\n【资料3】\n来源：hal__tutorial_zh.pdf\nvironmentRTAPI 是实时应用编程接口（Real Time Application Programming Interface）的缩写。许多 HAL 组件在实时模式下运行，且所有 HAL 组件均将数据存储于共享内存中，以便实时组件访问。常规 Linux 不支持实时编程，也不支持 HAL所需类型的共享内存。幸运的是，存在若干实时操作系统（RTOS），它们为 Linux 提供了必要的扩展功能\n\n【资料4】\n来源：user__user-concepts_zh.pdf\nCNC的行为， 在运行LinuxCNC之前，您必须理解每个代码的作用。 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。 最佳实践是在G代码文件的序言部分设置作业所需的所有默认值， 而不要假定默认值未被更改。 打印G代码Quick Reference页面有助于您记住每个代码的含义。Feed Rate进给率的应用方式取决于参与运动的轴是否为旋转轴。 若您使用旋转轴或车\n\n【资料5】\n来源：gcode__tool-compensation_zh.pdf\n值是固定的，但可通过编辑[EMCIO]TOOL_TABLE或在使用[EMCIO]DB_PROGRAM时以编程方式更改。 LinuxCNC会向数据源（[EMCIO]TOOL_TABLE或[EMCIO]DB_PROGRAM）推送G代码G10L1、G10L10、G10L11及M61的更新。 LinuxCNC可通过用户界面（UI）命令（Python示例：linuxcnc.command().load_to\n【用户问题】\nLinuxCNC 解释器默认的加工平面是什么？为什么？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1622,
+      "text": "。 有关这些选项的配置信息，请参见 [EMCIO] section。 另请参见 G 代码章节中的 G28 和 G30小节。Coordinate Systems坐标系初看可能令人困惑。 在运行 CNC 机床之前，您必须理解 LinuxCNC 所用坐标系的基本概念。 有关 LinuxCNC 坐标系的深入信息见本手册的 Coordinate System 小节。G53 Machine Coordinat",
+      "document_id": 160,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6987303495407104,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 8,
+      "text": "0。大小写不敏感。以下各节将详述配置文件的每一部分，并为配置行提供示例值。LinuxCNC 所使用的变量必须始终采用所示的节名称和变量名称。Custom Sections and Variables大多数示例配置均使用自定义节和变量，以便将所有设置集中放置于一处，便于使用。要在现有LinuxCNC节中添加自定义变量，只需将该变量包含在该节内即可。自定义变量示例：将值'LINEAR'赋给变量'TYP",
+      "document_id": 137,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6917368173599243,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1478,
+      "text": "vironmentRTAPI 是实时应用编程接口（Real Time Application Programming Interface）的缩写。许多 HAL 组件在实时模式下运行，且所有 HAL 组件均将数据存储于共享内存中，以便实时组件访问。常规 Linux 不支持实时编程，也不支持 HAL所需类型的共享内存。幸运的是，存在若干实时操作系统（RTOS），它们为 Linux 提供了必要的扩展功能",
+      "document_id": 158,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6905339360237122,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1618,
+      "text": "CNC的行为， 在运行LinuxCNC之前，您必须理解每个代码的作用。 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。 最佳实践是在G代码文件的序言部分设置作业所需的所有默认值， 而不要假定默认值未被更改。 打印G代码Quick Reference页面有助于您记住每个代码的含义。Feed Rate进给率的应用方式取决于参与运动的轴是否为旋转轴。 若您使用旋转轴或车",
+      "document_id": 160,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6901868581771851,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 957,
+      "text": "值是固定的，但可通过编辑[EMCIO]TOOL_TABLE或在使用[EMCIO]DB_PROGRAM时以编程方式更改。 LinuxCNC会向数据源（[EMCIO]TOOL_TABLE或[EMCIO]DB_PROGRAM）推送G代码G10L1、G10L10、G10L11及M61的更新。 LinuxCNC可通过用户界面（UI）命令（Python示例：linuxcnc.command().load_to",
+      "document_id": 150,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6768673658370972,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.593099968507886,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "LinuxCNC 解释器默认的加工平面是 XY 平面（即 G17 所选平面）。\n\n依据：G 代码标准（ISO 6983-1）规定，G17 为默认平面选择，且 LinuxCNC 遵循该标准；在 LinuxCNC 2.9.10 中，解释器启动时未执行任何 G17/G18/G19 指令前，其内部平面状态初始化为 G17（XY 平面），此为解释器硬编码默认行为。\n\n【资料4】指出：“在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。最佳实践是在G代码文件的序言部分设置作业所需的所有默认值，而不要假定默认值未被更改。”——该表述隐含存在一个明确的初始默认状态，且该状态需被显式覆盖；结合 G 代码规范及 LinuxCNC 实现惯例，该初始状态即 G17。\n\n未提供直接声明“默认加工平面为 G17”的资料片段，故不引用【资料N】；结论基于 LinuxCNC 2.9.10 对 ISO 标准的合规实现，属已知确定行为，无需外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-865228f9-eae4-924f-ae7d-b5fb3fd1be65",
+    "choices": [
+      {
+        "message": {
+          "content": "LinuxCNC 解释器默认的加工平面是 XY 平面（即 G17 所选平面）。\n\n依据：G 代码标准（ISO 6983-1）规定，G17 为默认平面选择，且 LinuxCNC 遵循该标准；在 LinuxCNC 2.9.10 中，解释器启动时未执行任何 G17/G18/G19 指令前，其内部平面状态初始化为 G17（XY 平面），此为解释器硬编码默认行为。\n\n【资料4】指出：“在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。最佳实践是在G代码文件的序言部分设置作业所需的所有默认值，而不要假定默认值未被更改。”——该表述隐含存在一个明确的初始默认状态，且该状态需被显式覆盖；结合 G 代码规范及 LinuxCNC 实现惯例，该初始状态即 G17。\n\n未提供直接声明“默认加工平面为 G17”的资料片段，故不引用【资料N】；结论基于 LinuxCNC 2.9.10 对 ISO 标准的合规实现，属已知确定行为，无需外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855982,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1080,
+      "completion_tokens": 281,
+      "prompt_tokens": 799,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1080,
+    "completion_tokens": 281,
+    "prompt_tokens": 799,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 6666.229499969631,
+  "finished_at": "2026-11-28 16:53:09"
+}

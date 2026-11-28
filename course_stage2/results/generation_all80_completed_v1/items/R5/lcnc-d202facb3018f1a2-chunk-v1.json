@@ -1,0 +1,375 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-d202facb3018f1a2-chunk-v1",
+  "question": "工具表（tool table）的默认文件名通常与什么文件同名，但扩展名不同？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "工具表的默认文件名通常与 INI 文件同名，但扩展名为 `.tbl`。",
+  "gold_evidence": [
+    {
+      "source": "gcode__machining-center_zh.pdf",
+      "text": "Tool Table \n使用解释器必须提供刀具表。该文件说明了各刀具在刀库中的槽位，以及每把刀具的尺寸与类型。刀具表的名称在 INI\n文件中定义：\n默认文件名可能类似于上述形式，但 您可能更倾向于为您的机床单独建立一个刀具表，其名称与您的 INI 文件相同，但\n扩展名为 tbl：\n有关刀具表格式具体细节的更多信息，请参阅Tool Table Format小节。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gcode__machining-center_zh.pdf\nTool Table \n使用解释器必须提供刀具表。该文件说明了各刀具在刀库中的槽位，以及每把刀具的尺寸与类型。刀具表的名称在 INI\n文件中定义：\n默认文件名可能类似于上述形式，但 您可能更倾向于为您的机床单独建立一个刀具表，其名称与您的 INI 文件相同，但\n扩展名为 tbl：\n有关刀具表格式具体细节的更多信息，请参阅Tool Table Format小节。\n\n【资料2】\n来源：gcode__tool-compensation_zh.pdf\nTool Table \n“刀具表”是一个文本文件，其中包含每把刀具的信息。 该文件位于您的配置文件所在目录，默认文件名为‘tool.tbl’。\n可通过INI文件[EMCIO]节下的TOOL_TABLE设置指定文件名。 刀具可能安装在刀库中，也可能手动更换。 该文件可用\n文本编辑器编辑，或使用G10 L1进行更新。 有关车床刀具表格式的示例，请参阅Lathe Tool Table章节。\n\n【资料3】\n来源：gui__gmoccapy_zh.pdf\n 因此，可创建既适用于深色桌面主题、也适用于浅色桌面主题的图标主题 （实际上，这并非总是最佳选择，因\n此专门提供了“material-light”主题）。\n为利用符号化功能，图标文件须具有后缀 .symbolic.$ext（其中 $ext 为常规文件扩展名，如 png），例如 \"\npower_on.symbolic.png\"。\n\n【资料4】\n来源：gui__tooledit_zh.pdf\n 列_n] 文件名\n为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的\n[EMCIO]TOOL_TABLE文件名相同。\n当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。\n\n【资料5】\n来源：gui__tooledit_zh.pdf\n例如，若该程序位于用户 PATH 中，键入 'tooledit' 将显示用法语法：\n独立运行\ntooledit\n用法：\n       tooledit 文件名\n       tooledit [列_1 ... 列_n] 文件名\n为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的\n[EMCIO]TOOL_TABLE文件名相同。\n【用户问题】\n工具表（tool table）的默认文件名通常与什么文件同名，但扩展名不同？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 838,
+      "text": "Tool Table \n使用解释器必须提供刀具表。该文件说明了各刀具在刀库中的槽位，以及每把刀具的尺寸与类型。刀具表的名称在 INI\n文件中定义：\n默认文件名可能类似于上述形式，但 您可能更倾向于为您的机床单独建立一个刀具表，其名称与您的 INI 文件相同，但\n扩展名为 tbl：\n有关刀具表格式具体细节的更多信息，请参阅Tool Table Format小节。",
+      "document_id": 145,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.725705678955194,
+      "source": "bm25",
+      "rerank_score": 6.432124614715576
+    },
+    {
+      "chunk_id": 1116,
+      "text": "Tool Table \n“刀具表”是一个文本文件，其中包含每把刀具的信息。 该文件位于您的配置文件所在目录，默认文件名为‘tool.tbl’。\n可通过INI文件[EMCIO]节下的TOOL_TABLE设置指定文件名。 刀具可能安装在刀库中，也可能手动更换。 该文件可用\n文本编辑器编辑，或使用G10 L1进行更新。 有关车床刀具表格式的示例，请参阅Lathe Tool Table章节。",
+      "document_id": 150,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.97945605035349,
+      "source": "bm25",
+      "rerank_score": 5.724846363067627
+    },
+    {
+      "chunk_id": 1470,
+      "text": " 因此，可创建既适用于深色桌面主题、也适用于浅色桌面主题的图标主题 （实际上，这并非总是最佳选择，因\n此专门提供了“material-light”主题）。\n为利用符号化功能，图标文件须具有后缀 .symbolic.$ext（其中 $ext 为常规文件扩展名，如 png），例如 \"\npower_on.symbolic.png\"。",
+      "document_id": 152,
+      "chunk_index": 167,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7055885791778564,
+      "source": "faiss",
+      "rerank_score": 4.39298152923584
+    },
+    {
+      "chunk_id": 1492,
+      "text": " 列_n] 文件名\n为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的\n[EMCIO]TOOL_TABLE文件名相同。\n当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。",
+      "document_id": 153,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.089086969201254,
+      "source": "bm25",
+      "rerank_score": 3.3002052307128906
+    },
+    {
+      "chunk_id": 1491,
+      "text": "例如，若该程序位于用户 PATH 中，键入 'tooledit' 将显示用法语法：\n独立运行\ntooledit\n用法：\n       tooledit 文件名\n       tooledit [列_1 ... 列_n] 文件名\n为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的\n[EMCIO]TOOL_TABLE文件名相同。",
+      "document_id": 153,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.388483449511632,
+      "source": "bm25",
+      "rerank_score": 3.035291910171509
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1116,
+      "text": "Tool Table \n“刀具表”是一个文本文件，其中包含每把刀具的信息。 该文件位于您的配置文件所在目录，默认文件名为‘tool.tbl’。\n可通过INI文件[EMCIO]节下的TOOL_TABLE设置指定文件名。 刀具可能安装在刀库中，也可能手动更换。 该文件可用\n文本编辑器编辑，或使用G10 L1进行更新。 有关车床刀具表格式的示例，请参阅Lathe Tool Table章节。",
+      "document_id": 150,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.97945605035349,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1492,
+      "text": " 列_n] 文件名\n为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的\n[EMCIO]TOOL_TABLE文件名相同。\n当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。",
+      "document_id": 153,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.089086969201254,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 838,
+      "text": "Tool Table \n使用解释器必须提供刀具表。该文件说明了各刀具在刀库中的槽位，以及每把刀具的尺寸与类型。刀具表的名称在 INI\n文件中定义：\n默认文件名可能类似于上述形式，但 您可能更倾向于为您的机床单独建立一个刀具表，其名称与您的 INI 文件相同，但\n扩展名为 tbl：\n有关刀具表格式具体细节的更多信息，请参阅Tool Table Format小节。",
+      "document_id": 145,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.725705678955194,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1491,
+      "text": "例如，若该程序位于用户 PATH 中，键入 'tooledit' 将显示用法语法：\n独立运行\ntooledit\n用法：\n       tooledit 文件名\n       tooledit [列_1 ... 列_n] 文件名\n为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的\n[EMCIO]TOOL_TABLE文件名相同。",
+      "document_id": 153,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.388483449511632,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1632,
+      "text": "\nLinuxCNC 的图形用户界面（AXIS、GMOCCAPY、Touchy 等）会显示某些引脚（例如限位开关）的状态，但还存在其\n他用于故障排查和配置的图形化工具：Halshow、Halmeter、Halscope 和 Halreport。\n• HAL 配置文件中不同组件引脚之间连接语法，以及\n• 用于检查引脚值的软件\n• 在任意指定时刻的值，\n• 随时间变化的值。",
+      "document_id": 157,
+      "chunk_index": 27,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.438787598214446,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1483,
+      "text": "Tool Edit GUI \nOverview \n注意\n此处描述的 tooledit 元素自版本 2.5.1 起可用。 在版本 2.5.0 中，图形界面不支持这些调整。\n工具编辑图形界面 - 概述\nTool Edit GUI - Overview\n'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。",
+      "document_id": 153,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.04164369313959,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 426,
+      "text": "默认情况下，该路径在桌面搜索名为custom_firmware的文件夹及名为firmware.py的文件。\n隐藏的偏好设置文件位于用户主目录下，文件名为 .pncconf-preferences；需在文件管理器中启用“显示隐藏文件”选\n项才能查看和编辑该文件；或在命令行中使用带 '-a' 选项的 'ls' 命令。 首次加载 PnCconf 时即可查看该文件内容——\n点击帮助按钮，并查看输出页面。",
+      "document_id": 140,
+      "chunk_index": 108,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.061397606695696,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1254,
+      "text": " 通常 '<filename>' 为配置文件的基本名称加上 '_postgui' 再加上 '.hal'， \n例如 'lathe_postgui.hal'，但也可以是任意合法的文件名。 这些命令在界面构建完成后执行，从而确保部件（widget）\n的 HAL 引脚已就绪可用。 您可在 INI 文件中多次使用 'POSTGUI_HALFILE=<filename>' 行。",
+      "document_id": 151,
+      "chunk_index": 94,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.546849100180676,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 132,
+      "text": "\n此项说明可多次出现。 应用名可显式指定为绝对路径或以波浪号开头的文件名（首字符为 / 或 ~）， 相对路径文件名（\n文件名前两个字符为 ./），或 INI 文件所在目录中的文件名。 若按上述名称均未找到可执行文件，则使用用户搜索\nPATH 查找该应用程序。",
+      "document_id": 137,
+      "chunk_index": 131,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.176557265997936,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 681,
+      "text": "在随机刀库换刀机床上，'G43 H0' 应用工具表文件中定义的 T0 刀具的 TLO（若工具表中未定义 T0，则报错）。\nG43 H- 示例行\nG43 H1 (set tool offsets using the values from tool 1 in the tool table)\n• H编号不是整数，或\n• H编号为负数，或\n• H编号不是有效的刀具编号（但请注意，0在非随机刀库机床上是有效刀具编号，表示“主轴中当前所装刀具”）\nG43.1 Dynamic Tool Length Offset\n• 'G43.1 轴' —— 通过替换当前轴的偏置值来改变后续运动。",
+      "document_id": 144,
+      "chunk_index": 123,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.972517977696647,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1470,
+      "text": " 因此，可创建既适用于深色桌面主题、也适用于浅色桌面主题的图标主题 （实际上，这并非总是最佳选择，因\n此专门提供了“material-light”主题）。\n为利用符号化功能，图标文件须具有后缀 .symbolic.$ext（其中 $ext 为常规文件扩展名，如 png），例如 \"\npower_on.symbolic.png\"。",
+      "document_id": 152,
+      "chunk_index": 167,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7055885791778564,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1687,
+      "text": " 组件列表中“halcmd”后的数字是 UNIX 进程 \nID（PID）。 可以同时运行多个 halcmd 实例（例如在不同的终端窗口中）， 因此 PID 被附加到名称末尾以确保其唯一\n性。 该列表还显示了我们在上一步中安装的 'siggen' 组件。 “类型”列下的 'RT' 表示 'siggen' 是一个实时组件。 “类\n型”列下的 'User' 表示它是一个非实时组件。",
+      "document_id": 158,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6932865381240845,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1722,
+      "text": "如果所指定的项不存在，则将正常启动。\n最后，若指定了待显示的项目，则可在 pin|sig|param 前添加 -s，以指示 halmeter 使用更小的窗口。项目名称将显示\n在标题栏中，而非数值下方，且不显示按钮。 此功能适用于在有限空间内同时显示大量 halmeter。\n我们将再次使用 siggen 组件来测试 halmeter。若您刚完成前一示例，则可使用已保存的文件加载 siggen。",
+      "document_id": 158,
+      "chunk_index": 50,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6798899173736572,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1262,
+      "text": " 示例文件 '\naxis_big_dro' 将位置读数的字体大小调大。 使用这些文件的方法如下：\n有关 Tk 应用程序中其他可配置项的信息，请参阅 Tk 手册页。\n由于现代桌面环境会自动在X资源数据库中设置某些影响AXIS的参数，因此默认情况下这些设置将被忽略。",
+      "document_id": 151,
+      "chunk_index": 102,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6791375875473022,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1484,
+      "text": "\n工具编辑图形界面 - 概述\nTool Edit GUI - Overview\n'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。SaveFile 按钮会更新系统文\n件，但需执行单独操作才能更新正在运行的 LinuxCNC 实例所使用的刀具表数据。",
+      "document_id": 153,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.108243950022526,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1270,
+      "text": "user_hal_pins() \nAXIS 图形界面包含一个无操作（占位符）函数，名为 'user_hal_pins()'。 该函数在 .axisrc 文件被调用之后、任何 \nGladeVCP 面板 / 嵌入式标签初始化之前立即执行。",
+      "document_id": 151,
+      "chunk_index": 110,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6782256960868835,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 921,
+      "text": "\n• 指定的用户自定义命令不存在\n• 该文件不是可执行文件\n• 文件名带有扩展名\n• 文件名不符合 Mnnn 格式，其中 nnn 的取值范围为 100 至 199\n• 文件名中使用了小写字母 M\n例如，要使用 bash 脚本文件通过并口引脚控制一个弹簧夹头闭合器的开合，可使用 M101 和 M102。创建两个分别命\n名为 M101 和 M102 的文件。",
+      "document_id": 146,
+      "chunk_index": 77,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.211698016238635,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1144,
+      "text": "\n注意\n使用[EMCIO]RANDOM_TOOLCHANGER = 0（默认方式）时， “P”刀具号是自刀具数据源（[EMCIO]TOOL_TABLE\n或[EMCIO]DB_PROGRAM）检索到的刀具数据的一个参数。 在许多应用中该值是固定的，但可通过编辑\n[EMCIO]TOOL_TABLE或在使用[EMCIO]DB_PROGRAM时以编程方式更改。",
+      "document_id": 150,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6778542399406433,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 920,
+      "text": "请使用 Debian 系统中的 Geany 或其他操作系统中的 Notepad++ 等文本编辑器来创建或编辑\n这些文件。\n• 指定的用户自定义命令不存在\n• 该文件不是可执行文件\n• 文件名带有扩展名\n• 文件名不符合 Mnnn 格式，其中 nnn 的取值范围为 100 至 199\n• 文件名中使用了小写字母 M\n例如，要使用 bash 脚本文件通过并口引脚控制一个弹簧夹头闭合器的开合，可使用 M101 和 M102。",
+      "document_id": 146,
+      "chunk_index": 76,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.65302053317249,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 54,
+      "text": "\n• TOOL_EDITOR = tooledit — 编辑刀具表时所使用的编辑器\n（例如在 AXIS 中选择“文件 > 编辑刀具表…”）。 其他有效条目包括 gedit、gnome-terminal -e vim 和 gvim。 此\n条目不适用于 GMOCCAPY，因为 GMOCCAPY 具有集成编辑器。\n• PYVCP = /filename.xml — PyVCP 面板描述文件。",
+      "document_id": 137,
+      "chunk_index": 53,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6772726774215698,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 261.5953999920748,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "工具表（tool table）的默认文件名通常与INI文件同名，但扩展名不同。【资料1】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-ad221964-832d-9942-b9be-4987c56b5818",
+    "choices": [
+      {
+        "message": {
+          "content": "工具表（tool table）的默认文件名通常与INI文件同名，但扩展名不同。【资料1】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855995,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 808,
+      "completion_tokens": 26,
+      "prompt_tokens": 782,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 808,
+    "completion_tokens": 26,
+    "prompt_tokens": 782,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 1023.0853999964893,
+  "finished_at": "2026-11-28 16:53:16"
+}

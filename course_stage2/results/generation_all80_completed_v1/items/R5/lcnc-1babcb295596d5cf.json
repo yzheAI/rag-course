@@ -1,0 +1,375 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-1babcb295596d5cf",
+  "question": "我单独打开了tooledit，它一定会与正在运行的LinuxCNC同步吗？",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请先核对独立tooledit打开的文件是否解析为INI中[EMCIO]TOOL_TABLE指定的同一个文件；仅打开编辑器不足以判断满足同步所需条件。",
+  "gold_evidence": [
+    {
+      "source": "gui__tooledit.zh.pdf",
+      "text": "为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的[EMCIO]TOOL_TABLE文件名相同。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gui__tooledit_zh.pdf\n 列_n] 文件名\n为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的\n[EMCIO]TOOL_TABLE文件名相同。\n当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。\n\n【资料2】\n来源：gui__tooledit_zh.pdf\n例如，若该程序位于用户 PATH 中，键入 'tooledit' 将显示用法语法：\n独立运行\ntooledit\n用法：\n       tooledit 文件名\n       tooledit [列_1 ... 列_n] 文件名\n为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的\n[EMCIO]TOOL_TABLE文件名相同。\n\n【资料3】\n来源：gui__tooledit_zh.pdf\n\n当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。'\ntooledit'会检测到文件变更，并显示一条消息：\n'tooledit'刀具表显示界面可通过“重新读取”按钮更新，以读取修改后的文件。\n刀具表文件可用任意简易文本编辑器（非文字处理软件）进行编辑。\n\n【资料4】\n来源：gui__tooledit_zh.pdf\n\n工具编辑图形界面 - 概述\nTool Edit GUI - Overview\n'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。SaveFile 按钮会更新系统文\n件，但需执行单独操作才能更新正在运行的 LinuxCNC 实例所使用的刀具表数据。\n\n【资料5】\n来源：gui__tooledit_zh.pdf\nSaveFile 按钮会更新系统文\n件，但需执行单独操作才能更新正在运行的 LinuxCNC 实例所使用的刀具表数据。 在 AXIS 图形界面中，可使用 \nReloadTable（重载刀具表）按钮同时更新文件及 LinuxCNC 当前使用的刀具表数据。 该按钮仅在机床处于开启且空闲\n（ON and IDLE）状态时才启用。\n【用户问题】\n我单独打开了tooledit，它一定会与正在运行的LinuxCNC同步吗？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1492,
+      "text": " 列_n] 文件名\n为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的\n[EMCIO]TOOL_TABLE文件名相同。\n当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。",
+      "document_id": 153,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.68008274465218,
+      "source": "bm25",
+      "rerank_score": 7.87376594543457
+    },
+    {
+      "chunk_id": 1491,
+      "text": "例如，若该程序位于用户 PATH 中，键入 'tooledit' 将显示用法语法：\n独立运行\ntooledit\n用法：\n       tooledit 文件名\n       tooledit [列_1 ... 列_n] 文件名\n为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的\n[EMCIO]TOOL_TABLE文件名相同。",
+      "document_id": 153,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.910170896161446,
+      "source": "bm25",
+      "rerank_score": 6.402996063232422
+    },
+    {
+      "chunk_id": 1493,
+      "text": "\n当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。'\ntooledit'会检测到文件变更，并显示一条消息：\n'tooledit'刀具表显示界面可通过“重新读取”按钮更新，以读取修改后的文件。\n刀具表文件可用任意简易文本编辑器（非文字处理软件）进行编辑。",
+      "document_id": 153,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.807315869431612,
+      "source": "bm25",
+      "rerank_score": 4.091912746429443
+    },
+    {
+      "chunk_id": 1484,
+      "text": "\n工具编辑图形界面 - 概述\nTool Edit GUI - Overview\n'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。SaveFile 按钮会更新系统文\n件，但需执行单独操作才能更新正在运行的 LinuxCNC 实例所使用的刀具表数据。",
+      "document_id": 153,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.26169653499571,
+      "source": "bm25",
+      "rerank_score": 2.5445549488067627
+    },
+    {
+      "chunk_id": 1485,
+      "text": "SaveFile 按钮会更新系统文\n件，但需执行单独操作才能更新正在运行的 LinuxCNC 实例所使用的刀具表数据。 在 AXIS 图形界面中，可使用 \nReloadTable（重载刀具表）按钮同时更新文件及 LinuxCNC 当前使用的刀具表数据。 该按钮仅在机床处于开启且空闲\n（ON and IDLE）状态时才启用。",
+      "document_id": 153,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.48281397980441,
+      "source": "bm25",
+      "rerank_score": 0.27753669023513794
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1491,
+      "text": "例如，若该程序位于用户 PATH 中，键入 'tooledit' 将显示用法语法：\n独立运行\ntooledit\n用法：\n       tooledit 文件名\n       tooledit [列_1 ... 列_n] 文件名\n为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的\n[EMCIO]TOOL_TABLE文件名相同。",
+      "document_id": 153,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.910170896161446,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1492,
+      "text": " 列_n] 文件名\n为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的\n[EMCIO]TOOL_TABLE文件名相同。\n当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。",
+      "document_id": 153,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.68008274465218,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1493,
+      "text": "\n当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。'\ntooledit'会检测到文件变更，并显示一条消息：\n'tooledit'刀具表显示界面可通过“重新读取”按钮更新，以读取修改后的文件。\n刀具表文件可用任意简易文本编辑器（非文字处理软件）进行编辑。",
+      "document_id": 153,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.807315869431612,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1764,
+      "text": "\n在终端中运行 LinuxCNC 时，可使用以下命令启动 halscope。\n若 LinuxCNC 未运行，或 autosave.halscope 文件与当前运行的 LinuxCNC 所提供的引脚不匹配， 示波器 GUI 窗口将\n打开，随即弹出一个“实时函数未链接”的对话框，其外观如以下图示。 要更改采样率，请在样本数框上单击鼠标左键。\n此对话框用于设置示波器的采样率。",
+      "document_id": 158,
+      "chunk_index": 92,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.471155112612834,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 126,
+      "text": "\n• SHUTDOWN = shutdown.hal - 当 LinuxCNC 退出时执行文件 'shutdown.hal'。\n根据所用硬件驱动程序的不同，这可能允许在 LinuxCNC 正常退出时将输出设置为确定的值。 然而，由于无法保证该文\n件一定会被执行（例如，在计算机崩溃的情况下）， 因此它不能替代恰当的物理急停链路或其他针对软件故障的防护措\n施。",
+      "document_id": 137,
+      "chunk_index": 125,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.117913743831547,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1484,
+      "text": "\n工具编辑图形界面 - 概述\nTool Edit GUI - Overview\n'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。SaveFile 按钮会更新系统文\n件，但需执行单独操作才能更新正在运行的 LinuxCNC 实例所使用的刀具表数据。",
+      "document_id": 153,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.26169653499571,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1679,
+      "text": "常规 Linux 不支持实时编程，也不支持 HAL\n所需类型的共享内存。幸运的是，存在若干实时操作系统（RTOS），它们为 Linux 提供了必要的扩展功能。遗憾的是，\n各 RTOS 的实现方式略有不同。\n为应对这些差异，LinuxCNC 团队提出了 RTAPI，它为程序与实时操作系统（RTOS）通信提供了一致的方式。",
+      "document_id": 158,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.07115777777416,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1490,
+      "text": "Stand Alone Use \n'tooledit' 程序也可作为独立程序调用。例如，若该程序位于用户 PATH 中，键入 'tooledit' 将显示用法语法：\n独立运行\ntooledit\n用法：\n       tooledit 文件名\n       tooledit [列_1 ...",
+      "document_id": 153,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7702813744544983,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1646,
+      "text": " 它使得‘系统接线图’能够展示控制器的部分内部结构，\n而不仅是一个大黑盒。 最重要的是，它允许系统集成商使用与处理其余硬件相同的方法，来测试和修改控制器。\n电机、驱动器和编码器等术语对大多数机床集成商而言十分熟悉。 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？",
+      "document_id": 157,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.997092021962057,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1247,
+      "text": "运行已安装版本的 LinuxCNC \n时，此操作应自动完成；而运行“就地”（in-place）版本时，可通过执行 'scripts/rip-environment' 实现。",
+      "document_id": 151,
+      "chunk_index": 87,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7108142375946045,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1237,
+      "text": "MDI interface \nAXIS 包含一个名为 mdi 的程序，该程序允许以文本模式向正在运行的 LinuxCNC 会话输入 MDI 命令。您可通过打开终\n端并键入以下命令来运行此程序：\n一旦运行，它将显示提示符 'MDI>'。当输入空行时，将显示机床当前的位置。 当输入一条命令时，该命令将被发送至 \nLinuxCNC 执行。",
+      "document_id": 151,
+      "chunk_index": 77,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.149327540927857,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1673,
+      "text": "Halcmd \nhalcmd 是一个用于操作 HAL 的命令行工具。halcmd 有一份更完整的手册页，随 LinuxCNC 一同安装（无论是从源码\n编译还是通过软件包安装）。若 LinuxCNC 编译为 就地运行（run-in-place）模式，则手册页不会被安装，但可在\nLinuxCNC 主目录中通过以下命令访问：",
+      "document_id": 158,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7079039812088013,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1485,
+      "text": "SaveFile 按钮会更新系统文\n件，但需执行单独操作才能更新正在运行的 LinuxCNC 实例所使用的刀具表数据。 在 AXIS 图形界面中，可使用 \nReloadTable（重载刀具表）按钮同时更新文件及 LinuxCNC 当前使用的刀具表数据。 该按钮仅在机床处于开启且空闲\n（ON and IDLE）状态时才启用。",
+      "document_id": 153,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.48281397980441,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1569,
+      "text": "\n       独立运行时，LinuxCNC必须处于运行状态。\n限制浮点数小数位数的示例，并在当前目录中使用名为 my.halshow 的文件：\n有关格式的更多信息，请参阅 https://www.tcl.tk/man/tcl/TclCmd/format.html[the Tcl 格式手册页。\n如上图所示，其显示界面左侧为树状视图，类似于您在文件浏览器中所见。",
+      "document_id": 156,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7034722566604614,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1604,
+      "text": " 通过将我们的模\n块连接至该信号，我们避免了此运动指令正常流程中的任何复杂情况。\nHAL 显示区域使用 halcmd 来探查正在运行的 HAL 中发生的情况。 它向您提供所发现内容的完整信息。 当您从小编辑\n面板发出命令以修改该 HAL 时，它也会随之更新。 有时您希望显示一组不同的内容，而非本区域中可获得的全部信息。\n 此时 HAL 观察区域便具有价值。",
+      "document_id": 156,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.46691062467753,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1644,
+      "text": "Summary \n本文档面向已掌握此类硬件系统集成方法、但尚不了解如何将硬件连接至 LinuxCNC 的用户。 参见 HAL UI 示例文档中\n的 Remote Start Example 小节。\n远程启动示例（示意图）\nRemote Start Example (Schema)\n上述描述的传统硬件设计止于主控制器边缘。 控制器外部是一系列相对简单的盒子，彼此连接以完成所需功能。",
+      "document_id": 157,
+      "chunk_index": 39,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7029849290847778,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1647,
+      "text": " 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？”\nHAL 的使用同样需要此类思维方式，但具体的思维路径可能需要稍加适应才能理顺。 初看 HAL 术语或许略显陌生，但\n“从一个连接推进至下一个连接”的概念是相同的。\n将接线图扩展至控制器内部这一理念，正是 HAL 的核心所在。",
+      "document_id": 157,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.667959820864667,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1763,
+      "text": "\nHalscope 包含两个部分：一个实时部分用于读取 HAL 信号，一个非实时部分用于提供图形用户界面及显示。不过您无\n需担心此细节，因为非实时部分会在需要时自动加载实时部分。\n在终端中运行 LinuxCNC 时，可使用以下命令启动 halscope。",
+      "document_id": 158,
+      "chunk_index": 91,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6963858604431152,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1670,
+      "text": "\n在LinuxCNC中，您可能拥有一个50微秒线程和一个1 ms线程。 这些线程的创建基于BASE_PERIOD和SERVO_PERIOD\n，实际运行时间取决于INI文件中的对应数值。\n下一步是确定每个线程需要执行的操作。 其中部分决策在（几乎）所有 LinuxCNC 系统中均相同。 例如，\nmotion-command-handler 始终被加入伺服线程。\n其他连接将由集成人员完成。",
+      "document_id": 157,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6949918270111084,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1586,
+      "text": "Command Entry \n下半部分是一个用于测试 HAL 命令的输入框。 在此处输入的命令及其对正在运行的 HAL 所产生的影响不会被保存。 只\n要 LinuxCNC 处于运行状态，这些命令就将持续有效；一旦 LinuxCNC 退出，它们即被清除。\n新增于 2.9\n命令输入框具有类似 BASH 的历史记录（在会话期间），因此您可以使用向上箭头键恢复已输入的命令。",
+      "document_id": 156,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.090283250274158,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 2092.3041000496596,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不会。单独打开的 `tooledit` 不会自动与正在运行的 LinuxCNC 同步。  \n它仅在检测到刀具表文件被外部修改（如 G 代码执行或其它程序更改）时，显示提示消息，并需用户手动点击“重新读取”按钮才能更新界面显示【资料3】。  \n`tooledit` 的 SaveFile 操作仅更新磁盘文件，**不**更新正在运行的 LinuxCNC 实例所使用的刀具表数据；该数据需在 AXIS 中点击“ReloadTable”按钮（且机床必须处于 ON and IDLE 状态）才能同步【资料4】【资料5】。  \n因此，“一定会同步”这一说法错误。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-e65e9736-9b03-9030-a3cf-f24b54d99563",
+    "choices": [
+      {
+        "message": {
+          "content": "不会。单独打开的 `tooledit` 不会自动与正在运行的 LinuxCNC 同步。  \n它仅在检测到刀具表文件被外部修改（如 G 代码执行或其它程序更改）时，显示提示消息，并需用户手动点击“重新读取”按钮才能更新界面显示【资料3】。  \n`tooledit` 的 SaveFile 操作仅更新磁盘文件，**不**更新正在运行的 LinuxCNC 实例所使用的刀具表数据；该数据需在 AXIS 中点击“ReloadTable”按钮（且机床必须处于 ON and IDLE 状态）才能同步【资料4】【资料5】。  \n因此，“一定会同步”这一说法错误。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853496,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 895,
+      "completion_tokens": 153,
+      "prompt_tokens": 742,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 895,
+    "completion_tokens": 153,
+    "prompt_tokens": 742,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 8393.475199991371,
+  "finished_at": "2026-11-28 16:11:40"
+}

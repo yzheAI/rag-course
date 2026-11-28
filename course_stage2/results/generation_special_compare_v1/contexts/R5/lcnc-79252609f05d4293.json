@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-79252609f05d4293",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 291,
+      "text": " 该最终移动将以关节的最大速度执行，除非\n已设置HOME_FINAL_VEL。\n注意\n'HOME_OFFSET'与'HOME'的区别在于：'HOME_OFFSET'首先通过将'HOME_OFFSET'值应用于找到的回零位置，在机\n床上确立原点位置与比例尺；而'HOME'则指明关节应在该比例尺上移动至何处。",
+      "document_id": 138,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 41.488716852167855,
+      "source": "bm25",
+      "rerank_score": 4.94903564453125
+    },
+    {
+      "chunk_id": 290,
+      "text": " 注意：即使该参数值与HOME_OFFSET相同，关节在停止时仍会略微超过锁存位置。 因此此时总会存在一个微小\n移动（除非HOME_SEARCH_VEL为零，且整个搜索/锁存阶段已被跳过）。 该最终移动将以关节的最大速度执行，除非\n已设置HOME_FINAL_VEL。",
+      "document_id": 138,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.375939162359884,
+      "source": "bm25",
+      "rerank_score": 3.6213343143463135
+    },
+    {
+      "chunk_id": 289,
+      "text": "HOME \n关节在回零序列完成时将到达的位置。 在检测到回零开关，或检测到回零开关后再检测到索引脉冲（取决于配置）之后\n，并将该点坐标设为HOME_OFFSET，LinuxCNC会执行一次向HOME位置的移动，作为回零过程的最后一步。 默认值\n为零。 注意：即使该参数值与HOME_OFFSET相同，关节在停止时仍会略微超过锁存位置。",
+      "document_id": 138,
+      "chunk_index": 30,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 43.69790268913097,
+      "source": "bm25",
+      "rerank_score": 3.3973982334136963
+    },
+    {
+      "chunk_id": 294,
+      "text": "当发出归零（homing）该坐标轴的请求时，当前坐标轴位置将被设为'[JOINT_n]HOME_OFFSET'\n的值。\n最终移至 '[JOINT_n]HOME' 位置的操作是可选的，具体取决于 'HOME_ABSOLUTE_ENCODER' 设置：\nHOME_ABSOLUTE_ENCODER = 0 (Default) joint does not use an absolute encoder\nHOME_ABSOLUTE_ENCODER = 1 Absolute encoder, final move to [JOINT_n]HOME\nHOME_ABSOLUTE_ENCODER = 2 Absolute encoder, NO final move to [JOINT_n]HOME",
+      "document_id": 138,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.567173214002395,
+      "source": "bm25",
+      "rerank_score": 3.367558479309082
+    },
+    {
+      "chunk_id": 297,
+      "text": " 顺序编号的绝对值必须逐次递增一，不支持跳过编号。 如果省略\n某个编号，HOME ALL 回零会在最后一个有效编号执行完毕后停止。\n负的 HOME_SEQUENCE 值表示序列中的关节应在最终移动阶段通过等待，直至序列中所有关节均准备就绪，从而与\n[JOINT_n]HOME 同步。",
+      "document_id": 138,
+      "chunk_index": 38,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.80896961704157,
+      "source": "bm25",
+      "rerank_score": 1.5750212669372559
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 291,
+      "text": " 该最终移动将以关节的最大速度执行，除非\n已设置HOME_FINAL_VEL。\n注意\n'HOME_OFFSET'与'HOME'的区别在于：'HOME_OFFSET'首先通过将'HOME_OFFSET'值应用于找到的回零位置，在机\n床上确立原点位置与比例尺；而'HOME'则指明关节应在该比例尺上移动至何处。",
+      "document_id": 138,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 41.488716852167855,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 289,
+      "text": "HOME \n关节在回零序列完成时将到达的位置。 在检测到回零开关，或检测到回零开关后再检测到索引脉冲（取决于配置）之后\n，并将该点坐标设为HOME_OFFSET，LinuxCNC会执行一次向HOME位置的移动，作为回零过程的最后一步。 默认值\n为零。 注意：即使该参数值与HOME_OFFSET相同，关节在停止时仍会略微超过锁存位置。",
+      "document_id": 138,
+      "chunk_index": 30,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 43.69790268913097,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 287,
+      "text": "HOME_OFFSET \n此参数定义G53机床坐标系原点零点的位置。 它是从机床原点到回零开关触发点或索引脉冲位置的距离（偏移量），单\n位为关节单位。 在检测到开关触发点/索引脉冲后，LinuxCNC将关节坐标位置设为HOME_OFFSET，从而定义原点，软\n限位即以此原点为参考。 默认值为零。\n注意：由 HOME_OFFSET 变量指示的回零开关位置，可位于软限位之内或之外。",
+      "document_id": 138,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.9033569178615,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 290,
+      "text": " 注意：即使该参数值与HOME_OFFSET相同，关节在停止时仍会略微超过锁存位置。 因此此时总会存在一个微小\n移动（除非HOME_SEARCH_VEL为零，且整个搜索/锁存阶段已被跳过）。 该最终移动将以关节的最大速度执行，除非\n已设置HOME_FINAL_VEL。",
+      "document_id": 138,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.375939162359884,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 305,
+      "text": "Immediate Homing \n若某关节无回零开关，或为旋转关节等无逻辑回零位置的关节，且您希望在 AXIS 图形界面中单击“全部回零”按钮时，\n该关节于当前位置执行回零操作， 则需为该关节配置以下 INI 条目。\nHOME_SEARCH_VEL = 0\nHOME_LATCH_VEL = 0\nHOME_USE_INDEX = NO\nHOME_OFFSET = 0 (Or the home position offset (HOME))\nHOME_SEQUENCE = 0 (or other valid sequence number)\n注意\n未指定的HOME_SEARCH_VEL、HOME_LATCH_VEL、HOME_USE_INDEX、HOME及HOME_OFFSET的默认值均为*\n零*，因此在请求立即回零时可省略这些参数。",
+      "document_id": 138,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.104758336185103,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 277,
+      "text": " 脱离方向与 HOME_SEARCH_VEL 的符号相反。 随后，其按\nHOME_SEARCH_VEL 符号所指定的方向移动以搜索回零开关，移动速度由其绝对值决定。 当检测到回零开关时，关节\n将尽可能快地停止，但总会存在一定的超调量。 超调量取决于速度。 若超调量过大，关节可能超调至触碰限位开关或撞\n到行程末端。 另一方面，若 HOME_SEARCH_VEL 过小，则回零过程可能耗时很长。",
+      "document_id": 138,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.128247037661268,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 306,
+      "text": "\nHOME_SEARCH_VEL = 0\nHOME_LATCH_VEL = 0\nHOME_USE_INDEX = NO\nHOME_OFFSET = 0 (Or the home position offset (HOME))\nHOME_SEQUENCE = 0 (or other valid sequence number)\n注意\n未指定的HOME_SEARCH_VEL、HOME_LATCH_VEL、HOME_USE_INDEX、HOME及HOME_OFFSET的默认值均为*\n零*，因此在请求立即回零时可省略这些参数。 通常应包含有效的HOME_SEQUENCE编号，因为如上所述，省略\nHOME_SEQUENCE将导致该关节从*全部回零（HOME ALL）*行为中排除。",
+      "document_id": 138,
+      "chunk_index": 47,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.20371640050429,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 203,
+      "text": "Homing \n这些参数与回零相关，更详细的说明请参阅 Homing Configuration 章节。\n• HOME = 0.0 — 关节在归零序列完成时将到达的位置。\n• HOME_OFFSET = 0.0 —\n归零开关或索引脉冲的关节位置，单位为 machine units。 在归零过程中找到归零点时，该点被赋予此位置值。",
+      "document_id": 137,
+      "chunk_index": 202,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.32758706644297,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 297,
+      "text": " 顺序编号的绝对值必须逐次递增一，不支持跳过编号。 如果省略\n某个编号，HOME ALL 回零会在最后一个有效编号执行完毕后停止。\n负的 HOME_SEQUENCE 值表示序列中的关节应在最终移动阶段通过等待，直至序列中所有关节均准备就绪，从而与\n[JOINT_n]HOME 同步。",
+      "document_id": 138,
+      "chunk_index": 38,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.80896961704157,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 295,
+      "text": "HOME_SEQUENCE \n用于定义多关节回零顺序 HOME ALL 并强制执行回零次序（例如，如果 X 尚未回零，则可能不允许 Z 回零）。 只有当\nHOME_SEQUENCE 绝对值较小的所有关节均已完成回零，并处于各自的 HOME_OFFSET 时，才可以对该关节回零。\n如果两个关节的 HOME_SEQUENCE 相同，则可以同时对它们回零。",
+      "document_id": 138,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.128140180800884,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 294,
+      "text": "当发出归零（homing）该坐标轴的请求时，当前坐标轴位置将被设为'[JOINT_n]HOME_OFFSET'\n的值。\n最终移至 '[JOINT_n]HOME' 位置的操作是可选的，具体取决于 'HOME_ABSOLUTE_ENCODER' 设置：\nHOME_ABSOLUTE_ENCODER = 0 (Default) joint does not use an absolute encoder\nHOME_ABSOLUTE_ENCODER = 1 Absolute encoder, final move to [JOINT_n]HOME\nHOME_ABSOLUTE_ENCODER = 2 Absolute encoder, NO final move to [JOINT_n]HOME",
+      "document_id": 138,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.567173214002395,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 293,
+      "text": "HOME_ABSOLUTE_ENCODER \n用于绝对式编码器。当发出归零（homing）该坐标轴的请求时，当前坐标轴位置将被设为'[JOINT_n]HOME_OFFSET'\n的值。",
+      "document_id": 138,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.202656515228483,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 210,
+      "text": "\n• HOME_ABSOLUTE_ENCODER = 0 | 1 | 2 — 用于指示该关节使用绝对式编码器。\n发出归零请求时，当前关节值被设为 HOME_OFFSET 值。 若 HOME_ABSOLUTE_ENCODER 设置为 1，机床将照常执\n行最终运动至 HOME 值。 若 HOME_ABSOLUTE_ENCODER 设置为 2，则不执行最终运动。",
+      "document_id": 137,
+      "chunk_index": 209,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.153587478688372,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 299,
+      "text": "\n负的 HOME_SEQUENCE 同样适用于单轴回零命令。 若 HOME_SEQUENCE 值为负，则所有具有相同绝对值的该\nHOME_SEQUENCE 的轴将同步完成最终移动并一同回零。 若 HOME_SEQUENCE 值为零或正数，则对该轴的回零命令\n仅使指定轴回零。\n对于具有负HOME_SEQUENCE的关节，禁止在关节模式下进行点动。在常见的龙门式应用中，此类点动可能导致失准（\n错位）。",
+      "document_id": 138,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.630459566177326,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 212,
+      "text": " 若某关节未\n指定 HOME_SEQUENCE，则“全部归零”功能不会对该关节执行归零。 多个关节可通过指定相同的序列号实现同时归\n零。 负的序列号用于延迟所有具有该（负或正）序列号的关节的最终运动。 更多信息请参见：HOME SEQUENCE。\n• VOLATILE_HOME = 0 —\n启用时（设为 1），若机床电源关闭或急停（E-Stop）激活，该关节将被取消归零。",
+      "document_id": 137,
+      "chunk_index": 211,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.994189377715163,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 207,
+      "text": " 当前，除非您使用处于速度模式并配合 PID 的 StepGen，否则无法对步进电机执行基于索引脉冲的归零。\n• HOME_INDEX_NO_ENCODER_RESET = NO —\n若本关节所用编码器在检测到索引脉冲后、关节 index_enable HAL 引脚置位时不会重置其计数器，则应设为 YES。 仅\n适用于 HOME_USE_INDEX = YES。",
+      "document_id": 137,
+      "chunk_index": 206,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.569250633878475,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 288,
+      "text": "\n注意：由 HOME_OFFSET 变量指示的回零开关位置，可位于软限位之内或之外。 它们将与硬限位开关共享，或位于硬\n限位开关之内。",
+      "document_id": 138,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.11751757669299,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 278,
+      "text": "HOME_LATCH_VEL \n指定 LinuxCNC 在最终精确确定回零开关（若存在）及索引脉冲位置（若存在）时所用的速度与方向。 该速度通常比搜\n索速度更慢，以最大限度提高精度。 若 HOME_SEARCH_VEL 和 HOME_LATCH_VEL 符号相同，则锁存阶段将在与搜\n索阶段相同的方向上进行。 （此时，LinuxCNC 首先从开关处退离，再以锁存速度重新朝开关方向移动。",
+      "document_id": 138,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.113359536525714,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 276,
+      "text": "HOME_SEARCH_VEL \n默认值为零。该值为零时，LinuxCNC 将假定不存在回零开关，从而跳过回零过程中的搜索阶段。\n若 HOME_SEARCH_VEL 非零，则 LinuxCNC 假定存在回零开关。 其首先检查回零开关是否已被触发。 若已被触发，\n则以 HOME_SEARCH_VEL 速度脱离开关。 脱离方向与 HOME_SEARCH_VEL 的符号相反。",
+      "document_id": 138,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.293011557817348,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1217,
+      "text": "每个关节可配置为带限位开关回零，或配置为“立即”回零。关\n节还可指定一个回零顺序，用以组织各组关节的回零次序。\n若 所有 关节均配置了回零操作且具有有效的 回零序列，则回零按钮将显示为“全部回零”。按下 “全部回零”按钮（\n或 Ctrl+HOME 键）将使用各关节定义的回零序列启动所有关节的回零操作。按下 HOME 键将在当前选定轴所对应的关\n节上执行回零操作，即使该关节未定义回零序列。",
+      "document_id": 151,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.082235429856116,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 2666.4801000151783
+}

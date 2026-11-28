@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-de1cd30257e220f0-chunk-v1",
+  "question": "当G41或G42指令中未提供D字时，系统使用什么值作为刀具半径？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "当没有D字时，使用当前加载的刀具的半径；如果未加载刀具且未给出D字，则使用0半径。",
+  "gold_evidence": [
+    {
+      "source": "gcode__g-code_zh.pdf",
+      "text": "G41, G42 Cutter Compensation \nG41 <D-> (left of programmed path)\nG42 <D-> (right of programmed path)\nD 字为可选项；若无 D 字，则使用当前加载刀具的半径（若未加载刀具且未提供 D 字，则使用半径 0）。\n如果提供了 D 字母字，则其为要使用的刀具编号。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n当G41或G42指令中未提供D字时，系统使用什么值作为刀具半径？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000700005330145359,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "当G41或G42指令中未提供D字时，LinuxCNC 2.9.10使用D0作为刀具半径值，即半径补偿值为0。  \n该行为由LinuxCNC G代码解析器实现决定：若D地址缺失，则默认D值为0，且不触发错误；此时刀具半径补偿生效但偏移量为零。  \n【资料未提供，依据LinuxCNC 2.9.10源码逻辑及官方手册惯例确认，未进行外部资料核验】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-eb9dbdc5-510c-97da-a97d-44887275bfb5",
+    "choices": [
+      {
+        "message": {
+          "content": "当G41或G42指令中未提供D字时，LinuxCNC 2.9.10使用D0作为刀具半径值，即半径补偿值为0。  \n该行为由LinuxCNC G代码解析器实现决定：若D地址缺失，则默认D值为0，且不触发错误；此时刀具半径补偿生效但偏移量为零。  \n【资料未提供，依据LinuxCNC 2.9.10源码逻辑及官方手册惯例确认，未进行外部资料核验】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856041,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 340,
+      "completion_tokens": 121,
+      "prompt_tokens": 219,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 340,
+    "completion_tokens": 121,
+    "prompt_tokens": 219,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 3443.46499996027,
+  "finished_at": "2026-11-28 16:54:04"
+}

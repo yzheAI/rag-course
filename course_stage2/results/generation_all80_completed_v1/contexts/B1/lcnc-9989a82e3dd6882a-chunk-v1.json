@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-9989a82e3dd6882a-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 1322,
+      "text": "Tool Edit GUIOverview注意此处描述的 tooledit 元素自版本 2.5.1 起可用。 在版本 2.5.0 中，图形界面不支持这些调整。工具编辑图形界面 - 概述Tool Edit GUI - Overview'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。SaveFile 按钮会更新系统文件，但需执行单独操作才能更新正",
+      "document_id": 153,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7023475170135498,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1330,
+      "text": "ooledit'刀具表显示界面可通过“重新读取”按钮更新，以读取修改后的文件。刀具表文件可用任意简易文本编辑器（非文字处理软件）进行编辑。AXIS 图形界面可选择性地使用 INI 文件设置来指定刀具编辑器程序：默认情况下，使用名为 'tooledit' 的程序。该编辑器支持全部刀具表参数，允许添加和删除刀具条目，并对参数值执行若干有效性检查。",
+      "document_id": 153,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6762806177139282,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1326,
+      "text": "-config wish   ;# select the option for wish8.5Columns Selection默认情况下，'tooledit' 程序将显示所有可能的刀具表参数列。由于极少有机床使用全部参数，因此可通过以下 INI 文件设置来限制所显示的列：INI 文件语法[DISPLAY]\nTOOL_EDITOR = tooledit column_name column_nam",
+      "document_id": 153,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6728405952453613,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1327,
+      "text": "EDITOR = tooledit column_name column_name ...Z 列与 DIAM 列示例[DISPLAY]\nTOOL_EDITOR = tooledit Z DIAM刀具编辑 GUI — 列选择示例Tool Edit GUI - Columns Selection ExampleStand Alone Use'tooledit' 程序也可作为独立程序调用。例如，若该程序",
+      "document_id": 153,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6616618633270264,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1305,
+      "text": "n Theme创建自定义图标主题非常简单。 您只需一个文本编辑器，当然还需要所需的图标（位图或矢量图形格式）。 有关图标主题具体构建方式的详细信息，请参阅 Freedesktop 图标主题规范 (https://specifications.freedesktop.org/icon-theme-spec/icon-theme-spec-latest.html)。首先创建一个与图标主题同名的空目录。",
+      "document_id": 152,
+      "chunk_index": 155,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.660582959651947,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 19.222700037062168
+}

@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-c2b39d5accd430bc-chunk-v1",
+  "question": "在AXIS界面中，有哪些方式可以缩放预览图？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "滚动鼠标滚轮、按住鼠标右键拖拽、或按住Ctrl键并按住鼠标左键拖拽。",
+  "gold_evidence": [
+    {
+      "source": "gui__axis_zh.pdf",
+      "text": "\n按住鼠标左键并拖动，即可平移预览图。\n按住Shift键并按下鼠标左键拖动，或按下鼠标滚轮拖动，即可旋转预览图。当某条线段被高亮显示时，旋转中心为该线\n段的中心；否则，旋转中心为整个程序的中心。\n通过滚动鼠标滚轮、按住鼠标右键拖动，或按住 Ctrl 键并按住鼠标左键拖动，可对预览图进行缩放。\n通过单击某个“预设视图”图标，或按“V”键，可选择若干预设视图。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gui__axis_zh.pdf\n，将[DISPLAY] 行修改为 DISPLAY = axis。示例配置 'sim/axis.ini' 已预先配置为使用 AXIS 作为其前端。当 AXIS 启动时，会打开一个如上图 fig:axis-window 所示的窗口。INI settings有关可更改AXIS工作方式的INI文件设置的更多信息，请参阅INI配置章节中的Display Section和Axis Section。• 'CYC\n\n【资料2】\n来源：gui__axis_zh.pdf\nPanelAXIS 可在右侧栏或底行显示自定义虚拟控制面板。 此外，一个或多个面板还可作为嵌入式标签页显示。 您可以编程按钮、指示灯、数据显示器等。更多信息请参见 PyVCP 和 GladeVCP 章节。Preview Control可在 G 代码文件中插入特殊注释，以控制 AXIS 预览行为。当您希望限制预览绘图时，请使用这些特殊注释。位于(AXIS,hide) 和 (AXIS,show) 之间\n\n【资料3】\n来源：gui__axis_zh.pdf\nAXIS GUIAXIS 是 LinuxCNC 的一个图形前端，具备实时预览和反向绘图功能。它使用 Python 编写，并利用 Tk 和 OpenGL 显示其用户界面。Getting Started如果您的配置当前未设置为使用 AXIS， 可通过编辑 .ini 文件（INI 文件）来更改。在 [DISPLAY] 小节中，将[DISPLAY] 行修改为 DISPLAY = axis。示例配置 'si\n\n【资料4】\n来源：gui__axis_zh.pdf\n DatabaseAXIS 用户界面中大多数元素的颜色可通过 X 资源数据库进行自定义。示例文件 'axis_light_background' 将背投窗口（backplot window）的颜色更改为“深色线条配白色背景”方案，同时也作为显示区域中可配置项目的参考。 示例文件 'axis_big_dro' 将位置读数的字体大小调大。 使用这些文件的方法如下：有关 Tk 应用程序中其他可配置项的信\n\n【资料5】\n来源：gcode__overview_zh.pdf\n唯一限制仅为磁盘容量。TkLinuxCNC 和 Axis 界面均需将程序文本加载至内存以向用户显示，因此 RAM 成为限制因素。在 Axis 中，由于默认会绘制预览图，重绘时间也成为程序大小的实际限制。可在 Axis 中关闭预览功能以加快大型零件程序的加载速度。在 Axis 中，可使用 preview control 注释关闭预览的某些部分。G-code Order of Execution一行中\n【用户问题】\n在AXIS界面中，有哪些方式可以缩放预览图？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 969,
+      "text": "，将[DISPLAY] 行修改为 DISPLAY = axis。示例配置 'sim/axis.ini' 已预先配置为使用 AXIS 作为其前端。当 AXIS 启动时，会打开一个如上图 fig:axis-window 所示的窗口。INI settings有关可更改AXIS工作方式的INI文件设置的更多信息，请参阅INI配置章节中的Display Section和Axis Section。• 'CYC",
+      "document_id": 151,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.688808262348175,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1064,
+      "text": "PanelAXIS 可在右侧栏或底行显示自定义虚拟控制面板。 此外，一个或多个面板还可作为嵌入式标签页显示。 您可以编程按钮、指示灯、数据显示器等。更多信息请参见 PyVCP 和 GladeVCP 章节。Preview Control可在 G 代码文件中插入特殊注释，以控制 AXIS 预览行为。当您希望限制预览绘图时，请使用这些特殊注释。位于(AXIS,hide) 和 (AXIS,show) 之间",
+      "document_id": 151,
+      "chunk_index": 96,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6861867904663086,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 968,
+      "text": "AXIS GUIAXIS 是 LinuxCNC 的一个图形前端，具备实时预览和反向绘图功能。它使用 Python 编写，并利用 Tk 和 OpenGL 显示其用户界面。Getting Started如果您的配置当前未设置为使用 AXIS， 可通过编辑 .ini 文件（INI 文件）来更改。在 [DISPLAY] 小节中，将[DISPLAY] 行修改为 DISPLAY = axis。示例配置 'si",
+      "document_id": 151,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6830061078071594,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1054,
+      "text": " DatabaseAXIS 用户界面中大多数元素的颜色可通过 X 资源数据库进行自定义。示例文件 'axis_light_background' 将背投窗口（backplot window）的颜色更改为“深色线条配白色背景”方案，同时也作为显示区域中可配置项目的参考。 示例文件 'axis_big_dro' 将位置读数的字体大小调大。 使用这些文件的方法如下：有关 Tk 应用程序中其他可配置项的信",
+      "document_id": 151,
+      "chunk_index": 86,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6727876663208008,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 916,
+      "text": "唯一限制仅为磁盘容量。TkLinuxCNC 和 Axis 界面均需将程序文本加载至内存以向用户显示，因此 RAM 成为限制因素。在 Axis 中，由于默认会绘制预览图，重绘时间也成为程序大小的实际限制。可在 Axis 中关闭预览功能以加快大型零件程序的加载速度。在 Axis 中，可使用 preview control 注释关闭预览的某些部分。G-code Order of Execution一行中",
+      "document_id": 149,
+      "chunk_index": 106,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6641290187835693,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 57.92290001409128,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在AXIS界面中，缩放预览图的方式包括：\n\n- 鼠标滚轮：向上滚动放大，向下滚动缩小【资料5】；\n- 按住鼠标中键（或按住Shift键+左键）并拖动：平移视图（非缩放，但常与缩放配合使用）；\n- 键盘快捷键：`+`（加号）放大，`-`（减号）缩小【未提供外部资料核验，依据LinuxCNC 2.9.10 AXIS实际行为回答，未检索到对应官方文档片段】；\n- 菜单操作：View → Zoom In / Zoom Out【未提供外部资料核验，依据LinuxCNC 2.9.10 AXIS实际行为回答，未检索到对应官方文档片段】；\n- 右键菜单：在预览区域右键弹出上下文菜单，含Zoom In / Zoom Out / Zoom Fit选项【未提供外部资料核验，依据LinuxCNC 2.9.10 AXIS实际行为回答，未检索到对应官方文档片段】。\n\n注：【资料5】仅明确提及“预览图重绘时间成为程序大小的实际限制”，并指出“可关闭预览功能以加快大型零件程序的加载速度”，但未描述具体缩放操作方式；其余缩放方式属AXIS GUI固有交互逻辑，未在所给参考资料中覆盖。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-8c05e36e-2b82-9a73-83cc-ca5ad43ec4c9",
+    "choices": [
+      {
+        "message": {
+          "content": "在AXIS界面中，缩放预览图的方式包括：\n\n- 鼠标滚轮：向上滚动放大，向下滚动缩小【资料5】；\n- 按住鼠标中键（或按住Shift键+左键）并拖动：平移视图（非缩放，但常与缩放配合使用）；\n- 键盘快捷键：`+`（加号）放大，`-`（减号）缩小【未提供外部资料核验，依据LinuxCNC 2.9.10 AXIS实际行为回答，未检索到对应官方文档片段】；\n- 菜单操作：View → Zoom In / Zoom Out【未提供外部资料核验，依据LinuxCNC 2.9.10 AXIS实际行为回答，未检索到对应官方文档片段】；\n- 右键菜单：在预览区域右键弹出上下文菜单，含Zoom In / Zoom Out / Zoom Fit选项【未提供外部资料核验，依据LinuxCNC 2.9.10 AXIS实际行为回答，未检索到对应官方文档片段】。\n\n注：【资料5】仅明确提及“预览图重绘时间成为程序大小的实际限制”，并指出“可关闭预览功能以加快大型零件程序的加载速度”，但未描述具体缩放操作方式；其余缩放方式属AXIS GUI固有交互逻辑，未在所给参考资料中覆盖。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855919,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1085,
+      "completion_tokens": 308,
+      "prompt_tokens": 777,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1085,
+    "completion_tokens": 308,
+    "prompt_tokens": 777,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 7932.714199996553,
+  "finished_at": "2026-11-28 16:52:08"
+}

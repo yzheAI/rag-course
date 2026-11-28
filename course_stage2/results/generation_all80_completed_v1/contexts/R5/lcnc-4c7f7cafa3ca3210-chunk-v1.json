@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-4c7f7cafa3ca3210-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 1581,
+      "text": "Watch Tab Area \n单击“监视”选项卡将显示一个空白画布。 您可向该画布添加信号和引脚，并实时观察其值。 当“监视”选项卡处于显\n示状态时，您可通过在树状视图中单击其名称来添加信号或引脚。\n新增于 2.9\n您还可通过右键菜单中选择该项，一次性添加该节点下的所有子项（参见图 Halshow Watch Tab）。\n监视器 使用代表 LED 的彩色圆圈显示位类型（二进制）值。",
+      "document_id": 156,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.71291905127731,
+      "source": "bm25",
+      "rerank_score": 4.376711368560791
+    },
+    {
+      "chunk_id": 1721,
+      "text": "要打开一个halmeter并使其在后台运行以释放控制台，请\n执行以下命令：\n可以启动 halmeter 并使其立即显示某一项。为此，请在命令行中添加 pin|sig|par[am] name 参数。它将在启动后立即\n显示信号、引脚或参数 name。如果所指定的项不存在，则将正常启动。",
+      "document_id": 158,
+      "chunk_index": 49,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.815755766225312,
+      "source": "bm25",
+      "rerank_score": 2.067882776260376
+    },
+    {
+      "chunk_id": 1598,
+      "text": " ddt.0 在该线程中的位置并不关键。 因此我们将函数 ddt.0 添加至 servo-thread：\n这仅用于查看，因此我们留空位置字段，从而获取线程中的最后位置。 下图显示了执行该命令后 halshow 的状态。\n接下来我们需要将 ddt 连接到某个对象。 但我们如何知道有哪些引脚可用？ 答案是查看 pins 下的内容。",
+      "document_id": 156,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.906223564191315,
+      "source": "bm25",
+      "rerank_score": 1.8235208988189697
+    },
+    {
+      "chunk_id": 175,
+      "text": "\n在本例中，所选关节为 4，对应于采用 trivkins（恒等）运动学的 XYZAB 系统中的 B 轴。 设置后，对该轴执行 G0 移动\n将触发一次解锁操作（通过 joint.4.unlock pin），随后等待 joint.4.is-unlocked 引脚信号，再以该关节的快速进给速率\n驱动该关节。",
+      "document_id": 137,
+      "chunk_index": 174,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.22786344073264,
+      "source": "bm25",
+      "rerank_score": 1.7721083164215088
+    },
+    {
+      "chunk_id": 176,
+      "text": " 设置后，对该轴执行 G0 移动\n将触发一次解锁操作（通过 joint.4.unlock pin），随后等待 joint.4.is-unlocked 引脚信号，再以该关节的快速进给速率\n驱动该关节。 移动完成后，joint.4.unlock 将变为假（false），运动将等待 joint.4.is-unlocked 变为假（false）。 在\n移动已锁定的旋转关节期间，不允许与其他关节协同运动。",
+      "document_id": 137,
+      "chunk_index": 175,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.596256183681177,
+      "source": "bm25",
+      "rerank_score": 0.860470175743103
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 340,
+      "text": " 在 BIOS 页面中，您可以找到并口地址，并\n设置模式（如 SPP、EPP 等）；某些计算机在启动过程中会短暂显示此信息几秒钟。 对于 PCI 并口卡，可通过点击“并\n口地址搜索”按钮查找其地址。 这将弹出帮助输出页面，其中列出所有可检测到的 PCI 设备。 其中应包含一个指向并口\n设备的引用及其地址列表。 这些地址中的一个应当可用。并非所有 PCI 并口均能正常工作。",
+      "document_id": 140,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.12281714457769,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 351,
+      "text": " 除非您已手动向该文件中添加了命令，否则允许覆盖是安全的。 位置和强制最大化选项可用于在系统\n支持的情况下将 AXIS 移动到第二台显示器。\nTouchy 的默认值是专属于 Touchy 的选项。 Touchy 的大多数选项可在 Touchy 运行时通过首选项页面进行更改。\nTouchy 使用 GTK 绘制其界面，而 GTK 支持主题。主题控制程序的基本外观和风格。",
+      "document_id": 140,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6993710994720459,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1581,
+      "text": "Watch Tab Area \n单击“监视”选项卡将显示一个空白画布。 您可向该画布添加信号和引脚，并实时观察其值。 当“监视”选项卡处于显\n示状态时，您可通过在树状视图中单击其名称来添加信号或引脚。\n新增于 2.9\n您还可通过右键菜单中选择该项，一次性添加该节点下的所有子项（参见图 Halshow Watch Tab）。\n监视器 使用代表 LED 的彩色圆圈显示位类型（二进制）值。",
+      "document_id": 156,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.71291905127731,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1427,
+      "text": "（默认：标题栏可见）\n• 隐藏光标 — 允许隐藏光标，这在使用触摸屏时非常有用。\n• 隐藏工具提示 — 隐藏工具提示。\n复选框允许用户选择是否在进入 MDI 模式、偏置页面、刀具编辑部件（tooledit widget）或在 EDIT 模式下打开程序时\n立即显示板载键盘。底部按钮列表中的键盘按钮不受这些设置影响，因此您仍可通过按该按钮来显示或隐藏键盘。",
+      "document_id": 152,
+      "chunk_index": 124,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6932947039604187,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1576,
+      "text": "HAL Show Area \n点击树形结构中的节点名称（例如“Components”），将在“Show”标签页下显示 HAL 所知的该节点内容的全部信\n息。 图 Halshow Show Tab 展示了点击“Components”名称后您将看到的列表。 信息显示方式与传统基于文本的\nHAL 分析工具中所展示的完全一致。",
+      "document_id": 156,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.651895063045465,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1431,
+      "text": "也可通过向本\n地文件夹添加启动器来实现。\n对于 matchbox-keyboard，您需要自行创建布局；如需德语布局，请在论坛中咨询。\nGMOCCAPY 在编辑模式下使用机载键盘\n机载键盘\n此选项用于决定在单击对应底部按钮进入触碰设定（touch off）模式时，是显示预览标签页还是偏置页面标签页。\nDRO 选项\n您可以选择不同 DRO 状态的背景颜色。",
+      "document_id": 152,
+      "chunk_index": 128,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6858057975769043,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1598,
+      "text": " ddt.0 在该线程中的位置并不关键。 因此我们将函数 ddt.0 添加至 servo-thread：\n这仅用于查看，因此我们留空位置字段，从而获取线程中的最后位置。 下图显示了执行该命令后 halshow 的状态。\n接下来我们需要将 ddt 连接到某个对象。 但我们如何知道有哪些引脚可用？ 答案是查看 pins 下的内容。",
+      "document_id": 156,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.906223564191315,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 133,
+      "text": " 若按上述名称均未找到可执行文件，则使用用户搜索\nPATH 查找该应用程序。 + 示例：\n• 为测试目的模拟 HAL 引脚输入（使用 sim_pin — 一个用于设置引脚参数、未连接引脚或无写入者的信号的简易 GUI）\n：\nAPP = sim_pin motion.probe-input halui.abort motion.analog-in-00\n• 使用先前保存的观察列表调用 halshow。",
+      "document_id": 137,
+      "chunk_index": 132,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6857762932777405,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1721,
+      "text": "要打开一个halmeter并使其在后台运行以释放控制台，请\n执行以下命令：\n可以启动 halmeter 并使其立即显示某一项。为此，请在命令行中添加 pin|sig|par[am] name 参数。它将在启动后立即\n显示信号、引脚或参数 name。如果所指定的项不存在，则将正常启动。",
+      "document_id": 158,
+      "chunk_index": 49,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.815755766225312,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 360,
+      "text": "它需要一个导电对刀板和一个接地的导电刀具。有关其工作\n原理的示例，请参见：\nhttps://wiki.linuxcnc.org/cgi-bin/wiki.pl?ClassicLadderExamples#Single_button_probe_touchoff\n在“显示选项”下，“尺寸”、“位置”和“强制最大化”可用于此类“独立式”面板，例如在系统支持的情况下将屏\n幕置于第二台显示器上。",
+      "document_id": 140,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6828593611717224,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 175,
+      "text": "\n在本例中，所选关节为 4，对应于采用 trivkins（恒等）运动学的 XYZAB 系统中的 B 轴。 设置后，对该轴执行 G0 移动\n将触发一次解锁操作（通过 joint.4.unlock pin），随后等待 joint.4.is-unlocked 引脚信号，再以该关节的快速进给速率\n驱动该关节。",
+      "document_id": 137,
+      "chunk_index": 174,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.22786344073264,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1495,
+      "text": "The Touchy Graphical User Interface \nTouchy是LinuxCNC的一种用户界面，专为机床控制面板设计， 因此无需键盘或鼠标。\n该功能专为触摸屏设计，并与手轮/MPG 及若干按钮和开关配合使用。\n‘手轮’选项卡包含单选按钮，用于为手轮/手摇脉冲发生器（MPG）输入选择‘进给倍率’、‘主轴倍率’、‘最大速\n度’和‘点动’功能。",
+      "document_id": 154,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6813449859619141,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1600,
+      "text": " 在那里我们找\n到 ddt 并看到如下内容：\nComponent Pins:\nOwner Type  Dir Value       Name\n08    float R-  0.00000e+00 ddt.0.in\n08    float -W  0.00000e+00 ddt.0.out\n这看起来很容易理解，但我们希望连接到它的信号或引脚究竟是哪一个？ 它可能是某个坐标轴引脚、某个脉冲发生器引\n脚，或某个信号。",
+      "document_id": 156,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.728525954748104,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 74,
+      "text": " 在回零前以关节模式运行时，键盘点动按键按固定顺序分配：左右键对应关节0，上下键对应关节1，\n页上/页下键对应关节2，左右方括号键对应关节3\n• USER_COMMAND_FILE = mycommands.py — 一个可选的、特定于配置的 Python 文件名，由 AXIS 图形界面加\n载，用以替代用户特定的文件 ~/.axisrc。\n[FILTER] Section\nAXIS 和 GMOCCAPY 具备将已加载文件经由过滤器程序处理的能力。",
+      "document_id": 137,
+      "chunk_index": 73,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6784948110580444,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 176,
+      "text": " 设置后，对该轴执行 G0 移动\n将触发一次解锁操作（通过 joint.4.unlock pin），随后等待 joint.4.is-unlocked 引脚信号，再以该关节的快速进给速率\n驱动该关节。 移动完成后，joint.4.unlock 将变为假（false），运动将等待 joint.4.is-unlocked 变为假（false）。 在\n移动已锁定的旋转关节期间，不允许与其他关节协同运动。",
+      "document_id": 137,
+      "chunk_index": 175,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.596256183681177,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 350,
+      "text": "GUI Configuration \n在此处可设置显示屏幕的默认值、添加虚拟控制面板（VCP），以及设定部分 LinuxCNC 选项。\n默认选项允许为任意显示界面屏幕选择通用默认值。\nAXIS 默认值是专属于 AXIS 的选项。 若您选择了尺寸、位置或强制最大化选项，则 PnCconf 将询问是否允许覆盖偏好\n文件（.axisrc）。 除非您已手动向该文件中添加了命令，否则允许覆盖是安全的。",
+      "document_id": 140,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6753426790237427,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1432,
+      "text": "\nDRO 选项\n您可以选择不同 DRO 状态的背景颜色。 因此，患有红色/绿色弱视（色觉缺陷）的用户可选择合适的颜色。\n注意\n您可通过点击DRO上的数字，在DRO模式（绝对坐标、相对坐标、剩余距离）之间切换！ 若点击DRO左侧字母，将弹\n出窗口供您设置各轴数值，使设定更便捷，无需再通过“触碰归零”按钮操作。\n• size —— 允许设置 DRO 字体大小，默认为 28；",
+      "document_id": 152,
+      "chunk_index": 129,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.303383597682515,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 346,
+      "text": " 手轮（MPG）点动需要将脉冲发生器连接至 MESA 编码器计数器。 倍率控制既可使\n用脉冲发生器（MPG），也可使用开关（例如旋转拨盘）。 外部按钮可与基于开关的 OEM 操纵杆配合使用。\n操纵杆点动\n需要在系统中安装自定义的“设备规则”。 这是一个 LinuxCNC 用来连接 Linux 设备列表的文件。 PnCconf 将协助准\n备该文件。",
+      "document_id": 140,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.674242377281189,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 339,
+      "text": " 您必须设置并口地址。 您可以输入 Linux 并口编号系统（0、1\n或 2），也可以输入实际地址。 板载并口的地址通常为 0x0278 或 0x0378（以十六进制表示），但可在 BIOS 页面中找\n到。 BIOS 页面在计算机首次启动时出现，您需按某个键（例如 F2）进入。 在 BIOS 页面中，您可以找到并口地址，并\n设置模式（如 SPP、EPP 等）；",
+      "document_id": 140,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.685880175588444,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1316,
+      "text": "Basic Configuration \n• '-user_mode'：如果设置该选项，则设置按钮将被禁用，从而防止普通机床操作员编辑机床设置。\n• '-logo <logo文件路径>'：如果指定该选项，则logo将隐藏手动模式下的点动按钮标签；此功能仅适用于配备硬件点\n动按钮和增量选择按钮的机床。",
+      "document_id": 152,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6736617684364319,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 199.53719998011366
+}

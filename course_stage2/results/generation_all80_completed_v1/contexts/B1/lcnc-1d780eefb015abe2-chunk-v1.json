@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-1d780eefb015abe2-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 433,
+      "text": "在 DRO 和预览中，并标注为 'G92'。G92 Axes OffsetsG92 是 LinuxCNC 中最易被误解且最精巧的可编程命令。其工作方式在最初版本与当前版本之间略有变化。这些变化无疑使许多用户感到困惑。应将其理解为生成一个临时偏移量的命令，该偏移量将作用于所有其他偏移量。The G92 commands'G92'通常以两种概念上不同的方式使用：作为“全局坐标系偏置”或作为“局部坐标系",
+      "document_id": 143,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "gcode__coordinates_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7079519629478455,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 441,
+      "text": "2 Persistence Cautions。Setting G92 Values• 在 tklinuxcnc 的位置显示区域右键单击，将弹出一个窗口，可在其中输入数值。• 使用 G92 命令编程 'G92 X Y Z A B C U V W' 将为 G92 变量赋值，使各坐标轴取其名称所对应的值。这些值被赋予各轴的当前位置。该结果满足 NIST 文档第一段和第二段的要求。G92 命令从当前轴位置",
+      "document_id": 143,
+      "chunk_index": 23,
+      "metadata": {
+        "source": "gcode__coordinates_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7069371938705444,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 448,
+      "text": "任何使用了 G92 偏置量的 G 代码文件末尾发出一条 G92.1 指令。当程序在处理过程中被中止，且此时有 'G92' 偏置生效，则启动时这些偏置将再次被激活。作为一项安全防护措施，您的程序前导部分应始终设置环境，使其符合您的预期。此外，可通过在 INI 文件的 '[RS274NGC]' 小节中设置 'DISABLE_G92_PERSISTENCE = 1' 来禁用 'G92' 的持久性。G92",
+      "document_id": 143,
+      "chunk_index": 30,
+      "metadata": {
+        "source": "gcode__coordinates_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6843376159667969,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 51,
+      "text": "不超过 1 密耳（.03%）。• MDI_HISTORY_FILE = - 本地 MDI 历史文件的名称。若未指定此参数，AXIS 将把 MDI 历史记录保存在用户目录下的 .axis_mdi_history 文件中。 `s home directory. Thisis useful if you have multiple configurations on one computer.• JOG",
+      "document_id": 137,
+      "chunk_index": 50,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6801260709762573,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 442,
+      "text": "前位置。该结果满足 NIST 文档第一段和第二段的要求。G92 命令从当前轴位置出发工作，并通过正确执行加减运算，使当前轴位置获得 G92 命令所指定的值。该效果即使在已有先前偏置的情况下依然生效。因此，若 X 轴当前显示的位置为 2.0000，执行 'G92 X0' 将设置一个 -2.0000 的偏移量，使得 X 的当前位置变为零。执行 'G92 X2' 将设置一个 0.0000 的偏移量，而显",
+      "document_id": 143,
+      "chunk_index": 24,
+      "metadata": {
+        "source": "gcode__coordinates_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6800916194915771,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.368100001476705
+}

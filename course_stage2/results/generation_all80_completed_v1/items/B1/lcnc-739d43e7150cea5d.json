@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-739d43e7150cea5d",
+  "question": "G41或G42没写D字，补偿半径能直接判定为零吗？",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "还需确认当前是否已加载刀具。未写D时使用当前加载刀具的半径；既无已加载刀具又无D字时才使用0半径。",
+  "gold_evidence": [
+    {
+      "source": "gcode__g-code.zh.pdf",
+      "text": "D 字为可选项；若无 D 字，则使用当前加载刀具的半径（若未加载刀具且未提供 D 字，则使用半径 0）。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gcode__g-code_zh.pdf\n2/G3 圆弧移动。• 关闭刀具补偿后的直线移动距离小于刀具直径。G41, G42 Cutter CompensationG41 <D-> (left of programmed path)\nG42 <D-> (right of programmed path)D 字为可选项；若无 D 字，则使用当前加载刀具的半径（若未加载刀具且未提供 D 字，则使用半径 0）。如果提供了 D 字母字，则其为要使\n\n【资料2】\n来源：gcode__g-code_zh.pdf\nX1 after finishing cutter compensated move\nG40 (turn compensation off)\nG0 X1.6 (linear move longer than current cutter diameter)\nM2 (end program)• 在 G40 之后编程了 G2/G3 圆弧移动。• 关闭刀具补偿后的直线移动距离小于刀具直径。G41, G4\n\n【资料3】\n来源：gcode__g-code_zh.pdf\n地址。• 已启用刀具补偿。• 进给速率为零。• 探针已处于目标状态。G40 Compensation Off• 'G40' — 关闭刀具半径补偿。若此前已启用刀具补偿，则下一次移动必须是直线运动，且长度须大于刀具直径。在刀具补偿已关闭的情况下再次执行该指令亦无妨。G40 示例; current location is X1 after finishing cutter compensated mo\n\n【资料4】\n来源：gcode__g-code_zh.pdf\nG41。 G41 沿编程轨迹线的左侧启动刀具补偿，该左侧定义为从垂直于当前平面的坐标轴正方向观察时的左侧。要启动刀具半径补偿（向零件轮廓右侧），请使用 G42。 G42 在编程轨迹线的右侧启动刀具半径补偿，该方向定义为：从垂直于当前工作平面的坐标轴正方向端点观察该轨迹线时的右侧。切入运动长度至少应等于刀具半径。 切入运动可以是快速移动。刀具补偿启用时加工中心的行为在 Cutter Compensa\n\n【资料5】\n来源：gcode__g-code_zh.pdf\n D- <L-> (left of programmed path)\nG42.1 D- <L-> (right of programmed path)• 'D' — 刀具直径• 'L' — 刀具方向（参见 lathe tool orientation）G41.1 与 G42.1 的功能与 G41 和 G42 相同，但额外支持编程指定刀具直径。若未指定 L 字地址，则其默认值为 0。• YZ平面处于\n【用户问题】\nG41或G42没写D字，补偿半径能直接判定为零吗？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 550,
+      "text": "2/G3 圆弧移动。• 关闭刀具补偿后的直线移动距离小于刀具直径。G41, G42 Cutter CompensationG41 <D-> (left of programmed path)\nG42 <D-> (right of programmed path)D 字为可选项；若无 D 字，则使用当前加载刀具的半径（若未加载刀具且未提供 D 字，则使用半径 0）。如果提供了 D 字母字，则其为要使",
+      "document_id": 144,
+      "chunk_index": 92,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7567533254623413,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 549,
+      "text": "X1 after finishing cutter compensated move\nG40 (turn compensation off)\nG0 X1.6 (linear move longer than current cutter diameter)\nM2 (end program)• 在 G40 之后编程了 G2/G3 圆弧移动。• 关闭刀具补偿后的直线移动距离小于刀具直径。G41, G4",
+      "document_id": 144,
+      "chunk_index": 91,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7272058725357056,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 548,
+      "text": "地址。• 已启用刀具补偿。• 进给速率为零。• 探针已处于目标状态。G40 Compensation Off• 'G40' — 关闭刀具半径补偿。若此前已启用刀具补偿，则下一次移动必须是直线运动，且长度须大于刀具直径。在刀具补偿已关闭的情况下再次执行该指令亦无妨。G40 示例; current location is X1 after finishing cutter compensated mo",
+      "document_id": 144,
+      "chunk_index": 90,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7047001123428345,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 553,
+      "text": "G41。 G41 沿编程轨迹线的左侧启动刀具补偿，该左侧定义为从垂直于当前平面的坐标轴正方向观察时的左侧。要启动刀具半径补偿（向零件轮廓右侧），请使用 G42。 G42 在编程轨迹线的右侧启动刀具半径补偿，该方向定义为：从垂直于当前工作平面的坐标轴正方向端点观察该轨迹线时的右侧。切入运动长度至少应等于刀具半径。 切入运动可以是快速移动。刀具补偿启用时加工中心的行为在 Cutter Compensa",
+      "document_id": 144,
+      "chunk_index": 95,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7003383636474609,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 555,
+      "text": " D- <L-> (left of programmed path)\nG42.1 D- <L-> (right of programmed path)• 'D' — 刀具直径• 'L' — 刀具方向（参见 lathe tool orientation）G41.1 与 G42.1 的功能与 G41 和 G42 相同，但额外支持编程指定刀具直径。若未指定 L 字地址，则其默认值为 0。• YZ平面处于",
+      "document_id": 144,
+      "chunk_index": 97,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6955586671829224,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 61.92030000966042,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能直接判定为零。  \n若未写 D 字，则使用当前加载刀具的半径；若未加载刀具且未提供 D 字，才使用半径 0。【资料1】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-504d55e9-f7be-9b66-b9c5-c2f54134bb59",
+    "choices": [
+      {
+        "message": {
+          "content": "不能直接判定为零。  \n若未写 D 字，则使用当前加载刀具的半径；若未加载刀具且未提供 D 字，才使用半径 0。【资料1】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853436,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 859,
+      "completion_tokens": 44,
+      "prompt_tokens": 815,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 859,
+    "completion_tokens": 44,
+    "prompt_tokens": 815,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 5969.584100006614,
+  "finished_at": "2026-11-28 16:10:37"
+}

@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-7ba51a67db4cddee-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 1466,
+      "text": "的输入、输出和行为的软件，可根据需要安装并相互连接。 HAL Components List章节列出了所有可用组件以及每个组件功能的简要说明。Timing Issues In HAL与我们此前所述 HAL 所基于的黑盒间物理布线模型不同，仅用 HAL 信号连接两个引脚，远不能等同于物理布线情形下的实际动作。真正的继电器逻辑由相互连接的继电器组成，当一个触点打开或闭合时，电流会立即流通（或停止）。 ",
+      "document_id": 157,
+      "chunk_index": 47,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7000584006309509,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 85,
+      "text": "无需更改此数值。[HAL] section• HALFILE = example.hal — 启动时执行文件 'example.hal'。若多次指定 HALFILE，则按其在 INI 文件中出现的顺序依次解释这些文件。 HAL 文件是描述性的；HAL 文件中所描述内容的执行由嵌入其中的函数所属线程触发，而非由读取 HAL 文件本身触发。 几乎所有配置至少包含一个 HALFILE，而步进系统通常包含",
+      "document_id": 137,
+      "chunk_index": 84,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6995969414710999,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1454,
+      "text": "、“构建模块”、“黑盒”等。 HAL 中的对应概念是“组件”或“HAL 组件”。 本文件在可能与其他类型的组件产生混淆时使用“HAL 组件”，但通常仅使用“组件”。 HAL 组件是一段具有明确定义的输入、输出及行为的软件，可根据需要安装并相互连接。许多 HAL 组件模拟了机床某个有形部件的行为， 而一个 引脚 实际上可能意在连接到设备上的 物理引脚 以实现通信，因此得名。 但大多数情况下并非如此。",
+      "document_id": 157,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6960220336914062,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1393,
+      "text": "、全部折叠；展开引脚、展开参数、展开信号；以及_重新加载树状视图_。 当运行时加载了新组件且需要显示它们时，_重新加载树状视图_功能非常有用。HAL Show Area点击树形结构中的节点名称（例如“Components”），将在“Show”标签页下显示 HAL 所知的该节点内容的全部信息。 图 Halshow Show Tab 展示了点击“Components”名称后您将看到的列表。 信息显示方",
+      "document_id": 156,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6953098177909851,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1464,
+      "text": "周期），但不包含任何函数。 可向线程中添加函数，这些函数将在每次线程运行时按顺序执行。例如，假设我们有一个名为hal_parport的并口组件。 该组件为每个物理引脚定义了一个或多个HAL引脚。 这些引脚在该组件的文档章节中有详细说明： 它们的名称、各引脚与物理引脚的对应关系、是否被反相、能否更改极性等。 但仅靠这些尚不足以将数据从HAL引脚传输至物理引脚。 这需要代码来实现，而函数正是在此发挥作",
+      "document_id": 157,
+      "chunk_index": 45,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.695234477519989,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.51989999320358
+}

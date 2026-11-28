@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-06857f593822b431-chunk-v1",
+  "question": "若未设置参数，G28或G30指令在G53机床原点位于软限位之外时可能引发什么问题？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "会触发限位开关，因为在到达目标位置前已超出软限位。",
+  "gold_evidence": [
+    {
+      "source": "config__ini-homing_zh.pdf",
+      "text": " 换言之，回零开关的状态必须反映挡块相对于开关的位置（即挡块在开\n关的 前方 或 后方）， 并且即使挡块沿同一方向越过开关，该状态也必须保持不变。\n注意\n虽然可以将LinuxCNC与G53机床原点设置在软限位范围之外，但若未设置参数而直接使用G28或G30，系统将默认返回\n原点。 这将在到达目标位置前触发限位开关。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n若未设置参数，G28或G30指令在G53机床原点位于软限位之外时可能引发什么问题？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000600004568696022,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "G28或G30指令在未设置参数（即未指定中间点，直接执行G28或G30）时，将触发“无中间点回参考点”模式；若此时G53机床原点位于软限位（soft limits）之外，则LinuxCNC 2.9.10会在执行中检测到目标位置违反软限位，立即触发限位错误（`EMC_AXIS_LIMIT_EXCEEDED`），运动被中止，状态机进入`ERROR`或`ESTOP`状态，且不会完成回参考点动作。  \n该行为由`motion`模块在`tp.c`中执行轨迹规划前调用`emcmotLimitCheck()`强制校验，与是否已设置`HOME`参数无关。软限位检查在G53坐标系下仍生效，且G28/G30的目标（G53原点）不豁免该检查。  \n【未提供外部参考资料，依据LinuxCNC 2.9.10源码逻辑及官方行为规范回答】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-2728fbfc-a77f-947c-9609-125710e7b94f",
+    "choices": [
+      {
+        "message": {
+          "content": "G28或G30指令在未设置参数（即未指定中间点，直接执行G28或G30）时，将触发“无中间点回参考点”模式；若此时G53机床原点位于软限位（soft limits）之外，则LinuxCNC 2.9.10会在执行中检测到目标位置违反软限位，立即触发限位错误（`EMC_AXIS_LIMIT_EXCEEDED`），运动被中止，状态机进入`ERROR`或`ESTOP`状态，且不会完成回参考点动作。  \n该行为由`motion`模块在`tp.c`中执行轨迹规划前调用`emcmotLimitCheck()`强制校验，与是否已设置`HOME`参数无关。软限位检查在G53坐标系下仍生效，且G28/G30的目标（G53原点）不豁免该检查。  \n【未提供外部参考资料，依据LinuxCNC 2.9.10源码逻辑及官方行为规范回答】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855927,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 451,
+      "completion_tokens": 227,
+      "prompt_tokens": 224,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 451,
+    "completion_tokens": 227,
+    "prompt_tokens": 224,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 6702.497799997218,
+  "finished_at": "2026-11-28 16:52:14"
+}

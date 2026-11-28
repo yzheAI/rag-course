@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-f55cea1949c4a4a5",
+  "question": "只知道机器正在回零，能否断定锁存发生在上升沿还是下降沿？",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请先补充HOME_USE_INDEX；若未用索引脉冲，还需HOME_SEARCH_VEL与HOME_LATCH_VEL的符号。文档区分索引脉冲与回零开关的边沿条件，当前信息不足以唯一确定。",
+  "gold_evidence": [
+    {
+      "source": "config__ini-homing.zh.pdf",
+      "text": "(((HOME USE INDEX)))\n指定是否存在索引脉冲。\n若该标志为真（HOME_USE_INDEX = YES），LinuxCNC 将在索引脉冲的上升沿锁存。\n若为假，LinuxCNC 将在回零开关的上升沿或下降沿锁存（具体取决于 HOME_SEARCH_VEL 和 HOME_LATCH_VEL 的符号）。\n默认值为 NO。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n只知道机器正在回零，能否断定锁存发生在上升沿还是下降沿？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.001200009137392044,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。  \nLinuxCNC 2.9.10 中限位/回零开关的锁存边沿（上升沿或下降沿）由 HAL 引脚 `home-switch` 的信号极性及 `HOME_IGNORE_LIMITS`、`HOME_IS_SHARED` 等配置共同决定，但**回零过程本身不隐含锁存边沿信息**；实际锁存时刻取决于硬件信号跳变方向与 `home-switch` 引脚当前电平状态的匹配关系，需通过 HAL 配置（如 `net home-sw <= parport.0.pin-XX-in` 后接 `not` 组件）或 `ini` 文件中 `HOME_LATCH_VEL`、`HOME_FINAL_VEL` 等参数间接体现，但无默认强制边沿约定。  \n未提供外部参考资料，本回答基于 LinuxCNC 2.9.10 官方行为知识：锁存边沿由用户 HAL 连接逻辑定义，非由回零动作自动判定。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-1ac2be01-7e0a-9296-9982-69a88699314b",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。  \nLinuxCNC 2.9.10 中限位/回零开关的锁存边沿（上升沿或下降沿）由 HAL 引脚 `home-switch` 的信号极性及 `HOME_IGNORE_LIMITS`、`HOME_IS_SHARED` 等配置共同决定，但**回零过程本身不隐含锁存边沿信息**；实际锁存时刻取决于硬件信号跳变方向与 `home-switch` 引脚当前电平状态的匹配关系，需通过 HAL 配置（如 `net home-sw <= parport.0.pin-XX-in` 后接 `not` 组件）或 `ini` 文件中 `HOME_LATCH_VEL`、`HOME_FINAL_VEL` 等参数间接体现，但无默认强制边沿约定。  \n未提供外部参考资料，本回答基于 LinuxCNC 2.9.10 官方行为知识：锁存边沿由用户 HAL 连接逻辑定义，非由回零动作自动判定。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853048,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 431,
+      "completion_tokens": 220,
+      "prompt_tokens": 211,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 431,
+    "completion_tokens": 220,
+    "prompt_tokens": 211,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 9860.509999969508,
+  "finished_at": "2026-11-28 16:04:14"
+}

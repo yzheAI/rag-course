@@ -1,0 +1,124 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-acc106a542c10ba6",
+  "question": "我今天导入的私有刀具表有多少条刀具记录？文件没有上传。",
+  "question_type": "boundary",
+  "expected_behavior": "express_uncertainty",
+  "reference_answer": "未取得该私有刀具表，无法统计记录数量。请提供可检查的数据，不能从工具表格式说明推断实际行数。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gcode__tool-compensation_zh.pdf\n详细的说明，请参阅G代码参考指南。Tool Table“刀具表”是一个文本文件，其中包含每把刀具的信息。 该文件位于您的配置文件所在目录，默认文件名为‘tool.tbl’。可通过INI文件[EMCIO]节下的TOOL_TABLE设置指定文件名。 刀具可能安装在刀库中，也可能手动更换。 该文件可用文本编辑器编辑，或使用G10 L1进行更新。 有关车床刀具表格式的示例，请参阅Lathe Tool Ta\n\n【资料2】\n来源：gcode__machining-center_zh.pdf\nNGC 程序前设置块删除开关。Optional Program Stop Switch若此开关开启且遇到 M1 代码，则程序执行将暂停。Tool Table使用解释器必须提供刀具表。该文件说明了各刀具在刀库中的槽位，以及每把刀具的尺寸与类型。刀具表的名称在 INI文件中定义：默认文件名可能类似于上述形式，但 您可能更倾向于为您的机床单独建立一个刀具表，其名称与您的 INI 文件相同，但扩展名为 t\n\n【资料3】\n来源：gcode__tool-compensation_zh.pdf\n。 若按表格所示将各条目对齐成列，将更便于阅读；但唯一格式要求是：每行各条目后至少需有一个空格或制表符，且每行末尾需有换行符。各条目的含义以及应填入每条目中的数据类型如下。刀具号（必需）'T' 列包含一个无符号整数，代表该刀具的代码编号。 用户可为任意刀具指定任意代码，只要这些代码均为无符号整数即可。刀库编号（必需）“P”列包含一个无符号整数，表示刀具换刀机构刀位槽中该刀具所在的刀位编号（槽号）。\n\n【资料4】\n来源：gcode__tool-compensation_zh.pdf\n限车床）— 整数，0-9• ; - 注释或备注起始符 — 文本您很可能希望将刀具条目保持升序排列，尤其是当您将使用随机式刀具更换装置时。 尽管刀具表允许刀具编号以任意顺序排列。一行最多可包含 16 个条目，但实际通常远少于此数。 T（刀具号）和 P（刀位号）条目为必需项。 最后一个条目（以分号开头的备注或注释）为可选项。 若按表格所示将各条目对齐成列，将更便于阅读；但唯一格式要求是：每行各条目后至\n\n【资料5】\n来源：gui__gmoccapy_zh.pdf\nings注意如果该部件不敏感，则您没有有效的 INI 文件配置来使用刀具测量。• 启用自动刀具测量 — 若勾选此项，则每次换刀后将执行一次刀具测量，测量结果将存入刀具表，并在换刀完成后执行 G43。探针信息：以下信息取自您的INI文件，且必须以绝对坐标形式给出：• X 位置 —— 刀具开关的 X 坐标。• Y 位置 —— 刀具开关的 Y 坐标。• Z 位置 —— 刀具开关的 Z 坐标，我们将以快速\n【用户问题】\n我今天导入的私有刀具表有多少条刀具记录？文件没有上传。\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 932,
+      "text": "详细的说明，请参阅G代码参考指南。Tool Table“刀具表”是一个文本文件，其中包含每把刀具的信息。 该文件位于您的配置文件所在目录，默认文件名为‘tool.tbl’。可通过INI文件[EMCIO]节下的TOOL_TABLE设置指定文件名。 刀具可能安装在刀库中，也可能手动更换。 该文件可用文本编辑器编辑，或使用G10 L1进行更新。 有关车床刀具表格式的示例，请参阅Lathe Tool Ta",
+      "document_id": 150,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7559378147125244,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 687,
+      "text": "NGC 程序前设置块删除开关。Optional Program Stop Switch若此开关开启且遇到 M1 代码，则程序执行将暂停。Tool Table使用解释器必须提供刀具表。该文件说明了各刀具在刀库中的槽位，以及每把刀具的尺寸与类型。刀具表的名称在 INI文件中定义：默认文件名可能类似于上述形式，但 您可能更倾向于为您的机床单独建立一个刀具表，其名称与您的 INI 文件相同，但扩展名为 t",
+      "document_id": 145,
+      "chunk_index": 23,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7390861511230469,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 937,
+      "text": "。 若按表格所示将各条目对齐成列，将更便于阅读；但唯一格式要求是：每行各条目后至少需有一个空格或制表符，且每行末尾需有换行符。各条目的含义以及应填入每条目中的数据类型如下。刀具号（必需）'T' 列包含一个无符号整数，代表该刀具的代码编号。 用户可为任意刀具指定任意代码，只要这些代码均为无符号整数即可。刀库编号（必需）“P”列包含一个无符号整数，表示刀具换刀机构刀位槽中该刀具所在的刀位编号（槽号）。",
+      "document_id": 150,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7359633445739746,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 936,
+      "text": "限车床）— 整数，0-9• ; - 注释或备注起始符 — 文本您很可能希望将刀具条目保持升序排列，尤其是当您将使用随机式刀具更换装置时。 尽管刀具表允许刀具编号以任意顺序排列。一行最多可包含 16 个条目，但实际通常远少于此数。 T（刀具号）和 P（刀位号）条目为必需项。 最后一个条目（以分号开头的备注或注释）为可选项。 若按表格所示将各条目对齐成列，将更便于阅读；但唯一格式要求是：每行各条目后至",
+      "document_id": 150,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7188429832458496,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1293,
+      "text": "ings注意如果该部件不敏感，则您没有有效的 INI 文件配置来使用刀具测量。• 启用自动刀具测量 — 若勾选此项，则每次换刀后将执行一次刀具测量，测量结果将存入刀具表，并在换刀完成后执行 G43。探针信息：以下信息取自您的INI文件，且必须以绝对坐标形式给出：• X 位置 —— 刀具开关的 X 坐标。• Y 位置 —— 刀具开关的 Y 坐标。• Z 位置 —— 刀具开关的 Z 坐标，我们将以快速",
+      "document_id": 152,
+      "chunk_index": 143,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7180411219596863,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 57.89789999835193,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。未提供刀具表文件内容或路径，无法统计记录条数。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-5af767c2-b0be-945d-a83d-0736105f18ff",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。未提供刀具表文件内容或路径，无法统计记录条数。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853297,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 992,
+      "completion_tokens": 19,
+      "prompt_tokens": 973,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 992,
+    "completion_tokens": 19,
+    "prompt_tokens": 973,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 5384.535199962556,
+  "finished_at": "2026-11-28 16:08:18"
+}

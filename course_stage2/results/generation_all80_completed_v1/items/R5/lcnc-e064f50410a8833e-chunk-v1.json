@@ -1,0 +1,375 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-e064f50410a8833e-chunk-v1",
+  "question": "在siggen.0组件的Pin列表中，哪个Pin是类型为bit、方向为OUT、值为FALSE的？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "siggen.0.clock",
+  "gold_evidence": [
+    {
+      "source": "hal__tutorial_zh.pdf",
+      "text": " 这是为了允许您在\n实时代码启动前完全配置系统。 当您对配置满意后，可按如下方式启动实时代码：\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float IN              1  siggen.0.amplitude\n     3  bit   OUT         FALSE  siggen.0.clock\n     3  float OUT    -0.1640929  siggen.0.cosine\n     3  float IN              1  siggen.0.frequency\n     3  float IN              0  siggen.0.offset\n     3  float OUT    -0.4475303  siggen.0.sawtooth\n     3  float OUT     0.9864449  siggen.0.sine\n     3  float OUT            -1  siggen.0.square\n     3  float OUT    -0.1049393  siggen.0.triangle\n组件引脚：\n所有者   类型  方向         值    名称\n     3  浮点型 IN              1  siggen.0.amplitude\n     3  布尔型 OUT         FALSE  siggen.0.clock\n     3  浮点型 OUT     0.0507619  siggen.0.cosine\n     3  浮点型 IN              1  siggen.0.frequency\n     3  浮点型 IN              0  siggen.0.offset\n     3  浮点型 OUT     -0.516165  siggen.0.sawtooth\n     3  浮点型 OUT     0.9987108  siggen.0.sine\n     3  浮点型 OUT            -1  siggen.0.square\n     3  浮点型 OUT    0.03232994  siggen.0.triangle\n我们连续快速执行了两次 show pin 命令，您可观察到输出值已不再为零。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：hal__tutorial_zh.pdf\n 这是为了允许您在\n实时代码启动前完全配置系统。 当您对配置满意后，可按如下方式启动实时代码：\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float IN              1  siggen.0.amplitude\n     3  bit   OUT         FALSE  siggen.0.clock\n     3  float OUT    -0.1640929  siggen.0.cosine\n     3  float IN              1  siggen.0.frequency\n     3  float IN              0  siggen.0.offset\n     3  float OUT    -0.4475303  siggen.0.sawtooth\n     3  float OUT     0.9864449  siggen.0.sine\n     3  float OUT            -1  siggen.0.square\n     3  float OUT    -0.1049393  siggen.0.triangle\n组件引脚：\n所有者   类型  方向         值    名称\n     3  浮点型 IN              1  siggen.0.amplitude\n     3  布尔型 OUT         FALSE  siggen.0.clock\n     3  浮点型 OUT     0.0507619  siggen.0.cosine\n     3  浮点型 IN              1  siggen.0.frequency\n     3  浮点型 IN              0  siggen.0.offset\n     3  浮点型 OUT     -0.516165  siggen.0.sawtooth\n     3  浮点型 OUT     0.9987108  siggen.0.sine\n     3  浮点型 OUT            -1  siggen.0.square\n     3  浮点型 OUT    0.03232994  siggen.0.triangle\n我们连续快速执行了两次 show pin 命令，您可观察到输出值已不再为零。\n\n【资料2】\n来源：hal__tutorial_zh.pdf\n 当您对配置满意后，可按如下方式启动实时代码：\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float IN              1  siggen.0.amplitude\n     3  bit   OUT         FALSE  siggen.0.clock\n     3  float OUT    -0.1640929  siggen.0.cosine\n     3  float IN              1  siggen.0.frequency\n     3  float IN              0  siggen.0.offset\n     3  float OUT    -0.4475303  siggen.0.sawtooth\n     3  float OUT     0.9864449  siggen.0.sine\n     3  float OUT            -1  siggen.0.square\n     3  float OUT    -0.1049393  siggen.0.triangle\n组件引脚：\n所有者   类型  方向         值    名称\n     3  浮点型 IN              1  siggen.0.amplitude\n     3  布尔型 OUT         FALSE  siggen.0.clock\n     3  浮点型 OUT     0.0507619  siggen.0.cosine\n     3  浮点型 IN              1  siggen.0.frequency\n     3  浮点型 IN              0  siggen.0.offset\n     3  浮点型 OUT     -0.516165  siggen.0.sawtooth\n     3  浮点型 OUT     0.9987108  siggen.0.sine\n     3  浮点型 OUT            -1  siggen.0.square\n     3  浮点型 OUT    0.03232994  siggen.0.triangle\n我们连续快速执行了两次 show pin 命令，您可观察到输出值已不再为零。 正弦、余弦、锯齿波和三角波输出持续变化。\n\n【资料3】\n来源：hal__tutorial_zh.pdf\n “类\n型”列下的 'User' 表示它是一个非实时组件。\n组件引脚：\n所有者   类型   方向        值  名称\n     3  float  IN             1  siggen.0.amplitude\n     3  bit    OUT        FALSE  siggen.0.clock\n     3  float  OUT            0  siggen.0.cosine\n     3  float  IN             1  siggen.0.frequency\n     3  float  IN             0  siggen.0.offset\n     3  float  OUT            0  siggen.0.sawtooth\n     3  float  OUT            0  siggen.0.sine\n     3  float  OUT            0  siggen.0.square\n     3  float  OUT            0  siggen.0.triangle\n该命令显示当前HAL中的全部引脚。\n\n【资料4】\n来源：hal__tutorial_zh.pdf\n\n组件引脚：\n所有者   类型   方向        值  名称\n     3  float  IN             1  siggen.0.amplitude\n     3  bit    OUT        FALSE  siggen.0.clock\n     3  float  OUT            0  siggen.0.cosine\n     3  float  IN             1  siggen.0.frequency\n     3  float  IN             0  siggen.0.offset\n     3  float  OUT            0  siggen.0.sawtooth\n     3  float  OUT            0  siggen.0.sine\n     3  float  OUT            0  siggen.0.square\n     3  float  OUT            0  siggen.0.triangle\n该命令显示当前HAL中的全部引脚。 复杂系统可能拥有数十乃至数百个引脚。\n\n【资料5】\n来源：hal__tutorial_zh.pdf\n 例如，我们可以使用 setp 命令来设置某个参数的值。 现在将信号发生器的幅度从\n1.0 更改为 5.0：\n参数：\n所有者   类型  方向         值  名称\n     3  s32   RO           1754  siggen.0.update.time\n     3  s32   RW          16997  siggen.0.update.tmax\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float 输入              5  siggen.0.amplitude\n     3  bit   输出         FALSE  siggen.0.clock\n     3  float 输出     0.8515425  siggen.0.cosine\n     3  float 输入              1  siggen.0.frequency\n     3  float 输入              0  siggen.0.offset\n     3  float 输出      2.772382  siggen.0.sawtooth\n     3  float 输出     -4.926954  siggen.0.sine\n     3  float 输出             5  siggen.0.square\n     3  float 输出      0.544764  siggen.0.triangle\n注意，参数 siggen.0.amplitude 的值已更改为 5，且引脚当前具有更大的值。\n【用户问题】\n在siggen.0组件的Pin列表中，哪个Pin是类型为bit、方向为OUT、值为FALSE的？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1704,
+      "text": " 这是为了允许您在\n实时代码启动前完全配置系统。 当您对配置满意后，可按如下方式启动实时代码：\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float IN              1  siggen.0.amplitude\n     3  bit   OUT         FALSE  siggen.0.clock\n     3  float OUT    -0.1640929  siggen.0.cosine\n     3  float IN              1  siggen.0.frequency\n     3  float IN              0  siggen.0.offset\n     3  float OUT    -0.4475303  siggen.0.sawtooth\n     3  float OUT     0.9864449  siggen.0.sine\n     3  float OUT            -1  siggen.0.square\n     3  float OUT    -0.1049393  siggen.0.triangle\n组件引脚：\n所有者   类型  方向         值    名称\n     3  浮点型 IN              1  siggen.0.amplitude\n     3  布尔型 OUT         FALSE  siggen.0.clock\n     3  浮点型 OUT     0.0507619  siggen.0.cosine\n     3  浮点型 IN              1  siggen.0.frequency\n     3  浮点型 IN              0  siggen.0.offset\n     3  浮点型 OUT     -0.516165  siggen.0.sawtooth\n     3  浮点型 OUT     0.9987108  siggen.0.sine\n     3  浮点型 OUT            -1  siggen.0.square\n     3  浮点型 OUT    0.03232994  siggen.0.triangle\n我们连续快速执行了两次 show pin 命令，您可观察到输出值已不再为零。",
+      "document_id": 158,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.60060391835688,
+      "source": "bm25",
+      "rerank_score": 4.855520725250244
+    },
+    {
+      "chunk_id": 1705,
+      "text": " 当您对配置满意后，可按如下方式启动实时代码：\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float IN              1  siggen.0.amplitude\n     3  bit   OUT         FALSE  siggen.0.clock\n     3  float OUT    -0.1640929  siggen.0.cosine\n     3  float IN              1  siggen.0.frequency\n     3  float IN              0  siggen.0.offset\n     3  float OUT    -0.4475303  siggen.0.sawtooth\n     3  float OUT     0.9864449  siggen.0.sine\n     3  float OUT            -1  siggen.0.square\n     3  float OUT    -0.1049393  siggen.0.triangle\n组件引脚：\n所有者   类型  方向         值    名称\n     3  浮点型 IN              1  siggen.0.amplitude\n     3  布尔型 OUT         FALSE  siggen.0.clock\n     3  浮点型 OUT     0.0507619  siggen.0.cosine\n     3  浮点型 IN              1  siggen.0.frequency\n     3  浮点型 IN              0  siggen.0.offset\n     3  浮点型 OUT     -0.516165  siggen.0.sawtooth\n     3  浮点型 OUT     0.9987108  siggen.0.sine\n     3  浮点型 OUT            -1  siggen.0.square\n     3  浮点型 OUT    0.03232994  siggen.0.triangle\n我们连续快速执行了两次 show pin 命令，您可观察到输出值已不再为零。 正弦、余弦、锯齿波和三角波输出持续变化。",
+      "document_id": 158,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.854314264986012,
+      "source": "bm25",
+      "rerank_score": 4.749590873718262
+    },
+    {
+      "chunk_id": 1688,
+      "text": " “类\n型”列下的 'User' 表示它是一个非实时组件。\n组件引脚：\n所有者   类型   方向        值  名称\n     3  float  IN             1  siggen.0.amplitude\n     3  bit    OUT        FALSE  siggen.0.clock\n     3  float  OUT            0  siggen.0.cosine\n     3  float  IN             1  siggen.0.frequency\n     3  float  IN             0  siggen.0.offset\n     3  float  OUT            0  siggen.0.sawtooth\n     3  float  OUT            0  siggen.0.sine\n     3  float  OUT            0  siggen.0.square\n     3  float  OUT            0  siggen.0.triangle\n该命令显示当前HAL中的全部引脚。",
+      "document_id": 158,
+      "chunk_index": 16,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.7527458129459,
+      "source": "bm25",
+      "rerank_score": 3.3976635932922363
+    },
+    {
+      "chunk_id": 1689,
+      "text": "\n组件引脚：\n所有者   类型   方向        值  名称\n     3  float  IN             1  siggen.0.amplitude\n     3  bit    OUT        FALSE  siggen.0.clock\n     3  float  OUT            0  siggen.0.cosine\n     3  float  IN             1  siggen.0.frequency\n     3  float  IN             0  siggen.0.offset\n     3  float  OUT            0  siggen.0.sawtooth\n     3  float  OUT            0  siggen.0.sine\n     3  float  OUT            0  siggen.0.square\n     3  float  OUT            0  siggen.0.triangle\n该命令显示当前HAL中的全部引脚。 复杂系统可能拥有数十乃至数百个引脚。",
+      "document_id": 158,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.4758570060605,
+      "source": "bm25",
+      "rerank_score": 3.298074245452881
+    },
+    {
+      "chunk_id": 1708,
+      "text": " 例如，我们可以使用 setp 命令来设置某个参数的值。 现在将信号发生器的幅度从\n1.0 更改为 5.0：\n参数：\n所有者   类型  方向         值  名称\n     3  s32   RO           1754  siggen.0.update.time\n     3  s32   RW          16997  siggen.0.update.tmax\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float 输入              5  siggen.0.amplitude\n     3  bit   输出         FALSE  siggen.0.clock\n     3  float 输出     0.8515425  siggen.0.cosine\n     3  float 输入              1  siggen.0.frequency\n     3  float 输入              0  siggen.0.offset\n     3  float 输出      2.772382  siggen.0.sawtooth\n     3  float 输出     -4.926954  siggen.0.sine\n     3  float 输出             5  siggen.0.square\n     3  float 输出      0.544764  siggen.0.triangle\n注意，参数 siggen.0.amplitude 的值已更改为 5，且引脚当前具有更大的值。",
+      "document_id": 158,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.121961727096853,
+      "source": "bm25",
+      "rerank_score": 3.243126392364502
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1688,
+      "text": " “类\n型”列下的 'User' 表示它是一个非实时组件。\n组件引脚：\n所有者   类型   方向        值  名称\n     3  float  IN             1  siggen.0.amplitude\n     3  bit    OUT        FALSE  siggen.0.clock\n     3  float  OUT            0  siggen.0.cosine\n     3  float  IN             1  siggen.0.frequency\n     3  float  IN             0  siggen.0.offset\n     3  float  OUT            0  siggen.0.sawtooth\n     3  float  OUT            0  siggen.0.sine\n     3  float  OUT            0  siggen.0.square\n     3  float  OUT            0  siggen.0.triangle\n该命令显示当前HAL中的全部引脚。",
+      "document_id": 158,
+      "chunk_index": 16,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.7527458129459,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1708,
+      "text": " 例如，我们可以使用 setp 命令来设置某个参数的值。 现在将信号发生器的幅度从\n1.0 更改为 5.0：\n参数：\n所有者   类型  方向         值  名称\n     3  s32   RO           1754  siggen.0.update.time\n     3  s32   RW          16997  siggen.0.update.tmax\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float 输入              5  siggen.0.amplitude\n     3  bit   输出         FALSE  siggen.0.clock\n     3  float 输出     0.8515425  siggen.0.cosine\n     3  float 输入              1  siggen.0.frequency\n     3  float 输入              0  siggen.0.offset\n     3  float 输出      2.772382  siggen.0.sawtooth\n     3  float 输出     -4.926954  siggen.0.sine\n     3  float 输出             5  siggen.0.square\n     3  float 输出      0.544764  siggen.0.triangle\n注意，参数 siggen.0.amplitude 的值已更改为 5，且引脚当前具有更大的值。",
+      "document_id": 158,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.121961727096853,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1599,
+      "text": " 答案是查看 pins 下的内容。 在那里我们找\n到 ddt 并看到如下内容：\nComponent Pins:\nOwner Type  Dir Value       Name\n08    float R-  0.00000e+00 ddt.0.in\n08    float -W  0.00000e+00 ddt.0.out\n这看起来很容易理解，但我们希望连接到它的信号或引脚究竟是哪一个？",
+      "document_id": 156,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7309513688087463,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 453,
+      "text": "Parallel Port Setup \n并口设置页面\nParallel Port 1 Setup Page\n您可以将地址指定为十六进制格式（通常为0x378），或指定为Linux默认端口号（可能为0）\n针对每个引脚，选择与您的并口引脚排列相匹配的信号。 如果信号为反向，则勾选“反向”复选框（0V 表示真/有效，\n5V 表示假/无效）。",
+      "document_id": 141,
+      "chunk_index": 24,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7307171821594238,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1280,
+      "text": "\nType Dir  Name\nbit  OUT  axisui.jog.x\nbit  OUT  axisui.jog.y\nbit  OUT  axisui.jog.z\nbit  OUT  axisui.jog.a\nbit  OUT  axisui.jog.b\nbit  OUT  axisui.jog.c\nbit  OUT  axisui.jog.u\nbit  OUT  axisui.jog.v\nbit  OUT  axisui.jog.w\nAXIS 具有一个 HAL 输出引脚，用于指示是否发生了中止操作。“axisui.abort”引脚在中止发生时为“TRUE”，并在\n0.3ms 后恢复为“FALSE”。",
+      "document_id": 151,
+      "chunk_index": 120,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.201798134246115,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1399,
+      "text": " 参见 Configuration of User Created\nMessages。\n用户消息示例（INI文件）\nMESSAGE_TEXT = LUBE FAULT\nMESSAGE_TYPE = okdialog\nMESSAGE_PINNAME = lube-fault\nMESSAGE_TEXT = X SHEAR PIN BROKEN\nMESSAGE_TYPE = status\nMESSAGE_PINNAME = pin\n要连接这些新引脚，您需在 postgui HAL 文件中执行此操作。",
+      "document_id": 152,
+      "chunk_index": 96,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7266684770584106,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1705,
+      "text": " 当您对配置满意后，可按如下方式启动实时代码：\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float IN              1  siggen.0.amplitude\n     3  bit   OUT         FALSE  siggen.0.clock\n     3  float OUT    -0.1640929  siggen.0.cosine\n     3  float IN              1  siggen.0.frequency\n     3  float IN              0  siggen.0.offset\n     3  float OUT    -0.4475303  siggen.0.sawtooth\n     3  float OUT     0.9864449  siggen.0.sine\n     3  float OUT            -1  siggen.0.square\n     3  float OUT    -0.1049393  siggen.0.triangle\n组件引脚：\n所有者   类型  方向         值    名称\n     3  浮点型 IN              1  siggen.0.amplitude\n     3  布尔型 OUT         FALSE  siggen.0.clock\n     3  浮点型 OUT     0.0507619  siggen.0.cosine\n     3  浮点型 IN              1  siggen.0.frequency\n     3  浮点型 IN              0  siggen.0.offset\n     3  浮点型 OUT     -0.516165  siggen.0.sawtooth\n     3  浮点型 OUT     0.9987108  siggen.0.sine\n     3  浮点型 OUT            -1  siggen.0.square\n     3  浮点型 OUT    0.03232994  siggen.0.triangle\n我们连续快速执行了两次 show pin 命令，您可观察到输出值已不再为零。 正弦、余弦、锯齿波和三角波输出持续变化。",
+      "document_id": 158,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.854314264986012,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1400,
+      "text": "\n用户消息示例（INI文件）\nMESSAGE_TEXT = LUBE FAULT\nMESSAGE_TYPE = okdialog\nMESSAGE_PINNAME = lube-fault\nMESSAGE_TEXT = X SHEAR PIN BROKEN\nMESSAGE_TYPE = status\nMESSAGE_PINNAME = pin\n要连接这些新引脚，您需在 postgui HAL 文件中执行此操作。 以下是一些示例连接，用于将消息信号连接到 HAL 文件\n中的其他位置。",
+      "document_id": 152,
+      "chunk_index": 97,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7233737111091614,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1654,
+      "text": " 所有 HAL 引脚均具有名称，且在相互连接时使用这些引脚名称。 HAL 引脚是仅存在于计算机内部的软\n件实体。\nPhysical_Pin：\n许多 I/O 设备具有真实物理引脚或端子，用于连接外部硬件，例如并口连接器的引脚。 为避免混淆，这些引脚称为“物\n理引脚”。 这些是“伸入”现实世界的部件。",
+      "document_id": 157,
+      "chunk_index": 49,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.84633270927328,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1579,
+      "text": "\n若搜索某一个引脚，可能会得到两个结果，例如：\nComponent Pins:\nOwner  Type  Dir  Value  Name\n06     bit    -W   TRUE  parport.0.pin-10-in\n06     bit    -W  FALSE  parport.0.pin-10-in-not\n2.9中的新增功能\n可在“显示”选项卡内通过右键单击或CTRL-C复制所选文本。+ “显示”区域允许通过右键菜单从所选文本中添加引脚。",
+      "document_id": 156,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7166162729263306,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1704,
+      "text": " 这是为了允许您在\n实时代码启动前完全配置系统。 当您对配置满意后，可按如下方式启动实时代码：\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float IN              1  siggen.0.amplitude\n     3  bit   OUT         FALSE  siggen.0.clock\n     3  float OUT    -0.1640929  siggen.0.cosine\n     3  float IN              1  siggen.0.frequency\n     3  float IN              0  siggen.0.offset\n     3  float OUT    -0.4475303  siggen.0.sawtooth\n     3  float OUT     0.9864449  siggen.0.sine\n     3  float OUT            -1  siggen.0.square\n     3  float OUT    -0.1049393  siggen.0.triangle\n组件引脚：\n所有者   类型  方向         值    名称\n     3  浮点型 IN              1  siggen.0.amplitude\n     3  布尔型 OUT         FALSE  siggen.0.clock\n     3  浮点型 OUT     0.0507619  siggen.0.cosine\n     3  浮点型 IN              1  siggen.0.frequency\n     3  浮点型 IN              0  siggen.0.offset\n     3  浮点型 OUT     -0.516165  siggen.0.sawtooth\n     3  浮点型 OUT     0.9987108  siggen.0.sine\n     3  浮点型 OUT            -1  siggen.0.square\n     3  浮点型 OUT    0.03232994  siggen.0.triangle\n我们连续快速执行了两次 show pin 命令，您可观察到输出值已不再为零。",
+      "document_id": 158,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.60060391835688,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1578,
+      "text": " 这是 halcmd 自身搜索例程特性的缘故。\n若搜索某一个引脚，可能会得到两个结果，例如：\nComponent Pins:\nOwner  Type  Dir  Value  Name\n06     bit    -W   TRUE  parport.0.pin-10-in\n06     bit    -W  FALSE  parport.0.pin-10-in-not\n2.9中的新增功能\n可在“显示”选项卡内通过右键单击或CTRL-C复制所选文本。",
+      "document_id": 156,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7164620757102966,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1689,
+      "text": "\n组件引脚：\n所有者   类型   方向        值  名称\n     3  float  IN             1  siggen.0.amplitude\n     3  bit    OUT        FALSE  siggen.0.clock\n     3  float  OUT            0  siggen.0.cosine\n     3  float  IN             1  siggen.0.frequency\n     3  float  IN             0  siggen.0.offset\n     3  float  OUT            0  siggen.0.sawtooth\n     3  float  OUT            0  siggen.0.sine\n     3  float  OUT            0  siggen.0.square\n     3  float  OUT            0  siggen.0.triangle\n该命令显示当前HAL中的全部引脚。 复杂系统可能拥有数十乃至数百个引脚。",
+      "document_id": 158,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.4758570060605,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 8,
+      "text": "\n带行延伸的变量示例\nAPP = sim_pin \\\nini.0.max_acceleration \\\nini.1.max_acceleration \\\nini.2.max_acceleration \\\nini.0.max_velocity \\\nini.1.max_velocity \\\nini.2.max_velocity\n布尔值可取以下之一表示真/启用：TRUE、YES 或 1；可取以下之一表示假/禁用：FALSE、NO 或 0。",
+      "document_id": 137,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7141364812850952,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1392,
+      "text": "Hardware Unlock Pin \n为能够使用钥匙开关解锁设置页面，导出以下引脚：\n• gmoccapy.unlock-settings（bit 输入）— 若该引脚为高电平，则设置页面处于解锁状态。\n若要使用此引脚，需在设置页面上将其激活。",
+      "document_id": 152,
+      "chunk_index": 89,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.566786380883173,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 133,
+      "text": " 若按上述名称均未找到可执行文件，则使用用户搜索\nPATH 查找该应用程序。 + 示例：\n• 为测试目的模拟 HAL 引脚输入（使用 sim_pin — 一个用于设置引脚参数、未连接引脚或无写入者的信号的简易 GUI）\n：\nAPP = sim_pin motion.probe-input halui.abort motion.analog-in-00\n• 使用先前保存的观察列表调用 halshow。",
+      "document_id": 137,
+      "chunk_index": 132,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7121100425720215,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1687,
+      "text": " 组件列表中“halcmd”后的数字是 UNIX 进程 \nID（PID）。 可以同时运行多个 halcmd 实例（例如在不同的终端窗口中）， 因此 PID 被附加到名称末尾以确保其唯一\n性。 该列表还显示了我们在上一步中安装的 'siggen' 组件。 “类型”列下的 'RT' 表示 'siggen' 是一个实时组件。 “类\n型”列下的 'User' 表示它是一个非实时组件。",
+      "document_id": 158,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.447869716367677,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 13,
+      "text": "\nHAL 示例\nsetp offset.1.offset [PROBE]Z_OFFSET\nsetp stepgen.0.position-scale [JOINT_0]SCALE\n注意\n变量中存储的值必须与组件引脚所指定的类型一致。\n要在 G 代码中使用自定义变量，请采用全局变量语法 #<_ini[section]variable>。",
+      "document_id": 137,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7095184326171875,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1657,
+      "text": " 引脚与信号均有类型，且信号仅可连接至相同类型的引脚。 当前共有4种类型，如下所示：\n• bit — 单个TRUE/FALSE或ON/OFF值\n• float — 64位浮点数值，分辨率约为53位，动态范围超过1000位。",
+      "document_id": 157,
+      "chunk_index": 52,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.75616058607374,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 868,
+      "text": "如果 spindle-orient 为真期间\nspindle-orient-fault 不为零，M19 命令将失败并产生错误消息。\n• 'spindle.N.is-oriented' (in bit)\nspindle-orient 的确认引脚，用于完成定向周期。",
+      "document_id": 146,
+      "chunk_index": 24,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.702424168586731,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 506.60840002819896,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "siggen.0.clock【资料1】【资料2】【资料3】【资料4】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-8f6ac95a-a17b-902b-b89a-e63a7caa7b9d",
+    "choices": [
+      {
+        "message": {
+          "content": "siggen.0.clock【资料1】【资料2】【资料3】【资料4】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856012,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 2020,
+      "completion_tokens": 18,
+      "prompt_tokens": 2002,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 2020,
+    "completion_tokens": 18,
+    "prompt_tokens": 2002,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 896.5647000004537,
+  "finished_at": "2026-11-28 16:53:33"
+}

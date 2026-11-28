@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-41a2a19501dccb3b-chunk-v1",
+  "question": "LinuxCNC中旋转轴的正向旋转方向如何定义？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "旋转轴的正向旋转方向定义为：从对应X、Y或Z轴的正端观察时的逆时针方向。",
+  "gold_evidence": [
+    {
+      "source": "gcode__machining-center_zh.pdf",
+      "text": "Rotational Axes \n旋转轴以度为单位测量，作为“绕行线性轴”（wrapped linear axis）处理；其正向旋转方向定义为：从对应 X、Y 或\nZ 轴正向端观察时的逆时针方向。“绕行线性轴”指角位置随轴逆时针转动而无限增大（趋向正无穷），随轴顺时针转\n动而无限减小（趋向负无穷）的轴。无论机械上是否存在旋转限位，均采用绕行线性轴。\n顺时针或逆时针方向均以工件为观察视角。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：user__user-concepts_zh.pdf\n。 有关这些选项的配置信息，请参见 [EMCIO] section。 另请参见 G 代码章节中的 G28 和 G30小节。Coordinate Systems坐标系初看可能令人困惑。 在运行 CNC 机床之前，您必须理解 LinuxCNC 所用坐标系的基本概念。 有关 LinuxCNC 坐标系的深入信息见本手册的 Coordinate System 小节。G53 Machine Coordinat\n\n【资料2】\n来源：gui__axis_zh.pdf\n快速移动\n手动模式@\n切换实际位置/指令位置显示\n任意模式#\n切换相对坐标/机床坐标显示\n任意模式Show LinuxCNC Status (linuxcnctop)AXIS 包含一个名为 'linuxcnctop' 的程序，用于显示 LinuxCNC 状态的部分细节。您可通过执行“机器 > 显示 LinuxCNC 状态”来运行该程序。LinuxCNC 状态窗口LinuxCNC Status Wi\n\n【资料3】\n来源：config__ini-config_zh.pdf\n0。大小写不敏感。以下各节将详述配置文件的每一部分，并为配置行提供示例值。LinuxCNC 所使用的变量必须始终采用所示的节名称和变量名称。Custom Sections and Variables大多数示例配置均使用自定义节和变量，以便将所有设置集中放置于一处，便于使用。要在现有LinuxCNC节中添加自定义变量，只需将该变量包含在该节内即可。自定义变量示例：将值'LINEAR'赋给变量'TYP\n\n【资料4】\n来源：gcode__tool-compensation_zh.pdf\n值是固定的，但可通过编辑[EMCIO]TOOL_TABLE或在使用[EMCIO]DB_PROGRAM时以编程方式更改。 LinuxCNC会向数据源（[EMCIO]TOOL_TABLE或[EMCIO]DB_PROGRAM）推送G代码G10L1、G10L10、G10L11及M61的更新。 LinuxCNC可通过用户界面（UI）命令（Python示例：linuxcnc.command().load_to\n\n【资料5】\n来源：gcode__machining-center_zh.pdf\nr axis）处理；其正向旋转方向定义为：从对应 X、Y 或Z 轴正向端观察时的逆时针方向。“绕行线性轴”指角位置随轴逆时针转动而无限增大（趋向正无穷），随轴顺时针转动而无限减小（趋向负无穷）的轴。无论机械上是否存在旋转限位，均采用绕行线性轴。顺时针或逆时针方向均以工件为观察视角。 若工件固定于一个绕旋转轴转动的转台上，则从工件视角看为逆时针的转动， 在大多数常见机床配置下，对站在机床旁的观察者而\n【用户问题】\nLinuxCNC中旋转轴的正向旋转方向如何定义？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1622,
+      "text": "。 有关这些选项的配置信息，请参见 [EMCIO] section。 另请参见 G 代码章节中的 G28 和 G30小节。Coordinate Systems坐标系初看可能令人困惑。 在运行 CNC 机床之前，您必须理解 LinuxCNC 所用坐标系的基本概念。 有关 LinuxCNC 坐标系的深入信息见本手册的 Coordinate System 小节。G53 Machine Coordinat",
+      "document_id": 160,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6786783933639526,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1034,
+      "text": "快速移动\n手动模式@\n切换实际位置/指令位置显示\n任意模式#\n切换相对坐标/机床坐标显示\n任意模式Show LinuxCNC Status (linuxcnctop)AXIS 包含一个名为 'linuxcnctop' 的程序，用于显示 LinuxCNC 状态的部分细节。您可通过执行“机器 > 显示 LinuxCNC 状态”来运行该程序。LinuxCNC 状态窗口LinuxCNC Status Wi",
+      "document_id": 151,
+      "chunk_index": 66,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6548467874526978,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 8,
+      "text": "0。大小写不敏感。以下各节将详述配置文件的每一部分，并为配置行提供示例值。LinuxCNC 所使用的变量必须始终采用所示的节名称和变量名称。Custom Sections and Variables大多数示例配置均使用自定义节和变量，以便将所有设置集中放置于一处，便于使用。要在现有LinuxCNC节中添加自定义变量，只需将该变量包含在该节内即可。自定义变量示例：将值'LINEAR'赋给变量'TYP",
+      "document_id": 137,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6535091400146484,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 957,
+      "text": "值是固定的，但可通过编辑[EMCIO]TOOL_TABLE或在使用[EMCIO]DB_PROGRAM时以编程方式更改。 LinuxCNC会向数据源（[EMCIO]TOOL_TABLE或[EMCIO]DB_PROGRAM）推送G代码G10L1、G10L10、G10L11及M61的更新。 LinuxCNC可通过用户界面（UI）命令（Python示例：linuxcnc.command().load_to",
+      "document_id": 150,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6506863832473755,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 672,
+      "text": "r axis）处理；其正向旋转方向定义为：从对应 X、Y 或Z 轴正向端观察时的逆时针方向。“绕行线性轴”指角位置随轴逆时针转动而无限增大（趋向正无穷），随轴顺时针转动而无限减小（趋向负无穷）的轴。无论机械上是否存在旋转限位，均采用绕行线性轴。顺时针或逆时针方向均以工件为观察视角。 若工件固定于一个绕旋转轴转动的转台上，则从工件视角看为逆时针的转动， 在大多数常见机床配置下，对站在机床旁的观察者而",
+      "document_id": 145,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6420225501060486,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.31690000835806,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "从对应X、Y或Z轴正向端观察时的逆时针方向。【资料5】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-5cecc6f6-5d45-96fa-8e96-578f7fb39b98",
+    "choices": [
+      {
+        "message": {
+          "content": "从对应X、Y或Z轴正向端观察时的逆时针方向。【资料5】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855986,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 870,
+      "completion_tokens": 23,
+      "prompt_tokens": 847,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 870,
+    "completion_tokens": 23,
+    "prompt_tokens": 847,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 1000.0694000045769,
+  "finished_at": "2026-11-28 16:53:07"
+}

@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-d14aff08c186f108-chunk-v1",
+  "question": "如何使用halcmd从文件恢复HAL配置？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "使用`-f <file name>`参数读取命令文件，并使用`-I`（大写i）参数在执行命令后显示halcmd提示符。",
+  "gold_evidence": [
+    {
+      "source": "hal__tutorial_zh.pdf",
+      "text": "Restoring the HAL configuration \n要恢复保存在文件“saved.hal”中的HAL配置，我们需要执行所有这些HAL命令。 为此，我们使用“-f _<file \nname>_”，它从文件中读取命令；并使用“-I”（大写字母i），它在执行完命令后显示halcmd提示符：\n请注意，saved.hal 中没有“start”命令。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：hal__tutorial_zh.pdf\nte test-threadsave 命令的输出是一系列 HAL 命令。 若从一个 空 的 HAL 开始并执行所有这些命令， 即可还原执行 'save' 命令时所存在的配置。 为保存这些命令以供日后使用，我们只需将输出重定向至一个文件：使用halcmd将配置保存到文件halcmd: save all saved.halExiting halrun完成 HAL 会话后，在 \"halcmd:\" 提示符\n\n【资料2】\n来源：hal__tutorial_zh.pdf\n halrun\n（将显示为如下所示的一行）\nhalrun(运行 HAL 时将显示 halcmd: 提示符)\nhalcmd: loadrt counter\nhalcmd: show pinTab-completion您所用版本的 halcmd 可能支持制表符补全功能。 它不像 shell 那样补全文件名，而是补全带有 HAL 标识符的命令。您需输入足够多的字母以确保唯一匹配。 尝试在输入 HAL 命\n\n【资料3】\n来源：hal__halshow_zh.pdf\n令输入框具有类似 BASH 的历史记录（在会话期间），因此您可以使用向上箭头键恢复已输入的命令。标有“HAL 命令：”的输入框可接受 halcmd 所列的任意命令。这些命令包括：• loadrt、unloadrt（加载/卸载实时模块）• loadusr、unloadusr（加载/卸载非实时组件）• addf、delf（向/从实时线程添加/删除函数）• net（在两个或多个项目之间创建连接）• se\n\n【资料4】\n来源：gui__axis_zh.pdf\n剪贴板内容粘贴至MDI历史记录窗口。• '校准' - 启动校准助手（emccalib.tcl）。校准读取HAL文件，并对每个使用INI文件中[AXIS_L]、[JOINT_N]、[SPINDLE_S]或[TUNE]节内变量的'setp'指令，创建一个可编辑和测试的条目。• '显示HAL配置' - 打开HAL配置窗口，您可在其中监控HAL组件、引脚、参数、信号、函数和线程。• 'HAL仪表' - 打\n\n【资料5】\n来源：hal__tutorial_zh.pdf\n请使用HAL命令loadrt。Examining the HAL现在模块已加载，是时候介绍 halcmd 了， 这是用于配置 HAL 的命令行工具。 本教程仅介绍 halcmd 的部分功能。 如需更完整的说明，请尝试运行 man halcmd， 或参阅本文档中 HAL Commands 章节的参考内容。 halcmd 的第一个功能是 'show' 命令。 该命令显示有关 HAL 当前状态的信息。 \n【用户问题】\n如何使用halcmd从文件恢复HAL配置？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1513,
+      "text": "te test-threadsave 命令的输出是一系列 HAL 命令。 若从一个 空 的 HAL 开始并执行所有这些命令， 即可还原执行 'save' 命令时所存在的配置。 为保存这些命令以供日后使用，我们只需将输出重定向至一个文件：使用halcmd将配置保存到文件halcmd: save all saved.halExiting halrun完成 HAL 会话后，在 \"halcmd:\" 提示符",
+      "document_id": 158,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7933054566383362,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1476,
+      "text": " halrun\n（将显示为如下所示的一行）\nhalrun(运行 HAL 时将显示 halcmd: 提示符)\nhalcmd: loadrt counter\nhalcmd: show pinTab-completion您所用版本的 halcmd 可能支持制表符补全功能。 它不像 shell 那样补全文件名，而是补全带有 HAL 标识符的命令。您需输入足够多的字母以确保唯一匹配。 尝试在输入 HAL 命",
+      "document_id": 158,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7544121742248535,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1402,
+      "text": "令输入框具有类似 BASH 的历史记录（在会话期间），因此您可以使用向上箭头键恢复已输入的命令。标有“HAL 命令：”的输入框可接受 halcmd 所列的任意命令。这些命令包括：• loadrt、unloadrt（加载/卸载实时模块）• loadusr、unloadusr（加载/卸载非实时组件）• addf、delf（向/从实时线程添加/删除函数）• net（在两个或多个项目之间创建连接）• se",
+      "document_id": 156,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7519376873970032,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 984,
+      "text": "剪贴板内容粘贴至MDI历史记录窗口。• '校准' - 启动校准助手（emccalib.tcl）。校准读取HAL文件，并对每个使用INI文件中[AXIS_L]、[JOINT_N]、[SPINDLE_S]或[TUNE]节内变量的'setp'指令，创建一个可编辑和测试的条目。• '显示HAL配置' - 打开HAL配置窗口，您可在其中监控HAL组件、引脚、参数、信号、函数和线程。• 'HAL仪表' - 打",
+      "document_id": 151,
+      "chunk_index": 16,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7513005137443542,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1483,
+      "text": "请使用HAL命令loadrt。Examining the HAL现在模块已加载，是时候介绍 halcmd 了， 这是用于配置 HAL 的命令行工具。 本教程仅介绍 halcmd 的部分功能。 如需更完整的说明，请尝试运行 man halcmd， 或参阅本文档中 HAL Commands 章节的参考内容。 halcmd 的第一个功能是 'show' 命令。 该命令显示有关 HAL 当前状态的信息。 ",
+      "document_id": 158,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7498248815536499,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.045199976768345,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "使用 `halcmd` 从文件恢复 HAL 配置，需在 `halcmd:` 提示符下执行 `source` 命令加载保存的 `.hal` 文件：\n\n```bash\nhalcmd: source saved.hal\n```\n\n该操作将逐行执行文件中保存的 HAL 命令（如 `loadrt`、`net`、`setp` 等），从而还原保存时的 HAL 状态。文件必须为 `halcmd` 可解析的纯文本命令序列，典型来源是 `save all saved.hal` 命令生成的输出【资料1】。  \n注意：`source` 不是 shell 命令，而是在 `halcmd:` 上下文中执行的内置命令；不可在 shell 中直接运行 `halcmd source saved.hal`（需先进入 `halcmd` 交互环境或使用 `-f` 参数）。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-8a7497cd-06a0-9b40-9a90-0f0b826c4535",
+    "choices": [
+      {
+        "message": {
+          "content": "使用 `halcmd` 从文件恢复 HAL 配置，需在 `halcmd:` 提示符下执行 `source` 命令加载保存的 `.hal` 文件：\n\n```bash\nhalcmd: source saved.hal\n```\n\n该操作将逐行执行文件中保存的 HAL 命令（如 `loadrt`、`net`、`setp` 等），从而还原保存时的 HAL 状态。文件必须为 `halcmd` 可解析的纯文本命令序列，典型来源是 `save all saved.hal` 命令生成的输出【资料1】。  \n注意：`source` 不是 shell 命令，而是在 `halcmd:` 上下文中执行的内置命令；不可在 shell 中直接运行 `halcmd source saved.hal`（需先进入 `halcmd` 交互环境或使用 `-f` 参数）。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855952,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1025,
+      "completion_tokens": 194,
+      "prompt_tokens": 831,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1025,
+    "completion_tokens": 194,
+    "prompt_tokens": 831,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 4721.328000014182,
+  "finished_at": "2026-11-28 16:52:37"
+}

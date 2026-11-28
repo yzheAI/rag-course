@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-ef8376d1d83cd606-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 813,
+      "text": "通常在文件末尾）亦可存在类似的一行。若文件中包含 'M2' 或 'M30'，则用百分号界定文件为可选项；否则为必需项。若文件开头有百分号行而结尾无，则将报错。以百分号界定的文件中，其有效内容在第二个百分号行之后即终止；此后所有内容均被忽略。LinuxCNC G 代码语言包含两条命令（'M2' 或 'M30'），任一命令均可终止程序。程序可在文件末尾之前结束。文件中位于程序结束之后的各行均不执行。解",
+      "document_id": 149,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7110499143600464,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 812,
+      "text": "为“G代码”和“M代码”。 同样常见的是以'o-'开头的子程序代码，称为“o代码”。LinuxCNC 语言没有程序起始标识符。然而，解释器处理的是文件。单个程序可存放于单个文件中，也可分布于多个文件中。文件可用百分号进行界定，方式如下：文件首行非空行可仅包含一个百分号 '%'（其前后可能有空白字符），而文件中稍后位置（通常在文件末尾）亦可存在类似的一行。若文件中包含 'M2' 或 'M30'，则用",
+      "document_id": 149,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6977066993713379,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1471,
+      "text": "。在LinuxCNC中，您可能拥有一个50微秒线程和一个1 ms线程。 这些线程的创建基于BASE_PERIOD和SERVO_PERIOD，实际运行时间取决于INI文件中的对应数值。下一步是确定每个线程需要执行的操作。 其中部分决策在（几乎）所有 LinuxCNC 系统中均相同。 例如，motion-command-handler 始终被加入伺服线程。其他连接将由集成人员完成。 这些连接可能包括：",
+      "document_id": 157,
+      "chunk_index": 52,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.67765212059021,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 928,
+      "text": "• “文件未以百分号或程序结束符结尾”——每个G代码文件必须以M2或M30结尾，或以百分号%包裹。",
+      "document_id": 149,
+      "chunk_index": 118,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6770198345184326,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 426,
+      "text": "默认文件中，其值设为 1.00000。这意味着 LinuxCNC 启动时应使用第一个坐标系作为其默认坐标系。若您将其设为 9.00000，则启动及复位时将默认使用第九个偏置系统。任何非介于 1 与 9 之间的整数（实际为十进制数）值，或缺失 5220 变量，都将导致 LinuxCNC 在启动时回退至默认值 1.00000。Setting Coordinate System Offsets• 'G1",
+      "document_id": 143,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gcode__coordinates_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6690932512283325,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.66789995599538
+}

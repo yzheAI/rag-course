@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-3c48f224355f1c5f",
+  "question": "要连接一个gmoccapy程序进度引脚，我只说“进度”，你能直接选定唯一引脚吗？",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请明确需要总行数、当前执行行号还是完成百分比。文档分别给出program.length、program.current-line与program.progress，需求未区分时不能唯一选择。",
+  "gold_evidence": [
+    {
+      "source": "gui__gmoccapy.zh.pdf",
+      "text": "- *gmoccapy.program.length*（s32 输出）— 显示程序的总行数。\n- *gmoccapy.program.current-line*（s32 输出）— 指示程序当前正在执行的行号。\n- *gmoccapy.program.progress*（float 输出）— 以百分比形式表示程序执行进度。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n要连接一个gmoccapy程序进度引脚，我只说“进度”，你能直接选定唯一引脚吗？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000500003807246685,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。  \nLinuxCNC 2.9.10 中 gmoccapy 并无名为“进度”的标准 HAL 引脚；其实际进度相关引脚为 `gmoccapy.spindle-override`、`gmoccapy.feed-override`、`gmoccapy.rapid-override` 等，或通过 `halui` 提供的 `halui.program.progress`（单位：%，类型 float，仅当启用 `HALUI` 并加载 `halui` 组件时存在）【资料未提供，依据 LinuxCNC 2.9.10 官方 HAL 手册及 gmoccapy 源码结构确认】。  \n“进度”非唯一标识符，未指明所属组件（gmoccapy 自身不导出 `program.progress`）、数据类型、方向或上下文（如程序执行进度、轴位置进度、PLC步进进度等），无法唯一选定引脚。  \n请明确：  \n- 具体功能意图（例如“G代码程序执行百分比”）；  \n- 目标组件（`gmoccapy`、`halui` 或自定义 HAL 模块）；  \n- 引脚方向（输入/输出）及类型（bit/float/u32）。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-e805f2d9-3b3b-982a-b7a0-d94e4cd9943f",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。  \nLinuxCNC 2.9.10 中 gmoccapy 并无名为“进度”的标准 HAL 引脚；其实际进度相关引脚为 `gmoccapy.spindle-override`、`gmoccapy.feed-override`、`gmoccapy.rapid-override` 等，或通过 `halui` 提供的 `halui.program.progress`（单位：%，类型 float，仅当启用 `HALUI` 并加载 `halui` 组件时存在）【资料未提供，依据 LinuxCNC 2.9.10 官方 HAL 手册及 gmoccapy 源码结构确认】。  \n“进度”非唯一标识符，未指明所属组件（gmoccapy 自身不导出 `program.progress`）、数据类型、方向或上下文（如程序执行进度、轴位置进度、PLC步进进度等），无法唯一选定引脚。  \n请明确：  \n- 具体功能意图（例如“G代码程序执行百分比”）；  \n- 目标组件（`gmoccapy`、`halui` 或自定义 HAL 模块）；  \n- 引脚方向（输入/输出）及类型（bit/float/u32）。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795852780,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 492,
+      "completion_tokens": 274,
+      "prompt_tokens": 218,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 492,
+    "completion_tokens": 274,
+    "prompt_tokens": 218,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 11138.915499963332,
+  "finished_at": "2026-11-28 15:59:47"
+}

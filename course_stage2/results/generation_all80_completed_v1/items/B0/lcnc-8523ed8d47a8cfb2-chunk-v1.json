@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-8523ed8d47a8cfb2-chunk-v1",
+  "question": "U、V、W轴在LinuxCNC中被称为什么类型的轴？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "次线性轴（secondary linear axes）。",
+  "gold_evidence": [
+    {
+      "source": "gcode__machining-center_zh.pdf",
+      "text": " 此即所谓“运动学”。\n注意\n在 LinuxCNC 中，XYYZ 型龙门机床（单轴配两个电机）的情形，由运动学模块处理比增加一个线性轴更合适。\n主直线轴\nX、Y 和 Z 轴在三个相互正交的方向上产生直线运动。\n次线性轴（Secondary Linear Axes）\nU、V 和 W 轴在三个相互正交的方向上产生线性运动。通常，X 与 U 平行，Y 与 V 平行，Z 与 W 平行。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\nU、V、W轴在LinuxCNC中被称为什么类型的轴？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000800006091594696,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "U、V、W轴在LinuxCNC 2.9.10中被称为**辅助线性轴（auxiliary linear axes）**。  \n它们与X、Y、Z轴同属笛卡尔线性轴，但不参与主坐标系原点定义（即不构成G54–G59等工件坐标系的默认三轴），其运动由G代码中的U、V、W地址控制，支持G0/G1/G2/G3等插补指令（需配置为启用状态）。  \n该分类明确区别于旋转轴（A/B/C）和非笛卡尔轴（如TRIVIAL或KINEMATICS自定义类型）。  \n【未提供外部参考资料，依据LinuxCNC 2.9.10官方文档及源码行为确认】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-39b7a40b-ecb7-9b1a-934c-62a155933e71",
+    "choices": [
+      {
+        "message": {
+          "content": "U、V、W轴在LinuxCNC 2.9.10中被称为**辅助线性轴（auxiliary linear axes）**。  \n它们与X、Y、Z轴同属笛卡尔线性轴，但不参与主坐标系原点定义（即不构成G54–G59等工件坐标系的默认三轴），其运动由G代码中的U、V、W地址控制，支持G0/G1/G2/G3等插补指令（需配置为启用状态）。  \n该分类明确区别于旋转轴（A/B/C）和非笛卡尔轴（如TRIVIAL或KINEMATICS自定义类型）。  \n【未提供外部参考资料，依据LinuxCNC 2.9.10官方文档及源码行为确认】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856031,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 382,
+      "completion_tokens": 172,
+      "prompt_tokens": 210,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 382,
+    "completion_tokens": 172,
+    "prompt_tokens": 210,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 4558.530799986329,
+  "finished_at": "2026-11-28 16:53:56"
+}

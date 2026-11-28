@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-3b62da4c28deb919-chunk-v1",
+  "question": "在‘Blending without tolerance’模式下，受控点如何与每个指定运动交互？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "受控点将在至少一个点上接触每个指定的运动。",
+  "gold_evidence": [
+    {
+      "source": "user__user-concepts_zh.pdf",
+      "text": "\n无公差平滑过渡：控制点将在每个指定运动上至少接触一点。\n机床绝不会以如此高的速度运动，以致其无法在当前运动（或下一个运动，若您在平滑过渡已经开始后暂停）结束时精\n确停止。 从运动终点起的距离将尽可能大，以维持最佳的轮廓加工进给速度。\n朴素 CAM 检测器：连续的 G1 移动（仅涉及 XYZ 轴），\n若其偏离直线的程度小于 Q-，则合并为一条直线。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gcode__machining-center_zh.pdf\n轴的位置单位为度。进给率单位为当前长度单位每分钟、度每分钟，或每主轴转长度单位，具体参见第 G93 G94 G95 节。Current Position受控点始终位于某个称为“当前位置”的位置，控制器始终知晓该位置所在。若发生若干事件中的任一事件，且无任何轴运动，则表示当前位置的数值必须进行调整：• 长度单位已更改。• 刀具长度补偿已更改。• 坐标系偏置已更改。Selected Plane始终存在\n\n【资料2】\n来源：gcode__machining-center_zh.pdf\n所接触的垂直于坐标轴的直线交点所在位置）。Coordinated Linear Motion为驱动刀具沿指定路径运动，加工中心通常需协调多个坐标轴的运动。我们使用术语“协调线性运动”来描述这样一种情况：名义上各坐标轴均以恒定速度运动，且所有坐标轴同时从起始位置运动至终点位置。若仅 X、Y 和 Z 坐标轴（或其中任意一个或两个）运动，则产生直线运动，因此该术语中包含“线性”一词。在实际运动中，由于运\n\n【资料3】\n来源：user__user-concepts_zh.pdf\n度）必须由轨迹规划器遵守。有关轨迹规划器INI选项的更多信息，请参阅INI章节中的Trajectory Section。Path Following一个较不直接的问题是路径跟随。 当您在 G 代码中编程一个拐角时，轨迹规划器可采取若干种方式， 而所有这些方式在某些情况下都是正确的：• 它可在拐角处精确减速至停止，然后在新方向上加速。• 它还可执行所谓的“平滑过渡（blending）”，即在通过拐角\n\n【资料4】\n来源：config__ini-config_zh.pdf\n指定 trivkins 运动学模块时，这些设置将在启动时验证。注意在回零完成前的关节模式点动过程中，强制执行 [JOINT_N]MIN_LIMIT/MAX_LIMIT 设置。 回零完成后，[AXIS_L]MIN_LIMIT/MAX_LIMIT 坐标限位将作为各轴（坐标字母）点动的约束条件，并被轨迹规划器用于 G 代码运动（程序和 MDI 命令）。 轨迹规划器工作于笛卡尔空间（XYZABCUVW），\n\n【资料5】\n来源：config__ini-config_zh.pdf\n动（程序和 MDI 命令）。 轨迹规划器工作于笛卡尔空间（XYZABCUVW），对任何运动学模块所实现的关节运动均无相关信息。 当使用非恒等运动学时，即使 G 代码满足轨迹规划器的位置限位，仍可能发生关节限位违规。 运动模块始终检测关节位置限位违规，并在执行 G 代码命令期间发生违规时触发故障。 另请参阅相关 GitHub 问题 #97(https://github.com/LinuxCNC/li\n【用户问题】\n在‘Blending without tolerance’模式下，受控点如何与每个指定运动交互？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 681,
+      "text": "轴的位置单位为度。进给率单位为当前长度单位每分钟、度每分钟，或每主轴转长度单位，具体参见第 G93 G94 G95 节。Current Position受控点始终位于某个称为“当前位置”的位置，控制器始终知晓该位置所在。若发生若干事件中的任一事件，且无任何轴运动，则表示当前位置的数值必须进行调整：• 长度单位已更改。• 刀具长度补偿已更改。• 坐标系偏置已更改。Selected Plane始终存在",
+      "document_id": 145,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7117536664009094,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 675,
+      "text": "所接触的垂直于坐标轴的直线交点所在位置）。Coordinated Linear Motion为驱动刀具沿指定路径运动，加工中心通常需协调多个坐标轴的运动。我们使用术语“协调线性运动”来描述这样一种情况：名义上各坐标轴均以恒定速度运动，且所有坐标轴同时从起始位置运动至终点位置。若仅 X、Y 和 Z 坐标轴（或其中任意一个或两个）运动，则产生直线运动，因此该术语中包含“线性”一词。在实际运动中，由于运",
+      "document_id": 145,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7077227830886841,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1600,
+      "text": "度）必须由轨迹规划器遵守。有关轨迹规划器INI选项的更多信息，请参阅INI章节中的Trajectory Section。Path Following一个较不直接的问题是路径跟随。 当您在 G 代码中编程一个拐角时，轨迹规划器可采取若干种方式， 而所有这些方式在某些情况下都是正确的：• 它可在拐角处精确减速至停止，然后在新方向上加速。• 它还可执行所谓的“平滑过渡（blending）”，即在通过拐角",
+      "document_id": 160,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7013421058654785,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 153,
+      "text": "指定 trivkins 运动学模块时，这些设置将在启动时验证。注意在回零完成前的关节模式点动过程中，强制执行 [JOINT_N]MIN_LIMIT/MAX_LIMIT 设置。 回零完成后，[AXIS_L]MIN_LIMIT/MAX_LIMIT 坐标限位将作为各轴（坐标字母）点动的约束条件，并被轨迹规划器用于 G 代码运动（程序和 MDI 命令）。 轨迹规划器工作于笛卡尔空间（XYZABCUVW），",
+      "document_id": 137,
+      "chunk_index": 152,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7012102603912354,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 154,
+      "text": "动（程序和 MDI 命令）。 轨迹规划器工作于笛卡尔空间（XYZABCUVW），对任何运动学模块所实现的关节运动均无相关信息。 当使用非恒等运动学时，即使 G 代码满足轨迹规划器的位置限位，仍可能发生关节限位违规。 运动模块始终检测关节位置限位违规，并在执行 G 代码命令期间发生违规时触发故障。 另请参阅相关 GitHub 问题 #97(https://github.com/LinuxCNC/li",
+      "document_id": 137,
+      "chunk_index": 153,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6980040073394775,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.26529996469617,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在LinuxCNC 2.9.10中，**不存在名为“Blending without tolerance”的官方模式**。G代码规范及LinuxCNC 2.9.10文档中未定义该术语；轨迹规划器支持的拐角处理机制为 **blending（平滑过渡）**，其行为由INI文件中`[TRAJ]DEFAULT_VELOCITY`、`[TRAJ]DEFAULT_ACCELERATION`及G代码中`G64 P<tolerance>`（带公差的连续路径模式）或`G64`（无P参数时使用默认公差）控制。\n\n`G64`本身不等价于“without tolerance”——当省略P参数时，系统**使用`[TRAJ]DEFAULT_BLEND_RADIUS`（若设）或隐式计算的最小可行融合半径**，仍存在有效公差；完全禁用融合需使用`G61`（精确停止模式）。\n\n因此，“Blending without tolerance”是错误前提。LinuxCNC 2.9.10不支持零公差融合；所有blending均依赖非零位置容差以保障运动学可行性与伺服稳定性。\n\n【资料3】明确指出：“它还可执行所谓的‘平滑过渡（blending）’……所有这些方式在某些情况下都是正确的”，但未定义无容差blending；容差由`G64 P<value>`显式指定或由系统默认值隐式设定，且该值必须为正数（单位：当前长度单位）。\n\n结论：问题所称模式不存在，无法定义其下受控点交互行为。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-715ca495-b6c4-98d0-8056-242abe6ab92c",
+    "choices": [
+      {
+        "message": {
+          "content": "在LinuxCNC 2.9.10中，**不存在名为“Blending without tolerance”的官方模式**。G代码规范及LinuxCNC 2.9.10文档中未定义该术语；轨迹规划器支持的拐角处理机制为 **blending（平滑过渡）**，其行为由INI文件中`[TRAJ]DEFAULT_VELOCITY`、`[TRAJ]DEFAULT_ACCELERATION`及G代码中`G64 P<tolerance>`（带公差的连续路径模式）或`G64`（无P参数时使用默认公差）控制。\n\n`G64`本身不等价于“without tolerance”——当省略P参数时，系统**使用`[TRAJ]DEFAULT_BLEND_RADIUS`（若设）或隐式计算的最小可行融合半径**，仍存在有效公差；完全禁用融合需使用`G61`（精确停止模式）。\n\n因此，“Blending without tolerance”是错误前提。LinuxCNC 2.9.10不支持零公差融合；所有blending均依赖非零位置容差以保障运动学可行性与伺服稳定性。\n\n【资料3】明确指出：“它还可执行所谓的‘平滑过渡（blending）’……所有这些方式在某些情况下都是正确的”，但未定义无容差blending；容差由`G64 P<value>`显式指定或由系统默认值隐式设定，且该值必须为正数（单位：当前长度单位）。\n\n结论：问题所称模式不存在，无法定义其下受控点交互行为。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855940,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1234,
+      "completion_tokens": 349,
+      "prompt_tokens": 885,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1234,
+    "completion_tokens": 349,
+    "prompt_tokens": 885,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 9137.381600041408,
+  "finished_at": "2026-11-28 16:52:30"
+}

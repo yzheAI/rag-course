@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-7cc4d8bfb2c12feb",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 772,
+      "text": "gramo100              ; 子程序 100 的起始\n  G53 G0 X0 Y0 Z0 ; Rapid move to machine home\nM99               ; Return from subprogram 100'o1（标题）'可选的主程序起始块为主程序赋予编号 1。某些控制器将紧随其后的括号内注释视为程序标题，本例中为 Example 1，但该注释在",
+      "document_id": 147,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7501275539398193,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 141,
+      "text": "：'External Axis Offsets'。[JOINT_<num>] Sections<num> 指定关节编号 0 … (num_joints-1) 'num_joints' 的值由 [KINS]JOINTS= 设置。[JOINT_0]、[JOINT_1] 等节包含关节控制模块中各个组件的通用参数。 关节节名称编号从 0 开始，一直延续到[KINS]JOINTS 条目所指定的关节数减去 1",
+      "document_id": 137,
+      "chunk_index": 140,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7318148016929626,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 142,
+      "text": "编号从 0 开始，一直延续到[KINS]JOINTS 条目所指定的关节数减去 1。通常（对于采用‘trivkins运动学’的系统），关节与轴坐标字母之间存在1:1的一一对应关系）：• JOINT_0 = X• JOINT_1 = Y• JOINT_2 = Z• JOINT_3 = A• JOINT_4 = B• JOINT_5 = C• JOINT_6 = U• JOINT_7 = V• JOIN",
+      "document_id": 137,
+      "chunk_index": 141,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7287311553955078,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 771,
+      "text": "gc。为减少混淆的可能性，若混合使用一种风格的定义与另一种风格的调用，解释器将报错。编号子程序简单示例o1 (Example 1)    ; 主程序1，“Example 1”\nM98 P100          ; Call subprogram 100\nM30               ; End main programo100              ; 子程序 100 的起始\n  G5",
+      "document_id": 147,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7266950607299805,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 850,
+      "text": "编号必须按升序排列。若未按升序排列，则会报出“参数文件顺序错误”错误。Subroutine Parameters• '1-30' 是调用参数的子程序局部参数。这些参数仅在子程序内有效，且为易失性参数。另请参阅 O-Codes 章节。Named Parameters命名型参数的作用方式与编号型参数相同，但更易于阅读。 所有参数名均转换为小写，并移除空格与制表符，因此 '#<param>' 与 '#<",
+      "document_id": 149,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.72221440076828,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 67.62310001067817
+}

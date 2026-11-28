@@ -1,0 +1,10 @@
+{
+  "fixed\\bm25.pkl": "e4fc6ee5fd317f22a5a99657e051eb84532256bea37c6f408806eb9649bd8607",
+  "fixed\\chunks.json": "4147ba33225d8a3a4027e63a546e0f707df1b72fba1ad07028d3e05dd2fdd26a",
+  "fixed\\faiss.index": "116d1c34cc163211534fcf120e5819302033fbae1c78f2eb4e432278e0373ab9",
+  "manifest.json": "58294ead451141dcbaa7f5c53a1d1a802301e4add07c5bce367429e93acd3edc",
+  "sources.json": "4aa8ea6a9ba1c05b771778fa82d025d082c371950fc132f4a3a6f66d37067618",
+  "structured\\bm25.pkl": "af5778941656cda50d1c881af9ebd3aced570fcb56ca9ab00f9d8d4c9402984e",
+  "structured\\chunks.json": "e5abbebe84d9b394908dba0d63eaa5585f6db5ef1fb8ca9f53e83bfecce00930",
+  "structured\\faiss.index": "e82569c8440b33abb451c60646ef3101729869e1b378661454d372638bd7ad97"
+}

@@ -1,0 +1,370 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-6da092440f380615",
+  "question": "我安装的那个版本中，G代码文件结束标记的规则与以前完全一样吗？我没有记录当前或以前的版本号。",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请先提供当前版本与要比较的旧版本。本库只锁定2.9.10对应的一个commit，不能据此断言未知版本之间行为完全相同，也不能编造版本差异。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gcode__overview_zh.pdf\nFile Requirements \nG 代码文件必须包含一行或多行 G 代码，并以 'Program End' 结束。 程序结束符之后的任何 G 代码均不被解析。\n若未使用程序结束代码，则需使用一对百分号 '%'，其中第一个百分号位于文件首行，随后是一行或多行G代码，最后是\n第二个百分号。第二个百分号之后的任何代码均不被解析执行。\n\n【资料2】\n来源：gcode__overview_zh.pdf\n\n• “i,j,k字无对应Gx代码使用”——i、j和k字必须与G代码在同一行使用。\n• “无G代码时不可使用坐标轴值”——坐标轴值不能单独出现在一行上，该行必须存在生效的模态G代码，或同一行上\n存在G代码。\n• “文件未以百分号或程序结束符结尾”——每个G代码文件必须以M2或M30结尾，或以百分号%包裹。\n\n【资料3】\n来源：gcode__overview_zh.pdf\n第二个百分号之后的任何代码均不被解析执行。\n警告\n使用%符号循环执行G代码文件，其效果不同于使用程序结束指令。使用%时，机床将保持上一程序结束时的状态，主轴\n与冷却液可能仍处于开启状态，而G90/91等设置也将维持上一程序最后设定的值。若未使用恰当的程序首部，下一程序\n可能在危险状态下启动。\n\n【资料4】\n来源：gcode__overview_zh.pdf\n 这些命令的字称为“G代码”和“M代码”。 同样常见的是以'o-'开头的子\n程序代码，称为“o代码”。\nLinuxCNC 语言没有程序起始标识符。然而，解释器处理的是文件。单个程序可存放于单个文件中，也可分布于多个文\n件中。文件可用百分号进行界定，方式如下：文件首行非空行可仅包含一个百分号 '%'（其前后可能有空白字符），而文\n件中稍后位置（通常在文件末尾）亦可存在类似的一行。\n\n【资料5】\n来源：user__user-concepts_zh.pdf\n 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。 最佳实践是在G代码文件的\n序言部分设置作业所需的所有默认值， 而不要假定默认值未被更改。 打印G代码Quick Reference页面有助于您记住每\n个代码的含义。\n【用户问题】\n我安装的那个版本中，G代码文件结束标记的规则与以前完全一样吗？我没有记录当前或以前的版本号。\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1094,
+      "text": "File Requirements \nG 代码文件必须包含一行或多行 G 代码，并以 'Program End' 结束。 程序结束符之后的任何 G 代码均不被解析。\n若未使用程序结束代码，则需使用一对百分号 '%'，其中第一个百分号位于文件首行，随后是一行或多行G代码，最后是\n第二个百分号。第二个百分号之后的任何代码均不被解析执行。",
+      "document_id": 149,
+      "chunk_index": 119,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.600249737767452,
+      "source": "bm25",
+      "rerank_score": 0.5109561681747437
+    },
+    {
+      "chunk_id": 1111,
+      "text": "\n• “i,j,k字无对应Gx代码使用”——i、j和k字必须与G代码在同一行使用。\n• “无G代码时不可使用坐标轴值”——坐标轴值不能单独出现在一行上，该行必须存在生效的模态G代码，或同一行上\n存在G代码。\n• “文件未以百分号或程序结束符结尾”——每个G代码文件必须以M2或M30结尾，或以百分号%包裹。",
+      "document_id": 149,
+      "chunk_index": 136,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7665510773658752,
+      "source": "faiss",
+      "rerank_score": -0.10910515487194061
+    },
+    {
+      "chunk_id": 1095,
+      "text": "第二个百分号之后的任何代码均不被解析执行。\n警告\n使用%符号循环执行G代码文件，其效果不同于使用程序结束指令。使用%时，机床将保持上一程序结束时的状态，主轴\n与冷却液可能仍处于开启状态，而G90/91等设置也将维持上一程序最后设定的值。若未使用恰当的程序首部，下一程序\n可能在危险状态下启动。",
+      "document_id": 149,
+      "chunk_index": 120,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.159261794048415,
+      "source": "bm25",
+      "rerank_score": -0.2681843936443329
+    },
+    {
+      "chunk_id": 977,
+      "text": " 这些命令的字称为“G代码”和“M代码”。 同样常见的是以'o-'开头的子\n程序代码，称为“o代码”。\nLinuxCNC 语言没有程序起始标识符。然而，解释器处理的是文件。单个程序可存放于单个文件中，也可分布于多个文\n件中。文件可用百分号进行界定，方式如下：文件首行非空行可仅包含一个百分号 '%'（其前后可能有空白字符），而文\n件中稍后位置（通常在文件末尾）亦可存在类似的一行。",
+      "document_id": 149,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.704316657549853,
+      "source": "bm25",
+      "rerank_score": -0.9483497142791748
+    },
+    {
+      "chunk_id": 1821,
+      "text": " 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。 最佳实践是在G代码文件的\n序言部分设置作业所需的所有默认值， 而不要假定默认值未被更改。 打印G代码Quick Reference页面有助于您记住每\n个代码的含义。",
+      "document_id": 160,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.844621363552392,
+      "source": "bm25",
+      "rerank_score": -1.5110480785369873
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1820,
+      "text": "G-code \nDefaults \nLinuxCNC首次启动时，默认加载许多G代码和M代码。 当前激活的G代码和M代码可在AXIS界面的MDI选项卡中“激活\n的G代码：”窗口内查看。 这些G代码和M代码定义了LinuxCNC的行为， 在运行LinuxCNC之前，您必须理解每个代码\n的作用。 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。",
+      "document_id": 160,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.603989017426738,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1094,
+      "text": "File Requirements \nG 代码文件必须包含一行或多行 G 代码，并以 'Program End' 结束。 程序结束符之后的任何 G 代码均不被解析。\n若未使用程序结束代码，则需使用一对百分号 '%'，其中第一个百分号位于文件首行，随后是一行或多行G代码，最后是\n第二个百分号。第二个百分号之后的任何代码均不被解析执行。",
+      "document_id": 149,
+      "chunk_index": 119,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.600249737767452,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1821,
+      "text": " 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。 最佳实践是在G代码文件的\n序言部分设置作业所需的所有默认值， 而不要假定默认值未被更改。 打印G代码Quick Reference页面有助于您记住每\n个代码的含义。",
+      "document_id": 160,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.844621363552392,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1173,
+      "text": "\n• '编辑...' — 若您已在 INI 文件中配置了编辑器，则可打开当前 G 代码文件进行编辑。\n有关指定所用编辑器的更多信息，请参阅 DISPLAY Section。\n• '重新加载' — 重新加载当前 G 代码文件。若您已编辑该文件，则必须重新加载才能使更改生效。\n若您已停止运行某文件并希望从头开始运行，则需重新加载该文件。 工具栏中的重新加载功能与菜单中功能相同。",
+      "document_id": 151,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.082642807851425,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 977,
+      "text": " 这些命令的字称为“G代码”和“M代码”。 同样常见的是以'o-'开头的子\n程序代码，称为“o代码”。\nLinuxCNC 语言没有程序起始标识符。然而，解释器处理的是文件。单个程序可存放于单个文件中，也可分布于多个文\n件中。文件可用百分号进行界定，方式如下：文件首行非空行可仅包含一个百分号 '%'（其前后可能有空白字符），而文\n件中稍后位置（通常在文件末尾）亦可存在类似的一行。",
+      "document_id": 149,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.704316657549853,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 849,
+      "text": "\n注意\n在 M2/M30 之后的代码行将不会被执行。按下 Cycle Start 将使程序从文件开头开始运行。\n警告\n使用 % 包裹 G 代码与执行“程序结束”并不等效。 有关使用 % 不具备的功能的更多信息，请参阅 File Requirements\n节。",
+      "document_id": 146,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.541212852471535,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1478,
+      "text": "Videos on YouTube \n以下是展示 GMOCCAPY 实际运行效果的一系列视频。 遗憾的是，这些视频并未展示 GMOCCAPY 的最新版本，但其\n使用方式与当前版本仍完全一致。 我将尽快更新这些视频。",
+      "document_id": 152,
+      "chunk_index": 175,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 38.28565345295667,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1646,
+      "text": " 它使得‘系统接线图’能够展示控制器的部分内部结构，\n而不仅是一个大黑盒。 最重要的是，它允许系统集成商使用与处理其余硬件相同的方法，来测试和修改控制器。\n电机、驱动器和编码器等术语对大多数机床集成商而言十分熟悉。 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？",
+      "document_id": 157,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.580048771725334,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1647,
+      "text": " 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？”\nHAL 的使用同样需要此类思维方式，但具体的思维路径可能需要稍加适应才能理顺。 初看 HAL 术语或许略显陌生，但\n“从一个连接推进至下一个连接”的概念是相同的。\n将接线图扩展至控制器内部这一理念，正是 HAL 的核心所在。",
+      "document_id": 157,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.209664157730995,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1111,
+      "text": "\n• “i,j,k字无对应Gx代码使用”——i、j和k字必须与G代码在同一行使用。\n• “无G代码时不可使用坐标轴值”——坐标轴值不能单独出现在一行上，该行必须存在生效的模态G代码，或同一行上\n存在G代码。\n• “文件未以百分号或程序结束符结尾”——每个G代码文件必须以M2或M30结尾，或以百分号%包裹。",
+      "document_id": 149,
+      "chunk_index": 136,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7665510773658752,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 492,
+      "text": "Operating without Home Switches \n机床可在不使用回零开关的情况下运行。 如果机床装有限位开关但没有回零开关， 则最好将限位开关用作回零开关 （\ne.g，在引脚分配中选择“最小限位 + X 回零”）。 如果机床完全没有开关，或因其他原因无法将限位 开关用作回零开\n关，则必须通过目测或使用对齐标记进行回零。目测回零的重复性不如使用开关回零，但仍可使软限位功能有效。",
+      "document_id": 141,
+      "chunk_index": 63,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.336769793677412,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 918,
+      "text": " 可使用\n任意有效的可执行文件。该文件必须位于 INI 文件配置中指定的搜索路径内。 有关搜索路径的更多信息，请参阅 \nDisplay 章节。\n创建新的M1nn程序后，应重启GUI，以便使新程序生效，否则将出现“未知M代码”错误。\n警告\n请勿使用文字处理器创建或编辑这些文件。文字处理器会留下不可见的代码，从而引发问题，并可能导致 bash 或\npython 文件无法运行。",
+      "document_id": 146,
+      "chunk_index": 74,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7584352493286133,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1453,
+      "text": " 刀具将在所有坐标轴完成回零后加载，因为在此之前不允许执行 MDI 命令。如果您使用 NO_FORCE_HOMING，\n则无法使用此功能，因为所需的 all_homed_signal 信号永远不会发出。\n选择您希望在启动时加载的文件。 若已加载某文件，可通过按“当前”按钮设定该文件。 为避免启动时加载任何程序，\n只需按“无”按钮即可。\n文件选择界面将使用您在 INI 文件中设定的过滤器；",
+      "document_id": 152,
+      "chunk_index": 150,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7560513019561768,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 401,
+      "text": "\n机床原点是LinuxCNC用于参考所有用户坐标系的基准点。 我几乎想不出它必须位于某个特定位置的理由。仅有少数几\n个G代码能够访问机床坐标系。（G53、G30 和 G28） 若使用在G30处换刀的选项，则将原点设在换刀位置可能较为方\n便。按惯例，将原点设在回零开关处可能是最简便的做法。\n这仅是在 LinuxCNC 确定原点位置后，将滑板置于一个一致且方便的位置。\n将轴移至原点。",
+      "document_id": 140,
+      "chunk_index": 83,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.240723470370355,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1045,
+      "text": "这些参数为只读——赋值操作将导致运行时错误。在G代码中，参数名\n不区分大小写；在查询INI文件前，所有参数名均被转换为大写。因此，包含小写字母的INI条目无法从G代码中访问。\n• '#<_hal[HAL item]>'\n允许 G 代码程序读取 HAL 引脚的值。变量访问为只读；目前从 G 代码设置 HAL 引脚的唯一方式仍是 M62-M65、\nM67、M68 及自定义的 M100-M199 代码。",
+      "document_id": 149,
+      "chunk_index": 70,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7548352479934692,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1095,
+      "text": "第二个百分号之后的任何代码均不被解析执行。\n警告\n使用%符号循环执行G代码文件，其效果不同于使用程序结束指令。使用%时，机床将保持上一程序结束时的状态，主轴\n与冷却液可能仍处于开启状态，而G90/91等设置也将维持上一程序最后设定的值。若未使用恰当的程序首部，下一程序\n可能在危险状态下启动。",
+      "document_id": 149,
+      "chunk_index": 120,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.159261794048415,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1693,
+      "text": " 目前，各参数均保持其组件加载时赋予的默认值。 注意标有“Dir”的列。\n标记为“-W”的参数为可写参数，组件自身绝不会修改它们，而是供用户修改以控制组件。 我们将在后续介绍如何执\n行此操作。 标记为“R-”的参数为只读参数，仅可由组件自身修改。 最后，标记为“RW”的参数为读写参数，意味着\n它们既可由组件修改，也可由用户修改。",
+      "document_id": 158,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7458691596984863,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1776,
+      "text": "电平可在屏幕顶部至底部范围内调节，并\n在滑块下方显示。位置指触发点在整个记录中的位置。当滑块完全拉至底部时，触发点位于记录末尾，halscope显示触\n发点之前发生的情况；当滑块完全拉至顶部时，触发点位于记录开头，显示触发之后发生的情况。触发点在屏幕上方的\n进度框中以一条垂直线显示。可通过点击触发电平显示正下方的按钮来改变触发极性，此时将变为“下降沿”。 注意：\n更改触发位置会使示波器停止运行；",
+      "document_id": 158,
+      "chunk_index": 104,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.03906095723668,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 941,
+      "text": "\n• 编号子程序必须位于程序文件中 M98 调用之后。\n若子程序出现在调用块之前，解释器将报错。\n• 参数 #1、#2、……、#30 为全局参数，在编号子程序中可访问，类似于传统风格调用中的高编号参数。\n在子程序内对这些参数的修改属于全局修改，子程序返回后仍保持有效。\n• M98 子程序调用无返回值。\n• M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。",
+      "document_id": 147,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7458019256591797,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 980,
+      "text": "Format of a line \n一条合法的输入代码行按如下顺序组成，且每行字符数上限（当前为 256）受到限制。\n• 一个可选的程序段删除字符，即斜杠 '/'。\n• 一个可选的行号。\n• 任意数量的字（words）、参数设定及注释。\n• 一个行结束标记（回车符、换行符，或二者兼有）。\n任何未明确允许的输入均为非法输入，将导致解释器报错。",
+      "document_id": 149,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.752735460612527,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 2577.140200010035,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。  \n问题中未提供“以前的版本号”，也未说明“以前”的具体指代（如2.8.x、2.7.x或更早），而LinuxCNC 2.9.10的G代码文件结束标记规则【资料1】【资料2】【资料4】明确要求：必须以M2/M30结尾，或以首尾两个%包裹；且第二个%之后的代码不解析。该规则在2.9.10中有效，但无法比对“以前”版本是否“完全一样”，因缺少必要条件——“以前版本”的确切版本号及对应文档依据。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-34044953-5ffe-9123-86b0-f9899c0035af",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。  \n问题中未提供“以前的版本号”，也未说明“以前”的具体指代（如2.8.x、2.7.x或更早），而LinuxCNC 2.9.10的G代码文件结束标记规则【资料1】【资料2】【资料4】明确要求：必须以M2/M30结尾，或以首尾两个%包裹；且第二个%之后的代码不解析。该规则在2.9.10中有效，但无法比对“以前”版本是否“完全一样”，因缺少必要条件——“以前版本”的确切版本号及对应文档依据。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853615,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 925,
+      "completion_tokens": 137,
+      "prompt_tokens": 788,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 925,
+    "completion_tokens": 137,
+    "prompt_tokens": 788,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 8167.993400013074,
+  "finished_at": "2026-11-28 16:13:39"
+}

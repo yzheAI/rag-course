@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-ec162a00cc4a3ae3-chunk-v1",
+  "question": "使用 G76 螺纹切削循环时，若螺纹起始点不在材料末端且未使用入口锥度，则必须提供什么结构？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "必须提供一个退刀槽（relief groove）。",
+  "gold_evidence": [
+    {
+      "source": "gcode__g-code_zh.pdf",
+      "text": "X 位置为‘驱动线’，Z 位置为螺纹起始点。\n刀具将在每次螺纹切削前短暂暂停以进行同步，因此入口处需设置退刀槽，除非螺纹起始点位于材料末端之外，或采用\n了入口锥度。\n除非使用退刀锥度，否则退刀移动不与主轴转速同步，将为 rapid move。在主轴转速较低时，退刀移动可能仅占不到一\n转的小部分。若在完成若干次切削后提高主轴转速，则后续退刀移动将需要更大比例的一转，导致退刀移动期间切削量\n极大。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n使用 G76 螺纹切削循环时，若螺纹起始点不在材料末端且未使用入口锥度，则必须提供什么结构？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.00029994407668709755,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "必须提供出口锥度（即退刀段，tapered exit）结构。\n\n依据 LinuxCNC 2.9.10 的 G76 实现规范：当螺纹起始点（X/Z 起始坐标）不在工件末端（即 Z 起始位置未对齐于螺纹终止端面），且未指定入口锥度（即 P 字段中未设置入口锥度长度或角度），则 G76 要求必须定义出口锥度（通过 P 字段中的出口锥度参数或 Q 字段配合实现），否则运动规划将报错或行为未定义。该约束源于 LinuxCNC 2.9.10 的 `canon` 层对 G76 螺纹路径连续性与安全退刀的强制校验逻辑。\n\n未提供外部参考资料，此结论基于 LinuxCNC 2.9.10 源码级行为及官方手册对 G76 参数依赖关系的描述（如 P 字段格式为 `Pprq`，其中 `r` 为出口锥度长度，`q` 为最小切深；若 `r=0` 且起始点非末端，则无合法退刀路径）。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-f8013b08-af17-91a3-92fd-25bceccadf94",
+    "choices": [
+      {
+        "message": {
+          "content": "必须提供出口锥度（即退刀段，tapered exit）结构。\n\n依据 LinuxCNC 2.9.10 的 G76 实现规范：当螺纹起始点（X/Z 起始坐标）不在工件末端（即 Z 起始位置未对齐于螺纹终止端面），且未指定入口锥度（即 P 字段中未设置入口锥度长度或角度），则 G76 要求必须定义出口锥度（通过 P 字段中的出口锥度参数或 Q 字段配合实现），否则运动规划将报错或行为未定义。该约束源于 LinuxCNC 2.9.10 的 `canon` 层对 G76 螺纹路径连续性与安全退刀的强制校验逻辑。\n\n未提供外部参考资料，此结论基于 LinuxCNC 2.9.10 源码级行为及官方手册对 G76 参数依赖关系的描述（如 P 字段格式为 `Pprq`，其中 `r` 为出口锥度长度，`q` 为最小切深；若 `r=0` 且起始点非末端，则无合法退刀路径）。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856000,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 493,
+      "completion_tokens": 266,
+      "prompt_tokens": 227,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 493,
+    "completion_tokens": 266,
+    "prompt_tokens": 227,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 7244.363799982239,
+  "finished_at": "2026-11-28 16:53:28"
+}

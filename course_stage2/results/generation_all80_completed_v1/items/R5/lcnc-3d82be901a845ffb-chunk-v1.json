@@ -1,0 +1,375 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-3d82be901a845ffb-chunk-v1",
+  "question": "当在pncconf中选择QtPlasmaC作为GUI时，VCP选项是否可用？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "不可用",
+  "gold_evidence": [
+    {
+      "source": "config__pncconf_zh.pdf",
+      "text": "任何非必需的通用选项将被禁用。 若已选择QtPlasmac，则接下来的屏幕将是专用\n于QtPlasmaC的用户按钮设置界面，且VCP选项将不可用。\nVCP选项： 虚拟控制面板允许用户在屏幕上添加自定义控件与显示界面。 AXIS和Touchy可在屏幕指定位置集成这些控\n件。 VCP分为两类：PyVCP使用'Tkinter'绘制界面，GladeVCP使用'GTK'绘制界面。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__pncconf_zh.pdf\n任何非必需的通用选项将被禁用。 若已选择QtPlasmac，则接下来的屏幕将是专用\n于QtPlasmaC的用户按钮设置界面，且VCP选项将不可用。\nVCP选项： 虚拟控制面板允许用户在屏幕上添加自定义控件与显示界面。 AXIS和Touchy可在屏幕指定位置集成这些控\n件。 VCP分为两类：PyVCP使用'Tkinter'绘制界面，GladeVCP使用'GTK'绘制界面。\n\n【资料2】\n来源：config__pncconf_zh.pdf\nGUI Configuration \n在此处可设置显示屏幕的默认值、添加虚拟控制面板（VCP），以及设定部分 LinuxCNC 选项。\n默认选项允许为任意显示界面屏幕选择通用默认值。\nAXIS 默认值是专属于 AXIS 的选项。 若您选择了尺寸、位置或强制最大化选项，则 PnCconf 将询问是否允许覆盖偏好\n文件（.axisrc）。 除非您已手动向该文件中添加了命令，否则允许覆盖是安全的。\n\n【资料3】\n来源：config__pncconf_zh.pdf\nSpindle Configuration \n若选择主轴信号，则此页面可用于配置主轴控制。\n提示：本页上的许多选项，只有在前几页中选择了相应选项后才会显示！\n主轴电机/编码器配置\nSpindle Configuration\n• 除非选择了步进电机驱动的主轴，否则无加速度或速度限制。\n• 不支持换挡或档位范围。\n• 若选择了 VCP 主轴显示选项，则可能显示主轴到达设定转速比例尺与滤波器设置。\n\n【资料4】\n来源：config__pncconf_zh.pdf\n主题控制程序的基本外观和风格。 您可以从网络下载主题，或自行\n编辑主题。 计算机上当前可用的主题列表可供您从中选择。 为使部分文本更醒目，PnCconf 允许您覆盖主题的默认设置。\n 位置和力最大值选项可用于在系统支持的情况下将 Touchy 移动到第二台显示器。\nQtPlasmaC选项专用于QtPlasmac；任何非必需的通用选项将被禁用。\n\n【资料5】\n来源：config__pncconf_zh.pdf\n\n在选择完所有这些选项后，按下“接受组件更改”按钮，PnCconf 将更新 I/O 设置页面。 仅针对可用连接器显示 I/O 选\n项卡，具体取决于 Mesa 板。\n【用户问题】\n当在pncconf中选择QtPlasmaC作为GUI时，VCP选项是否可用？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 353,
+      "text": "任何非必需的通用选项将被禁用。 若已选择QtPlasmac，则接下来的屏幕将是专用\n于QtPlasmaC的用户按钮设置界面，且VCP选项将不可用。\nVCP选项： 虚拟控制面板允许用户在屏幕上添加自定义控件与显示界面。 AXIS和Touchy可在屏幕指定位置集成这些控\n件。 VCP分为两类：PyVCP使用'Tkinter'绘制界面，GladeVCP使用'GTK'绘制界面。",
+      "document_id": 140,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.039193176537488,
+      "source": "bm25",
+      "rerank_score": 6.285148620605469
+    },
+    {
+      "chunk_id": 350,
+      "text": "GUI Configuration \n在此处可设置显示屏幕的默认值、添加虚拟控制面板（VCP），以及设定部分 LinuxCNC 选项。\n默认选项允许为任意显示界面屏幕选择通用默认值。\nAXIS 默认值是专属于 AXIS 的选项。 若您选择了尺寸、位置或强制最大化选项，则 PnCconf 将询问是否允许覆盖偏好\n文件（.axisrc）。 除非您已手动向该文件中添加了命令，否则允许覆盖是安全的。",
+      "document_id": 140,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.79057364627029,
+      "source": "bm25",
+      "rerank_score": 4.280188083648682
+    },
+    {
+      "chunk_id": 411,
+      "text": "Spindle Configuration \n若选择主轴信号，则此页面可用于配置主轴控制。\n提示：本页上的许多选项，只有在前几页中选择了相应选项后才会显示！\n主轴电机/编码器配置\nSpindle Configuration\n• 除非选择了步进电机驱动的主轴，否则无加速度或速度限制。\n• 不支持换挡或档位范围。\n• 若选择了 VCP 主轴显示选项，则可能显示主轴到达设定转速比例尺与滤波器设置。",
+      "document_id": 140,
+      "chunk_index": 93,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.20296551625536,
+      "source": "bm25",
+      "rerank_score": 2.851116180419922
+    },
+    {
+      "chunk_id": 352,
+      "text": "主题控制程序的基本外观和风格。 您可以从网络下载主题，或自行\n编辑主题。 计算机上当前可用的主题列表可供您从中选择。 为使部分文本更醒目，PnCconf 允许您覆盖主题的默认设置。\n 位置和力最大值选项可用于在系统支持的情况下将 Touchy 移动到第二台显示器。\nQtPlasmaC选项专用于QtPlasmac；任何非必需的通用选项将被禁用。",
+      "document_id": 140,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.19457582672024,
+      "source": "bm25",
+      "rerank_score": 2.8097033500671387
+    },
+    {
+      "chunk_id": 374,
+      "text": "\n在选择完所有这些选项后，按下“接受组件更改”按钮，PnCconf 将更新 I/O 设置页面。 仅针对可用连接器显示 I/O 选\n项卡，具体取决于 Mesa 板。",
+      "document_id": 140,
+      "chunk_index": 56,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.532571683328072,
+      "source": "bm25",
+      "rerank_score": 2.799348831176758
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 353,
+      "text": "任何非必需的通用选项将被禁用。 若已选择QtPlasmac，则接下来的屏幕将是专用\n于QtPlasmaC的用户按钮设置界面，且VCP选项将不可用。\nVCP选项： 虚拟控制面板允许用户在屏幕上添加自定义控件与显示界面。 AXIS和Touchy可在屏幕指定位置集成这些控\n件。 VCP分为两类：PyVCP使用'Tkinter'绘制界面，GladeVCP使用'GTK'绘制界面。",
+      "document_id": 140,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.039193176537488,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 352,
+      "text": "主题控制程序的基本外观和风格。 您可以从网络下载主题，或自行\n编辑主题。 计算机上当前可用的主题列表可供您从中选择。 为使部分文本更醒目，PnCconf 允许您覆盖主题的默认设置。\n 位置和力最大值选项可用于在系统支持的情况下将 Touchy 移动到第二台显示器。\nQtPlasmaC选项专用于QtPlasmac；任何非必需的通用选项将被禁用。",
+      "document_id": 140,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.19457582672024,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 344,
+      "text": "\n• 基于 GTK，因此能自然集成 GladeVCP（虚拟控制面板）。\n• 允许虚拟控制面板（VCP）集成于中心标签页内\n• 无图形化窗口\n• 外观可通过自定义主题更改\nQtPlasmaC\n• 基于 QtVCP 基础设施的完整功能等离子配置。\n• 鼠标/键盘操作或触摸屏操作\n• 不支持 VCP 集成",
+      "document_id": 140,
+      "chunk_index": 26,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.657939460602364,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 350,
+      "text": "GUI Configuration \n在此处可设置显示屏幕的默认值、添加虚拟控制面板（VCP），以及设定部分 LinuxCNC 选项。\n默认选项允许为任意显示界面屏幕选择通用默认值。\nAXIS 默认值是专属于 AXIS 的选项。 若您选择了尺寸、位置或强制最大化选项，则 PnCconf 将询问是否允许覆盖偏好\n文件（.axisrc）。 除非您已手动向该文件中添加了命令，否则允许覆盖是安全的。",
+      "document_id": 140,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.79057364627029,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 358,
+      "text": " HAL引脚由用户在其自定义HAL文件内连接使用。\nGladeVCP还支持更复杂（也更繁琐）的编程交互方式，而PnCconf当前尚未利用该功能（参见手册中的GladeVCP章节）\n。\nPnCconf 提供了若干示例面板，用户可直接使用或在其基础上进行开发。 借助 GladeVCP，PnCconf 将允许您在示例\n显示界面上选择不同的选项。\n在“示例选项”下选择您希望启用的选项。",
+      "document_id": 140,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.160389818815482,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1360,
+      "text": "User Command File \n若存在文件 ~/.gmoccapyrc，则其内容将在 GUI 显示后立即作为 Python 源代码执行。 ~/.gmoccapyrc 中可编写内容\n的具体细节，在开发周期内可能发生变化。",
+      "document_id": 152,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.116513614603381,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1431,
+      "text": "也可通过向本\n地文件夹添加启动器来实现。\n对于 matchbox-keyboard，您需要自行创建布局；如需德语布局，请在论坛中咨询。\nGMOCCAPY 在编辑模式下使用机载键盘\n机载键盘\n此选项用于决定在单击对应底部按钮进入触碰设定（touch off）模式时，是显示预览标签页还是偏置页面标签页。\nDRO 选项\n您可以选择不同 DRO 状态的背景颜色。",
+      "document_id": 152,
+      "chunk_index": 128,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.605293982432368,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1322,
+      "text": "\n大多数情况下此行不需要，GMOCCAPY 使用它来存储您的 GUI 设置， 如主题、DRO 单位、颜色和键盘设置等，更多\n详情请参见 settings page。\n注意\n若未指定路径或文件，GMOCCAPY 默认使用 <your_machinename>.pref；若 INI 文件中未给出机器名称，则使用 \ngmoccapy.pref。",
+      "document_id": 152,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6984172463417053,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 419,
+      "text": "HAL Components \n在此页面上，您可以添加自定义 HAL 文件可能需要的额外 HAL 组件。 通过这种方式，用户无需手动编辑主 HAL 文件\n，同时仍可添加所需组件。\n第一个选项是 pncconf 内部使用的组件。 您可以配置 pncconf 加载额外实例的组件，以供您的自定义 HAL 文件使用。\n请选择您的自定义文件所需的实例数量，PnCconf 将在其后添加所需内容。",
+      "document_id": 140,
+      "chunk_index": 101,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.908822630456847,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 342,
+      "text": "\n• 设计为配合鼠标和键盘使用。\n• 基于 tkinter，因此可自然集成 PyVCP（基于 Python 的虚拟控制面板）。\n• 具备一个3D图形窗口。\n• 允许将 VCP 集成在侧边栏或中央标签页中。\nTkLinuxCNC\n• 高对比度亮蓝色屏幕\n• 独立的图形窗口\n• 不集成 VCP\nTouchy\n• Touchy 设计为配合触摸屏、若干基本物理开关以及手轮（MPG）使用。",
+      "document_id": 140,
+      "chunk_index": 24,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6944319009780884,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1425,
+      "text": "Appearance \nGMOCCAPY 设置页面 外观\nConfiguration page\n在此处，您可以选择GUI的启动方式。 提供此功能的主要原因是希望为用户提供一种简便方法来设置启动选项，而无需\n修改代码。 您有三个选项：\n• 全屏启动\n• 最大化启动\n• 窗口模式启动 — 若选择窗口模式启动，则用于设置位置和尺寸的微调框将变为可用状态。",
+      "document_id": 152,
+      "chunk_index": 122,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.560199193872563,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 24,
+      "text": "\n常见的有效选项（全部小写）为：axis、touchy、gmoccapy、gscreen、tklinuxcnc、qtvcp、qtvcp-qtdragon 或\nqtvcp-qtplasmac。\n• POSITION_OFFSET = RELATIVE — 用户界面启动时在数字读出器（DRO）上显示的坐标系（RELATIVE 或\nMACHINE）。",
+      "document_id": 137,
+      "chunk_index": 23,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6941695809364319,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 411,
+      "text": "Spindle Configuration \n若选择主轴信号，则此页面可用于配置主轴控制。\n提示：本页上的许多选项，只有在前几页中选择了相应选项后才会显示！\n主轴电机/编码器配置\nSpindle Configuration\n• 除非选择了步进电机驱动的主轴，否则无加速度或速度限制。\n• 不支持换挡或档位范围。\n• 若选择了 VCP 主轴显示选项，则可能显示主轴到达设定转速比例尺与滤波器设置。",
+      "document_id": 140,
+      "chunk_index": 93,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.20296551625536,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1426,
+      "text": " 您有三个选项：\n• 全屏启动\n• 最大化启动\n• 窗口模式启动 — 若选择窗口模式启动，则用于设置位置和尺寸的微调框将变为可用状态。\n设置一次后，GUI 每次均将在所选位置及尺寸下启动。 尽管用户仍可使用鼠标更改尺寸和位置，但这不会影响已设定的\n参数。\n• 隐藏标题栏 — 允许隐藏标题栏。（默认：标题栏可见）\n• 隐藏光标 — 允许隐藏光标，这在使用触摸屏时非常有用。",
+      "document_id": 152,
+      "chunk_index": 123,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.544285955544364,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1259,
+      "text": "以下各行添加了对 \nLinuxCNC 自带的 'image-to-gcode' 转换器的支持：\n[FILTER]\nPROGRAM_EXTENSION = .png,.gif Greyscale Depth Image\npng = image-to-gcode\ngif = image-to-gcode\n通过这种方式，可打开任意Python脚本，并将其输出视为G代码。一个此类示例脚本位于'nc_files/holecircle.py'。",
+      "document_id": 151,
+      "chunk_index": 99,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6840084791183472,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1306,
+      "text": "但也可配合此类硬件使用。\nGMOCCAPY 提供单独的设置页面，用于配置 GUI 的大多数设置，而无需编辑文件。\nGMOCCAPY 非常易于本地化，因为对应的文件已与 linuxcnc.po 文件分离，因此无需翻译无关内容。 这些文件位于\n/src/po/gmoccapy 目录下。",
+      "document_id": 152,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6827792525291443,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 374,
+      "text": "\n在选择完所有这些选项后，按下“接受组件更改”按钮，PnCconf 将更新 I/O 设置页面。 仅针对可用连接器显示 I/O 选\n项卡，具体取决于 Mesa 板。",
+      "document_id": 140,
+      "chunk_index": 56,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.532571683328072,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 23,
+      "text": " GMOCCAPY 可同时用于上述两种场景，并提供大量硬件控制接口。 各界面的说明见《用户手册》的“界面\n”章节。\n• DISPLAY = axis — 提供用户界面的可执行文件的文件名。\n常见的有效选项（全部小写）为：axis、touchy、gmoccapy、gscreen、tklinuxcnc、qtvcp、qtvcp-qtdragon 或\nqtvcp-qtplasmac。",
+      "document_id": 137,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6808092594146729,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 371,
+      "text": "\n请注意，MESA 板使用“低电平有效”输出，即当输出引脚处于开启状态时，其电平为低（约 0 伏特）；当输出引脚处\n于关闭状态时，其电平为高（约 5 伏特）。请确保您的设备在关闭（看门狗触发）状态下是安全的。\n编码器/PWM 发生器/步进脉冲发生器数量：您可通过取消选中未使用的组件来选择可用组件的数量。 并非所有组件类\n型均在全部固件中可用。",
+      "document_id": 140,
+      "chunk_index": 53,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.29432068890973,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 341,
+      "text": "并非所有 PCI 并口均能正常工作。 任一类型均可选为“in”（\n最大输入引脚数）或“out”（最大输出引脚数）。\nGUI 前端列表\n此项指定 LinuxCNC 将使用的图形显示界面。 每一项均有不同的选项。\nAXIS\n• 完全支持车床。\n• 是目前开发最完善、使用最广泛的前端界面。\n• 设计为配合鼠标和键盘使用。",
+      "document_id": 140,
+      "chunk_index": 23,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6797376871109009,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 200.3508999478072,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不可用。  \n【资料1】：“若已选择QtPlasmac，则接下来的屏幕将是专用于QtPlasmaC的用户按钮设置界面，且VCP选项将不可用。”",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-bfd8c967-5e44-9e50-95f3-3d10863b869a",
+    "choices": [
+      {
+        "message": {
+          "content": "不可用。  \n【资料1】：“若已选择QtPlasmac，则接下来的屏幕将是专用于QtPlasmaC的用户按钮设置界面，且VCP选项将不可用。”",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856040,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 801,
+      "completion_tokens": 41,
+      "prompt_tokens": 760,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 801,
+    "completion_tokens": 41,
+    "prompt_tokens": 760,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 1403.489799995441,
+  "finished_at": "2026-11-28 16:54:02"
+}

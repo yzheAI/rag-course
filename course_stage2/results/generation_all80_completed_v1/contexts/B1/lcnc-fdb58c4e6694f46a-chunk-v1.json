@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-fdb58c4e6694f46a-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 102,
+      "text": "AL 引脚输入（使用 sim_pin — 一个用于设置引脚参数、未连接引脚或无写入者的信号的简易 GUI）：APP = sim_pin motion.probe-input halui.abort motion.analog-in-00• 使用先前保存的观察列表调用 halshow。由于 LinuxCNC 将工作目录设为 INI 文件所在目录，因此可引用该目录下的文件（示例：my.halshow）",
+      "document_id": 137,
+      "chunk_index": 101,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7786884307861328,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1472,
+      "text": "andler 始终被加入伺服线程。其他连接将由集成人员完成。 这些连接可能包括：将STG驱动程序的编码器读取和DAC写入函数挂接到伺服线程，或将StepGen函数挂接到基线程，同时将并口函数（们）挂接到端口以输出脉冲。",
+      "document_id": 157,
+      "chunk_index": 53,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7312718629837036,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1445,
+      "text": "定所需 HAL 组件。 通常每块接口卡均需一个驱动程序。 可能还需额外组件，用于软件生成步进脉冲、PLC 功能以及大量其他任务。Interconnection Design硬件系统的设计者不仅需要选择元器件，还需决定这些元器件如何相互连接。 每个黑盒都有端子，可能仅有两个（如一个简单开关），也可能多达数十个（如伺服驱动器或PLC）。它们需要被布线连接起来。 电机连接至伺服放大器，限位开关连接至控制",
+      "document_id": 157,
+      "chunk_index": 26,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7221574783325195,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1413,
+      "text": "，从而获取线程中的最后位置。 下图显示了执行该命令后 halshow 的状态。接下来我们需要将 ddt 连接到某个对象。 但我们如何知道有哪些引脚可用？ 答案是查看 pins 下的内容。 在那里我们找到 ddt 并看到如下内容：Component Pins:\nOwner Type  Dir Value       Name\n08    float R-  0.00000e+00 ddt.0.in\n",
+      "document_id": 156,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.71904057264328,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1326,
+      "text": "-config wish   ;# select the option for wish8.5Columns Selection默认情况下，'tooledit' 程序将显示所有可能的刀具表参数列。由于极少有机床使用全部参数，因此可通过以下 INI 文件设置来限制所显示的列：INI 文件语法[DISPLAY]\nTOOL_EDITOR = tooledit column_name column_nam",
+      "document_id": 153,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7171456217765808,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 20.69779997691512
+}

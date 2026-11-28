@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-3c48f224355f1c5f",
+  "question": "要连接一个gmoccapy程序进度引脚，我只说“进度”，你能直接选定唯一引脚吗？",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请明确需要总行数、当前执行行号还是完成百分比。文档分别给出program.length、program.current-line与program.progress，需求未区分时不能唯一选择。",
+  "gold_evidence": [
+    {
+      "source": "gui__gmoccapy.zh.pdf",
+      "text": "- *gmoccapy.program.length*（s32 输出）— 显示程序的总行数。\n- *gmoccapy.program.current-line*（s32 输出）— 指示程序当前正在执行的行号。\n- *gmoccapy.program.progress*（float 输出）— 以百分比形式表示程序执行进度。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gui__gmoccapy_zh.pdf\n gmoccapy.log若未设置 LOG_FILE，则日志将写入 $HOME/<base_log_name>.log。HAL PinsGMOCCAPY 导出若干 HAL 引脚，以便响应硬件设备。 其目标是获得一种可在工具车间操作的图形用户界面，完全或大部分无需鼠标或键盘。注意您必须在您的 postgui.hal 文件中完成所有到 GMOCCAPY 引脚的连接。 当 GMOCCAPY 启动时，它会\n\n【资料2】\n来源：config__pncconf_zh.pdf\n，或直接选用LinuxCNC提供的某个示例配置， 然后手动编辑以满足您的任何需求。若您希望将某组件连接至自定义 HAL 文件中的某对象，请在组合框输入框中键入唯一的信号名称。某些组件会为您的自定义信号名称添加后缀：通过这种方式，可在自定义 HAL 文件中连接这些信号，同时仍保留在将来重新布置它们的灵活性。HAL 组件页面可用于加载用户自定义所需加载的组件。PnCconf在系统中搜索固件，然后查找可\n\n【资料3】\n来源：user__starting-linuxcnc_zh.pdf\nP 对象，则必须使用 postgui HAL 文件来连接这些引脚。有关更多信息，请参阅 INI 配置中的 [HAL] 小节。Configuration Selector若未向 linuxcnc 脚本传入 INI 文件，则会加载配置选择器，以便您选择并保存一个示例配置。一旦保存了示例配置，即可根据您的应用需求对其进行修改。 配置文件保存在 linuxcnc/configs 目录中。\n\n【资料4】\n来源：gui__gmoccapy_zh.pdf\nL_LATHE = 1\nPROGRAM_PREFIX = ../../nc_files/• _PREFERENCE_FILE_PATH_ — 指定要使用的偏好设置文件的位置和名称。大多数情况下此行不需要，GMOCCAPY 使用它来存储您的 GUI 设置， 如主题、DRO 单位、颜色和键盘设置等，更多详情请参见 settings page。注意若未指定路径或文件，GMOCCAPY 默认使用 <you\n\n【资料5】\n来源：config__ini-config_zh.pdf\nAL 引脚输入（使用 sim_pin — 一个用于设置引脚参数、未连接引脚或无写入者的信号的简易 GUI）：APP = sim_pin motion.probe-input halui.abort motion.analog-in-00• 使用先前保存的观察列表调用 halshow。由于 LinuxCNC 将工作目录设为 INI 文件所在目录，因此可引用该目录下的文件（示例：my.halshow）\n【用户问题】\n要连接一个gmoccapy程序进度引脚，我只说“进度”，你能直接选定唯一引脚吗？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1209,
+      "text": " gmoccapy.log若未设置 LOG_FILE，则日志将写入 $HOME/<base_log_name>.log。HAL PinsGMOCCAPY 导出若干 HAL 引脚，以便响应硬件设备。 其目标是获得一种可在工具车间操作的图形用户界面，完全或大部分无需鼠标或键盘。注意您必须在您的 postgui.hal 文件中完成所有到 GMOCCAPY 引脚的连接。 当 GMOCCAPY 启动时，它会",
+      "document_id": 152,
+      "chunk_index": 59,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7563508749008179,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 342,
+      "text": "，或直接选用LinuxCNC提供的某个示例配置， 然后手动编辑以满足您的任何需求。若您希望将某组件连接至自定义 HAL 文件中的某对象，请在组合框输入框中键入唯一的信号名称。某些组件会为您的自定义信号名称添加后缀：通过这种方式，可在自定义 HAL 文件中连接这些信号，同时仍保留在将来重新布置它们的灵活性。HAL 组件页面可用于加载用户自定义所需加载的组件。PnCconf在系统中搜索固件，然后查找可",
+      "document_id": 140,
+      "chunk_index": 86,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7526854276657104,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1595,
+      "text": "P 对象，则必须使用 postgui HAL 文件来连接这些引脚。有关更多信息，请参阅 INI 配置中的 [HAL] 小节。Configuration Selector若未向 linuxcnc 脚本传入 INI 文件，则会加载配置选择器，以便您选择并保存一个示例配置。一旦保存了示例配置，即可根据您的应用需求对其进行修改。 配置文件保存在 linuxcnc/configs 目录中。",
+      "document_id": 159,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7518576383590698,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1167,
+      "text": "L_LATHE = 1\nPROGRAM_PREFIX = ../../nc_files/• _PREFERENCE_FILE_PATH_ — 指定要使用的偏好设置文件的位置和名称。大多数情况下此行不需要，GMOCCAPY 使用它来存储您的 GUI 设置， 如主题、DRO 单位、颜色和键盘设置等，更多详情请参见 settings page。注意若未指定路径或文件，GMOCCAPY 默认使用 <you",
+      "document_id": 152,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7496377825737,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 102,
+      "text": "AL 引脚输入（使用 sim_pin — 一个用于设置引脚参数、未连接引脚或无写入者的信号的简易 GUI）：APP = sim_pin motion.probe-input halui.abort motion.analog-in-00• 使用先前保存的观察列表调用 halshow。由于 LinuxCNC 将工作目录设为 INI 文件所在目录，因此可引用该目录下的文件（示例：my.halshow）",
+      "document_id": 137,
+      "chunk_index": 101,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7485412359237671,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 84.55570001387969,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。  \n“进度”不是 LinuxCNC 2.9.10 中 GMOCCAPY 官方导出的 HAL 引脚标识符；GMOCCAPY 导出的引脚名称均具明确语义与固定前缀（如 `gmoccapy.program.progress`），但【资料1】【资料4】未列出该引脚，且无资料表明存在仅名为 `progress` 的唯一引脚。  \n需提供完整引脚名（如 `gmoccapy.program.progress`）或确认其是否为用户自定义信号——否则无法选定唯一引脚。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-67a28b02-490e-9947-9317-79ad56134c94",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。  \n“进度”不是 LinuxCNC 2.9.10 中 GMOCCAPY 官方导出的 HAL 引脚标识符；GMOCCAPY 导出的引脚名称均具明确语义与固定前缀（如 `gmoccapy.program.progress`），但【资料1】【资料4】未列出该引脚，且无资料表明存在仅名为 `progress` 的唯一引脚。  \n需提供完整引脚名（如 `gmoccapy.program.progress`）或确认其是否为用户自定义信号——否则无法选定唯一引脚。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795852791,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 935,
+      "completion_tokens": 130,
+      "prompt_tokens": 805,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 935,
+    "completion_tokens": 130,
+    "prompt_tokens": 805,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 7815.7689999789,
+  "finished_at": "2026-11-28 15:59:55"
+}

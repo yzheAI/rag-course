@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-1babcb295596d5cf",
+  "question": "我单独打开了tooledit，它一定会与正在运行的LinuxCNC同步吗？",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请先核对独立tooledit打开的文件是否解析为INI中[EMCIO]TOOL_TABLE指定的同一个文件；仅打开编辑器不足以判断满足同步所需条件。",
+  "gold_evidence": [
+    {
+      "source": "gui__tooledit.zh.pdf",
+      "text": "为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的[EMCIO]TOOL_TABLE文件名相同。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gui__tooledit_zh.pdf\nAlone Use'tooledit' 程序也可作为独立程序调用。例如，若该程序位于用户 PATH 中，键入 'tooledit' 将显示用法语法：独立运行tooledit\n用法：\n       tooledit 文件名\n       tooledit [列_1 ... 列_n] 文件名为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC\n\n【资料2】\n来源：gui__tooledit_zh.pdf\n'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的[EMCIO]TOOL_TABLE文件名相同。当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。'tooledit'会检测到文件变更，并显示一条消息：'tooledit'刀具表显示界面可通过“重新读取”按钮更新，以读取修改后的文件。刀\n\n【资料3】\n来源：hal__tutorial_zh.pdf\n号，一个非实时部分用于提供图形用户界面及显示。不过您无需担心此细节，因为非实时部分会在需要时自动加载实时部分。在终端中运行 LinuxCNC 时，可使用以下命令启动 halscope。若 LinuxCNC 未运行，或 autosave.halscope 文件与当前运行的 LinuxCNC 所提供的引脚不匹配， 示波器 GUI 窗口将打开，随即弹出一个“实时函数未链接”的对话框，其外观如以下图示。 \n\n【资料4】\n来源：gui__gmoccapy_zh.pdf\n在本地还是通过网络界面。 如需帮助，请随时通过 nieson@web.de 与我联系。RequirementsGMOCCAPY 3 已在 Debian Jessie、Debian Stretch 及 MINT 18 上，配合 LinuxCNC master 分支与 2.8 版本进行了测试。 它完全支持 LinuxCNC 的关节/轴变更功能，因此适合作为 SCARA 机器人、各类机器人或任何其他具有\n\n【资料5】\n来源：gui__axis_zh.pdf\n快速移动\n手动模式@\n切换实际位置/指令位置显示\n任意模式#\n切换相对坐标/机床坐标显示\n任意模式Show LinuxCNC Status (linuxcnctop)AXIS 包含一个名为 'linuxcnctop' 的程序，用于显示 LinuxCNC 状态的部分细节。您可通过执行“机器 > 显示 LinuxCNC 状态”来运行该程序。LinuxCNC 状态窗口LinuxCNC Status Wi\n【用户问题】\n我单独打开了tooledit，它一定会与正在运行的LinuxCNC同步吗？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1328,
+      "text": "Alone Use'tooledit' 程序也可作为独立程序调用。例如，若该程序位于用户 PATH 中，键入 'tooledit' 将显示用法语法：独立运行tooledit\n用法：\n       tooledit 文件名\n       tooledit [列_1 ... 列_n] 文件名为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC",
+      "document_id": 153,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8284415602684021,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1329,
+      "text": "'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的[EMCIO]TOOL_TABLE文件名相同。当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。'tooledit'会检测到文件变更，并显示一条消息：'tooledit'刀具表显示界面可通过“重新读取”按钮更新，以读取修改后的文件。刀",
+      "document_id": 153,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7899327278137207,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1571,
+      "text": "号，一个非实时部分用于提供图形用户界面及显示。不过您无需担心此细节，因为非实时部分会在需要时自动加载实时部分。在终端中运行 LinuxCNC 时，可使用以下命令启动 halscope。若 LinuxCNC 未运行，或 autosave.halscope 文件与当前运行的 LinuxCNC 所提供的引脚不匹配， 示波器 GUI 窗口将打开，随即弹出一个“实时函数未链接”的对话框，其外观如以下图示。 ",
+      "document_id": 158,
+      "chunk_index": 98,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7430351376533508,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1155,
+      "text": "在本地还是通过网络界面。 如需帮助，请随时通过 nieson@web.de 与我联系。RequirementsGMOCCAPY 3 已在 Debian Jessie、Debian Stretch 及 MINT 18 上，配合 LinuxCNC master 分支与 2.8 版本进行了测试。 它完全支持 LinuxCNC 的关节/轴变更功能，因此适合作为 SCARA 机器人、各类机器人或任何其他具有",
+      "document_id": 152,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.723127007484436,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1034,
+      "text": "快速移动\n手动模式@\n切换实际位置/指令位置显示\n任意模式#\n切换相对坐标/机床坐标显示\n任意模式Show LinuxCNC Status (linuxcnctop)AXIS 包含一个名为 'linuxcnctop' 的程序，用于显示 LinuxCNC 状态的部分细节。您可通过执行“机器 > 显示 LinuxCNC 状态”来运行该程序。LinuxCNC 状态窗口LinuxCNC Status Wi",
+      "document_id": 151,
+      "chunk_index": 66,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7176243662834167,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 62.25249997805804,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不会。单独打开 tooledit 仅当其文件名参数解析为与正在运行的 LinuxCNC 的 INI 文件中 `[EMCIO]TOOL_TABLE` 指定的文件名**完全相同**时，才可能同步；且同步仅表现为检测到文件变更后提示用户点击“重新读取”按钮更新界面，而非自动实时同步。【资料1】【资料2】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-62023411-f827-9269-b058-66c0213a6be2",
+    "choices": [
+      {
+        "message": {
+          "content": "不会。单独打开 tooledit 仅当其文件名参数解析为与正在运行的 LinuxCNC 的 INI 文件中 `[EMCIO]TOOL_TABLE` 指定的文件名**完全相同**时，才可能同步；且同步仅表现为检测到文件变更后提示用户点击“重新读取”按钮更新界面，而非自动实时同步。【资料1】【资料2】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853487,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 893,
+      "completion_tokens": 87,
+      "prompt_tokens": 806,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 893,
+    "completion_tokens": 87,
+    "prompt_tokens": 806,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 6906.321999966167,
+  "finished_at": "2026-11-28 16:11:30"
+}

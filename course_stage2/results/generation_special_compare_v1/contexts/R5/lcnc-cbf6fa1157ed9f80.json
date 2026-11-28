@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-cbf6fa1157ed9f80",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 58,
+      "text": "\n• GEOMETRY = XYZABCUVW — 控制运动的*预览*和*回放*。\n此项由一系列轴字母和控制字符组成，可选地以减号（\"-\"）开头：\n• 字母X、Y、Z指定沿对应坐标轴的平移。\n• 字母A、B、C指定绕对应轴X、Y、Z的旋转。\n• 字母U、V、W指定沿相关轴X、Y、Z的平移。\n• 每个指定的字母必须出现在[TRAJ]COORDINATES中才生效。",
+      "document_id": 137,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.736305219134604,
+      "source": "bm25",
+      "rerank_score": 0.9807335138320923
+    },
+    {
+      "chunk_id": 731,
+      "text": "例如，在 'G17.1' 平面中，固定循环的动作沿 W 方向进行，而位置\n或增量则以 U 和 V 给出。此时，在以下说明中应以 U、V、W 替代 X、Y、Z。\n固定循环中不允许使用旋转轴字。当活动平面属于XYZ族之一时，不允许使用UVW轴字；同理，当活动平面属于UVW族\n之一时，不允许使用XYZ轴字。",
+      "document_id": 144,
+      "chunk_index": 173,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 36.86175491496605,
+      "source": "bm25",
+      "rerank_score": 0.8245574235916138
+    },
+    {
+      "chunk_id": 810,
+      "text": " 此即所谓“运动学”。\n注意\n在 LinuxCNC 中，XYYZ 型龙门机床（单轴配两个电机）的情形，由运动学模块处理比增加一个线性轴更合适。\n主直线轴\nX、Y 和 Z 轴在三个相互正交的方向上产生直线运动。\n次线性轴（Secondary Linear Axes）\nU、V 和 W 轴在三个相互正交的方向上产生线性运动。通常，X 与 U 平行，Y 与 V 平行，Z 与 W 平行。",
+      "document_id": 145,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.107533773158863,
+      "source": "bm25",
+      "rerank_score": -1.641311764717102
+    },
+    {
+      "chunk_id": 818,
+      "text": "Rotational Axes \n旋转轴以度为单位测量，作为“绕行线性轴”（wrapped linear axis）处理；其正向旋转方向定义为：从对应 X、Y 或\nZ 轴正向端观察时的逆时针方向。“绕行线性轴”指角位置随轴逆时针转动而无限增大（趋向正无穷），随轴顺时针转\n动而无限减小（趋向负无穷）的轴。无论机械上是否存在旋转限位，均采用绕行线性轴。\n顺时针或逆时针方向均以工件为观察视角。",
+      "document_id": 145,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6968370676040649,
+      "source": "faiss",
+      "rerank_score": -1.891882300376892
+    },
+    {
+      "chunk_id": 169,
+      "text": "[AXIS_<letter>] Section \n<字母> 表示以下之一：X Y Z A B C U V W\n• TYPE = LINEAR - 此轴的类型，为 LINEAR 或 ANGULAR 之一。\n若此轴非默认轴类型，则此项为必需项。 默认轴类型为：X、Y、Z、U、V、W = LINEAR（线性），A、B、C =\nANGULAR（角位）。",
+      "document_id": 137,
+      "chunk_index": 168,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.62252201716488,
+      "source": "bm25",
+      "rerank_score": -1.9089739322662354
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 731,
+      "text": "例如，在 'G17.1' 平面中，固定循环的动作沿 W 方向进行，而位置\n或增量则以 U 和 V 给出。此时，在以下说明中应以 U、V、W 替代 X、Y、Z。\n固定循环中不允许使用旋转轴字。当活动平面属于XYZ族之一时，不允许使用UVW轴字；同理，当活动平面属于UVW族\n之一时，不允许使用XYZ轴字。",
+      "document_id": 144,
+      "chunk_index": 173,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 36.86175491496605,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 817,
+      "text": "Control and Data Components \nLinear Axes \nX、Y 和 Z 轴构成标准右手系正交线性坐标系。三个线性运动机构的位置使用这些坐标轴上的坐标表示。\nU、V和W轴也构成标准右手坐标系。X与U轴平行，Y与V轴平行，Z与W轴平行（当A、B、C轴旋转至零位时）。",
+      "document_id": 145,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.978364271060858,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 169,
+      "text": "[AXIS_<letter>] Section \n<字母> 表示以下之一：X Y Z A B C U V W\n• TYPE = LINEAR - 此轴的类型，为 LINEAR 或 ANGULAR 之一。\n若此轴非默认轴类型，则此项为必需项。 默认轴类型为：X、Y、Z、U、V、W = LINEAR（线性），A、B、C =\nANGULAR（角位）。",
+      "document_id": 137,
+      "chunk_index": 168,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.62252201716488,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 152,
+      "text": "\n最后，无论怎样调整，都无法加快包含大量微小、急转弯的刀具路径，因为您受限于拐角加速度。\n• SPINDLES = 3 — 支持的主轴数量。该数值必须与传递给运动模块的 \"num_spindles\" 参数相匹配。\n• COORDINATES = X Y Z — 被控制轴的名称。仅 X、Y、Z、A、B、C、U、V、W 是有效名称。\n仅在 COORDINATES 中命名的轴才可在 G 代码中使用。",
+      "document_id": 137,
+      "chunk_index": 151,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.31533817250803,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 810,
+      "text": " 此即所谓“运动学”。\n注意\n在 LinuxCNC 中，XYYZ 型龙门机床（单轴配两个电机）的情形，由运动学模块处理比增加一个线性轴更合适。\n主直线轴\nX、Y 和 Z 轴在三个相互正交的方向上产生直线运动。\n次线性轴（Secondary Linear Axes）\nU、V 和 W 轴在三个相互正交的方向上产生线性运动。通常，X 与 U 平行，Y 与 V 平行，Z 与 W 平行。",
+      "document_id": 145,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.107533773158863,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 58,
+      "text": "\n• GEOMETRY = XYZABCUVW — 控制运动的*预览*和*回放*。\n此项由一系列轴字母和控制字符组成，可选地以减号（\"-\"）开头：\n• 字母X、Y、Z指定沿对应坐标轴的平移。\n• 字母A、B、C指定绕对应轴X、Y、Z的旋转。\n• 字母U、V、W指定沿相关轴X、Y、Z的平移。\n• 每个指定的字母必须出现在[TRAJ]COORDINATES中才生效。",
+      "document_id": 137,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.736305219134604,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 988,
+      "text": "\n与 G10 配合使用的关键字。\nQ\nG73、G83 固定循环中的进给增量\nR\n圆弧半径或固定循环平面\nS\n主轴转速\nT\n刀具选择\nU\n机床的U轴\nV\n机床的V轴\nW\n机床的W轴\nX\n机床的X轴\nY\n机床的Y轴\nZ\n机床的Z轴",
+      "document_id": 149,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.06196515897979,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 811,
+      "text": "通常，X 与 U 平行，Y 与 V 平行，Z 与 W 平行。\n旋转轴\nA、B 和 C 轴产生角运动（旋转）。通常，A 轴绕平行于 X 轴的直线旋转，B 轴绕平行于 Y 轴的直线旋转，C 轴绕平行\n于 Z 轴的直线旋转。",
+      "document_id": 145,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.11103041205642,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 576,
+      "text": " 如果圆弧为圆形，则其位于一个平行于所选平面的平面内。\n要编程一个螺旋线，需包含垂直于圆弧所在平面的轴字，例如，若在 'G17' 平面内，则需包含一个 'Z' 字。这将使 'Z' 轴\n在执行圆形 'XY' 运动的同时移动至所编程的值。\n若要编程超过一整圈的圆弧，需使用‘P’字词，指定整圈数加上所编程的圆弧角度。‘P’字词必须为整数。",
+      "document_id": 144,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7002506256103516,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 741,
+      "text": "Canned Cycle Errors \n• 固定循环期间缺失所有坐标轴字，\n• 将不同组（XYZ）与（UVW）的坐标轴字混用，\n• 需要 P 数字但使用了负的 P 数字，\n• 使用的 L 数字计算结果不是正整数，\n• 固定循环期间使用旋转轴运动，\n• 固定循环期间启用了逆时间进给率，\n• 或固定循环期间启用了刀具补偿。\n• Z 数字缺失，且此前未激活相同的固定循环，\n• 或 R 数字小于 Z 数字。",
+      "document_id": 144,
+      "chunk_index": 183,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6986537575721741,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1015,
+      "text": "持久性。\n• '5301-5310' — 坐标系 5、G58，对应 X、Y、Z、A、B、C、U、V、W 和 R 轴。持久性。\n• '5321-5330' — 坐标系 6、G59，对应 X、Y、Z、A、B、C、U、V、W 和 R 轴。持久性。\n• '5341-5350' — 坐标系 7、G59.1，对应 X、Y、Z、A、B、C、U、V、W 和 R 轴。持久性。",
+      "document_id": 149,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.842452747557733,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 740,
+      "text": "Canned Cycle Errors \n• 固定循环期间缺失所有坐标轴字，\n• 将不同组（XYZ）与（UVW）的坐标轴字混用，\n• 需要 P 数字但使用了负的 P 数字，\n• 使用的 L 数字计算结果不是正整数，\n• 固定循环期间使用旋转轴运动，\n• 固定循环期间启用了逆时间进给率，\n• 或固定循环期间启用了刀具补偿。",
+      "document_id": 144,
+      "chunk_index": 182,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6986537575721741,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1014,
+      "text": "\n持久性。\n• '5241-5250' — 坐标系 2、G55，对应 X、Y、Z、A、B、C、U、V、W 和 R 轴。持久性。\n• '5261-5270' — 坐标系 3、G56，对应 X、Y、Z、A、B、C、U、V、W 和 R 轴。持久性。\n• '5281-5290' — 坐标系 4、G57，对应 X、Y、Z、A、B、C、U、V、W 和 R 轴。持久性。",
+      "document_id": 149,
+      "chunk_index": 39,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.790209189260946,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 818,
+      "text": "Rotational Axes \n旋转轴以度为单位测量，作为“绕行线性轴”（wrapped linear axis）处理；其正向旋转方向定义为：从对应 X、Y 或\nZ 轴正向端观察时的逆时针方向。“绕行线性轴”指角位置随轴逆时针转动而无限增大（趋向正无穷），随轴顺时针转\n动而无限减小（趋向负无穷）的轴。无论机械上是否存在旋转限位，均采用绕行线性轴。\n顺时针或逆时针方向均以工件为观察视角。",
+      "document_id": 145,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6968370676040649,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 59,
+      "text": "\n• 每个指定的字母必须出现在[TRAJ]COORDINATES中才生效。\n• 任意字母前加“*-”字符将反转该操作的方向。\n• 平移与旋转操作按*从右至左*顺序求值。\n因此，使用GEOMETRY=XYZBC表示先执行C旋转，再执行B旋转，最后执行Z、Y、X平移。 连续出现的平移字母顺序无\n关紧要。\n• 正确的GEOMETRY字符串取决于机床配置及用于控制它的运动学模型。\n字母顺序至关重要。",
+      "document_id": 137,
+      "chunk_index": 58,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6891698837280273,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 586,
+      "text": "Center Format Examples \n手工计算圆弧有时较为困难。一种方法是使用 CAD 软件绘制圆弧以获取坐标和偏移量。 请注意上文提到的公差，您可\n能需要调整 CAD 软件的精度以获得所需结果。另一种方法是使用公式计算坐标和偏移量。如以下图示所示，可由当前位\n置、终点位置和圆弧中心构成一个三角形。\n在下图中，您可以看到起始位置为 X0 Y0，结束位置为 X1 Y1。",
+      "document_id": 144,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6872447729110718,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1016,
+      "text": "持久性。\n• '5361-5370' — 坐标系 8、G59.2，对应 X、Y、Z、A、B、C、U、V、W 和 R 轴。持久性。\n• '5381-5390' — 坐标系 9、G59.3，对应 X、Y、Z、A、B、C、U、V、W 和 R 轴。持久性。\n• '5399' — M66 的结果 — 检查或等待输入。易失性。\n• '5400' — 刀具号。易失性。",
+      "document_id": 149,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.105605716833878,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 770,
+      "text": "在完成该初始 Z 轴移动后\n，重复功能的工作方式与示例 3 中相同，最终 Z 轴深度为低于 R 值 0.6。\n由于该图解始于(X0, Y0, Z0)，解释器将初始Z0与R1.8及快速移动添加至该位置，如‘示例4’所示。 完成该初始Z轴移\n动后，执行至X4 Y5的rapid move移动。 随后最终Z深度位于R值下方0.6处。重复功能将使Z轴在同一位置再次执行移动。",
+      "document_id": 144,
+      "chunk_index": 212,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6824584007263184,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1011,
+      "text": "易失性。\n• '5161-5169' — X、Y、Z、A、B、C、U、V 和 W 轴的 \"G28\" 回零点。持久性。\n• '5181-5189' — X、Y、Z、A、B、C、U、V 和 W 轴的 \"G30\" 回零点。持久性。\n• '5210' — 若当前应用了 \"G52\" 或 \"G92\" 偏置，则为 1；否则为 0。默认为持久性；",
+      "document_id": 149,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.19602731324793,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 60,
+      "text": "\n字母顺序至关重要。 例如，先绕C轴旋转再绕B轴旋转，与先绕B轴旋转再绕C轴旋转效果不同。\n• 默认情况下，旋转以机床原点为基准执行。\n示例：GEOMETRY=CXYZ首先将控制点平移到X、Y、Z位置，然后绕位于机床原点的Z轴执行C旋转。\n• UVW平移示例：GEOMETRY=XYZUVW使UVW在刀具坐标系中移动，XYZ在工件坐标系中移动。",
+      "document_id": 137,
+      "chunk_index": 59,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6819992065429688,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 1951.4167999732308
+}

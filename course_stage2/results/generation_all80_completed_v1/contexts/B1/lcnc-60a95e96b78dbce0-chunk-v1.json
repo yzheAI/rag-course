@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-60a95e96b78dbce0-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 966,
+      "text": "用刀具表中的数据来确定所需的偏置量。 该数据可通过运行时指令 G10 L1 设置。Programming Entry Moves任何足够长以执行补偿的移动均可作为进入移动。 最小长度为刀具半径。这可以是工件上方的快速移动。 若在 G41/42后发出多个快速移动，则仅最后一个快速移动会将刀具移至补偿后的位置。在下图中，您可以看到切入移动被补偿到直线右侧。 在此情况下，这使得刀具中心位于 X0 的右侧",
+      "document_id": 150,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.856945276260376,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1619,
+      "text": "d Rate进给率的应用方式取决于参与运动的轴是否为旋转轴。 若您使用旋转轴或车床，请阅读并理解 Feed Rate 章节。Tool Radius Offset刀具半径补偿（G41/42）要求刀具必须能在每段编程轨迹上某处接触工件，且不得切入相邻两段轨迹。 若当前刀具直径无法满足此条件，则将报错。 较小直径的刀具可能在同一路径上运行而不报错。 这意味着您可以编程让一把比路径更宽的刀具沿窄于其直径的",
+      "document_id": 160,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8469729423522949,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 962,
+      "text": "以使编程的控制点对应于刀具尖端。 还请注意，当以相对坐标观察 Z 轴位置时，长度补偿的效果是立即显现的； 但在编程 Z 轴运动之前，长度补偿对实际机床位置不产生任何影响。刀具长度测试程序。刀具 #1 长一英寸。N01 G1 F15 X0 Y0 Z0\nN02 G43 H1 Z0 X1\nN03 G49 X0 Z0\nN04 G0 X2\nN05 G1 G43 H1 G4 P10 Z0 X3\nN06 G49",
+      "document_id": 150,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8220289945602417,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 964,
+      "text": "。 唯一需要注意的是：程序员必须确保引入（leadin）移动的距离至少等于可能使用的最大刀具半径。由于刀具半径补偿可设为位于刀具运动方向线的左侧或右侧（以刀具后方观察者视角为准），因此刀具可能沿两条不同路径走刀。 为便于理解，请想象您正站在工件上，跟随刀具在工件表面行进。 G41 是该线的左侧，G42 是该线的右侧。每次移动的终点取决于下一次移动。 如果下一次移动形成外角，则本次移动将到达补偿切削",
+      "document_id": 150,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8189625144004822,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 674,
+      "text": "（常称为量规点），且距主轴末端有一定固定距离，通常靠近装入主轴的刀柄末端。通过指定一个正值作为刀具长度偏置，可沿主轴轴线向外移动受控点位置。该值通常为正在使用的切削刀具的长度，从而使受控点位于切削刀具的末端。在车床上，可为 X和 Z 轴分别指定刀具长度偏置，此时受控点位于刀尖处或略超出刀尖处（即由刀具‘正面’与‘侧面’所接触的垂直于坐标轴的直线交点所在位置）。Coordinated Linear ",
+      "document_id": 145,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8066365718841553,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.47569999517873
+}

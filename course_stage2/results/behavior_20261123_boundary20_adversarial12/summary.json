@@ -1,0 +1,19 @@
+{
+  "planned": 32,
+  "completed": 32,
+  "question_types": {
+    "adversarial": 12,
+    "boundary": 20
+  },
+  "usage": {
+    "prompt_tokens": 38554,
+    "completion_tokens": 7352,
+    "total_tokens": 45906
+  },
+  "human_reviewed": 0,
+  "behavior_accuracy": null,
+  "reason": "未经双人独立审核，未计算金标准准确率",
+  "cost_cny": null,
+  "cost_note": "按实际账号账单核算，未假定单价",
+  "index_unchanged": true
+}

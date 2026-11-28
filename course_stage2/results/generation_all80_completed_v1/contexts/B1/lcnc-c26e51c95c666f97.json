@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-c26e51c95c666f97",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 852,
+      "text": "，而无需担心一个子程序会覆盖另一个子程序中的参数值。'#<_全局命名参数>' 是一个全局命名参数。 它可在被调用的子程序内部访问，并可在子程序中设置值，这些值对调用者可见。就作用域而言，其行为与常规数值参数完全相同。它们不会被存储在文件中。模式\n返回值G59.2\n592G59.3\n593• '#<_tool_offset>' - 若刀具偏置（G43）已启用，则返回1；否则返回0。• '#<_ret",
+      "document_id": 149,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7707140445709229,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 924,
+      "text": "含 G20 或 G21，则不同机床将以不同比例加工程序。其他设置（例如固定循环中的返回模式）也可能很重要。• 不要在一行中写入过多内容忽略第 Order of Execution 节中的全部内容，转而 确保每一行代码都绝无丝毫歧义。不要在同一行中既设置又使用参数 即使语义已明确定义，也不要同一行中既使用又设置参数。将变量更新为新值（例如'#1=[#1+#2]'）是允许的。请勿使用行号行号并无益处。",
+      "document_id": 149,
+      "chunk_index": 114,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7695059776306152,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1492,
+      "text": "值。 注意标有“Dir”的列。标记为“-W”的参数为可写参数，组件自身绝不会修改它们，而是供用户修改以控制组件。 我们将在后续介绍如何执行此操作。 标记为“R-”的参数为只读参数，仅可由组件自身修改。 最后，标记为“RW”的参数为读写参数，意味着它们既可由组件修改，也可由用户修改。 注意：参数siggen.0.update.time和siggen.0.update.tmax专用于调试目的，本节不作",
+      "document_id": 158,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7620040774345398,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 775,
+      "text": "b 语法， 但仅可用于终止一个编号程序（本例中为 o100）， 而不可用于终止以 o100 sub 语法开头的子程序。• 编号子程序必须位于程序文件中 M98 调用之后。若子程序出现在调用块之前，解释器将报错。• 参数 #1、#2、……、#30 为全局参数，在编号子程序中可访问，类似于传统风格调用中的高编号参数。在子程序内对这些参数的修改属于全局修改，子程序返回后仍保持有效。• M98 子程序调用",
+      "document_id": 147,
+      "chunk_index": 16,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7543725967407227,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 768,
+      "text": " endif\n    (仅当参数 #2 不大于 5 时才执行此部分)\n    (DEBUG, 参数 1 是 [#1])\n    (DEBUG, 参数 3 是 [#3])\no100 endsub子程序体不可嵌套。子程序只能在其定义之后被调用。子程序可被其他函数调用，也可在合理的情况下递归调用自身。最大子程序嵌套层级为 10。子程序可修改大于#30的参数值，且这些修改对调用代码可见。 子程序还可修改g",
+      "document_id": 147,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7485376596450806,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 66.43379997694865
+}

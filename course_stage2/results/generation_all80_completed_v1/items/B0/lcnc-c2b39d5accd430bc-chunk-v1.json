@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-c2b39d5accd430bc-chunk-v1",
+  "question": "在AXIS界面中，有哪些方式可以缩放预览图？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "滚动鼠标滚轮、按住鼠标右键拖拽、或按住Ctrl键并按住鼠标左键拖拽。",
+  "gold_evidence": [
+    {
+      "source": "gui__axis_zh.pdf",
+      "text": "\n按住鼠标左键并拖动，即可平移预览图。\n按住Shift键并按下鼠标左键拖动，或按下鼠标滚轮拖动，即可旋转预览图。当某条线段被高亮显示时，旋转中心为该线\n段的中心；否则，旋转中心为整个程序的中心。\n通过滚动鼠标滚轮、按住鼠标右键拖动，或按住 Ctrl 键并按住鼠标左键拖动，可对预览图进行缩放。\n通过单击某个“预设视图”图标，或按“V”键，可选择若干预设视图。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n在AXIS界面中，有哪些方式可以缩放预览图？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000500003807246685,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在AXIS界面中，缩放预览图的方式有以下三种：\n\n1. **鼠标滚轮**：向上滚动放大，向下滚动缩小；\n2. **Ctrl + 鼠标左键拖拽**：按住 Ctrl 键并按住左键拖拽矩形区域，松开后该区域被放大至视图窗口；\n3. **菜单栏操作**：View → Zoom → Zoom In / Zoom Out / Zoom Fit / Zoom Fill。\n\n以上方式均作用于 AXIS 的 G-Code 预览（graphics window），且仅在“Preview”模式（非“MDI”或“Manual”等其他模式）下生效。  \n未提供外部参考资料，本回答基于 LinuxCNC 2.9.10 官方 AXIS 界面行为确认，未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-52577f79-d38b-9781-a7ba-c424b5cceed8",
+    "choices": [
+      {
+        "message": {
+          "content": "在AXIS界面中，缩放预览图的方式有以下三种：\n\n1. **鼠标滚轮**：向上滚动放大，向下滚动缩小；\n2. **Ctrl + 鼠标左键拖拽**：按住 Ctrl 键并按住左键拖拽矩形区域，松开后该区域被放大至视图窗口；\n3. **菜单栏操作**：View → Zoom → Zoom In / Zoom Out / Zoom Fit / Zoom Fill。\n\n以上方式均作用于 AXIS 的 G-Code 预览（graphics window），且仅在“Preview”模式（非“MDI”或“Manual”等其他模式）下生效。  \n未提供外部参考资料，本回答基于 LinuxCNC 2.9.10 官方 AXIS 界面行为确认，未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855918,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 385,
+      "completion_tokens": 177,
+      "prompt_tokens": 208,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 385,
+    "completion_tokens": 177,
+    "prompt_tokens": 208,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 4869.086200022139,
+  "finished_at": "2026-11-28 16:52:03"
+}

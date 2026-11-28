@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-d7d99a4c861fe255-chunk-v1",
+  "question": "LinuxCNC命令行选项`-k`的作用是什么？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "`-k`选项用于在HAL文件存在错误时继续运行。",
+  "gold_evidence": [
+    {
+      "source": "user__starting-linuxcnc_zh.pdf",
+      "text": "\n        在非交互式运行 linuxcnc 测试时使用。\n    -l：使用上次使用的 INI 文件\n    -k：在 HAL 文件存在错误时继续运行\n    -t \"tpmodulename [parameters]\"\n            指定自定义轨迹规划模块\n            覆盖可选的 INI 设置 [TRAJ]TPMOD\n    -m \"homemodulename [parameters]\"\n            指定自定义回零模块\n            覆盖可选的 INI 设置 [EMCMOT]HOMEMOD\n    -H \"dirname\"：在搜索 INI 目录和系统库（/home/git/linuxcnc-dev/lib/hallib）前，先在 dirname 目录中搜索 HAL 文件\n注意：\n    -H \"dirname\" 选项可多次指定\n若 linuxcnc 脚本接收一个 INI 文件作为参数，则它将读取该 INI 文件并启动 LinuxCNC。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：user__starting-linuxcnc_zh.pdf\nStarting LinuxCNCRunning LinuxCNC$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_d\n\n【资料2】\n来源：config__pncconf_zh.pdf\n放置一个指向您的新配置文件的文件夹图标。 否则，您必须在您的主目录下的 linuxcnc/configs 中查找。桌面启动器将在桌面上添加一个图标，用于直接启动您的配置。 您也可通过主菜单中的配置选择器“LinuxCNC”（位于 CNC 菜单中）启动它，并选择您的配置名称。Basic Machine InformationPnCconf基础PnCconf Basic machine informa\n\n【资料3】\n来源：gcode__m-code_zh.pdf\n文件。在运行 LinuxCNC 前，需将其设为可执行文件（通常为右键单击/属性/权限）。请确保并口引脚在 HAL 文件中未连接至任何对象。M101 示例文件\n\n【资料4】\n来源：gui__gmoccapy_zh.pdf\n开始运行’功能，因为 LinuxCNC 不会处理起始行之前代码中的任何内容。 因此，出错或崩溃的可能性相当高。部分用户希望使用键盘按键来点动机床，而另一些用户则绝不会允许此操作。 因此，每位用户均可自行选择是否启用键盘按键。+ 键盘快捷键默认处于禁用状态。可通过复选框启用它们。警告不建议使用键盘点动，因其对操作员及机床构成严重风险。若您使用车床，请务必注意，此时快捷键将有所不同，请参阅 Lathe\n\n【资料5】\n来源：gui__axis_zh.pdf\n_window.bind('<Key-0>',lambda event: set_feedrate(100))Read the INI file# read an INI file item\nmachine = inifile.find('EMC','MACHINE')\nprint('machine name =',machine)Read LinuxCNC Status# LinuxCNC st\n【用户问题】\nLinuxCNC命令行选项`-k`的作用是什么？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1590,
+      "text": "Starting LinuxCNCRunning LinuxCNC$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_d",
+      "document_id": 159,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6843223571777344,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 261,
+      "text": "放置一个指向您的新配置文件的文件夹图标。 否则，您必须在您的主目录下的 linuxcnc/configs 中查找。桌面启动器将在桌面上添加一个图标，用于直接启动您的配置。 您也可通过主菜单中的配置选择器“LinuxCNC”（位于 CNC 菜单中）启动它，并选择您的配置名称。Basic Machine InformationPnCconf基础PnCconf Basic machine informa",
+      "document_id": 140,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6719721555709839,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 758,
+      "text": "文件。在运行 LinuxCNC 前，需将其设为可执行文件（通常为右键单击/属性/权限）。请确保并口引脚在 HAL 文件中未连接至任何对象。M101 示例文件",
+      "document_id": 146,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6711856126785278,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1299,
+      "text": "开始运行’功能，因为 LinuxCNC 不会处理起始行之前代码中的任何内容。 因此，出错或崩溃的可能性相当高。部分用户希望使用键盘按键来点动机床，而另一些用户则绝不会允许此操作。 因此，每位用户均可自行选择是否启用键盘按键。+ 键盘快捷键默认处于禁用状态。可通过复选框启用它们。警告不建议使用键盘点动，因其对操作员及机床构成严重风险。若您使用车床，请务必注意，此时快捷键将有所不同，请参阅 Lathe",
+      "document_id": 152,
+      "chunk_index": 149,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.669488787651062,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1089,
+      "text": "_window.bind('<Key-0>',lambda event: set_feedrate(100))Read the INI file# read an INI file item\nmachine = inifile.find('EMC','MACHINE')\nprint('machine name =',machine)Read LinuxCNC Status# LinuxCNC st",
+      "document_id": 151,
+      "chunk_index": 121,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6694680452346802,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.06959999864921,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "LinuxCNC命令行选项`-k`在LinuxCNC 2.9.10中**未定义、不被支持**。  \n【资料1】仅列出`-d`、`-v`、`-r`三个有效选项，未提及`-k`；其余官方文档（如config__pncconf_zh.pdf、gcode__m-code_zh.pdf、gui__gmoccapy_zh.pdf、gui__axis_zh.pdf）均未定义或引用`-k`选项。  \n该选项不属于LinuxCNC 2.9.10的合法命令行参数。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-ac358f91-b0a0-92ae-b902-9d6fa6e0a79c",
+    "choices": [
+      {
+        "message": {
+          "content": "LinuxCNC命令行选项`-k`在LinuxCNC 2.9.10中**未定义、不被支持**。  \n【资料1】仅列出`-d`、`-v`、`-r`三个有效选项，未提及`-k`；其余官方文档（如config__pncconf_zh.pdf、gcode__m-code_zh.pdf、gui__gmoccapy_zh.pdf、gui__axis_zh.pdf）均未定义或引用`-k`选项。  \n该选项不属于LinuxCNC 2.9.10的合法命令行参数。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855973,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 844,
+      "completion_tokens": 133,
+      "prompt_tokens": 711,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 844,
+    "completion_tokens": 133,
+    "prompt_tokens": 711,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 3358.534099999815,
+  "finished_at": "2026-11-28 16:52:57"
+}

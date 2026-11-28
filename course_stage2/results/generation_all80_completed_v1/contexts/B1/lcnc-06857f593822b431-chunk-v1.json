@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-06857f593822b431-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 323,
+      "text": "编码器，则回零开关仅起粗略回零作用，而索引脉冲将作为实际回零位置。机床原点是LinuxCNC用于参考所有用户坐标系的基准点。 我几乎想不出它必须位于某个特定位置的理由。仅有少数几个G代码能够访问机床坐标系。（G53、G30 和 G28） 若使用在G30处换刀的选项，则将原点设在换刀位置可能较为方便。按惯例，将原点设在回零开关处可能是最简便的做法。这仅是在 LinuxCNC 确定原点位置后，将滑板置",
+      "document_id": 140,
+      "chunk_index": 67,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8152334690093994,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 538,
+      "text": " deep)\nM2 (end program)• 请参阅 G90 与 G0 与 M2 章节以获取更多信息。• 所有轴字均被省略。• 执行此命令时主轴未旋转。• 因主轴转速原因，所请求的直线运动超出机床速度限制。G38.n Straight Probe• 'G38.2' — 向工件方向探测，接触时停止，失败时发出错误信号• 'G38.3' — 向工件方向探测，接触时停止• 'G38.4' — 远离工",
+      "document_id": 144,
+      "chunk_index": 80,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8052582740783691,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 461,
+      "text": "ence Table代码\n说明G0\n快速进给速率下的联动运动G1\n进给速率下的联动运动G2 G3\n进给速率下的联动螺旋运动G4\n暂停G5\n三次样条曲线G5.1\n二次 B 样条曲线G5.2,G5.3\nNURBS，添加控制点G7\n直径模式（车床）G8\n半径模式（车床）G10 L0\n重载刀具表数据G10 L1\n设置刀具表条目G10 L10\n设置刀具表，计算型，工件G10 L11\n设置刀具表，计算型，夹具",
+      "document_id": 144,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8029919862747192,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 569,
+      "text": "G0' 或 'G1'，则无需在同一行中再次编写。例如 'G53 G0 X0 Y0 Z0' 将使各轴移动至回零位置，即使当前选定的坐标系已启用偏移。G53 示例G53 G0 X0 Y0 Z0 (rapid linear move to the machine origin)\nG53 X2 (rapid linear move to absolute coordinate X2)• 在未启用G0或G1",
+      "document_id": 144,
+      "chunk_index": 111,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8006769418716431,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 570,
+      "text": "ve to absolute coordinate X2)• 在未启用G0或G1的情况下使用G53，• 或在刀具补偿启用时使用G53。G54-G59.3 Select Coordinate System• 'G54' - 选择坐标系 1• 'G55' - 选择坐标系 2G2/G3 运动中，在 G17（XY）平面内，若圆弧偏离直线的最大偏差小于 G64 P- 容差，则该圆弧将被拆分为两条直线（从圆弧",
+      "document_id": 144,
+      "chunk_index": 112,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7973284721374512,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 20.265800005290657
+}

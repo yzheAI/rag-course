@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-86093927365089d4-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 1223,
+      "text": "\n．主轴组 第一行的按钮用于选择主轴旋转方向：逆时针、停止、顺时针。仅当引脚 'spindle.0.reverse' 出现在 HAL 文 \n件中（例如可为 'net trick-axis spindle.0.reverse'）时，才会显示“逆时针”按钮。下一行的按钮用于增加或降低旋转\n速度。第三行的复选框用于启用或释放主轴制动器。根据您的机床配置，本组中并非所有项目都会显示。",
+      "document_id": 151,
+      "chunk_index": 63,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.256224892617173,
+      "source": "bm25",
+      "rerank_score": 4.159910678863525
+    },
+    {
+      "chunk_id": 162,
+      "text": "\n通常，仅允许在回零前进行点动操作。 对于采用恒等运动学（identity kinematics）的配置，设置\nNO_FORCE_HOMING = 1 可允许用户在未对机床执行回零操作前即进行 MDI 移动和运行程序。 采用恒等运动学但不\n具备回零能力的界面需将此选项设为 1。\n警告\n使用 NO_FORCE_HOMING = 1 时，LinuxCNC 将无法获知您的关节行程限位。",
+      "document_id": 137,
+      "chunk_index": 161,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.664388876701736,
+      "source": "bm25",
+      "rerank_score": 3.655111789703369
+    },
+    {
+      "chunk_id": 1220,
+      "text": "\n回零（非恒等运动学）\n操作类似于恒等运动学，但回零前，选择单选按钮按关节编号选取关节。若所有关节均配置了回零功能且具有有效的回\n零序列，则回零按钮显示为“全部回零”；否则，回零按钮显示为“关节回零”。\n更多信息请参阅 Homing Configuration Chapter。\n刀具对刀\n按下“刀具对刀”按钮后，当前加载刀具的刀具长度与偏移量将被修改，使得当前刀尖位置与所输入的坐标一致。",
+      "document_id": 151,
+      "chunk_index": 60,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.61174229474615,
+      "source": "bm25",
+      "rerank_score": 2.0158350467681885
+    },
+    {
+      "chunk_id": 289,
+      "text": "HOME \n关节在回零序列完成时将到达的位置。 在检测到回零开关，或检测到回零开关后再检测到索引脉冲（取决于配置）之后\n，并将该点坐标设为HOME_OFFSET，LinuxCNC会执行一次向HOME位置的移动，作为回零过程的最后一步。 默认值\n为零。 注意：即使该参数值与HOME_OFFSET相同，关节在停止时仍会略微超过锁存位置。",
+      "document_id": 138,
+      "chunk_index": 30,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7672486305236816,
+      "source": "faiss",
+      "rerank_score": 1.1127172708511353
+    },
+    {
+      "chunk_id": 1216,
+      "text": " 若选择其他值，则每次单击按钮\n或按下按键时，机床将精确移动所显示的距离。 默认可用的值为 '0.1000、0.0100、0.0010、0.0001'。\n有关设置增量的更多信息，请参阅 DISPLAY Section。\n回零（单位运动学）\nINI 文件设置 [KINS]JOINTS 定义了系统中关节的总数。每个关节可配置为带限位开关回零，或配置为“立即”回零。",
+      "document_id": 151,
+      "chunk_index": 56,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.66095155005989,
+      "source": "bm25",
+      "rerank_score": 1.0966163873672485
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 162,
+      "text": "\n通常，仅允许在回零前进行点动操作。 对于采用恒等运动学（identity kinematics）的配置，设置\nNO_FORCE_HOMING = 1 可允许用户在未对机床执行回零操作前即进行 MDI 移动和运行程序。 采用恒等运动学但不\n具备回零能力的界面需将此选项设为 1。\n警告\n使用 NO_FORCE_HOMING = 1 时，LinuxCNC 将无法获知您的关节行程限位。",
+      "document_id": 137,
+      "chunk_index": 161,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.664388876701736,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1219,
+      "text": "“机器/取消回参考点”下拉菜单提供了取消回参考点的方\n法。\n若您的机床配置中未定义回零开关，则“回零”按钮会将所选轴的当前位置设为该轴的绝对位置 0，并为该轴设置“已回\n零”位。\n更多信息请参阅 Homing Configuration Chapter。\n回零（非恒等运动学）\n操作类似于恒等运动学，但回零前，选择单选按钮按关节编号选取关节。",
+      "document_id": 151,
+      "chunk_index": 59,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.377528637867826,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1220,
+      "text": "\n回零（非恒等运动学）\n操作类似于恒等运动学，但回零前，选择单选按钮按关节编号选取关节。若所有关节均配置了回零功能且具有有效的回\n零序列，则回零按钮显示为“全部回零”；否则，回零按钮显示为“关节回零”。\n更多信息请参阅 Homing Configuration Chapter。\n刀具对刀\n按下“刀具对刀”按钮后，当前加载刀具的刀具长度与偏移量将被修改，使得当前刀尖位置与所输入的坐标一致。",
+      "document_id": 151,
+      "chunk_index": 60,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.61174229474615,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1506,
+      "text": "\n• 若需要一个‘主轴套筒上升’按钮（用于以最高速度将Z轴点动至行程顶端），则需一个连接至‘touchy.quill-up’\n的瞬时按钮。\n• 'touchy.jog.active' 在面板点动控制激活时显示。\n• 'touchy.status-indicator' 在机床执行 G 代码时亮起，\n在机床执行中但处于暂停/进给保持状态时闪烁。",
+      "document_id": 154,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.19000254307882,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 305,
+      "text": "Immediate Homing \n若某关节无回零开关，或为旋转关节等无逻辑回零位置的关节，且您希望在 AXIS 图形界面中单击“全部回零”按钮时，\n该关节于当前位置执行回零操作， 则需为该关节配置以下 INI 条目。\nHOME_SEARCH_VEL = 0\nHOME_LATCH_VEL = 0\nHOME_USE_INDEX = NO\nHOME_OFFSET = 0 (Or the home position offset (HOME))\nHOME_SEQUENCE = 0 (or other valid sequence number)\n注意\n未指定的HOME_SEARCH_VEL、HOME_LATCH_VEL、HOME_USE_INDEX、HOME及HOME_OFFSET的默认值均为*\n零*，因此在请求立即回零时可省略这些参数。",
+      "document_id": 138,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7988532185554504,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1457,
+      "text": "\n若您使用车床，请务必注意，此时快捷键将有所不同，请参阅 Lathe Specific Section。\n常规\n• F1 — 触发急停（即使键盘快捷键已被禁用，此功能仍有效）\n• F2 — 切换机床开启/关闭\n• F3 — 手动模式\n• F5 — MDI 模式\n• ESC — 中止\n• _Arrow_Left_ 或 _NumPad_Left_ — X 轴负向点动\n• _Arrow_Right_ 或 _NumPad_Right_ — X 轴正向点动\n• _Arrow_up_ 或 _NumPad_Up_ — Y 轴正向点动\n• _Arrow_Down_ 或 _NumPad_Down_ — Y 轴负向点动\n• _Page_Up_ 或 _NumPad_Page_Up_ — Z 轴正向点动\n• _Page_Down_ 或 _NumPad_Page_Down_ — Z 轴负向点动\n• R 或 r — 运行程序\n• P 或 p — 暂停程序\n• S 或 s — 恢复程序\n• Control R 或 Control r — 重新加载已加载的文件\n消息处理（参见 Message behavior and appearance）\n• WINDOWS — 删除最后一条消息\n• Control + 空格键 — 删除所有消息",
+      "document_id": 152,
+      "chunk_index": 154,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7822573781013489,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 268,
+      "text": "Separate Home Switch Example Layout \n本示例展示了带独立回零开关的最小和最大限位开关。\n示意性独立开关布局\nExample Homing Switch layout\n• A 是负软限位\n• B 是 G53 机床坐标系原点\n• C 是回零开关触发点\n• D 是正软限位\n• H 是最终回零位置（HOME）= 0 单位\n• -L 和 +L 是限位开关触发点\n• A<->B 是负软限位（MIN_LIMITS）= -3 单位\n• B<->C 是 home_offset（HOME_OFFSET）= -2.3 单位\n• B<->D 是正软限位（MAX_LIMITS）= 7 单位\n• A<->D 是总行程 = 10 单位\n• 本示例中，限位开关与软限位之间的距离（-L<->A 和 D<->+L）被放大显示\n• 注意：限位开关与实际物理硬接触之间存在一段距离，用于在放大器禁用后实现滑行停机。",
+      "document_id": 138,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7784370183944702,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 212,
+      "text": " 若某关节未\n指定 HOME_SEQUENCE，则“全部归零”功能不会对该关节执行归零。 多个关节可通过指定相同的序列号实现同时归\n零。 负的序列号用于延迟所有具有该（负或正）序列号的关节的最终运动。 更多信息请参见：HOME SEQUENCE。\n• VOLATILE_HOME = 0 —\n启用时（设为 1），若机床电源关闭或急停（E-Stop）激活，该关节将被取消归零。",
+      "document_id": 137,
+      "chunk_index": 211,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7757652997970581,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 193,
+      "text": " 对于无限制旋转的旋转关节，若其\n在 [JOINT_N] 小节中未定义 MAX_LIMIT，则采用值 1e99。\n注意\n对于 恒等 运动学，[JOINT_N]MIN_LIMIT/MAX_LIMIT 设置值必须等于或超过对应的（一一对应的恒等）[AXIS_L] 限值。\n 当指定 trivkins 运动学模块时，这些设置将在启动时验证。",
+      "document_id": 137,
+      "chunk_index": 192,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.13330081102746,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 291,
+      "text": " 该最终移动将以关节的最大速度执行，除非\n已设置HOME_FINAL_VEL。\n注意\n'HOME_OFFSET'与'HOME'的区别在于：'HOME_OFFSET'首先通过将'HOME_OFFSET'值应用于找到的回零位置，在机\n床上确立原点位置与比例尺；而'HOME'则指明关节应在该比例尺上移动至何处。",
+      "document_id": 138,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.769759476184845,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1216,
+      "text": " 若选择其他值，则每次单击按钮\n或按下按键时，机床将精确移动所显示的距离。 默认可用的值为 '0.1000、0.0100、0.0010、0.0001'。\n有关设置增量的更多信息，请参阅 DISPLAY Section。\n回零（单位运动学）\nINI 文件设置 [KINS]JOINTS 定义了系统中关节的总数。每个关节可配置为带限位开关回零，或配置为“立即”回零。",
+      "document_id": 151,
+      "chunk_index": 56,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.66095155005989,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 289,
+      "text": "HOME \n关节在回零序列完成时将到达的位置。 在检测到回零开关，或检测到回零开关后再检测到索引脉冲（取决于配置）之后\n，并将该点坐标设为HOME_OFFSET，LinuxCNC会执行一次向HOME位置的移动，作为回零过程的最后一步。 默认值\n为零。 注意：即使该参数值与HOME_OFFSET相同，关节在停止时仍会略微超过锁存位置。",
+      "document_id": 138,
+      "chunk_index": 30,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7672486305236816,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1223,
+      "text": "\n．主轴组 第一行的按钮用于选择主轴旋转方向：逆时针、停止、顺时针。仅当引脚 'spindle.0.reverse' 出现在 HAL 文 \n件中（例如可为 'net trick-axis spindle.0.reverse'）时，才会显示“逆时针”按钮。下一行的按钮用于增加或降低旋转\n速度。第三行的复选框用于启用或释放主轴制动器。根据您的机床配置，本组中并非所有项目都会显示。",
+      "document_id": 151,
+      "chunk_index": 63,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.256224892617173,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 271,
+      "text": "Shared Limit/Home Switch Example Layout \n本示例展示了一个最大限位开关和一个组合式最小限位/回零开关。\n示范性共享开关布局\nExample shared Home Limit Switch layout\n• A为负向软限位。\n• B为G53机床坐标系原点。\n• C为与(-L)最小限位触发点共用的回零开关触发点。\n• D为正向软限位。",
+      "document_id": 138,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7625817060470581,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 196,
+      "text": " 当使用非恒等运动学时，即使 G 代码满足轨迹规划器的位置限位，仍可能发生关节限位违规。 运动模块始终\n检测关节位置限位违规，并在执行 G 代码命令期间发生违规时触发故障。 另请参阅相关 GitHub 问题 #97\n(https://github.com/LinuxCNC/linuxcnc/issues/97)。",
+      "document_id": 137,
+      "chunk_index": 195,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.74466179951391,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 213,
+      "text": "\n• VOLATILE_HOME = 0 —\n启用时（设为 1），若机床电源关闭或急停（E-Stop）激活，该关节将被取消归零。 此功能适用于配备归零开关但无位\n置反馈（例如由脉冲+方向驱动的机床）的设备。",
+      "document_id": 137,
+      "chunk_index": 212,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7622666358947754,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1240,
+      "text": "Manual Tool Change \nLinuxCNC 包含一个非实时 HAL 组件，名为 'hal_manualtoolchange'， 该组件显示一个窗口提示，告知您在发出 '\nM6' 命令时预期使用的刀具。 按下“确定”按钮后，程序将继续执行。",
+      "document_id": 151,
+      "chunk_index": 80,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.075245059615604,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 73,
+      "text": "\n注意\nThe settings for JOG_AXES and JOG_INVERT 适用于世界模式下按轴坐标字母进行的手动点动，且在成功回零后处于\n世界模式时生效。 在回零前以关节模式运行时，键盘点动按键按固定顺序分配：左右键对应关节0，上下键对应关节1，\n页上/页下键对应关节2，左右方括号键对应关节3\n• USER_COMMAND_FILE = mycommands.py — 一个可选的、特定于配置的 Python 文件名，由 AXIS 图形界面加\n载，用以替代用户特定的文件 ~/.axisrc。",
+      "document_id": 137,
+      "chunk_index": 72,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7592626810073853,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 195,
+      "text": " 回零完成后，\n[AXIS_L]MIN_LIMIT/MAX_LIMIT 坐标限位将作为各轴（坐标字母）点动的约束条件，并被轨迹规划器用于 G 代码运动\n（程序和 MDI 命令）。 轨迹规划器工作于笛卡尔空间（XYZABCUVW），对任何运动学模块所实现的关节运动均无相\n关信息。 当使用非恒等运动学时，即使 G 代码满足轨迹规划器的位置限位，仍可能发生关节限位违规。",
+      "document_id": 137,
+      "chunk_index": 194,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.999010111961482,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 208,
+      "text": " 仅\n适用于 HOME_USE_INDEX = YES。\n• HOME_IGNORE_LIMITS = NO —\n当您将限位开关用作归零开关时，此项应设为 YES。 设为 YES 后，在归零过程中将忽略该关节的限位开关。 您必须配\n置归零过程，确保归零运动结束时归零/限位开关不处于触发状态；否则归零运动结束后将报限位开关错误。",
+      "document_id": 137,
+      "chunk_index": 207,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7582713961601257,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 431.18309997953475
+}

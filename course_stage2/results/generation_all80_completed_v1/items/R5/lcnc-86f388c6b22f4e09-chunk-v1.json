@@ -1,0 +1,375 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-86f388c6b22f4e09-chunk-v1",
+  "question": "`newsig`命令中，HAL信号的数据类型可取哪些值？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "数据类型必须是'bit'、's32'、'u32'或'float'。",
+  "gold_evidence": [
+    {
+      "source": "hal__basic-hal_zh.pdf",
+      "text": "newsig \n命令 newsig 通过名称 <signame> 和数据类型 <type> 创建一个新的 HAL 信号。 类型必须为 'bit'、's32'、'u32' 或 '\nfloat'。若 <signame> 已存在，则报错。\nnewsig 的语法与示例\nnewsig <signame> <type>\nnewsig Xstep bit"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：hal__basic-hal_zh.pdf\nnewsig \n命令 newsig 通过名称 <signame> 和数据类型 <type> 创建一个新的 HAL 信号。 类型必须为 'bit'、's32'、'u32' 或 '\nfloat'。若 <signame> 已存在，则报错。\nnewsig 的语法与示例\nnewsig <signame> <type>\nnewsig Xstep bit\n\n【资料2】\n来源：hal__intro_zh.pdf\n 后两种类型使用频率相对\n较低。\n使用 HAL，您可以向该命名引脚发送一个信号。 HAL 的每个部分均可读取该引脚，该引脚保持该信号的值。 该值将持\n续有效，直至向同一命名引脚发送新信号以替换先前的值。 HAL 的核心消息交换系统对 CNC 不敏感，但 HAL 随附大\n量组件，这些组件深度理解 CNC，并透过引脚呈现相关信息。\n\n【资料3】\n来源：config__ini-config_zh.pdf\n 参见 G-code Parameters。\n• HAL_PIN_VARS = 1（默认值：1）+\n允许 G 代码程序使用格式 #<_hal[HAL 项目]> 读取 HAL 引脚的数值。 变量访问为只读。 有关更多细节及一项重要注\n意事项，请参见 G-code Parameters。\n\n【资料4】\n来源：gui__axis_zh.pdf\n\n• '校准' - 启动校准助手（emccalib.tcl）。\n校准读取HAL文件，并对每个使用INI文件中[AXIS_L]、[JOINT_N]、[SPINDLE_S]或[TUNE]节内变量的'setp'指令，创建\n一个可编辑和测试的条目。\n• '显示HAL配置' - 打开HAL配置窗口，您可在其中监控HAL组件、引脚、参数、信号、函数和线程。\n\n【资料5】\n来源：hal__intro_zh.pdf\n HAL组件准备此类输入和输出引脚，\n从而自动触发执行。\nHAL组件\nLinuxCNC众多“专家级”软件部分通常实现为HAL的_组件_，概念上也称为_模块_。 这些计算机实现的专家持续从HAL\n读取机器应达到的状态，并将该期望状态与机器当前实际状态进行比较。 当期望状态与当前状态存在差异时，则执行某\n些操作以减小该差异， 同时持续将当前状态的更新写回HAL数据空间。\n【用户问题】\n`newsig`命令中，HAL信号的数据类型可取哪些值？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1543,
+      "text": "newsig \n命令 newsig 通过名称 <signame> 和数据类型 <type> 创建一个新的 HAL 信号。 类型必须为 'bit'、's32'、'u32' 或 '\nfloat'。若 <signame> 已存在，则报错。\nnewsig 的语法与示例\nnewsig <signame> <type>\nnewsig Xstep bit",
+      "document_id": 155,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.496864284014293,
+      "source": "bm25",
+      "rerank_score": 5.677316665649414
+    },
+    {
+      "chunk_id": 1623,
+      "text": " 后两种类型使用频率相对\n较低。\n使用 HAL，您可以向该命名引脚发送一个信号。 HAL 的每个部分均可读取该引脚，该引脚保持该信号的值。 该值将持\n续有效，直至向同一命名引脚发送新信号以替换先前的值。 HAL 的核心消息交换系统对 CNC 不敏感，但 HAL 随附大\n量组件，这些组件深度理解 CNC，并透过引脚呈现相关信息。",
+      "document_id": 157,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.441979514905526,
+      "source": "bm25",
+      "rerank_score": 5.195095062255859
+    },
+    {
+      "chunk_id": 94,
+      "text": " 参见 G-code Parameters。\n• HAL_PIN_VARS = 1（默认值：1）+\n允许 G 代码程序使用格式 #<_hal[HAL 项目]> 读取 HAL 引脚的数值。 变量访问为只读。 有关更多细节及一项重要注\n意事项，请参见 G-code Parameters。",
+      "document_id": 137,
+      "chunk_index": 93,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7609395980834961,
+      "source": "faiss",
+      "rerank_score": 4.561599254608154
+    },
+    {
+      "chunk_id": 1179,
+      "text": "\n• '校准' - 启动校准助手（emccalib.tcl）。\n校准读取HAL文件，并对每个使用INI文件中[AXIS_L]、[JOINT_N]、[SPINDLE_S]或[TUNE]节内变量的'setp'指令，创建\n一个可编辑和测试的条目。\n• '显示HAL配置' - 打开HAL配置窗口，您可在其中监控HAL组件、引脚、参数、信号、函数和线程。",
+      "document_id": 151,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7650086879730225,
+      "source": "faiss",
+      "rerank_score": 4.534409999847412
+    },
+    {
+      "chunk_id": 1626,
+      "text": " HAL组件准备此类输入和输出引脚，\n从而自动触发执行。\nHAL组件\nLinuxCNC众多“专家级”软件部分通常实现为HAL的_组件_，概念上也称为_模块_。 这些计算机实现的专家持续从HAL\n读取机器应达到的状态，并将该期望状态与机器当前实际状态进行比较。 当期望状态与当前状态存在差异时，则执行某\n些操作以减小该差异， 同时持续将当前状态的更新写回HAL数据空间。",
+      "document_id": 157,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7610510587692261,
+      "source": "faiss",
+      "rerank_score": 3.876286268234253
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1543,
+      "text": "newsig \n命令 newsig 通过名称 <signame> 和数据类型 <type> 创建一个新的 HAL 信号。 类型必须为 'bit'、's32'、'u32' 或 '\nfloat'。若 <signame> 已存在，则报错。\nnewsig 的语法与示例\nnewsig <signame> <type>\nnewsig Xstep bit",
+      "document_id": 155,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.496864284014293,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1623,
+      "text": " 后两种类型使用频率相对\n较低。\n使用 HAL，您可以向该命名引脚发送一个信号。 HAL 的每个部分均可读取该引脚，该引脚保持该信号的值。 该值将持\n续有效，直至向同一命名引脚发送新信号以替换先前的值。 HAL 的核心消息交换系统对 CNC 不敏感，但 HAL 随附大\n量组件，这些组件深度理解 CNC，并透过引脚呈现相关信息。",
+      "document_id": 157,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.441979514905526,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1604,
+      "text": " 通过将我们的模\n块连接至该信号，我们避免了此运动指令正常流程中的任何复杂情况。\nHAL 显示区域使用 halcmd 来探查正在运行的 HAL 中发生的情况。 它向您提供所发现内容的完整信息。 当您从小编辑\n面板发出命令以修改该 HAL 时，它也会随之更新。 有时您希望显示一组不同的内容，而非本区域中可获得的全部信息。\n 此时 HAL 观察区域便具有价值。",
+      "document_id": 156,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.553547124076692,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 424,
+      "text": "\n若您希望将某组件连接至自定义 HAL 文件中的某对象，请在组合框输入框中键入唯一的信号名称。某些组件会为您的自\n定义信号名称添加后缀：\n通过这种方式，可在自定义 HAL 文件中连接这些信号，同时仍保留在将来重新布置它们的灵活性。\nHAL 组件页面可用于加载用户自定义所需加载的组件。\nPnCconf在系统中搜索固件，然后查找可转换为其可识别格式的XML文件。",
+      "document_id": 140,
+      "chunk_index": 106,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.23492061353892,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1180,
+      "text": "\n• '显示HAL配置' - 打开HAL配置窗口，您可在其中监控HAL组件、引脚、参数、信号、函数和线程。\n• 'HAL仪表' - 打开一个窗口，用于监控单个HAL引脚、信号或参数。\n• 'HAL示波器' - 打开一个虚拟示波器，允许绘制HAL值随时间变化的曲线。\n• '显示LinuxCNC状态' - 打开一个显示LinuxCNC状态的窗口。",
+      "document_id": 151,
+      "chunk_index": 20,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.544331239946445,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1401,
+      "text": " 以下是一些示例连接，用于将消息信号连接到 HAL 文件\n中的其他位置。\n用户消息示例连接（HAL 文件）\nnet gmoccapy-lube-fault gmoccapy.messages.lube-fault\nnet gmoccapy-lube-fault-waiting gmoccapy.messages.lube-fault-waiting\nnet gmoccapy-pin gmoccapy.messages.pin\n有关 HAL 文件及 net 命令的更多信息，请参阅 HAL Basics。",
+      "document_id": 152,
+      "chunk_index": 98,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 12.467646903897442,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1551,
+      "text": "Basic Logic Components \nHAL包含若干实时逻辑组件。 逻辑组件遵循“真值表”，该表规定了任意给定输入下的输出值。 此类组件通常为位操作\n器，并遵循电气逻辑门的真值表。\n有关更多组件，请参阅 HAL Components List 或手册页。",
+      "document_id": 155,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.78303062915802,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1041,
+      "text": "HAL pins and INI values \n若在 INI file 中启用，则 G 代码可访问 INI 文件条目值和 HAL 引脚值。\n• '#<_ini[section]name>' 返回 INI 文件中对应项的值。",
+      "document_id": 149,
+      "chunk_index": 66,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7800095081329346,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1560,
+      "text": " “hold”位会中断输入处理，从而使“sum”值不再\n变化。\n加载组件 weighted_sum 的语法\nloadrt weighted_sum wsum_sizes=size[,size,...]\n创建若干组`weighted_sum`，每组具有指定数量的输入位（大小）。",
+      "document_id": 155,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.918720073280582,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 112,
+      "text": "\n若多次指定 HALFILE，则按其在 INI 文件中出现的顺序依次解释这些文件。 HAL 文件是描述性的；HAL 文件中所描述\n内容的执行由嵌入其中的函数所属线程触发，而非由读取 HAL 文件本身触发。",
+      "document_id": 137,
+      "chunk_index": 111,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7779594659805298,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1517,
+      "text": "addf \naddf 命令将一个函数添加至实时线程。 若使用 StepConf 向导创建配置，则已创建两个线程（`base-thread and\nservo-thread`）。\naddf 将函数 functname 添加至线程 threadname。 默认按文件中出现的顺序添加函数。 若指定了 position，则将函\n数添加至该线程中的指定位置。",
+      "document_id": 155,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.242154856134803,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1618,
+      "text": " 不\n过这有一定难度，社区仍在就此问题组织思路。\nHAL 位于 LinuxCNC 的核心，LinuxCNC 的所有组成部分（包括图形用户界面）均使用和/或扩展 HAL。 G 代码（或其\n他语言）解释器知道如何解释 G 代码，并通过触发 HAL 中的信号将其转换为机床操作。 用户可通过多种方式查询 HAL\n，以获取其状态信息，该状态信息同时也代表了机床的状态。",
+      "document_id": 157,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7758516073226929,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1561,
+      "text": "\n加载组件 weighted_sum 的语法\nloadrt weighted_sum wsum_sizes=size[,size,...]\n创建若干组`weighted_sum`，每组具有指定数量的输入位（大小）。\n将 process_wsums 添加至伺服线程\naddf process_wsums servo-thread\n在以下示例中，一份 AXIS HAL 配置窗口的副本中，位 '0' 和 '2' 为真，它们无偏移量。",
+      "document_id": 155,
+      "chunk_index": 47,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.428737691142807,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1179,
+      "text": "\n• '校准' - 启动校准助手（emccalib.tcl）。\n校准读取HAL文件，并对每个使用INI文件中[AXIS_L]、[JOINT_N]、[SPINDLE_S]或[TUNE]节内变量的'setp'指令，创建\n一个可编辑和测试的条目。\n• '显示HAL配置' - 打开HAL配置窗口，您可在其中监控HAL组件、引脚、参数、信号、函数和线程。",
+      "document_id": 151,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7650086879730225,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1598,
+      "text": " ddt.0 在该线程中的位置并不关键。 因此我们将函数 ddt.0 添加至 servo-thread：\n这仅用于查看，因此我们留空位置字段，从而获取线程中的最后位置。 下图显示了执行该命令后 halshow 的状态。\n接下来我们需要将 ddt 连接到某个对象。 但我们如何知道有哪些引脚可用？ 答案是查看 pins 下的内容。",
+      "document_id": 156,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.162621872343585,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 114,
+      "text": "\n在 HALFILES 变量中指定的 HAL 文件通过搜索方式查找。 若所命名的文件存在于 INI 文件所在目录中，则使用该文件。\n 若所命名的文件未在该 INI 文件目录中找到，则将使用系统 HAL 文件库进行搜索。\n若使用 linuxcnc 脚本并配合 \"-H dirname\" 选项启动 LinuxCNC，则上述搜索路径将前置指定的 dirname，使 \ndirname 成为首个被搜索的目录。",
+      "document_id": 137,
+      "chunk_index": 113,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7613131999969482,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1528,
+      "text": "net \n命令 net 在信号与一个或多个引脚之间创建一条‘连接’。 若该信号尚不存在，则 net 将创建新信号。 这取代了原先需\n使用 newsig 命令的需求。 可选的方向箭头 <=、=> 和 <=> 可帮助在阅读 net 命令行时更清晰地追踪逻辑流向，但这\n些箭头本身并不被 net 命令所使用。 方向箭头必须与引脚名称之间用空格分隔。",
+      "document_id": 155,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.769846882614587,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1626,
+      "text": " HAL组件准备此类输入和输出引脚，\n从而自动触发执行。\nHAL组件\nLinuxCNC众多“专家级”软件部分通常实现为HAL的_组件_，概念上也称为_模块_。 这些计算机实现的专家持续从HAL\n读取机器应达到的状态，并将该期望状态与机器当前实际状态进行比较。 当期望状态与当前状态存在差异时，则执行某\n些操作以减小该差异， 同时持续将当前状态的更新写回HAL数据空间。",
+      "document_id": 157,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7610510587692261,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1537,
+      "text": "setp \n命令 setp 设置引脚或参数的值。 有效值取决于引脚或参数的类型。 若数据类型不匹配，则视为错误。\n某些组件具有需在使用前设置的参数。参数既可在使用前设置，也可在运行过程中按需设置。 不可对已连接至信号的引\n脚使用setp命令。\nsetp 的语法与示例\nsetp <pin/parameter-name> <value>\nsetp parport.0.pin-08-out TRUE",
+      "document_id": 155,
+      "chunk_index": 23,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.627095247111548,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 94,
+      "text": " 参见 G-code Parameters。\n• HAL_PIN_VARS = 1（默认值：1）+\n允许 G 代码程序使用格式 #<_hal[HAL 项目]> 读取 HAL 引脚的数值。 变量访问为只读。 有关更多细节及一项重要注\n意事项，请参见 G-code Parameters。",
+      "document_id": 137,
+      "chunk_index": 93,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7609395980834961,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 177.70529998233542,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "'bit'、's32'、'u32'、'float'【资料1】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-e39ec6e6-44e3-9f94-b82c-0098cbcdfffa",
+    "choices": [
+      {
+        "message": {
+          "content": "'bit'、's32'、'u32'、'float'【资料1】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856019,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 778,
+      "completion_tokens": 23,
+      "prompt_tokens": 755,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 778,
+    "completion_tokens": 23,
+    "prompt_tokens": 755,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 1023.0746000306681,
+  "finished_at": "2026-11-28 16:53:40"
+}

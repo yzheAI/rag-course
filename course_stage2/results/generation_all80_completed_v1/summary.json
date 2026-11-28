@@ -1,0 +1,56 @@
+{
+  "B0": {
+    "planned": 80,
+    "completed": 80,
+    "types": {
+      "normal": 48,
+      "adversarial": 12,
+      "boundary": 20
+    },
+    "prompt_tokens": 17163,
+    "completion_tokens": 16465,
+    "request_seconds_sum": 582.1183030000539,
+    "model_returned": {
+      "qwen-plus": 80
+    },
+    "accuracy": null,
+    "review_status": "not_scored",
+    "cost_cny": null
+  },
+  "B1": {
+    "planned": 80,
+    "completed": 80,
+    "types": {
+      "normal": 48,
+      "adversarial": 12,
+      "boundary": 20
+    },
+    "prompt_tokens": 67795,
+    "completion_tokens": 11413,
+    "request_seconds_sum": 447.21835040004225,
+    "model_returned": {
+      "qwen-plus": 80
+    },
+    "accuracy": null,
+    "review_status": "not_scored",
+    "cost_cny": null
+  },
+  "R5": {
+    "planned": 80,
+    "completed": 80,
+    "types": {
+      "normal": 48,
+      "adversarial": 12,
+      "boundary": 20
+    },
+    "prompt_tokens": 68405,
+    "completion_tokens": 8541,
+    "request_seconds_sum": 374.9089683001512,
+    "model_returned": {
+      "qwen-plus": 80
+    },
+    "accuracy": null,
+    "review_status": "not_scored",
+    "cost_cny": null
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-078cec7313e17bbb",
+  "question": "我安装的那个版本中，工具表格式的必填字段与以前完全一样吗？我没有记录当前或以前的版本号。",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请先提供当前版本与要比较的旧版本。本库只锁定2.9.10对应的一个commit，不能据此断言未知版本之间行为完全相同，也不能编造版本差异。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n我安装的那个版本中，工具表格式的必填字段与以前完全一样吗？我没有记录当前或以前的版本号。\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000600004568696022,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。  \nLinuxCNC 2.9.10 的工具表（tool table）必填字段定义取决于所用的工具表格式（如 `linuxcnc.tbl` 文本格式或 SQLite 格式），而该定义在不同主版本间存在变更，但未提供你当前实际使用的工具表格式（如文件路径、内容示例、`[EMCIO]TOOL_TABLE` 配置值）及“以前版本”的具体指代（如 2.8.x、2.7.x 或更早），无法比对字段要求是否“完全一样”。  \n此外，官方未在 2.9.10 文档中声明工具表必填字段与所有历史版本“完全一样”；例如，SQLite 工具表自 2.8.0 引入后，其字段约束（如 `TOOL_NO` 主键非空）与传统 `.tbl` 文件（仅要求第1列非空整数）不等价。  \n请提供：  \n- 当前工具表文件路径及前5行内容（含格式标识，如 `#` 注释行或 SQLite magic header）；  \n- `[EMCIO]TOOL_TABLE` 配置项值；  \n- 所指“以前版本”的确切版本号（如 2.8.3）。  \n否则无法判定必填字段是否完全相同。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-38a57e2c-77e3-99be-b2fe-3f54c08b4fb0",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。  \nLinuxCNC 2.9.10 的工具表（tool table）必填字段定义取决于所用的工具表格式（如 `linuxcnc.tbl` 文本格式或 SQLite 格式），而该定义在不同主版本间存在变更，但未提供你当前实际使用的工具表格式（如文件路径、内容示例、`[EMCIO]TOOL_TABLE` 配置值）及“以前版本”的具体指代（如 2.8.x、2.7.x 或更早），无法比对字段要求是否“完全一样”。  \n此外，官方未在 2.9.10 文档中声明工具表必填字段与所有历史版本“完全一样”；例如，SQLite 工具表自 2.8.0 引入后，其字段约束（如 `TOOL_NO` 主键非空）与传统 `.tbl` 文件（仅要求第1列非空整数）不等价。  \n请提供：  \n- 当前工具表文件路径及前5行内容（含格式标识，如 `#` 注释行或 SQLite magic header）；  \n- `[EMCIO]TOOL_TABLE` 配置项值；  \n- 所指“以前版本”的确切版本号（如 2.8.3）。  \n否则无法判定必填字段是否完全相同。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853535,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 519,
+      "completion_tokens": 298,
+      "prompt_tokens": 221,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 519,
+    "completion_tokens": 298,
+    "prompt_tokens": 221,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 11549.071399960667,
+  "finished_at": "2026-11-28 16:12:22"
+}

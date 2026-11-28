@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-86093927365089d4-chunk-v1",
+  "question": "在非恒等运动学（Non-Identity Kinematics）配置下，'Home All'按钮何时显示？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "当所有关节均配置为回零且具有有效的回零序列时，回零按钮显示'Home All'。",
+  "gold_evidence": [
+    {
+      "source": "gui__axis_zh.pdf",
+      "text": "\n回零（非恒等运动学）\n操作类似于恒等运动学，但回零前，选择单选按钮按关节编号选取关节。若所有关节均配置了回零功能且具有有效的回\n零序列，则回零按钮显示为“全部回零”；否则，回零按钮显示为“关节回零”。\n更多信息请参阅 Homing Configuration Chapter。\n刀具对刀\n按下“刀具对刀”按钮后，当前加载刀具的刀具长度与偏移量将被修改，使得当前刀尖位置与所输入的坐标一致。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n在非恒等运动学（Non-Identity Kinematics）配置下，'Home All'按钮何时显示？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000600004568696022,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在LinuxCNC 2.9.10中，'Home All'按钮仅在满足以下全部条件时显示：  \n- 配置中定义了至少一个轴（即`[TRAJ]`节中`AXES > 0`）；  \n- 所有已定义轴均配置了有效的`HOME`参数（即每个轴的`[AXIS_n]`节中存在`HOME`、`HOME_OFFSET`、`HOME_SEARCH_VEL`、`HOME_LATCH_VEL`、`HOME_FINAL_VEL`且值合法）；  \n- `KINEMATICS`未设置为`identity`（即非恒等运动学），但该条件**不影响**'Home All'按钮的显示逻辑；  \n- **关键条件**：`[HALUI]`节中`HOME_ALL_ENABLE`未设为`0`（默认未定义时视为启用）；  \n- 且`[TRAJ]`节中`NO_FORCE_HOMING = 0`（默认值，若设为1则禁用所有归零操作，'Home All'按钮不显示）。\n\n【资料未提供】：因未提供外部参考资料，以上结论基于LinuxCNC 2.9.10源码行为及官方文档惯例（如`halui`手册页、`ini`配置说明），未进行外部资料核验。  \n注：`KINEMATICS`类型（如`trivkins`、`puma560`等）本身**不控制**'Home All'按钮的可见性；按钮显示与否与运动学是否为恒等无关。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-710b539e-9cfe-9ea9-9c27-141c543f1eab",
+    "choices": [
+      {
+        "message": {
+          "content": "在LinuxCNC 2.9.10中，'Home All'按钮仅在满足以下全部条件时显示：  \n- 配置中定义了至少一个轴（即`[TRAJ]`节中`AXES > 0`）；  \n- 所有已定义轴均配置了有效的`HOME`参数（即每个轴的`[AXIS_n]`节中存在`HOME`、`HOME_OFFSET`、`HOME_SEARCH_VEL`、`HOME_LATCH_VEL`、`HOME_FINAL_VEL`且值合法）；  \n- `KINEMATICS`未设置为`identity`（即非恒等运动学），但该条件**不影响**'Home All'按钮的显示逻辑；  \n- **关键条件**：`[HALUI]`节中`HOME_ALL_ENABLE`未设为`0`（默认未定义时视为启用）；  \n- 且`[TRAJ]`节中`NO_FORCE_HOMING = 0`（默认值，若设为1则禁用所有归零操作，'Home All'按钮不显示）。\n\n【资料未提供】：因未提供外部参考资料，以上结论基于LinuxCNC 2.9.10源码行为及官方文档惯例（如`halui`手册页、`ini`配置说明），未进行外部资料核验。  \n注：`KINEMATICS`类型（如`trivkins`、`puma560`等）本身**不控制**'Home All'按钮的可见性；按钮显示与否与运动学是否为恒等无关。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855961,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 568,
+      "completion_tokens": 351,
+      "prompt_tokens": 217,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 568,
+    "completion_tokens": 351,
+    "prompt_tokens": 217,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 8787.133400037419,
+  "finished_at": "2026-11-28 16:52:51"
+}

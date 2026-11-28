@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-caa7edc2a91b0e60-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 773,
+      "text": "制器将紧随其后的括号内注释视为程序标题，本例中为 Example 1，但该注释在 rs274ngc 解释器中并无特殊含义。'M98 P- <L\\->'调用一个编号的子程序。块 M98 P100 类似于传统的 o100 call 语法，但仅可用于调用随后以 o100...M99 定义的编号子程序。可选的 'L' 字指定循环次数。'M30'主程序必须以 M02 或 M30（或 M99；参见下文）终止。",
+      "document_id": 147,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8220306634902954,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 774,
+      "text": "环次数。'M30'主程序必须以 M02 或 M30（或 M99；参见下文）终止。'O-' 子程序定义起始标记一个编号子程序定义的起始位置。该程序段 O100 与 o100 sub 类似，但其在文件中的位置必须位于调用块 M98P100 之后。'M99' 从编号子程序返回代码块 M99 类似于传统的 o100 endsub 语法， 但仅可用于终止一个编号程序（本例中为 o100）， 而不可用于终止以",
+      "document_id": 147,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8108023405075073,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 771,
+      "text": "gc。为减少混淆的可能性，若混合使用一种风格的定义与另一种风格的调用，解释器将报错。编号子程序简单示例o1 (Example 1)    ; 主程序1，“Example 1”\nM98 P100          ; Call subprogram 100\nM30               ; End main programo100              ; 子程序 100 的起始\n  G5",
+      "document_id": 147,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7916170358657837,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 759,
+      "text": "O CodesUse of O-codesO 代码为 NC 程序提供流程控制功能。每个程序段均关联一个编号，该编号即 O 后所跟的数字。必须谨慎确保 O 编号正确匹配。O 代码使用字母 'O' 而非数字零作为编号的首字符，例如 O100 或 o100。Numbering编号示例(the start of o100)\no100 sub\n(notice that the if-endif block ",
+      "document_id": 147,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7829145193099976,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 753,
+      "text": "et on entry:)\nO<restore_abs> endif\n;\nO<measure> endsubM100-M199 User Defined Commands• 'M1--' — 一个介于 100 至 199 范围内的整数。• 'P-' — 作为第一个参数传递给文件的数值。• 'Q-' — 作为第二个参数传递给文件的数值。注意创建新的 'M1nn' 文件后，必须重启图形用户界面（GUI",
+      "document_id": 146,
+      "chunk_index": 60,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7688629627227783,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.658299988601357
+}

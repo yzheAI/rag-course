@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-4c7f7cafa3ca3210-chunk-v1",
+  "question": "在Watch Tab Area中，点击某个pin后可以执行哪些操作？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "可以复制pin名称到剪贴板、设置值、取消链接（如果该pin已链接到信号）、在Tree view中显示该pin（高亮但不滚动到位置）、从列表中移除该pin。",
+  "gold_evidence": [
+    {
+      "source": "hal__halshow_zh.pdf",
+      "text": " 若您不希望 Halshow 保存您的监视列表，可在 Settings 中将其禁用。\n• 复制引脚名称到剪贴板\n• 设置一个值\n• 解除引脚链接（若该引脚已链接至信号）\n• 在树状视图中显示该引脚（高亮显示该引脚，但不滚动至其位置）\n• 从列表中移除该引脚"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__pncconf_zh.pdf\n问是否允许覆盖偏好文件（.axisrc）。 除非您已手动向该文件中添加了命令，否则允许覆盖是安全的。 位置和强制最大化选项可用于在系统支持的情况下将 AXIS 移动到第二台显示器。Touchy 的默认值是专属于 Touchy 的选项。 Touchy 的大多数选项可在 Touchy 运行时通过首选项页面进行更改。Touchy 使用 GTK 绘制其界面，而 GTK 支持主题。主题控制程序的基本外观和风\n\n【资料2】\n来源：gui__gmoccapy_zh.pdf\n仍可使用鼠标更改尺寸和位置，但这不会影响已设定的参数。• 隐藏标题栏 — 允许隐藏标题栏。（默认：标题栏可见）• 隐藏光标 — 允许隐藏光标，这在使用触摸屏时非常有用。• 隐藏工具提示 — 隐藏工具提示。复选框允许用户选择是否在进入 MDI 模式、偏置页面、刀具编辑部件（tooledit widget）或在 EDIT 模式下打开程序时立即显示板载键盘。底部按钮列表中的键盘按钮不受这些设置影响，因此\n\n【资料3】\n来源：gui__gmoccapy_zh.pdf\n.tool-prepared -------The Settings Page要进入该页面，您需单击 并输入解锁码，其默认值为 123。 若您此时希望更改该解锁码，则需编辑隐藏的偏好设置文件，详情请参阅 the display section。AppearanceGMOCCAPY 设置页面 外观Configuration page在此处，您可以选择GUI的启动方式。 提供此功能的主要原因是希望为用\n\n【资料4】\n来源：gui__gmoccapy_zh.pdf\n等级才会错误。• 使用解锁码 — 用户必须提供解锁码才能进入。• 不使用解锁码 — 不进行任何安全检查。• 使用 HAL 引脚解锁 — 硬件引脚必须为高电平才能解锁设置，详见 hardware unlock pin。• 隐藏乌龟点动按钮 — 将隐藏点动速度滑块右侧的按钮。若您隐藏此按钮，请务必确保已启用“兔子模式”， 否则您将无法以高于乌龟点动速度的速度进行点动， 该速度由乌龟点动系数计算得出。•\n\n【资料5】\n来源：gui__touchy_zh.pdf\nThe Touchy Graphical User InterfaceTouchy是LinuxCNC的一种用户界面，专为机床控制面板设计， 因此无需键盘或鼠标。该功能专为触摸屏设计，并与手轮/MPG 及若干按钮和开关配合使用。‘手轮’选项卡包含单选按钮，用于为手轮/手摇脉冲发生器（MPG）输入选择‘进给倍率’、‘主轴倍率’、‘最大速度’和‘点动’功能。还提供了用于轴选择和点动增量的单选按钮。Pan\n【用户问题】\n在Watch Tab Area中，点击某个pin后可以执行哪些操作？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 283,
+      "text": "问是否允许覆盖偏好文件（.axisrc）。 除非您已手动向该文件中添加了命令，否则允许覆盖是安全的。 位置和强制最大化选项可用于在系统支持的情况下将 AXIS 移动到第二台显示器。Touchy 的默认值是专属于 Touchy 的选项。 Touchy 的大多数选项可在 Touchy 运行时通过首选项页面进行更改。Touchy 使用 GTK 绘制其界面，而 GTK 支持主题。主题控制程序的基本外观和风",
+      "document_id": 140,
+      "chunk_index": 27,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.697656512260437,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1275,
+      "text": "仍可使用鼠标更改尺寸和位置，但这不会影响已设定的参数。• 隐藏标题栏 — 允许隐藏标题栏。（默认：标题栏可见）• 隐藏光标 — 允许隐藏光标，这在使用触摸屏时非常有用。• 隐藏工具提示 — 隐藏工具提示。复选框允许用户选择是否在进入 MDI 模式、偏置页面、刀具编辑部件（tooledit widget）或在 EDIT 模式下打开程序时立即显示板载键盘。底部按钮列表中的键盘按钮不受这些设置影响，因此",
+      "document_id": 152,
+      "chunk_index": 125,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6947011947631836,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1273,
+      "text": ".tool-prepared -------The Settings Page要进入该页面，您需单击 并输入解锁码，其默认值为 123。 若您此时希望更改该解锁码，则需编辑隐藏的偏好设置文件，详情请参阅 the display section。AppearanceGMOCCAPY 设置页面 外观Configuration page在此处，您可以选择GUI的启动方式。 提供此功能的主要原因是希望为用",
+      "document_id": 152,
+      "chunk_index": 123,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6909273862838745,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1291,
+      "text": "等级才会错误。• 使用解锁码 — 用户必须提供解锁码才能进入。• 不使用解锁码 — 不进行任何安全检查。• 使用 HAL 引脚解锁 — 硬件引脚必须为高电平才能解锁设置，详见 hardware unlock pin。• 隐藏乌龟点动按钮 — 将隐藏点动速度滑块右侧的按钮。若您隐藏此按钮，请务必确保已启用“兔子模式”， 否则您将无法以高于乌龟点动速度的速度进行点动， 该速度由乌龟点动系数计算得出。•",
+      "document_id": 152,
+      "chunk_index": 141,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6894685626029968,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1332,
+      "text": "The Touchy Graphical User InterfaceTouchy是LinuxCNC的一种用户界面，专为机床控制面板设计， 因此无需键盘或鼠标。该功能专为触摸屏设计，并与手轮/MPG 及若干按钮和开关配合使用。‘手轮’选项卡包含单选按钮，用于为手轮/手摇脉冲发生器（MPG）输入选择‘进给倍率’、‘主轴倍率’、‘最大速度’和‘点动’功能。还提供了用于轴选择和点动增量的单选按钮。Pan",
+      "document_id": 154,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.689022958278656,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.252899997401983,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "LinuxCNC 2.9.10 官方文档中未定义或提及 “Watch Tab Area” 这一界面区域，亦无关于“点击某个pin后可执行操作”的描述。  \n【资料1】【资料2】【资料3】【资料4】【资料5】均未出现 “Watch Tab Area” 或类似术语。  \n不能确定该区域是否存在或其功能；问题所依赖的前提（即“Watch Tab Area”为LinuxCNC 2.9.10 GUI的标准组件）缺乏依据。  \n请确认该名称是否来自第三方插件、自定义配置或误记（例如混淆了 HAL Scope 的 watch 功能、HALUI 的 pin 监控，或非官方界面）。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-a69dc2ca-39f1-9681-a8d2-2ee9f2e4ffbb",
+    "choices": [
+      {
+        "message": {
+          "content": "LinuxCNC 2.9.10 官方文档中未定义或提及 “Watch Tab Area” 这一界面区域，亦无关于“点击某个pin后可执行操作”的描述。  \n【资料1】【资料2】【资料3】【资料4】【资料5】均未出现 “Watch Tab Area” 或类似术语。  \n不能确定该区域是否存在或其功能；问题所依赖的前提（即“Watch Tab Area”为LinuxCNC 2.9.10 GUI的标准组件）缺乏依据。  \n请确认该名称是否来自第三方插件、自定义配置或误记（例如混淆了 HAL Scope 的 watch 功能、HALUI 的 pin 监控，或非官方界面）。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856060,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1011,
+      "completion_tokens": 153,
+      "prompt_tokens": 858,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1011,
+    "completion_tokens": 153,
+    "prompt_tokens": 858,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 3975.451099977363,
+  "finished_at": "2026-11-28 16:54:24"
+}

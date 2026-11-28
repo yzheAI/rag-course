@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-aea82e1f7050a656-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 1217,
+      "text": "每个关节可配置为带限位开关回零，或配置为“立即”回零。关\n节还可指定一个回零顺序，用以组织各组关节的回零次序。\n若 所有 关节均配置了回零操作且具有有效的 回零序列，则回零按钮将显示为“全部回零”。按下 “全部回零”按钮（\n或 Ctrl+HOME 键）将使用各关节定义的回零序列启动所有关节的回零操作。按下 HOME 键将在当前选定轴所对应的关\n节上执行回零操作，即使该关节未定义回零序列。",
+      "document_id": 151,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 46.87487337262252,
+      "source": "bm25",
+      "rerank_score": 8.848081588745117
+    },
+    {
+      "chunk_id": 1220,
+      "text": "\n回零（非恒等运动学）\n操作类似于恒等运动学，但回零前，选择单选按钮按关节编号选取关节。若所有关节均配置了回零功能且具有有效的回\n零序列，则回零按钮显示为“全部回零”；否则，回零按钮显示为“关节回零”。\n更多信息请参阅 Homing Configuration Chapter。\n刀具对刀\n按下“刀具对刀”按钮后，当前加载刀具的刀具长度与偏移量将被修改，使得当前刀尖位置与所输入的坐标一致。",
+      "document_id": 151,
+      "chunk_index": 60,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 44.65901077163789,
+      "source": "bm25",
+      "rerank_score": 7.9785380363464355
+    },
+    {
+      "chunk_id": 1218,
+      "text": "按下 HOME 键将在当前选定轴所对应的关\n节上执行回零操作，即使该关节未定义回零序列。\n若并非所有坐标轴均具有有效的回零序列，则回零按钮将显示为“回零坐标轴”， 且仅对当前选定的坐标轴执行回零操\n作。 每个坐标轴均需单独选定并分别执行回零。\n下拉菜单“机器/回参考点”提供了一种回参考点的替代方法。“机器/取消回参考点”下拉菜单提供了取消回参考点的方\n法。",
+      "document_id": 151,
+      "chunk_index": 58,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 39.60138873126007,
+      "source": "bm25",
+      "rerank_score": 7.092745780944824
+    },
+    {
+      "chunk_id": 297,
+      "text": " 顺序编号的绝对值必须逐次递增一，不支持跳过编号。 如果省略\n某个编号，HOME ALL 回零会在最后一个有效编号执行完毕后停止。\n负的 HOME_SEQUENCE 值表示序列中的关节应在最终移动阶段通过等待，直至序列中所有关节均准备就绪，从而与\n[JOINT_n]HOME 同步。",
+      "document_id": 138,
+      "chunk_index": 38,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.246671776867608,
+      "source": "bm25",
+      "rerank_score": 6.19659423828125
+    },
+    {
+      "chunk_id": 295,
+      "text": "HOME_SEQUENCE \n用于定义多关节回零顺序 HOME ALL 并强制执行回零次序（例如，如果 X 尚未回零，则可能不允许 Z 回零）。 只有当\nHOME_SEQUENCE 绝对值较小的所有关节均已完成回零，并处于各自的 HOME_OFFSET 时，才可以对该关节回零。\n如果两个关节的 HOME_SEQUENCE 相同，则可以同时对它们回零。",
+      "document_id": 138,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.006584224747968,
+      "source": "bm25",
+      "rerank_score": 5.764907360076904
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1217,
+      "text": "每个关节可配置为带限位开关回零，或配置为“立即”回零。关\n节还可指定一个回零顺序，用以组织各组关节的回零次序。\n若 所有 关节均配置了回零操作且具有有效的 回零序列，则回零按钮将显示为“全部回零”。按下 “全部回零”按钮（\n或 Ctrl+HOME 键）将使用各关节定义的回零序列启动所有关节的回零操作。按下 HOME 键将在当前选定轴所对应的关\n节上执行回零操作，即使该关节未定义回零序列。",
+      "document_id": 151,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 46.87487337262252,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1220,
+      "text": "\n回零（非恒等运动学）\n操作类似于恒等运动学，但回零前，选择单选按钮按关节编号选取关节。若所有关节均配置了回零功能且具有有效的回\n零序列，则回零按钮显示为“全部回零”；否则，回零按钮显示为“关节回零”。\n更多信息请参阅 Homing Configuration Chapter。\n刀具对刀\n按下“刀具对刀”按钮后，当前加载刀具的刀具长度与偏移量将被修改，使得当前刀尖位置与所输入的坐标一致。",
+      "document_id": 151,
+      "chunk_index": 60,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 44.65901077163789,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1218,
+      "text": "按下 HOME 键将在当前选定轴所对应的关\n节上执行回零操作，即使该关节未定义回零序列。\n若并非所有坐标轴均具有有效的回零序列，则回零按钮将显示为“回零坐标轴”， 且仅对当前选定的坐标轴执行回零操\n作。 每个坐标轴均需单独选定并分别执行回零。\n下拉菜单“机器/回参考点”提供了一种回参考点的替代方法。“机器/取消回参考点”下拉菜单提供了取消回参考点的方\n法。",
+      "document_id": 151,
+      "chunk_index": 58,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 39.60138873126007,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 304,
+      "text": "Immediate Homing \n若某关节无回零开关，或为旋转关节等无逻辑回零位置的关节，且您希望在 AXIS 图形界面中单击“全部回零”按钮时，\n该关节于当前位置执行回零操作， 则需为该关节配置以下 INI 条目。",
+      "document_id": 138,
+      "chunk_index": 45,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.740322537472185,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1219,
+      "text": "“机器/取消回参考点”下拉菜单提供了取消回参考点的方\n法。\n若您的机床配置中未定义回零开关，则“回零”按钮会将所选轴的当前位置设为该轴的绝对位置 0，并为该轴设置“已回\n零”位。\n更多信息请参阅 Homing Configuration Chapter。\n回零（非恒等运动学）\n操作类似于恒等运动学，但回零前，选择单选按钮按关节编号选取关节。",
+      "document_id": 151,
+      "chunk_index": 59,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.66466619872702,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 289,
+      "text": "HOME \n关节在回零序列完成时将到达的位置。 在检测到回零开关，或检测到回零开关后再检测到索引脉冲（取决于配置）之后\n，并将该点坐标设为HOME_OFFSET，LinuxCNC会执行一次向HOME位置的移动，作为回零过程的最后一步。 默认值\n为零。 注意：即使该参数值与HOME_OFFSET相同，关节在停止时仍会略微超过锁存位置。",
+      "document_id": 138,
+      "chunk_index": 30,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.45928588223849,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 305,
+      "text": "Immediate Homing \n若某关节无回零开关，或为旋转关节等无逻辑回零位置的关节，且您希望在 AXIS 图形界面中单击“全部回零”按钮时，\n该关节于当前位置执行回零操作， 则需为该关节配置以下 INI 条目。\nHOME_SEARCH_VEL = 0\nHOME_LATCH_VEL = 0\nHOME_USE_INDEX = NO\nHOME_OFFSET = 0 (Or the home position offset (HOME))\nHOME_SEQUENCE = 0 (or other valid sequence number)\n注意\n未指定的HOME_SEARCH_VEL、HOME_LATCH_VEL、HOME_USE_INDEX、HOME及HOME_OFFSET的默认值均为*\n零*，因此在请求立即回零时可省略这些参数。",
+      "document_id": 138,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.353247259792074,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 492,
+      "text": "Operating without Home Switches \n机床可在不使用回零开关的情况下运行。 如果机床装有限位开关但没有回零开关， 则最好将限位开关用作回零开关 （\ne.g，在引脚分配中选择“最小限位 + X 回零”）。 如果机床完全没有开关，或因其他原因无法将限位 开关用作回零开\n关，则必须通过目测或使用对齐标记进行回零。目测回零的重复性不如使用开关回零，但仍可使软限位功能有效。",
+      "document_id": 141,
+      "chunk_index": 63,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.398023536135913,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 295,
+      "text": "HOME_SEQUENCE \n用于定义多关节回零顺序 HOME ALL 并强制执行回零次序（例如，如果 X 尚未回零，则可能不允许 Z 回零）。 只有当\nHOME_SEQUENCE 绝对值较小的所有关节均已完成回零，并处于各自的 HOME_OFFSET 时，才可以对该关节回零。\n如果两个关节的 HOME_SEQUENCE 相同，则可以同时对它们回零。",
+      "document_id": 138,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.006584224747968,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 296,
+      "text": "\n如果两个关节的 HOME_SEQUENCE 相同，则可以同时对它们回零。\n注意\n若未指定HOME_SEQUENCE，则该关节不会通过*HOME ALL*序列回零（但可通过各关节专用的单独回零命令进行回零）\n。\n初始 HOME_SEQUENCE 编号可以是 0、1（或 -1）。 顺序编号的绝对值必须逐次递增一，不支持跳过编号。",
+      "document_id": 138,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.524538000926952,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 212,
+      "text": " 若某关节未\n指定 HOME_SEQUENCE，则“全部归零”功能不会对该关节执行归零。 多个关节可通过指定相同的序列号实现同时归\n零。 负的序列号用于延迟所有具有该（负或正）序列号的关节的最终运动。 更多信息请参见：HOME SEQUENCE。\n• VOLATILE_HOME = 0 —\n启用时（设为 1），若机床电源关闭或急停（E-Stop）激活，该关节将被取消归零。",
+      "document_id": 137,
+      "chunk_index": 211,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.503538541413302,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 462,
+      "text": "若回零开关与限位开关共用，则必须从开关上移开至回零位置，否则将触发关节限位错误。\n• “工作台行程” —\n基于机床原点，该轴的行程范围。 回零位置必须位于“工作台行程”范围内，且不得等于“工作台行程”的任一端点值。\n• “回零开关位置” —\n回零开关触发或释放位置相对于机床原点的坐标。当在并口引脚配置中选择了回零开关时，此项及以下两项才会显示。",
+      "document_id": 141,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.296074023242063,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 463,
+      "text": "当在并口引脚配置中选择了回零开关时，此项及以下两项才会显示。\n若回零开关与限位开关共用，则回零开关位置不得与回零位置相同，否则将触发关节限位错误。\n• “回零搜索速度” —\n搜索回零开关时所采用的速度。若开关靠近行程末端，则必须选择合适的速度，确保该轴能在撞到行程末端前完成减速\n停止。",
+      "document_id": 141,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.93706386732763,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 211,
+      "text": " 若 HOME_ABSOLUTE_ENCODER 设置为 2，则不执行最终运动。\n• HOME_SEQUENCE = <n> — 用于定义“全部归零”（Home All）序列。\n<n> 必须从 0 或 1 或 -1 开始。 后续序列可通过递增 1（绝对值）的数字来指定。 不允许跳过序列编号。 若某关节未\n指定 HOME_SEQUENCE，则“全部归零”功能不会对该关节执行归零。",
+      "document_id": 137,
+      "chunk_index": 210,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.802204947636554,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 298,
+      "text": "\n负的 HOME_SEQUENCE 值表示序列中的关节应在最终移动阶段通过等待，直至序列中所有关节均准备就绪，从而与\n[JOINT_n]HOME 同步。 若任一关节具有负的 HOME_SEQUENCE 值，则所有具有相同绝对值（无论正负）的\nHOME_SEQUENCE 项值的关节都将同步其最终移动。\n负的 HOME_SEQUENCE 同样适用于单轴回零命令。",
+      "document_id": 138,
+      "chunk_index": 39,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.932221807155948,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1216,
+      "text": " 若选择其他值，则每次单击按钮\n或按下按键时，机床将精确移动所显示的距离。 默认可用的值为 '0.1000、0.0100、0.0010、0.0001'。\n有关设置增量的更多信息，请参阅 DISPLAY Section。\n回零（单位运动学）\nINI 文件设置 [KINS]JOINTS 定义了系统中关节的总数。每个关节可配置为带限位开关回零，或配置为“立即”回零。",
+      "document_id": 151,
+      "chunk_index": 56,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.469319974889906,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 73,
+      "text": "\n注意\nThe settings for JOG_AXES and JOG_INVERT 适用于世界模式下按轴坐标字母进行的手动点动，且在成功回零后处于\n世界模式时生效。 在回零前以关节模式运行时，键盘点动按键按固定顺序分配：左右键对应关节0，上下键对应关节1，\n页上/页下键对应关节2，左右方括号键对应关节3\n• USER_COMMAND_FILE = mycommands.py — 一个可选的、特定于配置的 Python 文件名，由 AXIS 图形界面加\n载，用以替代用户特定的文件 ~/.axisrc。",
+      "document_id": 137,
+      "chunk_index": 72,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8309003114700317,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 297,
+      "text": " 顺序编号的绝对值必须逐次递增一，不支持跳过编号。 如果省略\n某个编号，HOME ALL 回零会在最后一个有效编号执行完毕后停止。\n负的 HOME_SEQUENCE 值表示序列中的关节应在最终移动阶段通过等待，直至序列中所有关节均准备就绪，从而与\n[JOINT_n]HOME 同步。",
+      "document_id": 138,
+      "chunk_index": 38,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.246671776867608,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 461,
+      "text": "请参阅 Finding Maximum Velocity 设置速度，以及 Finding Maximum\nAcceleration 设置加速度。\n• “回零位置” —\n该轴完成回零操作后机床所移动至的位置。对于无回零开关的机床，此即操作员在按下“回零”按钮前手动将机床移至\n的位置。若回零开关与限位开关共用，则必须从开关上移开至回零位置，否则将触发关节限位错误。",
+      "document_id": 141,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8167453408241272,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1709,
+      "text": "Saving the HAL configuration \n截至目前，我们对halcmd所做过的大部分操作，仅仅是使用'show'命令查看内容。 然而，其中有两个命令实际上改变了\n系统状态。 随着我们利用HAL设计更复杂的系统，将使用大量命令来精确配置所需功能。 HAL拥有极强的记忆能力，会\n一直保留该配置，直至我们将其关闭。 但下次启动时呢？ 我们并不希望每次使用系统时都手动输入一连串命令。",
+      "document_id": 158,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.076465589621552,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 286.04530001757666
+}

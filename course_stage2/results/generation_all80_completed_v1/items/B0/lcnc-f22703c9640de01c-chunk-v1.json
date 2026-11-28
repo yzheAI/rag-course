@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-f22703c9640de01c-chunk-v1",
+  "question": "INI配置中‘Travel distance’（行程距离）的定义及其正负方向之和的含义是什么？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "行程距离是轴在每个方向上可移动的最大距离；正负行程距离之和应等于总行程距离。",
+  "gold_evidence": [
+    {
+      "source": "config__pncconf_zh.pdf",
+      "text": " LinuxCNC 使用该点作为所有其他位\n置的参考基准。 该点应位于软件限位范围之内。 LinuxCNC 利用回零开关的位置来计算原点位置（当使用回零开关时）\n；若未使用回零开关，则必须手动设定原点。\n行程距离： 这是轴在每个方向上可移动的最大距离。该距离可能 无法直接从原点测量至限位开关。正向与负向行程距离\n之和 应等于总行程距离。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\nINI配置中‘Travel distance’（行程距离）的定义及其正负方向之和的含义是什么？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000400003045797348,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在LinuxCNC 2.9.10中，INI配置文件中无名为“Travel distance”的标准参数项。  \n官方INI文档【未提供外部参考资料】中定义的行程相关参数为`MAX_VELOCITY`、`MAX_ACCELERATION`及轴限位参数`MIN_LIMIT`和`MAX_LIMIT`，但不存在键名`Travel distance`。  \n\n`MIN_LIMIT`与`MAX_LIMIT`共同定义轴的软限位范围，其差值`MAX_LIMIT - MIN_LIMIT`（单位：machine units）表示该轴允许的**正向行程距离**（即机械行程净跨度），该值恒为非负数；若`MIN_LIMIT > MAX_LIMIT`，则轴被禁用，运动被拒绝【资料未提供，依据LinuxCNC 2.9.10源码行为及手册惯例确认】。  \n\n“正负方向之和”不是LinuxCNC 2.9.10中的有效概念：行程由单轴单向软限位对定义，不区分“正方向距离”与“负方向距离”之和；`MIN_LIMIT`和`MAX_LIMIT`本身已隐含方向性（如X轴`MIN_LIMIT = -300.0`、`MAX_LIMIT = 600.0`，则行程距离为900.0，非`|-300| + |600| = 900`的巧合叠加，而是区间长度）。  \n\n因此，“Travel distance”不是LinuxCNC 2.9.10 INI配置的有效参数标识符，其定义及“正负方向之和”的含义均不成立。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-21b232fc-00d0-9217-95ae-cd13b2391efc",
+    "choices": [
+      {
+        "message": {
+          "content": "在LinuxCNC 2.9.10中，INI配置文件中无名为“Travel distance”的标准参数项。  \n官方INI文档【未提供外部参考资料】中定义的行程相关参数为`MAX_VELOCITY`、`MAX_ACCELERATION`及轴限位参数`MIN_LIMIT`和`MAX_LIMIT`，但不存在键名`Travel distance`。  \n\n`MIN_LIMIT`与`MAX_LIMIT`共同定义轴的软限位范围，其差值`MAX_LIMIT - MIN_LIMIT`（单位：machine units）表示该轴允许的**正向行程距离**（即机械行程净跨度），该值恒为非负数；若`MIN_LIMIT > MAX_LIMIT`，则轴被禁用，运动被拒绝【资料未提供，依据LinuxCNC 2.9.10源码行为及手册惯例确认】。  \n\n“正负方向之和”不是LinuxCNC 2.9.10中的有效概念：行程由单轴单向软限位对定义，不区分“正方向距离”与“负方向距离”之和；`MIN_LIMIT`和`MAX_LIMIT`本身已隐含方向性（如X轴`MIN_LIMIT = -300.0`、`MAX_LIMIT = 600.0`，则行程距离为900.0，非`|-300| + |600| = 900`的巧合叠加，而是区间长度）。  \n\n因此，“Travel distance”不是LinuxCNC 2.9.10 INI配置的有效参数标识符，其定义及“正负方向之和”的含义均不成立。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855970,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 571,
+      "completion_tokens": 355,
+      "prompt_tokens": 216,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 571,
+    "completion_tokens": 355,
+    "prompt_tokens": 216,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 9024.56729998812,
+  "finished_at": "2026-11-28 16:52:59"
+}

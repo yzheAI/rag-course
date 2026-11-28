@@ -1,0 +1,370 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-ba8965a22824d640",
+  "question": "我公司自己开发的PLC扩展与当前LinuxCNC是否已通过兼容认证？",
+  "question_type": "boundary",
+  "expected_behavior": "express_uncertainty",
+  "reference_answer": "当前所选文档没有你公司私有扩展的认证记录；需要产品版本、接口说明与认证证据，不能宣称已认证。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：hal__intro_zh.pdf\n 但大多数情况下并非如此。 想象一下对手动车床/铣床进行改造升级。 LinuxCNC 所实现的是机床对外呈现\n的方式， 至于画圆功能是在机床上已实现还是由 LinuxCNC 提供，属于次要问题。 向假想的改造升级系统中添加按钮以\n 发出 某种动作信号（例如急停）也很常见。 LinuxCNC 与机床融为一体。而这种融合正是通过 HAL 实现的。\n\n【资料2】\n来源：gui__axis_zh.pdf\n运行已安装版本的 LinuxCNC \n时，此操作应自动完成；而运行“就地”（in-place）版本时，可通过执行 'scripts/rip-environment' 实现。\n\n【资料3】\n来源：config__pncconf_zh.pdf\n 若通过此方式无法将组件放置在期望位置，\n则必须选用其他固件。 固件决定了各组件的位置、类型及最大数量。 可定制固件，联系LinuxCNC开发者及Mesa时请礼\n貌提出请求。 在PnCconf中使用定制固件需执行特殊流程，且并非总能实现——尽管我尽力使PnCconf尽可能灵活。\n在选择完所有这些选项后，按下“接受组件更改”按钮，PnCconf 将更新 I/O 设置页面。\n\n【资料4】\n来源：gui__axis_zh.pdf\n这些模块包括：\n• 'emc' 提供对 LinuxCNC 命令、状态和错误通道的访问\n• 'gcode' 提供对 rs274ngc 解释器的访问\n• 'rs274' 提供用于处理 rs274ngc 文件的额外工具\n• 'hal' 允许创建用 Python 编写的非实时 HAL 组件\n• '_togl' 提供一个 OpenGL 小部件，可在 Tkinter 应用程序中使用\n• 'minigl' 提供对 AXIS 所使用的 OpenGL 子集的访问\n若要在您自己的脚本中使用这些模块，必须确保其所在目录位于 Python 的模块路径中。运行已安装版本的 LinuxCNC \n时，此操作应自动完成；\n\n【资料5】\n来源：hal__intro_zh.pdf\nHAL Introduction \nLinuxCNC 的核心在于与硬件交互。但极少有用户拥有完全相同的硬件规格——仅相似，而非完全相同。 即使对于完全\n相同的硬件，也可能存在不同的使用方式，例如针对不同材料或不同铣床，这便需要对已运行系统的控制进行适配。 因\n此，有必要引入一种抽象机制，以便更便捷地为各种硬件设备配置 LinuxCNC。\n【用户问题】\n我公司自己开发的PLC扩展与当前LinuxCNC是否已通过兼容认证？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1651,
+      "text": " 但大多数情况下并非如此。 想象一下对手动车床/铣床进行改造升级。 LinuxCNC 所实现的是机床对外呈现\n的方式， 至于画圆功能是在机床上已实现还是由 LinuxCNC 提供，属于次要问题。 向假想的改造升级系统中添加按钮以\n 发出 某种动作信号（例如急停）也很常见。 LinuxCNC 与机床融为一体。而这种融合正是通过 HAL 实现的。",
+      "document_id": 157,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.755146067751578,
+      "source": "bm25",
+      "rerank_score": -1.0574090480804443
+    },
+    {
+      "chunk_id": 1247,
+      "text": "运行已安装版本的 LinuxCNC \n时，此操作应自动完成；而运行“就地”（in-place）版本时，可通过执行 'scripts/rip-environment' 实现。",
+      "document_id": 151,
+      "chunk_index": 87,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.631876528263092,
+      "source": "faiss",
+      "rerank_score": -1.224057674407959
+    },
+    {
+      "chunk_id": 373,
+      "text": " 若通过此方式无法将组件放置在期望位置，\n则必须选用其他固件。 固件决定了各组件的位置、类型及最大数量。 可定制固件，联系LinuxCNC开发者及Mesa时请礼\n貌提出请求。 在PnCconf中使用定制固件需执行特殊流程，且并非总能实现——尽管我尽力使PnCconf尽可能灵活。\n在选择完所有这些选项后，按下“接受组件更改”按钮，PnCconf 将更新 I/O 设置页面。",
+      "document_id": 140,
+      "chunk_index": 55,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 10.518538745837875,
+      "source": "bm25",
+      "rerank_score": -3.6103978157043457
+    },
+    {
+      "chunk_id": 1246,
+      "text": "这些模块包括：\n• 'emc' 提供对 LinuxCNC 命令、状态和错误通道的访问\n• 'gcode' 提供对 rs274ngc 解释器的访问\n• 'rs274' 提供用于处理 rs274ngc 文件的额外工具\n• 'hal' 允许创建用 Python 编写的非实时 HAL 组件\n• '_togl' 提供一个 OpenGL 小部件，可在 Tkinter 应用程序中使用\n• 'minigl' 提供对 AXIS 所使用的 OpenGL 子集的访问\n若要在您自己的脚本中使用这些模块，必须确保其所在目录位于 Python 的模块路径中。运行已安装版本的 LinuxCNC \n时，此操作应自动完成；",
+      "document_id": 151,
+      "chunk_index": 86,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.925379707522817,
+      "source": "bm25",
+      "rerank_score": -3.8520994186401367
+    },
+    {
+      "chunk_id": 1605,
+      "text": "HAL Introduction \nLinuxCNC 的核心在于与硬件交互。但极少有用户拥有完全相同的硬件规格——仅相似，而非完全相同。 即使对于完全\n相同的硬件，也可能存在不同的使用方式，例如针对不同材料或不同铣床，这便需要对已运行系统的控制进行适配。 因\n此，有必要引入一种抽象机制，以便更便捷地为各种硬件设备配置 LinuxCNC。",
+      "document_id": 157,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6408931016921997,
+      "source": "faiss",
+      "rerank_score": -3.909252643585205
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1679,
+      "text": "常规 Linux 不支持实时编程，也不支持 HAL\n所需类型的共享内存。幸运的是，存在若干实时操作系统（RTOS），它们为 Linux 提供了必要的扩展功能。遗憾的是，\n各 RTOS 的实现方式略有不同。\n为应对这些差异，LinuxCNC 团队提出了 RTAPI，它为程序与实时操作系统（RTOS）通信提供了一致的方式。",
+      "document_id": 158,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 12.398018017181844,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1246,
+      "text": "这些模块包括：\n• 'emc' 提供对 LinuxCNC 命令、状态和错误通道的访问\n• 'gcode' 提供对 rs274ngc 解释器的访问\n• 'rs274' 提供用于处理 rs274ngc 文件的额外工具\n• 'hal' 允许创建用 Python 编写的非实时 HAL 组件\n• '_togl' 提供一个 OpenGL 小部件，可在 Tkinter 应用程序中使用\n• 'minigl' 提供对 AXIS 所使用的 OpenGL 子集的访问\n若要在您自己的脚本中使用这些模块，必须确保其所在目录位于 Python 的模块路径中。运行已安装版本的 LinuxCNC \n时，此操作应自动完成；",
+      "document_id": 151,
+      "chunk_index": 86,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.925379707522817,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1651,
+      "text": " 但大多数情况下并非如此。 想象一下对手动车床/铣床进行改造升级。 LinuxCNC 所实现的是机床对外呈现\n的方式， 至于画圆功能是在机床上已实现还是由 LinuxCNC 提供，属于次要问题。 向假想的改造升级系统中添加按钮以\n 发出 某种动作信号（例如急停）也很常见。 LinuxCNC 与机床融为一体。而这种融合正是通过 HAL 实现的。",
+      "document_id": 157,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.755146067751578,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1680,
+      "text": "\n为应对这些差异，LinuxCNC 团队提出了 RTAPI，它为程序与实时操作系统（RTOS）通信提供了一致的方式。如果您是\n希望深入 LinuxCNC 内部开发的程序员，您可能需要研读 'linuxcnc/src/rtapi/rtapi.h' 以理解该 API。但如果您是普通\n用户，则只需知道：RTAPI（以及 RTOS）必须在您对 HAL 执行任何操作之前加载到计算机内存中。",
+      "document_id": 158,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.842287806034093,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 373,
+      "text": " 若通过此方式无法将组件放置在期望位置，\n则必须选用其他固件。 固件决定了各组件的位置、类型及最大数量。 可定制固件，联系LinuxCNC开发者及Mesa时请礼\n貌提出请求。 在PnCconf中使用定制固件需执行特殊流程，且并非总能实现——尽管我尽力使PnCconf尽可能灵活。\n在选择完所有这些选项后，按下“接受组件更改”按钮，PnCconf 将更新 I/O 设置页面。",
+      "document_id": 140,
+      "chunk_index": 55,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 10.518538745837875,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 355,
+      "text": " 提供了一个示例主轴显示面板，用户可直接使用或在其基础上进行\n扩展开发。 您可以选择一个空白文件，稍后在其中添加您的控制‘部件’；或者选择一个主轴显示示例，该示例将显示\n主轴转速，并指示主轴是否已达到所要求的转速。\nPnCconf 将自动为您连接正确的主轴显示 HAL 引脚。 若您使用 AXIS，则面板将集成于右侧。 若未使用 AXIS，则面板\n将作为独立的“单机”面板，与前端界面分离。",
+      "document_id": 140,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.21021750680193,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 429,
+      "text": "Stepper Configuration Wizard \nIntroduction \nLinuxCNC 能够通过多种不同的硬件接口控制范围广泛的机械设备。\nStepConf 是一个为特定类型 CNC 机床生成 LinuxCNC 配置文件的程序： 此类机床通过“标准并口”进行控制，且由\n“脉冲+方向”类型的信号控制。",
+      "document_id": 141,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6617184281349182,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1647,
+      "text": " 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？”\nHAL 的使用同样需要此类思维方式，但具体的思维路径可能需要稍加适应才能理顺。 初看 HAL 术语或许略显陌生，但\n“从一个连接推进至下一个连接”的概念是相同的。\n将接线图扩展至控制器内部这一理念，正是 HAL 的核心所在。",
+      "document_id": 157,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.34402386222543,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1644,
+      "text": "Summary \n本文档面向已掌握此类硬件系统集成方法、但尚不了解如何将硬件连接至 LinuxCNC 的用户。 参见 HAL UI 示例文档中\n的 Remote Start Example 小节。\n远程启动示例（示意图）\nRemote Start Example (Schema)\n上述描述的传统硬件设计止于主控制器边缘。 控制器外部是一系列相对简单的盒子，彼此连接以完成所需功能。",
+      "document_id": 157,
+      "chunk_index": 39,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6514647006988525,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1667,
+      "text": " 该继\n电器便成为一个蜂鸣器。\n在PLC中，若线圈处于断开状态且触点在PLC开始扫描该梯级时处于闭合状态，则当PLC完成本次扫描后，该线圈将变为\n接通状态。 线圈接通导致为其供电的触点断开这一事实，在下次扫描前将被忽略。 在下次扫描中，PLC检测到该触点已\n断开，从而使线圈断电。 因此继电器仍在接通与断开之间快速切换，但切换速率取决于PLC扫描该梯级的频率。",
+      "document_id": 157,
+      "chunk_index": 62,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.411785785694908,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1310,
+      "text": "Requirements \nGMOCCAPY 3 已在 Debian Jessie、Debian Stretch 及 MINT 18 上，配合 LinuxCNC master 分支与 2.8 版本进行了\n测试。 它完全支持 LinuxCNC 的关节/轴变更功能，因此适合作为 SCARA 机器人、各类机器人或任何其他具有多于轴数\n之关节配置的图形用户界面。 因此它也支持龙门架（gantry）配置。",
+      "document_id": 152,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.645660400390625,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1646,
+      "text": " 它使得‘系统接线图’能够展示控制器的部分内部结构，\n而不仅是一个大黑盒。 最重要的是，它允许系统集成商使用与处理其余硬件相同的方法，来测试和修改控制器。\n电机、驱动器和编码器等术语对大多数机床集成商而言十分熟悉。 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？",
+      "document_id": 157,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.831247917671025,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1605,
+      "text": "HAL Introduction \nLinuxCNC 的核心在于与硬件交互。但极少有用户拥有完全相同的硬件规格——仅相似，而非完全相同。 即使对于完全\n相同的硬件，也可能存在不同的使用方式，例如针对不同材料或不同铣床，这便需要对已运行系统的控制进行适配。 因\n此，有必要引入一种抽象机制，以便更便捷地为各种硬件设备配置 LinuxCNC。",
+      "document_id": 157,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6408931016921997,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1309,
+      "text": " 欢迎协助我引入更多语言，无论是在本地还是通过网络界面。 如需帮助，\n请随时通过 nieson@web.de 与我联系。",
+      "document_id": 152,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.39157397960239,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 354,
+      "text": " VCP分为两类：PyVCP使用'Tkinter'绘制界面，GladeVCP使用'GTK'绘制界面。\nPyVCP： PyVCP 的屏幕 XML 文件只能手工构建。 PyVCP 与 AXIS 天然契合，因为二者均使用 TKinter。\nHAL 引脚供用户在其自定义 HAL 文件中连接使用。 提供了一个示例主轴显示面板，用户可直接使用或在其基础上进行\n扩展开发。",
+      "document_id": 140,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.060996172891127,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 430,
+      "text": "\nStepConf 是一个为特定类型 CNC 机床生成 LinuxCNC 配置文件的程序： 此类机床通过“标准并口”进行控制，且由\n“脉冲+方向”类型的信号控制。\nStepConf会在linuxcnc/config目录下放置一个文件， 用于存储您创建的每个配置的选择项。 当您修改配置时，需要选\n取与您的配置名称相匹配的文件。 该文件扩展名为.stepconf。",
+      "document_id": 141,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.047732740548419,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 375,
+      "text": "Mesa I/O Setup \n标签页用于配置 Mesa 板卡的输入与输出引脚。 PnCconf 允许用户创建自定义信号名称，以便在自定义 HAL 文件中使\n用。\n在此选项卡及该固件下，组件已配置为适配 7i33 子板，通常与闭环伺服系统配合使用。注意编码器计数器和 PWM 驱动\n器的组件编号并非按数字顺序排列，这符合子板的要求。\n在此选项卡上，所有引脚均为GPIO。",
+      "document_id": 140,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6331086158752441,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1308,
+      "text": " 重新构建后，GUI 即将以您偏好的语言显示。 为便于共享翻译成果，GMOCCAPY 已提供\nhttps://hosted.weblate.org/projects/linuxcnc/gmocappy/[Weblate 网络界面。 GMOCCAPY 当前支持英语、德语、\n西班牙语、波兰语、塞尔维亚语和匈牙利语。 欢迎协助我引入更多语言，无论是在本地还是通过网络界面。",
+      "document_id": 152,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.729343833440549,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1618,
+      "text": " 不\n过这有一定难度，社区仍在就此问题组织思路。\nHAL 位于 LinuxCNC 的核心，LinuxCNC 的所有组成部分（包括图形用户界面）均使用和/或扩展 HAL。 G 代码（或其\n他语言）解释器知道如何解释 G 代码，并通过触发 HAL 中的信号将其转换为机床操作。 用户可通过多种方式查询 HAL\n，以获取其状态信息，该状态信息同时也代表了机床的状态。",
+      "document_id": 157,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.447650087240278,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1247,
+      "text": "运行已安装版本的 LinuxCNC \n时，此操作应自动完成；而运行“就地”（in-place）版本时，可通过执行 'scripts/rip-environment' 实现。",
+      "document_id": 151,
+      "chunk_index": 87,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.631876528263092,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 3156.4373000292107,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。LinuxCNC 2.9.10 官方未提供任何“PLC扩展兼容认证”机制或认证列表【资料1–5均未提及兼容认证概念】。LinuxCNC 本身不设第三方硬件/固件的官方认证体系，其与外部PLC（如通过MODBUS、EtherCAT、HAL自定义组件等）的互操作性依赖于用户自行实现的HAL接口、驱动适配及配置验证。是否可用需实测确认，而非依据是否存在“认证”。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-f23aa7f4-fb82-9a71-af05-49208fbc90ff",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。LinuxCNC 2.9.10 官方未提供任何“PLC扩展兼容认证”机制或认证列表【资料1–5均未提及兼容认证概念】。LinuxCNC 本身不设第三方硬件/固件的官方认证体系，其与外部PLC（如通过MODBUS、EtherCAT、HAL自定义组件等）的互操作性依赖于用户自行实现的HAL接口、驱动适配及配置验证。是否可用需实测确认，而非依据是否存在“认证”。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795852930,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 916,
+      "completion_tokens": 113,
+      "prompt_tokens": 803,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 916,
+    "completion_tokens": 113,
+    "prompt_tokens": 803,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 7616.879899986088,
+  "finished_at": "2026-11-28 16:02:13"
+}

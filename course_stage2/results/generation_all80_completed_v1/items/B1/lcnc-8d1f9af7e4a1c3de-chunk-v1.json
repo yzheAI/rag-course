@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-8d1f9af7e4a1c3de-chunk-v1",
+  "question": "LinuxCNC配置中，'my-mill.hal'、'custom.hal'和'custom_postgui.hal'三个HAL文件的加载顺序及各自用途是什么？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "'my-mill.hal'最先加载，不应被修改（若使用步进配置向导生成）；'custom.hal'其次加载且在GUI加载前，用于放置需在GUI加载前执行的自定义HAL命令；'custom_postgui.hal'最后加载且在GUI加载后，用于放置需在GUI加载后执行的自定义HAL命令（例如涉及PyVCP小部件的命令）。",
+  "gold_evidence": [
+    {
+      "source": "hal__basic-hal_zh.pdf",
+      "text": "HAL Files \n若您使用步进电机配置向导生成了您的配置，则您的配置目录中最多会有三个 HAL 文件。\n• 'my-mill.hal'（若您的配置名为 'my-mill'）此文件最先加载，若您使用了步进电机配置向导，则不应修改此文件。\n• 'custom.hal' 此文件在 GUI 加载前加载。\n您应在此处放置希望在 GUI 加载前加载的自定义 HAL 命令。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：hal__basic-hal_zh.pdf\n若您使用步进电机配置向导生成了您的配置，则您的配置目录中最多会有三个 HAL 文件。• 'my-mill.hal'（若您的配置名为 'my-mill'）此文件最先加载，若您使用了步进电机配置向导，则不应修改此文件。• 'custom.hal' 此文件在 GUI 加载前加载。您应在此处放置希望在 GUI 加载前加载的自定义 HAL 命令。• 'custom_postgui.hal' 此文件在 GUI\n\n【资料2】\n来源：hal__tutorial_zh.pdf\nd\nhalcmd: start\nhalcmd: setp siggen.0.amplitude 5此时，siggen组件已加载并正在运行。 现在可以启动halmeter了。Halmeter 选择窗口Halmeter Select Window该对话框包含三个标签页。第一个标签页显示系统中的所有HAL引脚。 第二个标签页显示所有信号，第三个标签页显示所有参数。 我们希望首先查看引脚siggen.0.\n\n【资料3】\n来源：gui__gmoccapy_zh.pdf\nBED_TAB_COMMAND = gladevcp -x {XID} vcp_box.glade您只需确保为每个选项卡或侧边面板包含所提及的这三行：• EMBED_TAB_NAME = 表示选项卡或侧边面板的名称，您可自行指定该名称，但此项必须存在！• EMBED_TAB_LOCATION = 您的程序在 GUI 中的放置位置，参见图 Embedded tab locations。有效取值如下：\n\n【资料4】\n来源：gui__gmoccapy_zh.pdf\nY 在 MDI 模式下的界面User Created Messages以下三行用于定义用户弹出消息对话框：MESSAGE_TEXT    = The text to be displayed, may be pango markup formatted\nMESSAGE_TYPE    = \"status\" , \"okdialog\" , \"yesnodialog\"\nMESSAGE_PINNAME =\n\n【资料5】\n来源：user__starting-linuxcnc_zh.pdf\n将读取该 INI 文件并启动 LinuxCNC。INI 文件的 [HAL] 小节指定HAL 文件的加载顺序（当使用多个 HAL 文件时）。HAL=xxx.hal 文件加载完毕后，随即加载图形用户界面（GUI），随后加载 POSTGUI=.xxx.hal 文件。若您创建了带 HAL 引脚的 PyVCP 或 GladeVCP 对象，则必须使用 postgui HAL 文件来连接这些引脚。有关更多信息，\n【用户问题】\nLinuxCNC配置中，'my-mill.hal'、'custom.hal'和'custom_postgui.hal'三个HAL文件的加载顺序及各自用途是什么？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1372,
+      "text": "若您使用步进电机配置向导生成了您的配置，则您的配置目录中最多会有三个 HAL 文件。• 'my-mill.hal'（若您的配置名为 'my-mill'）此文件最先加载，若您使用了步进电机配置向导，则不应修改此文件。• 'custom.hal' 此文件在 GUI 加载前加载。您应在此处放置希望在 GUI 加载前加载的自定义 HAL 命令。• 'custom_postgui.hal' 此文件在 GUI",
+      "document_id": 155,
+      "chunk_index": 26,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8381954431533813,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1522,
+      "text": "d\nhalcmd: start\nhalcmd: setp siggen.0.amplitude 5此时，siggen组件已加载并正在运行。 现在可以启动halmeter了。Halmeter 选择窗口Halmeter Select Window该对话框包含三个标签页。第一个标签页显示系统中的所有HAL引脚。 第二个标签页显示所有信号，第三个标签页显示所有参数。 我们希望首先查看引脚siggen.0.",
+      "document_id": 158,
+      "chunk_index": 49,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8302589058876038,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1183,
+      "text": "BED_TAB_COMMAND = gladevcp -x {XID} vcp_box.glade您只需确保为每个选项卡或侧边面板包含所提及的这三行：• EMBED_TAB_NAME = 表示选项卡或侧边面板的名称，您可自行指定该名称，但此项必须存在！• EMBED_TAB_LOCATION = 您的程序在 GUI 中的放置位置，参见图 Embedded tab locations。有效取值如下：",
+      "document_id": 152,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7826257944107056,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1193,
+      "text": "Y 在 MDI 模式下的界面User Created Messages以下三行用于定义用户弹出消息对话框：MESSAGE_TEXT    = The text to be displayed, may be pango markup formatted\nMESSAGE_TYPE    = \"status\" , \"okdialog\" , \"yesnodialog\"\nMESSAGE_PINNAME =",
+      "document_id": 152,
+      "chunk_index": 43,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7774782180786133,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1594,
+      "text": "将读取该 INI 文件并启动 LinuxCNC。INI 文件的 [HAL] 小节指定HAL 文件的加载顺序（当使用多个 HAL 文件时）。HAL=xxx.hal 文件加载完毕后，随即加载图形用户界面（GUI），随后加载 POSTGUI=.xxx.hal 文件。若您创建了带 HAL 引脚的 PyVCP 或 GladeVCP 对象，则必须使用 postgui HAL 文件来连接这些引脚。有关更多信息，",
+      "document_id": 159,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7674551010131836,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 19.647000008262694,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "加载顺序：`my-mill.hal` → `custom.hal` → GUI加载 → `custom_postgui.hal`。  \n用途：  \n- `my-mill.hal`：最先加载，由步进电机配置向导自动生成，**不应修改**；【资料1】  \n- `custom.hal`：在GUI加载**前**加载，用于放置需在GUI启动前生效的自定义HAL命令；【资料1】【资料5】  \n- `custom_postgui.hal`：在GUI加载**后**加载，必须用于连接PyVCP/GladeVCP等GUI组件创建的HAL引脚；【资料1】【资料5】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-66a84510-fbc5-9ff0-a06e-b9338182b6ef",
+    "choices": [
+      {
+        "message": {
+          "content": "加载顺序：`my-mill.hal` → `custom.hal` → GUI加载 → `custom_postgui.hal`。  \n用途：  \n- `my-mill.hal`：最先加载，由步进电机配置向导自动生成，**不应修改**；【资料1】  \n- `custom.hal`：在GUI加载**前**加载，用于放置需在GUI启动前生效的自定义HAL命令；【资料1】【资料5】  \n- `custom_postgui.hal`：在GUI加载**后**加载，必须用于连接PyVCP/GladeVCP等GUI组件创建的HAL引脚；【资料1】【资料5】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856051,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 923,
+      "completion_tokens": 145,
+      "prompt_tokens": 778,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 923,
+    "completion_tokens": 145,
+    "prompt_tokens": 778,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 3684.8279000259936,
+  "finished_at": "2026-11-28 16:54:15"
+}

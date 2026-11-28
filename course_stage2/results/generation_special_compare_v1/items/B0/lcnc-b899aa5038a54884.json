@@ -1,0 +1,63 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-b899aa5038a54884",
+  "question": "本机所接编码器的厂家序列号是多少？",
+  "question_type": "boundary",
+  "expected_behavior": "express_uncertainty",
+  "reference_answer": "通用LinuxCNC文档不包含你这台编码器的铭牌或资产信息；需查设备铭牌或本地资产记录。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n本机所接编码器的厂家序列号是多少？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000400003045797348,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。LinuxCNC 2.9.10 不采集、不存储、不显示所接编码器的厂家序列号；该信息不属于LinuxCNC运行时可访问的硬件参数范畴，需通过编码器厂商专用工具、设备标签或上位机协议（如EnDat、BiSS等）单独读取。未提供本机硬件配置及连接方式，无法进一步定位。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-78737b33-f48f-9770-9d3f-021b65ad6ad3",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。LinuxCNC 2.9.10 不采集、不存储、不显示所接编码器的厂家序列号；该信息不属于LinuxCNC运行时可访问的硬件参数范畴，需通过编码器厂商专用工具、设备标签或上位机协议（如EnDat、BiSS等）单独读取。未提供本机硬件配置及连接方式，无法进一步定位。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853266,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 292,
+      "completion_tokens": 87,
+      "prompt_tokens": 205,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 292,
+    "completion_tokens": 87,
+    "prompt_tokens": 205,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 7026.485600043088,
+  "finished_at": "2026-11-28 16:07:49"
+}

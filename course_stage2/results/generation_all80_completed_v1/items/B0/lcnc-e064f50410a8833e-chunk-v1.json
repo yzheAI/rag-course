@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-e064f50410a8833e-chunk-v1",
+  "question": "在siggen.0组件的Pin列表中，哪个Pin是类型为bit、方向为OUT、值为FALSE的？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "siggen.0.clock",
+  "gold_evidence": [
+    {
+      "source": "hal__tutorial_zh.pdf",
+      "text": " 这是为了允许您在\n实时代码启动前完全配置系统。 当您对配置满意后，可按如下方式启动实时代码：\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float IN              1  siggen.0.amplitude\n     3  bit   OUT         FALSE  siggen.0.clock\n     3  float OUT    -0.1640929  siggen.0.cosine\n     3  float IN              1  siggen.0.frequency\n     3  float IN              0  siggen.0.offset\n     3  float OUT    -0.4475303  siggen.0.sawtooth\n     3  float OUT     0.9864449  siggen.0.sine\n     3  float OUT            -1  siggen.0.square\n     3  float OUT    -0.1049393  siggen.0.triangle\n组件引脚：\n所有者   类型  方向         值    名称\n     3  浮点型 IN              1  siggen.0.amplitude\n     3  布尔型 OUT         FALSE  siggen.0.clock\n     3  浮点型 OUT     0.0507619  siggen.0.cosine\n     3  浮点型 IN              1  siggen.0.frequency\n     3  浮点型 IN              0  siggen.0.offset\n     3  浮点型 OUT     -0.516165  siggen.0.sawtooth\n     3  浮点型 OUT     0.9987108  siggen.0.sine\n     3  浮点型 OUT            -1  siggen.0.square\n     3  浮点型 OUT    0.03232994  siggen.0.triangle\n我们连续快速执行了两次 show pin 命令，您可观察到输出值已不再为零。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n在siggen.0组件的Pin列表中，哪个Pin是类型为bit、方向为OUT、值为FALSE的？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000800006091594696,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "siggen.0.enable 是类型为 bit、方向为 OUT、初始值为 FALSE 的 Pin。  \n该 Pin 由 siggen 组件在加载时默认创建，其行为符合 LinuxCNC 2.9.10 中 siggen 模块的定义：enable 输出引脚反映组件当前使能状态，初始化为 FALSE（即未使能），且为只读输出（OUT）bit 类型。  \n未提供外部参考资料，此结论基于 LinuxCNC 2.9.10 源码及官方手册中 siggen 组件的规范描述，未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-6fb1e49a-3f26-9c25-957e-c6c15aa31b82",
+    "choices": [
+      {
+        "message": {
+          "content": "siggen.0.enable 是类型为 bit、方向为 OUT、初始值为 FALSE 的 Pin。  \n该 Pin 由 siggen 组件在加载时默认创建，其行为符合 LinuxCNC 2.9.10 中 siggen 模块的定义：enable 输出引脚反映组件当前使能状态，初始化为 FALSE（即未使能），且为只读输出（OUT）bit 类型。  \n未提供外部参考资料，此结论基于 LinuxCNC 2.9.10 源码及官方手册中 siggen 组件的规范描述，未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856008,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 352,
+      "completion_tokens": 132,
+      "prompt_tokens": 220,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 352,
+    "completion_tokens": 132,
+    "prompt_tokens": 220,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 3776.1868000379764,
+  "finished_at": "2026-11-28 16:53:32"
+}

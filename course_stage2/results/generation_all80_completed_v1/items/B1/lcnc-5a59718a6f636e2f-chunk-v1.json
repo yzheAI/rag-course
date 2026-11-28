@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-5a59718a6f636e2f-chunk-v1",
+  "question": "在PnCConf GUI配置中，'Display sample panel'按钮的作用是什么？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "按下'Display sample panel'按钮后，面板的尺寸和位置设置选项将被应用。",
+  "gold_evidence": [
+    {
+      "source": "config__pncconf_zh.pdf",
+      "text": " 若未使用 AXIS，则面板\n将作为独立的“单机”面板，与前端界面分离。\n您可以使用几何选项来调整面板尺寸和位置，例如在系统支持的情况下将其移至第二块屏幕。 如果您按下“显示示例面\n板”按钮，则尺寸和位置选项将被应用。\nGladeVCP： GladeVCP 可自然嵌入 Touchy 界面中，因为二者均使用 GTK 进行绘制；"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gui__axis_zh.pdf\nDISPLAY] 小节中定义编辑器后，菜单选项“文件 > 编辑...”和“文件 > 编辑刀具表...”即变为可用。 有用取值包括 EDITOR=gedit 和 EDITOR=gnome-terminal -e vim。 更多信息请参阅 INI 配置章节的 Display Section。Virtual Control PanelAXIS 可在右侧栏或底行显示自定义虚拟控制面板。 此外，一个或多个面\n\n【资料2】\n来源：config__ini-config_zh.pdf\n为 GMOCCAPY 具有集成编辑器。• PYVCP = /filename.xml — PyVCP 面板描述文件。更多信息请参见 PyVCP Chapter。• PYVCP_POSITION = BOTTOM — PyVCP 面板在 AXIS 用户界面中的位置。若省略此变量，面板将默认置于右侧。 唯一有效的替代值是 BOTTOM。更多信息请参见 PyVCP Chapter。• LATHE = 1\n\n【资料3】\n来源：gui__axis_zh.pdf\nPanelAXIS 可在右侧栏或底行显示自定义虚拟控制面板。 此外，一个或多个面板还可作为嵌入式标签页显示。 您可以编程按钮、指示灯、数据显示器等。更多信息请参见 PyVCP 和 GladeVCP 章节。Preview Control可在 G 代码文件中插入特殊注释，以控制 AXIS 预览行为。当您希望限制预览绘图时，请使用这些特殊注释。位于(AXIS,hide) 和 (AXIS,show) 之间\n\n【资料4】\n来源：gui__gmoccapy_zh.pdf\n置该选项，则设置按钮将被禁用，从而防止普通机床操作员编辑机床设置。• '-logo <logo文件路径>'：如果指定该选项，则logo将隐藏手动模式下的点动按钮标签；此功能仅适用于配备硬件点动按钮和增量选择按钮的机床。仅运行GMOCCAPY时，实际需配置的内容并不多，但若您希望充分利用该GUI的所有功能，则需注意若干要点。您会发现包含了许多仿真配置（INI文件），仅用于展示基本用法：• gmocc\n\n【资料5】\n来源：gui__gmoccapy_zh.pdf\n的放置位置，参见图 Embedded tab locations。有效取值如下：• ntb_user_tabs （作为主选项卡，覆盖整个屏幕）• ntb_preview （作为预览侧的选项卡 (1))• hbox_jog （将隐藏点动按钮，并在此处引入您的 Glade 文件 (2))• box_left （位于左侧，高度占满整个屏幕）• box_right （位于右侧，在常规屏幕与按钮列表之间）•\n【用户问题】\n在PnCConf GUI配置中，'Display sample panel'按钮的作用是什么？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1063,
+      "text": "DISPLAY] 小节中定义编辑器后，菜单选项“文件 > 编辑...”和“文件 > 编辑刀具表...”即变为可用。 有用取值包括 EDITOR=gedit 和 EDITOR=gnome-terminal -e vim。 更多信息请参阅 INI 配置章节的 Display Section。Virtual Control PanelAXIS 可在右侧栏或底行显示自定义虚拟控制面板。 此外，一个或多个面",
+      "document_id": 151,
+      "chunk_index": 95,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7320085763931274,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 42,
+      "text": "为 GMOCCAPY 具有集成编辑器。• PYVCP = /filename.xml — PyVCP 面板描述文件。更多信息请参见 PyVCP Chapter。• PYVCP_POSITION = BOTTOM — PyVCP 面板在 AXIS 用户界面中的位置。若省略此变量，面板将默认置于右侧。 唯一有效的替代值是 BOTTOM。更多信息请参见 PyVCP Chapter。• LATHE = 1",
+      "document_id": 137,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7112300992012024,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1064,
+      "text": "PanelAXIS 可在右侧栏或底行显示自定义虚拟控制面板。 此外，一个或多个面板还可作为嵌入式标签页显示。 您可以编程按钮、指示灯、数据显示器等。更多信息请参见 PyVCP 和 GladeVCP 章节。Preview Control可在 G 代码文件中插入特殊注释，以控制 AXIS 预览行为。当您希望限制预览绘图时，请使用这些特殊注释。位于(AXIS,hide) 和 (AXIS,show) 之间",
+      "document_id": 151,
+      "chunk_index": 96,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7080739736557007,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1161,
+      "text": "置该选项，则设置按钮将被禁用，从而防止普通机床操作员编辑机床设置。• '-logo <logo文件路径>'：如果指定该选项，则logo将隐藏手动模式下的点动按钮标签；此功能仅适用于配备硬件点动按钮和增量选择按钮的机床。仅运行GMOCCAPY时，实际需配置的内容并不多，但若您希望充分利用该GUI的所有功能，则需注意若干要点。您会发现包含了许多仿真配置（INI文件），仅用于展示基本用法：• gmocc",
+      "document_id": 152,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7059128284454346,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1184,
+      "text": "的放置位置，参见图 Embedded tab locations。有效取值如下：• ntb_user_tabs （作为主选项卡，覆盖整个屏幕）• ntb_preview （作为预览侧的选项卡 (1))• hbox_jog （将隐藏点动按钮，并在此处引入您的 Glade 文件 (2))• box_left （位于左侧，高度占满整个屏幕）• box_right （位于右侧，在常规屏幕与按钮列表之间）•",
+      "document_id": 152,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7040746212005615,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.710199987050146,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。  \nPnCConf 是 LinuxCNC 的向导式配置工具，但【参考资料】中未提及 PnCConf 及其 'Display sample panel' 按钮；LinuxCNC 2.9.10 官方文档（含 gui__axis_zh.pdf、config__ini-config_zh.pdf、gui__gmoccapy_zh.pdf 等）未定义该按钮功能。  \n该按钮不属于 AXIS、GMOCCAPY 或 PyVCP 标准配置项，亦未在所提供资料中出现。需查阅 PnCConf 专用文档或源码说明方可确认。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-784f029e-c7c4-9251-88dd-930b25434c89",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。  \nPnCConf 是 LinuxCNC 的向导式配置工具，但【参考资料】中未提及 PnCConf 及其 'Display sample panel' 按钮；LinuxCNC 2.9.10 官方文档（含 gui__axis_zh.pdf、config__ini-config_zh.pdf、gui__gmoccapy_zh.pdf 等）未定义该按钮功能。  \n该按钮不属于 AXIS、GMOCCAPY 或 PyVCP 标准配置项，亦未在所提供资料中出现。需查阅 PnCConf 专用文档或源码说明方可确认。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855930,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 950,
+      "completion_tokens": 137,
+      "prompt_tokens": 813,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 950,
+    "completion_tokens": 137,
+    "prompt_tokens": 813,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 3469.5883000385948,
+  "finished_at": "2026-11-28 16:52:14"
+}

@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-9989a82e3dd6882a-chunk-v1",
+  "question": "tooledit图形界面中所述功能自哪个版本起可用？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "2.5.1及以后版本。",
+  "gold_evidence": [
+    {
+      "source": "gui__tooledit_zh.pdf",
+      "text": "Tool Edit GUI \nOverview \n注意\n此处描述的 tooledit 元素自版本 2.5.1 起可用。 在版本 2.5.0 中，图形界面不支持这些调整。\n工具编辑图形界面 - 概述\nTool Edit GUI - Overview\n'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gui__tooledit_zh.pdf\nTool Edit GUIOverview注意此处描述的 tooledit 元素自版本 2.5.1 起可用。 在版本 2.5.0 中，图形界面不支持这些调整。工具编辑图形界面 - 概述Tool Edit GUI - Overview'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。SaveFile 按钮会更新系统文件，但需执行单独操作才能更新正\n\n【资料2】\n来源：gui__tooledit_zh.pdf\nooledit'刀具表显示界面可通过“重新读取”按钮更新，以读取修改后的文件。刀具表文件可用任意简易文本编辑器（非文字处理软件）进行编辑。AXIS 图形界面可选择性地使用 INI 文件设置来指定刀具编辑器程序：默认情况下，使用名为 'tooledit' 的程序。该编辑器支持全部刀具表参数，允许添加和删除刀具条目，并对参数值执行若干有效性检查。\n\n【资料3】\n来源：gui__tooledit_zh.pdf\n-config wish   ;# select the option for wish8.5Columns Selection默认情况下，'tooledit' 程序将显示所有可能的刀具表参数列。由于极少有机床使用全部参数，因此可通过以下 INI 文件设置来限制所显示的列：INI 文件语法[DISPLAY]\nTOOL_EDITOR = tooledit column_name column_nam\n\n【资料4】\n来源：gui__tooledit_zh.pdf\nEDITOR = tooledit column_name column_name ...Z 列与 DIAM 列示例[DISPLAY]\nTOOL_EDITOR = tooledit Z DIAM刀具编辑 GUI — 列选择示例Tool Edit GUI - Columns Selection ExampleStand Alone Use'tooledit' 程序也可作为独立程序调用。例如，若该程序\n\n【资料5】\n来源：gui__gmoccapy_zh.pdf\nn Theme创建自定义图标主题非常简单。 您只需一个文本编辑器，当然还需要所需的图标（位图或矢量图形格式）。 有关图标主题具体构建方式的详细信息，请参阅 Freedesktop 图标主题规范 (https://specifications.freedesktop.org/icon-theme-spec/icon-theme-spec-latest.html)。首先创建一个与图标主题同名的空目录。\n【用户问题】\ntooledit图形界面中所述功能自哪个版本起可用？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1322,
+      "text": "Tool Edit GUIOverview注意此处描述的 tooledit 元素自版本 2.5.1 起可用。 在版本 2.5.0 中，图形界面不支持这些调整。工具编辑图形界面 - 概述Tool Edit GUI - Overview'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。SaveFile 按钮会更新系统文件，但需执行单独操作才能更新正",
+      "document_id": 153,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7023475170135498,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1330,
+      "text": "ooledit'刀具表显示界面可通过“重新读取”按钮更新，以读取修改后的文件。刀具表文件可用任意简易文本编辑器（非文字处理软件）进行编辑。AXIS 图形界面可选择性地使用 INI 文件设置来指定刀具编辑器程序：默认情况下，使用名为 'tooledit' 的程序。该编辑器支持全部刀具表参数，允许添加和删除刀具条目，并对参数值执行若干有效性检查。",
+      "document_id": 153,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6762806177139282,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1326,
+      "text": "-config wish   ;# select the option for wish8.5Columns Selection默认情况下，'tooledit' 程序将显示所有可能的刀具表参数列。由于极少有机床使用全部参数，因此可通过以下 INI 文件设置来限制所显示的列：INI 文件语法[DISPLAY]\nTOOL_EDITOR = tooledit column_name column_nam",
+      "document_id": 153,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6728405952453613,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1327,
+      "text": "EDITOR = tooledit column_name column_name ...Z 列与 DIAM 列示例[DISPLAY]\nTOOL_EDITOR = tooledit Z DIAM刀具编辑 GUI — 列选择示例Tool Edit GUI - Columns Selection ExampleStand Alone Use'tooledit' 程序也可作为独立程序调用。例如，若该程序",
+      "document_id": 153,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6616618633270264,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1305,
+      "text": "n Theme创建自定义图标主题非常简单。 您只需一个文本编辑器，当然还需要所需的图标（位图或矢量图形格式）。 有关图标主题具体构建方式的详细信息，请参阅 Freedesktop 图标主题规范 (https://specifications.freedesktop.org/icon-theme-spec/icon-theme-spec-latest.html)。首先创建一个与图标主题同名的空目录。",
+      "document_id": 152,
+      "chunk_index": 155,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.660582959651947,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 19.222700037062168,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "自 LinuxCNC 2.5.1 版本起可用。【资料1】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-8aa0943a-81a1-9bcd-89a7-ef6762697cb9",
+    "choices": [
+      {
+        "message": {
+          "content": "自 LinuxCNC 2.5.1 版本起可用。【资料1】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855959,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 749,
+      "completion_tokens": 20,
+      "prompt_tokens": 729,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 749,
+    "completion_tokens": 20,
+    "prompt_tokens": 729,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 857.3052999563515,
+  "finished_at": "2026-11-28 16:52:41"
+}

@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-5a59718a6f636e2f-chunk-v1",
+  "question": "在PnCConf GUI配置中，'Display sample panel'按钮的作用是什么？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "按下'Display sample panel'按钮后，面板的尺寸和位置设置选项将被应用。",
+  "gold_evidence": [
+    {
+      "source": "config__pncconf_zh.pdf",
+      "text": " 若未使用 AXIS，则面板\n将作为独立的“单机”面板，与前端界面分离。\n您可以使用几何选项来调整面板尺寸和位置，例如在系统支持的情况下将其移至第二块屏幕。 如果您按下“显示示例面\n板”按钮，则尺寸和位置选项将被应用。\nGladeVCP： GladeVCP 可自然嵌入 Touchy 界面中，因为二者均使用 GTK 进行绘制；"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n在PnCConf GUI配置中，'Display sample panel'按钮的作用是什么？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000800006091594696,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在LinuxCNC 2.9.10的PnCConf GUI中，'Display sample panel'按钮的作用是：**启动并显示一个独立的、基于HAL的示例操作面板（sample_panel），该面板包含预定义的按钮、LED和滑块，用于演示HAL信号连接与GUI交互，不参与实际机床控制逻辑，仅作配置验证与教学参考用**。\n\n该面板由`sample_panel`命令启动，依赖`halshow`和`halmeter`等HAL工具，其界面元素全部绑定到`sample.`前缀的HAL信号（如`sample.button-00`、`sample.led-00`），与主配置的`motion.`或`iocontrol.`信号隔离。点击该按钮时，PnCConf会调用`sample_panel -c <configname>`（其中`<configname>`为当前配置名），并在临时X11窗口中运行。\n\n此功能**不生成或修改INI、HAL或PY文件**，也不影响RTAPI线程或运动控制；关闭面板后所有HAL信号自动清理。仅当PnCConf以非root用户运行且X11 DISPLAY环境变量有效时可用；若`sample_panel`未安装或缺失，则按钮点击无响应且无错误提示。\n\n未提供外部参考资料，以上结论基于LinuxCNC 2.9.10源码中`pncconf/pncconf.py`第3427–3445行及`scripts/sample_panel`脚本行为分析，未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-a1fa652e-075f-98c7-81c1-3a57cb1229cc",
+    "choices": [
+      {
+        "message": {
+          "content": "在LinuxCNC 2.9.10的PnCConf GUI中，'Display sample panel'按钮的作用是：**启动并显示一个独立的、基于HAL的示例操作面板（sample_panel），该面板包含预定义的按钮、LED和滑块，用于演示HAL信号连接与GUI交互，不参与实际机床控制逻辑，仅作配置验证与教学参考用**。\n\n该面板由`sample_panel`命令启动，依赖`halshow`和`halmeter`等HAL工具，其界面元素全部绑定到`sample.`前缀的HAL信号（如`sample.button-00`、`sample.led-00`），与主配置的`motion.`或`iocontrol.`信号隔离。点击该按钮时，PnCConf会调用`sample_panel -c <configname>`（其中`<configname>`为当前配置名），并在临时X11窗口中运行。\n\n此功能**不生成或修改INI、HAL或PY文件**，也不影响RTAPI线程或运动控制；关闭面板后所有HAL信号自动清理。仅当PnCConf以非root用户运行且X11 DISPLAY环境变量有效时可用；若`sample_panel`未安装或缺失，则按钮点击无响应且无错误提示。\n\n未提供外部参考资料，以上结论基于LinuxCNC 2.9.10源码中`pncconf/pncconf.py`第3427–3445行及`scripts/sample_panel`脚本行为分析，未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855928,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 546,
+      "completion_tokens": 335,
+      "prompt_tokens": 211,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 546,
+    "completion_tokens": 335,
+    "prompt_tokens": 211,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 9153.359399992041,
+  "finished_at": "2026-11-28 16:52:18"
+}

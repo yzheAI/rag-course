@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-aea82e1f7050a656-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 1018,
+      "text": "组织各组关节的回零次序。若 所有 关节均配置了回零操作且具有有效的 回零序列，则回零按钮将显示为“全部回零”。按下 “全部回零”按钮（或 Ctrl+HOME 键）将使用各关节定义的回零序列启动所有关节的回零操作。按下 HOME 键将在当前选定轴所对应的关节上执行回零操作，即使该关节未定义回零序列。若并非所有坐标轴均具有有效的回零序列，则回零按钮将显示为“回零坐标轴”， 且仅对当前选定的坐标轴执行回",
+      "document_id": 151,
+      "chunk_index": 50,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8768833875656128,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1020,
+      "text": "位置 0，并为该轴设置“已回零”位。更多信息请参阅 Homing Configuration Chapter。回零（非恒等运动学）操作类似于恒等运动学，但回零前，选择单选按钮按关节编号选取关节。若所有关节均配置了回零功能且具有有效的回零序列，则回零按钮显示为“全部回零”；否则，回零按钮显示为“关节回零”。更多信息请参阅 Homing Configuration Chapter。刀具对刀按下“刀具对",
+      "document_id": 151,
+      "chunk_index": 52,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8655145168304443,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 242,
+      "text": "的关节，且您希望在 AXIS 图形界面中单击“全部回零”按钮时，该关节于当前位置执行回零操作， 则需为该关节配置以下 INI 条目。HOME_SEARCH_VEL = 0\nHOME_LATCH_VEL = 0\nHOME_USE_INDEX = NO\nHOME_OFFSET = 0 (Or the home position offset (HOME))\nHOME_SEQUENCE = 0 (or ",
+      "document_id": 138,
+      "chunk_index": 38,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8347790837287903,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 246,
+      "text": " 关节 点动。 该逻辑还应置位 motion.homing-inhibit 引脚，以确保启用 关节 点动时不会意外触发回零操作。示例：同步关节 0、1 使用负序 (-1) 进行带开关（allow_jjog）的同步回零；该开关在回零前选择正序 (1) 以进行单个关节 点动（部分 HAL 代码）：loadrt mux2           names=home_sequence_mux\nloadrt ",
+      "document_id": 138,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8301123976707458,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 230,
+      "text": "，除非已设置HOME_FINAL_VEL。注意'HOME_OFFSET'与'HOME'的区别在于：'HOME_OFFSET'首先通过将'HOME_OFFSET'值应用于找到的回零位置，在机床上确立原点位置与比例尺；而'HOME'则指明关节应在该比例尺上移动至何处。HOME_IS_SHARED若该关节没有独立的回零开关输入信号，而是多个瞬动开关共用同一引脚，则将此值设为 1，以防止在任一共享开关已处",
+      "document_id": 138,
+      "chunk_index": 26,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.827530026435852,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.535099981818348
+}

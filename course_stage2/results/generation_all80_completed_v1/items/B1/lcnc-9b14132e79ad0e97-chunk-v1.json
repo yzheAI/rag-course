@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-9b14132e79ad0e97-chunk-v1",
+  "question": "在halshow工具中，点击树状结构中的'Components'节点名称后，在'Show'标签页下会显示什么内容？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "点击'Components'节点名称后，在'Show'标签页下会显示HAL所知的该节点全部内容，其信息展示方式与传统基于文本的HAL分析工具完全一致。",
+  "gold_evidence": [
+    {
+      "source": "hal__halshow_zh.pdf",
+      "text": "HAL Show Area \n点击树形结构中的节点名称（例如“Components”），将在“Show”标签页下显示 HAL 所知的该节点内容的全部信\n息。 图 Halshow Show Tab 展示了点击“Components”名称后您将看到的列表。 信息显示方式与传统基于文本的\nHAL 分析工具中所展示的完全一致。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：hal__halshow_zh.pdf\n、全部折叠；展开引脚、展开参数、展开信号；以及_重新加载树状视图_。 当运行时加载了新组件且需要显示它们时，_重新加载树状视图_功能非常有用。HAL Show Area点击树形结构中的节点名称（例如“Components”），将在“Show”标签页下显示 HAL 所知的该节点内容的全部信息。 图 Halshow Show Tab 展示了点击“Components”名称后您将看到的列表。 信息显示方\n\n【资料2】\n来源：hal__halshow_zh.pdf\n\\.\" 才能明确匹配句点，而不会同时匹配到 joint 10。Tree该树状图显示了HAL的所有主要组成部分。 每个条目前方均有一个带加号（+）或减号（-）的小方框，用于展开或折叠树状图中对应的节。您还可使用显示区域左上角的“树状视图”（Tree View）菜单展开或折叠树状显示。在_树状视图_中，您将找到： 全部展开、全部折叠；展开引脚、展开参数、展开信号；以及_重新加载树状视图_。 当运行时加\n\n【资料3】\n来源：hal__halshow_zh.pdf\nw Tab 展示了点击“Components”名称后您将看到的列表。 信息显示方式与传统基于文本的HAL 分析工具中所展示的完全一致。 此处的优势在于提供了鼠标点击访问方式，且该访问方式的范围可宽可窄，完全依您所需而定。若更仔细地观察树状显示，可见 HAL 的六个主要部分均可至少展开一级。 随着这些层级的展开，点击最右侧树节点时，返回结果将更加聚焦。 您会发现某些 HAL 引脚和参数会显示多个返回\n\n【资料4】\n来源：hal__halshow_zh.pdf\nw 还可从终端命令行启动，并指定整数和浮点类型项（引脚或信号）的格式，以及指定要使用的已保存监视列表文件：$ halshow --help\n用法:\n  halshow [选项] [监视文件]\n  选项:\n           --help    (显示本帮助信息)\n           --fformat 浮点数格式字符串\n           --iformat 整数格式字符串\n        \n\n【资料5】\n来源：gui__axis_zh.pdf\nDISPLAY] 小节中定义编辑器后，菜单选项“文件 > 编辑...”和“文件 > 编辑刀具表...”即变为可用。 有用取值包括 EDITOR=gedit 和 EDITOR=gnome-terminal -e vim。 更多信息请参阅 INI 配置章节的 Display Section。Virtual Control PanelAXIS 可在右侧栏或底行显示自定义虚拟控制面板。 此外，一个或多个面\n【用户问题】\n在halshow工具中，点击树状结构中的'Components'节点名称后，在'Show'标签页下会显示什么内容？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1393,
+      "text": "、全部折叠；展开引脚、展开参数、展开信号；以及_重新加载树状视图_。 当运行时加载了新组件且需要显示它们时，_重新加载树状视图_功能非常有用。HAL Show Area点击树形结构中的节点名称（例如“Components”），将在“Show”标签页下显示 HAL 所知的该节点内容的全部信息。 图 Halshow Show Tab 展示了点击“Components”名称后您将看到的列表。 信息显示方",
+      "document_id": 156,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8435142636299133,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1392,
+      "text": "\\.\" 才能明确匹配句点，而不会同时匹配到 joint 10。Tree该树状图显示了HAL的所有主要组成部分。 每个条目前方均有一个带加号（+）或减号（-）的小方框，用于展开或折叠树状图中对应的节。您还可使用显示区域左上角的“树状视图”（Tree View）菜单展开或折叠树状显示。在_树状视图_中，您将找到： 全部展开、全部折叠；展开引脚、展开参数、展开信号；以及_重新加载树状视图_。 当运行时加",
+      "document_id": 156,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8086750507354736,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1394,
+      "text": "w Tab 展示了点击“Components”名称后您将看到的列表。 信息显示方式与传统基于文本的HAL 分析工具中所展示的完全一致。 此处的优势在于提供了鼠标点击访问方式，且该访问方式的范围可宽可窄，完全依您所需而定。若更仔细地观察树状显示，可见 HAL 的六个主要部分均可至少展开一级。 随着这些层级的展开，点击最右侧树节点时，返回结果将更加聚焦。 您会发现某些 HAL 引脚和参数会显示多个返回",
+      "document_id": 156,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7709575891494751,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1387,
+      "text": "w 还可从终端命令行启动，并指定整数和浮点类型项（引脚或信号）的格式，以及指定要使用的已保存监视列表文件：$ halshow --help\n用法:\n  halshow [选项] [监视文件]\n  选项:\n           --help    (显示本帮助信息)\n           --fformat 浮点数格式字符串\n           --iformat 整数格式字符串\n        ",
+      "document_id": 156,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7417939305305481,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1063,
+      "text": "DISPLAY] 小节中定义编辑器后，菜单选项“文件 > 编辑...”和“文件 > 编辑刀具表...”即变为可用。 有用取值包括 EDITOR=gedit 和 EDITOR=gnome-terminal -e vim。 更多信息请参阅 INI 配置章节的 Display Section。Virtual Control PanelAXIS 可在右侧栏或底行显示自定义虚拟控制面板。 此外，一个或多个面",
+      "document_id": 151,
+      "chunk_index": 95,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7412475347518921,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.81950005190447,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在halshow工具中，点击树状结构中的“Components”节点名称后，在“Show”标签页下会显示HAL所知的该节点内容的全部信息，即HAL组件（Components）的完整列表，信息显示方式与传统基于文本的HAL分析工具中所展示的完全一致。【资料1】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-b6864a9e-be3e-91bb-aa9f-d3cd88d5d232",
+    "choices": [
+      {
+        "message": {
+          "content": "在halshow工具中，点击树状结构中的“Components”节点名称后，在“Show”标签页下会显示HAL所知的该节点内容的全部信息，即HAL组件（Components）的完整列表，信息显示方式与传统基于文本的HAL分析工具中所展示的完全一致。【资料1】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856049,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 933,
+      "completion_tokens": 69,
+      "prompt_tokens": 864,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 933,
+    "completion_tokens": 69,
+    "prompt_tokens": 864,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 2030.2904000272974,
+  "finished_at": "2026-11-28 16:54:11"
+}

@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-2650f88777a51725-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 1509,
+      "text": "Macros \nTouchy 可通过 MDI 接口调用 O 字宏。要配置此功能，请在 INI 文件的 '[TOUCHY]' 小节中添加一行或多行 'MACRO'。\n每行格式如下：\n在此示例中，increment 是宏的名称，它接受两个参数，分别命名为 xinc 和 yinc。",
+      "document_id": 154,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.091821347938932,
+      "source": "bm25",
+      "rerank_score": 5.885256290435791
+    },
+    {
+      "chunk_id": 1513,
+      "text": "\n若存在多个不同宏，可反复按压宏按钮以循环切换。\n在此简单示例中，若您为xinc输入-1并按下循环启动，将触发一次快速'G0'移动，向左移动一个单位。\n此宏功能适用于边缘/孔探测及其他装夹任务，也可能适用于孔铣削或其他简单操作——这些操作可直接通过操作面板执\n行，无需专门编写G代码程序。",
+      "document_id": 154,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.54170067332684,
+      "source": "bm25",
+      "rerank_score": 5.037628173828125
+    },
+    {
+      "chunk_id": 1512,
+      "text": "\nO<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub\n请注意子程序名称与文件名及宏名称完全一致，包括大小写。\n当您在 Touchy 的 MDI 选项卡上按下宏按钮调用宏时，可输入 xinc 和 yinc 的值。这些值分别作为 '#1' 和 '#2' 传递给\n宏。您留空的参数将以值 0 传递。\n若存在多个不同宏，可反复按压宏按钮以循环切换。",
+      "document_id": 154,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.41044397389107,
+      "source": "bm25",
+      "rerank_score": 3.331389904022217
+    },
+    {
+      "chunk_id": 1332,
+      "text": "Macro Buttons \n您可向GMOCCAPY添加宏，方式类似于Touchy。 宏本质上就是一个NGC文件。 您只需按下一个按钮，即可在MDI模\n式下执行完整的CNC程序。",
+      "document_id": 152,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.06688842507915,
+      "source": "bm25",
+      "rerank_score": 2.8514981269836426
+    },
+    {
+      "chunk_id": 22,
+      "text": "\n[DISPLAY] Section\n不同用户界面程序使用不同的选项，并非所有选项均被每个用户界面支持。 存在若干种界面，例如 AXIS、GMOCCAPY、\nTouchy、QtVCP 的 QtDragon 和 Gscreen。 AXIS 是面向普通计算机与显示器使用的界面，Touchy 是面向触摸屏使\n用的界面。 GMOCCAPY 可同时用于上述两种场景，并提供大量硬件控制接口。",
+      "document_id": 137,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6236456632614136,
+      "source": "faiss",
+      "rerank_score": 2.172931432723999
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1513,
+      "text": "\n若存在多个不同宏，可反复按压宏按钮以循环切换。\n在此简单示例中，若您为xinc输入-1并按下循环启动，将触发一次快速'G0'移动，向左移动一个单位。\n此宏功能适用于边缘/孔探测及其他装夹任务，也可能适用于孔铣削或其他简单操作——这些操作可直接通过操作面板执\n行，无需专门编写G代码程序。",
+      "document_id": 154,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.54170067332684,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1509,
+      "text": "Macros \nTouchy 可通过 MDI 接口调用 O 字宏。要配置此功能，请在 INI 文件的 '[TOUCHY]' 小节中添加一行或多行 'MACRO'。\n每行格式如下：\n在此示例中，increment 是宏的名称，它接受两个参数，分别命名为 xinc 和 yinc。",
+      "document_id": 154,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.091821347938932,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1332,
+      "text": "Macro Buttons \n您可向GMOCCAPY添加宏，方式类似于Touchy。 宏本质上就是一个NGC文件。 您只需按下一个按钮，即可在MDI模\n式下执行完整的CNC程序。",
+      "document_id": 152,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.06688842507915,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1336,
+      "text": "\n• 这些文件需放置于 INI 文件中 RS274NGC 小节下由 'SUBROUTINE_PATH' 指定的文件夹中。\nsub 与 endsub 之间的代码将在按下对应宏按钮时执行。\n注意\nGUI中最多显示16个宏。 由于空间限制，您可能需要单击箭头切换页面以显示隐藏的宏按钮。 宏按钮将按INI文件中的\n条目顺序显示。 在INI文件中放置超过16个宏并非错误，但超出数量的宏将不会显示。",
+      "document_id": 152,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.318903579591131,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1340,
+      "text": " 本示例调用一个名为 'go_to_position.ngc' 的文件，其内容如下：\n; 测试文件 \"移动至指定位置\"\n; 将使机床以点动方式移动至给定位置\n单击“执行宏按钮”后， 系统将提示您输入“X-pos Y-pos Z-pos”的值；仅当所有值均已提供时，宏才会运行。\n注意\n若您希望使用不涉及任何运动的宏，请另参阅 known problems 中的说明。\n使用“移动到位置”宏的宏示例",
+      "document_id": 152,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.689149853369953,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 351,
+      "text": " 除非您已手动向该文件中添加了命令，否则允许覆盖是安全的。 位置和强制最大化选项可用于在系统\n支持的情况下将 AXIS 移动到第二台显示器。\nTouchy 的默认值是专属于 Touchy 的选项。 Touchy 的大多数选项可在 Touchy 运行时通过首选项页面进行更改。\nTouchy 使用 GTK 绘制其界面，而 GTK 支持主题。主题控制程序的基本外观和风格。",
+      "document_id": 140,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.703237940912283,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1317,
+      "text": "此功能仅适用于配备硬件点\n动按钮和增量选择按钮的机床。\n仅运行GMOCCAPY时，实际需配置的内容并不多，但若您希望充分利用该GUI的所有功能，则需注意若干要点。",
+      "document_id": 152,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.073326317387139,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1495,
+      "text": "The Touchy Graphical User Interface \nTouchy是LinuxCNC的一种用户界面，专为机床控制面板设计， 因此无需键盘或鼠标。\n该功能专为触摸屏设计，并与手轮/MPG 及若干按钮和开关配合使用。\n‘手轮’选项卡包含单选按钮，用于为手轮/手摇脉冲发生器（MPG）输入选择‘进给倍率’、‘主轴倍率’、‘最大速\n度’和‘点动’功能。",
+      "document_id": 154,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.576587356324895,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 343,
+      "text": "\nTkLinuxCNC\n• 高对比度亮蓝色屏幕\n• 独立的图形窗口\n• 不集成 VCP\nTouchy\n• Touchy 设计为配合触摸屏、若干基本物理开关以及手轮（MPG）使用。\n• 需要循环启动、中止和单步信号及按钮\n• 还需要选择共享轴的手轮（MPG）点动功能。\n• 基于 GTK，因此能自然集成 GladeVCP（虚拟控制面板）。",
+      "document_id": 140,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.331758183579675,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 63,
+      "text": " 此功能仅适用于实时绘图——G代码预览\n应在G5x、G92偏移量为零时进行。 可通过仅在任务运行时（由#<_task> == 1指示）于程序中设置偏移量来实现此目\n的。 若因持久化机制导致启动时存在非零偏移量，则应清零偏移量并重新加载预览。\n注意\n如果INI文件中未包含[DISPLAY]GEOMETRY，则由[DISPLAY]DISPLAY GUI程序提供默认值（通常为\"XYZABCUVW\"）。",
+      "document_id": 137,
+      "chunk_index": 62,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.447634148446289,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1598,
+      "text": " ddt.0 在该线程中的位置并不关键。 因此我们将函数 ddt.0 添加至 servo-thread：\n这仅用于查看，因此我们留空位置字段，从而获取线程中的最后位置。 下图显示了执行该命令后 halshow 的状态。\n接下来我们需要将 ddt 连接到某个对象。 但我们如何知道有哪些引脚可用？ 答案是查看 pins 下的内容。",
+      "document_id": 156,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.680505349266515,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1334,
+      "text": " 为此，您首先必须指定宏的搜索路径：\n配置五个将在 MDI 按钮列表中显示的宏\n[MACROS]\nMACRO = i_am_lost\nMACRO = hello_world\nMACRO = jog_around\nMACRO = increment xinc yinc\nMACRO = go_to_position X-pos Y-pos Z-pos\n然后，您必须提供相应的NGC文件，这些文件需遵循以下规则：\n• 文件名必须与宏行中提到的名称完全相同，仅需添加 \".ngc\" 扩展名（区分大小写）。\n• 文件必须包含一个子程序，例如 'O<i_am_lost> sub'，该子程序的名称必须与宏的名称完全匹配（区分大小写）。",
+      "document_id": 152,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6286574006080627,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1512,
+      "text": "\nO<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub\n请注意子程序名称与文件名及宏名称完全一致，包括大小写。\n当您在 Touchy 的 MDI 选项卡上按下宏按钮调用宏时，可输入 xinc 和 yinc 的值。这些值分别作为 '#1' 和 '#2' 传递给\n宏。您留空的参数将以值 0 传递。\n若存在多个不同宏，可反复按压宏按钮以循环切换。",
+      "document_id": 154,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.41044397389107,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1616,
+      "text": " 主 HAL 脚本仅在机床启动时运行一次，用于设置实时线程与共\n享内存位置、加载组件，并在各组件之间建立数据连接（即“信号”与“引脚”）。\n原则上，多台机床可共享一个通用 HAL 以实现相互协作，但当前 LinuxCNC 的实现仅限于单个解释器和单个任务模块。\n目前这几乎总是 G 代码解释器和“milltask”（经验证也适用于车床，并基本适用于机器人），但这些模块可在加载时\n选择。",
+      "document_id": 157,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.866384390924956,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 22,
+      "text": "\n[DISPLAY] Section\n不同用户界面程序使用不同的选项，并非所有选项均被每个用户界面支持。 存在若干种界面，例如 AXIS、GMOCCAPY、\nTouchy、QtVCP 的 QtDragon 和 Gscreen。 AXIS 是面向普通计算机与显示器使用的界面，Touchy 是面向触摸屏使\n用的界面。 GMOCCAPY 可同时用于上述两种场景，并提供大量硬件控制接口。",
+      "document_id": 137,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6236456632614136,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1187,
+      "text": "当您希望同时查看全部三个（至九个）轴时，该视图最为适用。\n视点\nAXIS 显示拾取菜单中的“视图”（View）指“俯视”（Top）、“前视”（Front）和“侧视”（Side）视图。 若数控\n机床的 Z 轴为垂直方向且正 Z 向上，则这些术语是正确的。这适用于立式铣床（可能是最常用的应用），也适用于几乎\n所有的电火花加工（EDM）机床，甚至适用于工件在刀具下方旋转的立式转塔车床。",
+      "document_id": 151,
+      "chunk_index": 27,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.29857254243328,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1730,
+      "text": "目前\n，我们可以跳过细节，直接运行以下命令。\n在此示例中，我们将使用来自 stepgen 组件的 velocity 控制类型。",
+      "document_id": 158,
+      "chunk_index": 58,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6224398612976074,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1470,
+      "text": " 因此，可创建既适用于深色桌面主题、也适用于浅色桌面主题的图标主题 （实际上，这并非总是最佳选择，因\n此专门提供了“material-light”主题）。\n为利用符号化功能，图标文件须具有后缀 .symbolic.$ext（其中 $ext 为常规文件扩展名，如 png），例如 \"\npower_on.symbolic.png\"。",
+      "document_id": 152,
+      "chunk_index": 167,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.221934530875966,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1792,
+      "text": "Important User Concepts \n本章涵盖重要用户概念，应在尝试使用 G 代码运行 CNC 机床前予以理解。",
+      "document_id": 160,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6217837929725647,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 332,
+      "text": " 低于 20000 的结果极佳——您\n甚至可用该机器实现高速软件步进 20000 —— 50000 仍适用于软件步进，对我们而言也完全足够。 50000 —100000\n实际上并不理想，但仍可配合执行快速响应任务的硬件卡使用。 因此，任何低于 100000 的延迟值对我们而言均可接受。\n 若延迟结果不理想，或周期性出现严重卡顿，您可能仍能对其进行优化。",
+      "document_id": 140,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 12.943831515612672,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 222.81690000090748
+}

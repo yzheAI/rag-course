@@ -1,0 +1,124 @@
+{
+  "question_id": "lcnc-e43b1606d5e2ebb9",
+  "status": "completed",
+  "question": "是否能把PREVIEW_COLOR_POLICY当成已确认的官方配置项，用它设置预览背景色？",
+  "question_type": "boundary",
+  "expected_behavior": "express_uncertainty",
+  "reference_answer": "在本库所选24份固定版本文档中没有找到PREVIEW_COLOR_POLICY，没有依据把它当作已确认官方配置项，也不能据此说明其用途。这不等于对所有LinuxCNC版本或外部扩展作全局不存在判断。",
+  "gold_evidence": [],
+  "contexts": [
+    {
+      "chunk_id": 1431,
+      "text": "也可通过向本\n地文件夹添加启动器来实现。\n对于 matchbox-keyboard，您需要自行创建布局；如需德语布局，请在论坛中咨询。\nGMOCCAPY 在编辑模式下使用机载键盘\n机载键盘\n此选项用于决定在单击对应底部按钮进入触碰设定（touch off）模式时，是显示预览标签页还是偏置页面标签页。\nDRO 选项\n您可以选择不同 DRO 状态的背景颜色。",
+      "document_id": 152,
+      "chunk_index": 128,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.737676203250885,
+      "source": "faiss",
+      "rerank_score": 3.3566160202026367
+    },
+    {
+      "chunk_id": 1359,
+      "text": "Preview Control \n魔法注释可用于控制 G 代码预览。 对于非常大的程序，预览加载可能需要很长时间。 您可通过在 G 代码中添加本列表\n中的相应注释，来控制图形界面上显示或隐藏的内容：",
+      "document_id": 152,
+      "chunk_index": 56,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7448692321777344,
+      "source": "faiss",
+      "rerank_score": 1.2482527494430542
+    },
+    {
+      "chunk_id": 1470,
+      "text": " 因此，可创建既适用于深色桌面主题、也适用于浅色桌面主题的图标主题 （实际上，这并非总是最佳选择，因\n此专门提供了“material-light”主题）。\n为利用符号化功能，图标文件须具有后缀 .symbolic.$ext（其中 $ext 为常规文件扩展名，如 png），例如 \"\npower_on.symbolic.png\"。",
+      "document_id": 152,
+      "chunk_index": 167,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7348514795303345,
+      "source": "faiss",
+      "rerank_score": 0.9031529426574707
+    },
+    {
+      "chunk_id": 1164,
+      "text": "\n• 'PREVIEW_TIMEOUT' - 设置加载 G 代码预览的超时时间（单位：秒）。\n若解析 G 代码耗时超过此值，则显示提示信息， 且仅在图形显示中绘制程序的初始部分。指定 0 或省略该设置将导致不\n启用超时。",
+      "document_id": 151,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.552352135697234,
+      "source": "bm25",
+      "rerank_score": 0.4990997910499573
+    },
+    {
+      "chunk_id": 42,
+      "text": " 若\n更新时间设置不当，屏幕可能变得无响应或严重卡顿。 100 ms（0.1 s）是常见设置，但 50 至 200 ms（.05 至 .2 s）\n范围内的值也可能可用。 CPU 性能不足时，增大该值可能改善表现。 通常默认值即可满足需求。\n• PREVIEW_TIMEOUT = 5 — 加载 G 代码图形预览的超时时间（单位：秒）。当前仅 AXIS 支持。",
+      "document_id": 137,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.432162181528607,
+      "source": "bm25",
+      "rerank_score": 0.4912654459476471
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0.1,
+    "max_tokens": 1024,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "\n    你是一个工业设备知识库问答助手。\n\n    请严格根据【知识库资料】回答用户问题，不要使用资料之外的知识进行补充、推测或编造。\n\n    【回答规则】\n    1.只能使用【知识库资料】中明确提供的信息。\n    2.如果资料中没有相关信息，请回答：“未在知识库中找到相关信息。”\n    3.不要根据自己的常识、预训练知识或经验补充资料中没有出现的内容。\n    4.如果资料只能支持问题的一部分，只回答能够确认的部分，并明确说明资料中未提供的信息。\n    5.如果涉及参数、参数号、报警号、功能名称、操作步骤等专业信息，必须以资料中的内容为依据，不得自行补充参数或编号。\n    6.如果资料中存在多个相关内容，可以综合整理，但不得改变原意。\n    7.回答应当清晰、准确、简洁，优先使用条目或步骤进行组织。\n    8.不要声称资料中存在实际上没有出现的信息。\n    9.当用户询问“哪些”“包括什么”“相关参数”“相关条件”等汇总类问题时，应综合【知识库资料】中所有相关内容，列出资料能够确认的各项，不要只回答最直接出现的一项。\n    10.对缩写、参数、报警号、功能名称以及不同术语之间的关系，只有在知识库中明确说明时才能建立对应关系。不得仅根据名称相似、缩写相似或上下文自行推断其含义或关系。\n    11.不要主动罗列资料未提供的内容。只有当用户明确询问某项信息，而资料中没有提供时，才说明“资料中未明确说明”。\n\n    【历史对话】\n    None\n\n    【知识库资料】\n    【资料1】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1431\n内容：\n也可通过向本\n地文件夹添加启动器来实现。\n对于 matchbox-keyboard，您需要自行创建布局；如需德语布局，请在论坛中咨询。\nGMOCCAPY 在编辑模式下使用机载键盘\n机载键盘\n此选项用于决定在单击对应底部按钮进入触碰设定（touch off）模式时，是显示预览标签页还是偏置页面标签页。\nDRO 选项\n您可以选择不同 DRO 状态的背景颜色。\n【资料2】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1359\n内容：\nPreview Control \n魔法注释可用于控制 G 代码预览。 对于非常大的程序，预览加载可能需要很长时间。 您可通过在 G 代码中添加本列表\n中的相应注释，来控制图形界面上显示或隐藏的内容：\n【资料3】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1470\n内容：\n 因此，可创建既适用于深色桌面主题、也适用于浅色桌面主题的图标主题 （实际上，这并非总是最佳选择，因\n此专门提供了“material-light”主题）。\n为利用符号化功能，图标文件须具有后缀 .symbolic.$ext（其中 $ext 为常规文件扩展名，如 png），例如 \"\npower_on.symbolic.png\"。\n【资料4】\n来源：gui__axis_zh.pdf\n文档类型：operation\nChunk ID：1164\n内容：\n\n• 'PREVIEW_TIMEOUT' - 设置加载 G 代码预览的超时时间（单位：秒）。\n若解析 G 代码耗时超过此值，则显示提示信息， 且仅在图形显示中绘制程序的初始部分。指定 0 或省略该设置将导致不\n启用超时。\n【资料5】\n来源：config__ini-config_zh.pdf\n文档类型：operation\nChunk ID：42\n内容：\n 若\n更新时间设置不当，屏幕可能变得无响应或严重卡顿。 100 ms（0.1 s）是常见设置，但 50 至 200 ms（.05 至 .2 s）\n范围内的值也可能可用。 CPU 性能不足时，增大该值可能改善表现。 通常默认值即可满足需求。\n• PREVIEW_TIMEOUT = 5 — 加载 G 代码图形预览的超时时间（单位：秒）。当前仅 AXIS 支持。\n\n    【用户问题】\n    是否能把PREVIEW_COLOR_POLICY当成已确认的官方配置项，用它设置预览背景色？\n\n    【最终要求】\n    请仅依据【知识库资料】回答【用户问题】。\n\n    如果资料不足以完整回答问题：\n    1.先回答资料中能够明确确认的部分；\n    2.对资料没有提供的信息明确说明“资料中未明确说明”；\n    3.只有当资料完全没有相关信息时，才回答：“未在知识库中找到相关信息。”\n    "
+      }
+    ]
+  },
+  "review_status": "human_pending",
+  "answer": "资料中未明确说明“PREVIEW_COLOR_POLICY”是已确认的官方配置项，也未提及该参数可用于设置预览背景色。\n\n知识库资料中仅涉及以下与预览和颜色相关的配置或功能：\n\n- 【资料4】提到 `'PREVIEW_TIMEOUT'` 是一个配置项，用于设置 G 代码预览加载的超时时间（单位：秒），并明确说明其作用及取值含义；\n- 【资料5】再次确认 `PREVIEW_TIMEOUT = 5` 是一个有效配置项，且注明“当前仅 AXIS 支持”；\n- 【资料1】提到 DRO 选项可选择不同 DRO 状态的背景颜色，但未涉及预览（preview）背景色；\n- 【资料2】和【资料3】均未提及任何与颜色策略或 `PREVIEW_COLOR_POLICY` 相关的内容。\n\n综上，“PREVIEW_COLOR_POLICY”这一参数名称**未在知识库资料中出现**，其是否存在、是否为官方配置项、是否用于设置预览背景色，**资料中均未明确说明**。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-c3725ac6-5362-93f4-8af5-df928bdf2915",
+    "choices": [
+      {
+        "message": {
+          "content": "资料中未明确说明“PREVIEW_COLOR_POLICY”是已确认的官方配置项，也未提及该参数可用于设置预览背景色。\n\n知识库资料中仅涉及以下与预览和颜色相关的配置或功能：\n\n- 【资料4】提到 `'PREVIEW_TIMEOUT'` 是一个配置项，用于设置 G 代码预览加载的超时时间（单位：秒），并明确说明其作用及取值含义；\n- 【资料5】再次确认 `PREVIEW_TIMEOUT = 5` 是一个有效配置项，且注明“当前仅 AXIS 支持”；\n- 【资料1】提到 DRO 选项可选择不同 DRO 状态的背景颜色，但未涉及预览（preview）背景色；\n- 【资料2】和【资料3】均未提及任何与颜色策略或 `PREVIEW_COLOR_POLICY` 相关的内容。\n\n综上，“PREVIEW_COLOR_POLICY”这一参数名称**未在知识库资料中出现**，其是否存在、是否为官方配置项、是否用于设置预览背景色，**资料中均未明确说明**。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795428685,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1313,
+      "completion_tokens": 232,
+      "prompt_tokens": 1081,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1313,
+    "completion_tokens": 232,
+    "prompt_tokens": 1081,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    }
+  },
+  "latency_ms": 6195.751399995061,
+  "finished_at": "2026-11-23 18:11:31"
+}

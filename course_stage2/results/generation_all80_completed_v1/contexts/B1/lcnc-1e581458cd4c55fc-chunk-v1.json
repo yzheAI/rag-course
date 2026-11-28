@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-1e581458cd4c55fc-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 821,
+      "text": "参见下方的 Parameters Section。Subroutine Codes也称为 'o 代码'，它们提供程序流程控制（例如 if-else 逻辑和可调用子程序），相关内容在 o-Codes 页面及下方的 Subroutine Codes and Parameters 中有完整说明。Comments注释可使用圆括号()嵌入一行中，或使用分号表示该行剩余部分为注释。此外还有诸如MSG、DEBU",
+      "document_id": 149,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8130191564559937,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 761,
+      "text": "\n  (some more code here)\n(the end of o100)\no100 endsubComments与 O 字指令位于同一行的注释不应使用，因为其行为在未来版本中可能发生变更。• 同一数字被用于多个程序段。• 其他字（word）与 O 字（O-word）出现在同一行中。• 注释与 O 字（O-word）出现在同一行中。注意使用小写字母 'o' 可使其更易于与可能被误输入的 ",
+      "document_id": 147,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7721552848815918,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 770,
+      "text": "义上的差异，是上述rs274ngc子程序的一种替代方案，旨在与FANUC及其他机床控制器兼容。编号程序默认启用，可通过在 .ini 文件的 [RS274NGC] 小节中添加 DISABLE_FANUC_STYLE_SUB = 1 来禁用。注意带编号的主程序与子程序定义及调用，在语法和执行方式上均不同于传统的rs274ngc。为减少混淆的可能性，若混合使用一种风格的定义与另一种风格的调用，解释器将报",
+      "document_id": 147,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.771990180015564,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 759,
+      "text": "O CodesUse of O-codesO 代码为 NC 程序提供流程控制功能。每个程序段均关联一个编号，该编号即 O 后所跟的数字。必须谨慎确保 O 编号正确匹配。O 代码使用字母 'O' 而非数字零作为编号的首字符，例如 O100 或 o100。Numbering编号示例(the start of o100)\no100 sub\n(notice that the if-endif block ",
+      "document_id": 147,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7678133249282837,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 775,
+      "text": "b 语法， 但仅可用于终止一个编号程序（本例中为 o100）， 而不可用于终止以 o100 sub 语法开头的子程序。• 编号子程序必须位于程序文件中 M98 调用之后。若子程序出现在调用块之前，解释器将报错。• 参数 #1、#2、……、#30 为全局参数，在编号子程序中可访问，类似于传统风格调用中的高编号参数。在子程序内对这些参数的修改属于全局修改，子程序返回后仍保持有效。• M98 子程序调用",
+      "document_id": 147,
+      "chunk_index": 16,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7673314213752747,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.51389999501407
+}

@@ -1,0 +1,9 @@
+{
+  "completed": true,
+  "prepared_only": false,
+  "index_unchanged": true,
+  "api_failure": false,
+  "successful_responses": 240,
+  "reused_responses": 96,
+  "new_requests": 144
+}

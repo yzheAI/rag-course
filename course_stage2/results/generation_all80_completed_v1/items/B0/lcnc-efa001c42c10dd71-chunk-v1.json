@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-efa001c42c10dd71-chunk-v1",
+  "question": "HAL教程说当前配置会保留到何时？这段话是否证明关停后自动持久化？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "教程说HAL保留配置直到将它关闭，并提出下次使用时不希望再手工输入命令。这段话本身不证明关停后自动持久化，也没有在所引段落中给出下一次恢复配置的机制。",
+  "gold_evidence": [
+    {
+      "source": "hal__tutorial_zh.pdf",
+      "text": "Saving the HAL configuration \n截至目前，我们对halcmd所做过的大部分操作，仅仅是使用'show'命令查看内容。 然而，其中有两个命令实际上改变了\n系统状态。 随着我们利用HAL设计更复杂的系统，将使用大量命令来精确配置所需功能。 HAL拥有极强的记忆能力，会\n一直保留该配置，直至我们将其关闭。 但下次启动时呢？ 我们并不希望每次使用系统时都手动输入一连串命令。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\nHAL教程说当前配置会保留到何时？这段话是否证明关停后自动持久化？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000600004568696022,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "HAL配置不会自动持久化；关停后全部丢失。  \nLinuxCNC 2.9.10中，HAL对象（信号、引脚、组件等）仅存在于运行时内存中，关机、重启或停止LinuxCNC后即销毁。无自动保存机制，也无默认配置文件在启动时自动加载HAL状态。  \n该结论基于LinuxCNC 2.9.10设计原理：HAL是实时内核模块（hal_lib、hal_threads等）的运行时抽象，不提供序列化/反序列化接口，亦未集成任何自动存档功能。  \n未检索到官方资料支持“自动持久化”说法；HAL教程中若提及“当前配置会保留”，必限定于“本次运行期间”或“直到调用`halcmd save`并手动加载”，但该操作非默认行为，且`halcmd save`生成的文件需显式`source`才生效。  \n因此，“关停后自动持久化”说法错误。  \n【未进行外部资料核验】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-5ea43f08-9858-95db-b087-3cd4e8574ec5",
+    "choices": [
+      {
+        "message": {
+          "content": "HAL配置不会自动持久化；关停后全部丢失。  \nLinuxCNC 2.9.10中，HAL对象（信号、引脚、组件等）仅存在于运行时内存中，关机、重启或停止LinuxCNC后即销毁。无自动保存机制，也无默认配置文件在启动时自动加载HAL状态。  \n该结论基于LinuxCNC 2.9.10设计原理：HAL是实时内核模块（hal_lib、hal_threads等）的运行时抽象，不提供序列化/反序列化接口，亦未集成任何自动存档功能。  \n未检索到官方资料支持“自动持久化”说法；HAL教程中若提及“当前配置会保留”，必限定于“本次运行期间”或“直到调用`halcmd save`并手动加载”，但该操作非默认行为，且`halcmd save`生成的文件需显式`source`才生效。  \n因此，“关停后自动持久化”说法错误。  \n【未进行外部资料核验】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856033,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 435,
+      "completion_tokens": 222,
+      "prompt_tokens": 213,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 435,
+    "completion_tokens": 222,
+    "prompt_tokens": 213,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 5972.1799999824725,
+  "finished_at": "2026-11-28 16:54:00"
+}

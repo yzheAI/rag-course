@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-80710996a61014d5-chunk-v1",
+  "question": "在‘Finding Maximum Velocity’过程中，确定轴‘Maximum Velocity’的最终取值方法是什么？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "在找到轴不堵转也不丢步的最高速度后，将其降低10%，并以此作为轴的‘Maximum Velocity’。",
+  "gold_evidence": [
+    {
+      "source": "config__stepconf_zh.pdf",
+      "text": "请降低速度并重新开始测试。\n若无论将速度（Velocity）调至多低，机床均不运动、堵转或失步，请验证以下各项：\n• 步进波形定时正确\n• 接线端口正确，包括步进引脚上的“取反”设置\n• 接线正确且屏蔽良好\n• 电机、电机联轴器、丝杠等物理问题\n一旦您通过该测试程序确定了轴不发生失步或堵转的最大速度，请将该速度降低 10%，并以此作为轴的“最大速度”。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n在‘Finding Maximum Velocity’过程中，确定轴‘Maximum Velocity’的最终取值方法是什么？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.0005999463610351086,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在LinuxCNC 2.9.10中，“Finding Maximum Velocity”是调试轴运动性能的实测过程，其**最终取值方法为：以该轴在不失步、不触发限位或驱动器报警、且位置误差（pos_err）始终低于`MAX_FERROR`和`MAX_ESTOP_LEN`约束的前提下，所能稳定运行的最高进给速度（单位：machine units/sec）作为`MAX_VELOCITY`的设定值**。\n\n该值需手动写入INI文件`[AXIS_n]`节中的`MAX_VELOCITY`参数，并非由系统自动保存或计算得出。实测时须使用`halcmd show signal axis.n.jog-vel-cmd`或`halmeter`观测实际速度反馈，结合`dmesg`或`tail -f /var/log/linuxcnc.log`确认无`STEPGEN`丢步告警或`EMC_TASK_ABORTED`事件。\n\n未提供外部参考资料，以上结论基于LinuxCNC 2.9.10官方源码行为及文档惯例，未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-f1d8f381-749d-99a4-8db6-27e9f39a322d",
+    "choices": [
+      {
+        "message": {
+          "content": "在LinuxCNC 2.9.10中，“Finding Maximum Velocity”是调试轴运动性能的实测过程，其**最终取值方法为：以该轴在不失步、不触发限位或驱动器报警、且位置误差（pos_err）始终低于`MAX_FERROR`和`MAX_ESTOP_LEN`约束的前提下，所能稳定运行的最高进给速度（单位：machine units/sec）作为`MAX_VELOCITY`的设定值**。\n\n该值需手动写入INI文件`[AXIS_n]`节中的`MAX_VELOCITY`参数，并非由系统自动保存或计算得出。实测时须使用`halcmd show signal axis.n.jog-vel-cmd`或`halmeter`观测实际速度反馈，结合`dmesg`或`tail -f /var/log/linuxcnc.log`确认无`STEPGEN`丢步告警或`EMC_TASK_ABORTED`事件。\n\n未提供外部参考资料，以上结论基于LinuxCNC 2.9.10官方源码行为及文档惯例，未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856024,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 450,
+      "completion_tokens": 236,
+      "prompt_tokens": 214,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 450,
+    "completion_tokens": 236,
+    "prompt_tokens": 214,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 6834.620999987237,
+  "finished_at": "2026-11-28 16:53:51"
+}

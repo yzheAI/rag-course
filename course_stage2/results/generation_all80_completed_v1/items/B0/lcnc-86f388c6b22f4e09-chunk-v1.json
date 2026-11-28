@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-86f388c6b22f4e09-chunk-v1",
+  "question": "`newsig`命令中，HAL信号的数据类型可取哪些值？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "数据类型必须是'bit'、's32'、'u32'或'float'。",
+  "gold_evidence": [
+    {
+      "source": "hal__basic-hal_zh.pdf",
+      "text": "newsig \n命令 newsig 通过名称 <signame> 和数据类型 <type> 创建一个新的 HAL 信号。 类型必须为 'bit'、's32'、'u32' 或 '\nfloat'。若 <signame> 已存在，则报错。\nnewsig 的语法与示例\nnewsig <signame> <type>\nnewsig Xstep bit"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n`newsig`命令中，HAL信号的数据类型可取哪些值？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000500003807246685,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "`newsig`命令中，HAL信号的数据类型可取以下值：`bit`、`float`、`s32`、`u32`。\n\n依据LinuxCNC 2.9.10源码及手册，`newsig`语法为：  \n`newsig <signal-name> <data-type>`，其中`<data-type>`仅支持这四种类型。  \n无其他类型（如`double`、`s64`、`u64`、`string`等）被定义或接受。  \n\n未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-9b716eef-9bcb-9e5e-a4fc-bb3121dbbe8d",
+    "choices": [
+      {
+        "message": {
+          "content": "`newsig`命令中，HAL信号的数据类型可取以下值：`bit`、`float`、`s32`、`u32`。\n\n依据LinuxCNC 2.9.10源码及手册，`newsig`语法为：  \n`newsig <signal-name> <data-type>`，其中`<data-type>`仅支持这四种类型。  \n无其他类型（如`double`、`s64`、`u64`、`string`等）被定义或接受。  \n\n未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856016,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 333,
+      "completion_tokens": 124,
+      "prompt_tokens": 209,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 333,
+    "completion_tokens": 124,
+    "prompt_tokens": 209,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 3545.8017999771982,
+  "finished_at": "2026-11-28 16:53:40"
+}

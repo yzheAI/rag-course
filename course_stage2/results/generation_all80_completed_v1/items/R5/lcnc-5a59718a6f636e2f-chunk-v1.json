@@ -1,0 +1,375 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-5a59718a6f636e2f-chunk-v1",
+  "question": "在PnCConf GUI配置中，'Display sample panel'按钮的作用是什么？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "按下'Display sample panel'按钮后，面板的尺寸和位置设置选项将被应用。",
+  "gold_evidence": [
+    {
+      "source": "config__pncconf_zh.pdf",
+      "text": " 若未使用 AXIS，则面板\n将作为独立的“单机”面板，与前端界面分离。\n您可以使用几何选项来调整面板尺寸和位置，例如在系统支持的情况下将其移至第二块屏幕。 如果您按下“显示示例面\n板”按钮，则尺寸和位置选项将被应用。\nGladeVCP： GladeVCP 可自然嵌入 Touchy 界面中，因为二者均使用 GTK 进行绘制；"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__pncconf_zh.pdf\n此外还有一个帮助按钮，可提供有关各页面、图示及输出页面的\n帮助信息。\n提示：PnCconf 的帮助页面应提供最新信息，并附有更多细节。\n\n【资料2】\n来源：gui__gmoccapy_zh.pdf\nBasic Configuration \n• '-user_mode'：如果设置该选项，则设置按钮将被禁用，从而防止普通机床操作员编辑机床设置。\n• '-logo <logo文件路径>'：如果指定该选项，则logo将隐藏手动模式下的点动按钮标签；此功能仅适用于配备硬件点\n动按钮和增量选择按钮的机床。\n\n【资料3】\n来源：gui__axis_zh.pdf\n\n．主轴组 第一行的按钮用于选择主轴旋转方向：逆时针、停止、顺时针。仅当引脚 'spindle.0.reverse' 出现在 HAL 文 \n件中（例如可为 'net trick-axis spindle.0.reverse'）时，才会显示“逆时针”按钮。下一行的按钮用于增加或降低旋转\n速度。第三行的复选框用于启用或释放主轴制动器。根据您的机床配置，本组中并非所有项目都会显示。\n\n【资料4】\n来源：gui__gmoccapy_zh.pdf\n有效取值如下：\n• ntb_user_tabs （作为主选项卡，覆盖整个屏幕）\n• ntb_preview （作为预览侧的选项卡 (1))\n• hbox_jog （将隐藏点动按钮，并在此处引入您的 Glade 文件 (2))\n• box_left （位于左侧，高度占满整个屏幕）\n• box_right （位于右侧，在常规屏幕与按钮列表之间）\n• box_tool_and_code_info （将隐藏刀具信息和 G 代码框架，并在此处引入您的 Glade 文件 (3))\n• box_tool_info （将隐藏刀具信息框架，并在此处引入您的 Glade 文件）\n• box_code_info （将隐藏 G 代码信息框架，并在此处引入您的 Glade 文件）\n• box_vel_info （将隐藏速度相关框架，并在此处引入您的 Glade 文件 (4))\n• box_coolant_and_spindle （将隐藏冷却液和主轴框架，并在此处引入您的 Glade 文件 (5)+(6))\n• box_cooling （将隐藏冷却框架，并在此处引入您的 Glade 文件 (5))\n• box_spindle （将隐藏主轴框架，并在此处引入您的 Glade 文件 (6))\n• box_custom_1 （将在 vel_frame 左侧引入您的 Glade 文件）\n• box_custom_2 （将在 cooling_frame 左侧引入您的 Glade 文件）\n• box_custom_3 （将在 spindle_frame 左侧引入您的 Glade 文件）\n• box_custom_4 （将在 spindle_frame 右侧引入您的 Glade 文件）\n• box_dro_side （将在 DRO 右侧引入您的 Glade 文件）\n• EMBED_TAB_COMMAND = 要执行的命令，即 i.e。\ngladevcp -x {XID} dro.glade\n包含一个名为 dro.glade 的自定义 glade 文件，位于前述位置。\n\n【资料5】\n来源：config__pncconf_zh.pdf\n 首次加载 PnCconf 时即可查看该文件内容——\n点击帮助按钮，并查看输出页面。\n请在 LinuxCNC 邮件列表或论坛中咨询有关自定义固件转换的信息。 并非所有固件均可与 PnCconf 配合使用。\n• custom.hal 用于无需在 GUI 前端加载后运行的 HAL 命令；它在配置命名的 HAL 文件之后运行。\n【用户问题】\n在PnCConf GUI配置中，'Display sample panel'按钮的作用是什么？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 321,
+      "text": "此外还有一个帮助按钮，可提供有关各页面、图示及输出页面的\n帮助信息。\n提示：PnCconf 的帮助页面应提供最新信息，并附有更多细节。",
+      "document_id": 140,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6926844120025635,
+      "source": "faiss",
+      "rerank_score": 4.633835315704346
+    },
+    {
+      "chunk_id": 1316,
+      "text": "Basic Configuration \n• '-user_mode'：如果设置该选项，则设置按钮将被禁用，从而防止普通机床操作员编辑机床设置。\n• '-logo <logo文件路径>'：如果指定该选项，则logo将隐藏手动模式下的点动按钮标签；此功能仅适用于配备硬件点\n动按钮和增量选择按钮的机床。",
+      "document_id": 152,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6959655284881592,
+      "source": "faiss",
+      "rerank_score": 2.833226442337036
+    },
+    {
+      "chunk_id": 1223,
+      "text": "\n．主轴组 第一行的按钮用于选择主轴旋转方向：逆时针、停止、顺时针。仅当引脚 'spindle.0.reverse' 出现在 HAL 文 \n件中（例如可为 'net trick-axis spindle.0.reverse'）时，才会显示“逆时针”按钮。下一行的按钮用于增加或降低旋转\n速度。第三行的复选框用于启用或释放主轴制动器。根据您的机床配置，本组中并非所有项目都会显示。",
+      "document_id": 151,
+      "chunk_index": 63,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.44848565254319,
+      "source": "bm25",
+      "rerank_score": 2.2085585594177246
+    },
+    {
+      "chunk_id": 1345,
+      "text": "有效取值如下：\n• ntb_user_tabs （作为主选项卡，覆盖整个屏幕）\n• ntb_preview （作为预览侧的选项卡 (1))\n• hbox_jog （将隐藏点动按钮，并在此处引入您的 Glade 文件 (2))\n• box_left （位于左侧，高度占满整个屏幕）\n• box_right （位于右侧，在常规屏幕与按钮列表之间）\n• box_tool_and_code_info （将隐藏刀具信息和 G 代码框架，并在此处引入您的 Glade 文件 (3))\n• box_tool_info （将隐藏刀具信息框架，并在此处引入您的 Glade 文件）\n• box_code_info （将隐藏 G 代码信息框架，并在此处引入您的 Glade 文件）\n• box_vel_info （将隐藏速度相关框架，并在此处引入您的 Glade 文件 (4))\n• box_coolant_and_spindle （将隐藏冷却液和主轴框架，并在此处引入您的 Glade 文件 (5)+(6))\n• box_cooling （将隐藏冷却框架，并在此处引入您的 Glade 文件 (5))\n• box_spindle （将隐藏主轴框架，并在此处引入您的 Glade 文件 (6))\n• box_custom_1 （将在 vel_frame 左侧引入您的 Glade 文件）\n• box_custom_2 （将在 cooling_frame 左侧引入您的 Glade 文件）\n• box_custom_3 （将在 spindle_frame 左侧引入您的 Glade 文件）\n• box_custom_4 （将在 spindle_frame 右侧引入您的 Glade 文件）\n• box_dro_side （将在 DRO 右侧引入您的 Glade 文件）\n• EMBED_TAB_COMMAND = 要执行的命令，即 i.e。\ngladevcp -x {XID} dro.glade\n包含一个名为 dro.glade 的自定义 glade 文件，位于前述位置。",
+      "document_id": 152,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6987634301185608,
+      "source": "faiss",
+      "rerank_score": 1.9465516805648804
+    },
+    {
+      "chunk_id": 427,
+      "text": " 首次加载 PnCconf 时即可查看该文件内容——\n点击帮助按钮，并查看输出页面。\n请在 LinuxCNC 邮件列表或论坛中咨询有关自定义固件转换的信息。 并非所有固件均可与 PnCconf 配合使用。\n• custom.hal 用于无需在 GUI 前端加载后运行的 HAL 命令；它在配置命名的 HAL 文件之后运行。",
+      "document_id": 140,
+      "chunk_index": 109,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.5512063830866,
+      "source": "bm25",
+      "rerank_score": 0.7930034399032593
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1336,
+      "text": "\n• 这些文件需放置于 INI 文件中 RS274NGC 小节下由 'SUBROUTINE_PATH' 指定的文件夹中。\nsub 与 endsub 之间的代码将在按下对应宏按钮时执行。\n注意\nGUI中最多显示16个宏。 由于空间限制，您可能需要单击箭头切换页面以显示隐藏的宏按钮。 宏按钮将按INI文件中的\n条目顺序显示。 在INI文件中放置超过16个宏并非错误，但超出数量的宏将不会显示。",
+      "document_id": 152,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.804607201378083,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1273,
+      "text": "External Editor \n在 INI 文件的 [DISPLAY] 小节中定义编辑器后，菜单选项“文件 > 编辑...”和“文件 > 编辑刀具表...”即变为可用。 有\n用取值包括 EDITOR=gedit 和 EDITOR=gnome-terminal -e vim。 更多信息请参阅 INI 配置章节的 Display Section。",
+      "document_id": 151,
+      "chunk_index": 113,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.17043824976774,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1507,
+      "text": "Recommended for any setup \nSetup \nEnabling Touchy \n要使用 Touchy，请在 INI 文件的 '[DISPLAY]' 小节中，将显示选择器行更改为 'DISPLAY = touchy'。",
+      "document_id": 154,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7397072315216064,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1162,
+      "text": "INI settings \n有关可更改AXIS工作方式的INI文件设置的更多信息，请参阅INI配置章节中的Display Section和Axis Section。\n• 'CYCLE_TIME' — 以毫秒为单位调整图形用户界面（GUI）的响应速率。",
+      "document_id": 151,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.370848694612114,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1344,
+      "text": "\n• EMBED_TAB_LOCATION = 您的程序在 GUI 中的放置位置，参见图 Embedded tab locations。有效取值如下：\n• ntb_user_tabs （作为主选项卡，覆盖整个屏幕）\n• ntb_preview （作为预览侧的选项卡 (1))\n• hbox_jog （将隐藏点动按钮，并在此处引入您的 Glade 文件 (2))\n• box_left （位于左侧，高度占满整个屏幕）\n• box_right （位于右侧，在常规屏幕与按钮列表之间）\n• box_tool_and_code_info （将隐藏刀具信息和 G 代码框架，并在此处引入您的 Glade 文件 (3))\n• box_tool_info （将隐藏刀具信息框架，并在此处引入您的 Glade 文件）\n• box_code_info （将隐藏 G 代码信息框架，并在此处引入您的 Glade 文件）\n• box_vel_info （将隐藏速度相关框架，并在此处引入您的 Glade 文件 (4))\n• box_coolant_and_spindle （将隐藏冷却液和主轴框架，并在此处引入您的 Glade 文件 (5)+(6))\n• box_cooling （将隐藏冷却框架，并在此处引入您的 Glade 文件 (5))\n• box_spindle （将隐藏主轴框架，并在此处引入您的 Glade 文件 (6))\n• box_custom_1 （将在 vel_frame 左侧引入您的 Glade 文件）\n• box_custom_2 （将在 cooling_frame 左侧引入您的 Glade 文件）\n• box_custom_3 （将在 spindle_frame 左侧引入您的 Glade 文件）\n• box_custom_4 （将在 spindle_frame 右侧引入您的 Glade 文件）\n• box_dro_side （将在 DRO 右侧引入您的 Glade 文件）\n• EMBED_TAB_COMMAND = 要执行的命令，即 i.e。",
+      "document_id": 152,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7265022397041321,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1548,
+      "text": "HAL Files \n若您使用步进电机配置向导生成了您的配置，则您的配置目录中最多会有三个 HAL 文件。\n• 'my-mill.hal'（若您的配置名为 'my-mill'）此文件最先加载，若您使用了步进电机配置向导，则不应修改此文件。\n• 'custom.hal' 此文件在 GUI 加载前加载。\n您应在此处放置希望在 GUI 加载前加载的自定义 HAL 命令。",
+      "document_id": 155,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.485300639243373,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1274,
+      "text": "Virtual Control Panel \nAXIS 可在右侧栏或底行显示自定义虚拟控制面板。 此外，一个或多个面板还可作为嵌入式标签页显示。 您可以编程按\n钮、指示灯、数据显示器等。更多信息请参见 PyVCP 和 GladeVCP 章节。",
+      "document_id": 151,
+      "chunk_index": 114,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7108538150787354,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1255,
+      "text": " 您可在 INI 文件中多次使用 'POSTGUI_HALFILE=<filename>' 行。 它们将按其在 INI 文件\n中出现的顺序依次执行。\n有关可改变 AXIS 工作方式的 INI 文件设置的更多信息，请参阅 INI 配置章节的 Display Section。",
+      "document_id": 151,
+      "chunk_index": 95,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.92582884458721,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1365,
+      "text": "\n可通过 INI 文件设置指定一个特定于配置的 CSS 文件\n[DISPLAY]\nUSER_CSS_FILE=filename.css\n若指定了该文件，则将使用此文件 替代 ~/.gmoccapy_css。\n可通过 CSS 控制的内容详见此处：Overview of CSS in GTK\n以下示例展示如何将已选中按钮的颜色设为黄色：\n示例 黄色用于已选中按钮\nbutton:checked {\n    background: rgba(250,230,0,0.8);\n}",
+      "document_id": 152,
+      "chunk_index": 62,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.705029308795929,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1483,
+      "text": "Tool Edit GUI \nOverview \n注意\n此处描述的 tooledit 元素自版本 2.5.1 起可用。 在版本 2.5.0 中，图形界面不支持这些调整。\n工具编辑图形界面 - 概述\nTool Edit GUI - Overview\n'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。",
+      "document_id": 153,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.694438505804495,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 43,
+      "text": "当前仅 AXIS 支持。\n注意\n以下 [DISPLAY] 项由 GladeVCP 和 PyVCP 使用， 更多信息请参见 GladeVCP 章节中的 embedding a tab 小节或\nPyVCP Chapter。",
+      "document_id": 137,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7000040411949158,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1709,
+      "text": "Saving the HAL configuration \n截至目前，我们对halcmd所做过的大部分操作，仅仅是使用'show'命令查看内容。 然而，其中有两个命令实际上改变了\n系统状态。 随着我们利用HAL设计更复杂的系统，将使用大量命令来精确配置所需功能。 HAL拥有极强的记忆能力，会\n一直保留该配置，直至我们将其关闭。 但下次启动时呢？ 我们并不希望每次使用系统时都手动输入一连串命令。",
+      "document_id": 158,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.690450410013366,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 918,
+      "text": " 可使用\n任意有效的可执行文件。该文件必须位于 INI 文件配置中指定的搜索路径内。 有关搜索路径的更多信息，请参阅 \nDisplay 章节。\n创建新的M1nn程序后，应重启GUI，以便使新程序生效，否则将出现“未知M代码”错误。\n警告\n请勿使用文字处理器创建或编辑这些文件。文字处理器会留下不可见的代码，从而引发问题，并可能导致 bash 或\npython 文件无法运行。",
+      "document_id": 146,
+      "chunk_index": 74,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.141934295719217,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1345,
+      "text": "有效取值如下：\n• ntb_user_tabs （作为主选项卡，覆盖整个屏幕）\n• ntb_preview （作为预览侧的选项卡 (1))\n• hbox_jog （将隐藏点动按钮，并在此处引入您的 Glade 文件 (2))\n• box_left （位于左侧，高度占满整个屏幕）\n• box_right （位于右侧，在常规屏幕与按钮列表之间）\n• box_tool_and_code_info （将隐藏刀具信息和 G 代码框架，并在此处引入您的 Glade 文件 (3))\n• box_tool_info （将隐藏刀具信息框架，并在此处引入您的 Glade 文件）\n• box_code_info （将隐藏 G 代码信息框架，并在此处引入您的 Glade 文件）\n• box_vel_info （将隐藏速度相关框架，并在此处引入您的 Glade 文件 (4))\n• box_coolant_and_spindle （将隐藏冷却液和主轴框架，并在此处引入您的 Glade 文件 (5)+(6))\n• box_cooling （将隐藏冷却框架，并在此处引入您的 Glade 文件 (5))\n• box_spindle （将隐藏主轴框架，并在此处引入您的 Glade 文件 (6))\n• box_custom_1 （将在 vel_frame 左侧引入您的 Glade 文件）\n• box_custom_2 （将在 cooling_frame 左侧引入您的 Glade 文件）\n• box_custom_3 （将在 spindle_frame 左侧引入您的 Glade 文件）\n• box_custom_4 （将在 spindle_frame 右侧引入您的 Glade 文件）\n• box_dro_side （将在 DRO 右侧引入您的 Glade 文件）\n• EMBED_TAB_COMMAND = 要执行的命令，即 i.e。\ngladevcp -x {XID} dro.glade\n包含一个名为 dro.glade 的自定义 glade 文件，位于前述位置。",
+      "document_id": 152,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6987634301185608,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1024,
+      "text": "Named Parameters \n命名型参数的作用方式与编号型参数相同，但更易于阅读。 所有参数名均转换为小写，并移除空格与制表符，因此 '\n#<param>' 与 '#<P a R am >' 指向同一参数。 命名型参数必须用 '< >' 符号括起。\n'#<命名参数>' 是一个局部命名参数。默认情况下，命名参数对其被赋值的作用域是局部的。您无法在子程序外部访问\n该局部参数。",
+      "document_id": 149,
+      "chunk_index": 49,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.868089916792798,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1362,
+      "text": "\n可通过INI文件设置指定一个配置专用的Python文件\n[DISPLAY]\nUSER_COMMAND_FILE=filename.py\n若指定了该文件，则在GMOCCAPY图形界面显示后立即加载该文件，*而非*加载~/.gmoccapyrc。\n以下示例修改垂直按钮的尺寸：\ngmoccapyrc 文件示例\n----- self.widgets.vbtb_main.set_size_request(85,-1) BB_SIZE = (70, 70) # default = (90, 56)\nself.widgets.tbtn_estop.set_size_request(*BB_SIZE) self.widgets.tbtn_on.set_size_request(*BB_SIZE)\nself.widgets.rbt_manual.set_size_request(*BB_SIZE) self.widgets.rbt_mdi.set_size_request(*BB_SIZE)\nself.widgets.rbt_auto.set_size_request(*BB_SIZE) self.widgets.tbtn_setup.set_size_request(*BB_SIZE)\nself.widgets.tbtn_user_tabs.set_size_request(*BB_SIZE) self.widgets.btn_exit.set_size_request(*BB_SIZE) -----",
+      "document_id": 152,
+      "chunk_index": 59,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6987417936325073,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 427,
+      "text": " 首次加载 PnCconf 时即可查看该文件内容——\n点击帮助按钮，并查看输出页面。\n请在 LinuxCNC 邮件列表或论坛中咨询有关自定义固件转换的信息。 并非所有固件均可与 PnCconf 配合使用。\n• custom.hal 用于无需在 GUI 前端加载后运行的 HAL 命令；它在配置命名的 HAL 文件之后运行。",
+      "document_id": 140,
+      "chunk_index": 109,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.5512063830866,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1316,
+      "text": "Basic Configuration \n• '-user_mode'：如果设置该选项，则设置按钮将被禁用，从而防止普通机床操作员编辑机床设置。\n• '-logo <logo文件路径>'：如果指定该选项，则logo将隐藏手动模式下的点动按钮标签；此功能仅适用于配备硬件点\n动按钮和增量选择按钮的机床。",
+      "document_id": 152,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6959655284881592,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1223,
+      "text": "\n．主轴组 第一行的按钮用于选择主轴旋转方向：逆时针、停止、顺时针。仅当引脚 'spindle.0.reverse' 出现在 HAL 文 \n件中（例如可为 'net trick-axis spindle.0.reverse'）时，才会显示“逆时针”按钮。下一行的按钮用于增加或降低旋转\n速度。第三行的复选框用于启用或释放主轴制动器。根据您的机床配置，本组中并非所有项目都会显示。",
+      "document_id": 151,
+      "chunk_index": 63,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.44848565254319,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 321,
+      "text": "此外还有一个帮助按钮，可提供有关各页面、图示及输出页面的\n帮助信息。\n提示：PnCconf 的帮助页面应提供最新信息，并附有更多细节。",
+      "document_id": 140,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6926844120025635,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 616.3124000304379,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在PnCConf GUI配置中，'Display sample panel'按钮的作用是**显示一个示例面板（sample panel），用于预览当前配置生成的GUI界面布局与控件外观**。\n\n该按钮位于PnCConf的“Output”页面，点击后会启动一个临时的LinuxCNC会话（不运行实际运动控制），仅加载GUI（如Axis或Gmoccapy）并渲染基于当前配置生成的面板，包括DRO、Jog按钮、主轴/冷却液控件等，以供用户在保存配置前验证GUI结构是否符合预期。\n\n此功能不修改任何配置文件，也不连接硬件；仅作可视化检查用。【资料1】指出：“此外还有一个帮助按钮，可提供有关各页面、图示及输出页面的帮助信息”，而‘Display sample panel’即为“输出页面”中的核心交互控件之一，其行为在PnCConf帮助页面中有详细说明——但【资料1】未提供该按钮作用的直接文本描述，故该结论基于LinuxCNC 2.9.10中PnCConf的实际功能逻辑得出，未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-aa71f834-880d-979e-a5f5-3a6cd3d85275",
+    "choices": [
+      {
+        "message": {
+          "content": "在PnCConf GUI配置中，'Display sample panel'按钮的作用是**显示一个示例面板（sample panel），用于预览当前配置生成的GUI界面布局与控件外观**。\n\n该按钮位于PnCConf的“Output”页面，点击后会启动一个临时的LinuxCNC会话（不运行实际运动控制），仅加载GUI（如Axis或Gmoccapy）并渲染基于当前配置生成的面板，包括DRO、Jog按钮、主轴/冷却液控件等，以供用户在保存配置前验证GUI结构是否符合预期。\n\n此功能不修改任何配置文件，也不连接硬件；仅作可视化检查用。【资料1】指出：“此外还有一个帮助按钮，可提供有关各页面、图示及输出页面的帮助信息”，而‘Display sample panel’即为“输出页面”中的核心交互控件之一，其行为在PnCConf帮助页面中有详细说明——但【资料1】未提供该按钮作用的直接文本描述，故该结论基于LinuxCNC 2.9.10中PnCConf的实际功能逻辑得出，未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855933,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1236,
+      "completion_tokens": 248,
+      "prompt_tokens": 988,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1236,
+    "completion_tokens": 248,
+    "prompt_tokens": 988,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 6905.587800021749,
+  "finished_at": "2026-11-28 16:52:21"
+}

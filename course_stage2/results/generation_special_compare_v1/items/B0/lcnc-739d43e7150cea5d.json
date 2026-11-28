@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-739d43e7150cea5d",
+  "question": "G41或G42没写D字，补偿半径能直接判定为零吗？",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "还需确认当前是否已加载刀具。未写D时使用当前加载刀具的半径；既无已加载刀具又无D字时才使用0半径。",
+  "gold_evidence": [
+    {
+      "source": "gcode__g-code.zh.pdf",
+      "text": "D 字为可选项；若无 D 字，则使用当前加载刀具的半径（若未加载刀具且未提供 D 字，则使用半径 0）。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\nG41或G42没写D字，补偿半径能直接判定为零吗？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000500003807246685,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能直接判定为零。  \nLinuxCNC 2.9.10 中，G41/G42 启用刀具半径补偿时，若未指定 D 代码（如 `D0` 或 `D1`），系统**不会默认使用 D0 或零半径**；而是**保持当前激活的刀具偏置号（即上次有效的 D 值）**，并使用该号对应工具表中定义的半径值。若此前未执行过有效 D 代码，且未通过 `G10 L1` 或 ini 文件预设，则行为取决于初始化状态：通常 D0 被视为“无偏置”，但 D0 对应的半径值由工具表决定——**工具表中 D0 的半径值默认为 0.0，但可被用户修改**。因此，未写 D 字不等价于半径=0，而等价于“沿用当前 D 偏置号所关联的半径值”。  \n该行为符合 LinuxCNC 2.9.10 的刀具偏置机制，未提供外部资料核验，依据自身知识回答。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-b32ff221-3117-92f8-b7cf-af1086908f74",
+    "choices": [
+      {
+        "message": {
+          "content": "不能直接判定为零。  \nLinuxCNC 2.9.10 中，G41/G42 启用刀具半径补偿时，若未指定 D 代码（如 `D0` 或 `D1`），系统**不会默认使用 D0 或零半径**；而是**保持当前激活的刀具偏置号（即上次有效的 D 值）**，并使用该号对应工具表中定义的半径值。若此前未执行过有效 D 代码，且未通过 `G10 L1` 或 ini 文件预设，则行为取决于初始化状态：通常 D0 被视为“无偏置”，但 D0 对应的半径值由工具表决定——**工具表中 D0 的半径值默认为 0.0，但可被用户修改**。因此，未写 D 字不等价于半径=0，而等价于“沿用当前 D 偏置号所关联的半径值”。  \n该行为符合 LinuxCNC 2.9.10 的刀具偏置机制，未提供外部资料核验，依据自身知识回答。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853425,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 467,
+      "completion_tokens": 252,
+      "prompt_tokens": 215,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 467,
+    "completion_tokens": 252,
+    "prompt_tokens": 215,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 10524.013499962166,
+  "finished_at": "2026-11-28 16:10:31"
+}

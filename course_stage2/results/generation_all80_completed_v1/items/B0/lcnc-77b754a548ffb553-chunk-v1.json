@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-77b754a548ffb553-chunk-v1",
+  "question": "当LinuxCNC配置为非随机刀库（RANDOM_TOOLCHANGER = 0）时，T0指令有何特殊处理？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "不选择任何刀具，使主轴保持空置。",
+  "gold_evidence": [
+    {
+      "source": "gcode__other-code_zh.pdf",
+      "text": "仅最近一次出现的 T 字将在下次刀具更换时生效。\n注意：当 LinuxCNC 配置为非随机刀库（参见 RANDOM_TOOLCHANGER 在 EMCIO Section 中的条目）时， 'T0' 将\n获得特殊处理：不选择任何刀具。这在您希望换刀后主轴为空时非常有用。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n当LinuxCNC配置为非随机刀库（RANDOM_TOOLCHANGER = 0）时，T0指令有何特殊处理？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000700005330145359,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "T0指令在 RANDOM_TOOLCHANGER = 0 时被视为空工具选择指令，不触发任何刀具交换动作，且不改变当前 TOOL_PREPARE 或 TOOL_IN_SPINDLE 的值；系统将其解释为“无刀具准备”或“取消刀具准备”，但不会执行物理换刀，也不会更新工具号状态。此行为是 LinuxCNC 2.9.10 中非随机刀库模式的明确定义逻辑。  \n未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-05cf51e7-ea6a-93b1-84a1-488b5fb1b63c",
+    "choices": [
+      {
+        "message": {
+          "content": "T0指令在 RANDOM_TOOLCHANGER = 0 时被视为空工具选择指令，不触发任何刀具交换动作，且不改变当前 TOOL_PREPARE 或 TOOL_IN_SPINDLE 的值；系统将其解释为“无刀具准备”或“取消刀具准备”，但不会执行物理换刀，也不会更新工具号状态。此行为是 LinuxCNC 2.9.10 中非随机刀库模式的明确定义逻辑。  \n未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855918,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 329,
+      "completion_tokens": 108,
+      "prompt_tokens": 221,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 329,
+    "completion_tokens": 108,
+    "prompt_tokens": 221,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 3704.164099995978,
+  "finished_at": "2026-11-28 16:52:02"
+}

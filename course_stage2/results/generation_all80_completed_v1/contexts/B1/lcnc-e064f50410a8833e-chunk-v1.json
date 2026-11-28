@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-e064f50410a8833e-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 1248,
+      "text": "例（INI文件）MESSAGE_TEXT = LUBE FAULT\nMESSAGE_TYPE = okdialog\nMESSAGE_PINNAME = lube-faultMESSAGE_TEXT = X SHEAR PIN BROKEN\nMESSAGE_TYPE = status\nMESSAGE_PINNAME = pin要连接这些新引脚，您需在 postgui HAL 文件中执行此操作。 以下",
+      "document_id": 152,
+      "chunk_index": 98,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7519395351409912,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1365,
+      "text": "接至信号的引脚使用setp命令。setp 的语法与示例setp <pin/parameter-name> <value>\nsetp parport.0.pin-08-out TRUEsets命令 sets 设置一个信号的值。sets 的语法与示例sets <signal-name> <value>\nnet mysignal and2.0.in0 pyvcp.my-led\nsets mysignal",
+      "document_id": 155,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7245575189590454,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1221,
+      "text": "capy.spindle.reset-spindle-override (位 输入) - 将主轴倍率重置为 *0%• gmoccapy.rapid.rapid-override.counts (s32 输入) - *chine 的最大速度• gmoccapy.rapid.rapid-override.count-enable (位 输入) - 必须为 True，以启用计数• gmoccapy.jo",
+      "document_id": 152,
+      "chunk_index": 71,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7235414981842041,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 10,
+      "text": "TE = 50\nZ_OFFSET = 12\nZ_SAFE_DISTANCE = -10要在HAL文件中使用自定义变量，请将节名和变量名置于值的位置。HAL 示例setp offset.1.offset [PROBE]Z_OFFSET\nsetp stepgen.0.position-scale [JOINT_0]SCALE注意变量中存储的值必须与组件引脚所指定的类型一致。要在 G 代码中使用自定义变",
+      "document_id": 137,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.714694619178772,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1220,
+      "text": "de (位 输入) - 将进给倍率重置为 *0%• gmoccapy.spindle.spindle-override.counts (s32 输入) - 主轴倍率• gmoccapy.spindle.spindle-override.count-enable (位 输入) - 必须为 True，以启用计数• gmoccapy.spindle.reset-spindle-override (位 输",
+      "document_id": 152,
+      "chunk_index": 70,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.71273273229599,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 20.969800010789186
+}

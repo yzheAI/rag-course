@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-a10326c159243605-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 412,
+      "text": "可能丢失一个或多个脉冲。若电机发生堵转，则也可能是该轴的MAX_ACCELERATION或MAX_VELOCITY设置过高所致。以下程序将测试Z轴配置是否设置正确。将该程序复制到您的~/emc2/nc_files目录中，并将其命名为TestZ.ngc或类似名称。将机床归零，使Z = 0.000位于工作台表面。加载并运行该程序。它将在0.5至1之间来回移动200次。如果您存在配置问题，则最终位置将不",
+      "document_id": 142,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7930637001991272,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 119,
+      "text": " SPINDLES = 3 — 支持的主轴数量。该数值必须与传递给运动模块的 \"num_spindles\" 参数相匹配。• COORDINATES = X Y Z — 被控制轴的名称。仅 X、Y、Z、A、B、C、U、V、W 是有效名称。仅在 COORDINATES 中命名的轴才可在 G 代码中使用。 允许重复书写同一轴名（例如 e.g., X Y Y Z，适用于龙门式机床）。 对于常见的 'tri",
+      "document_id": 137,
+      "chunk_index": 118,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7815732955932617,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 623,
+      "text": "ng Cycle• 如 Preliminary and In-Between Motion 小节所述的初步运动。• 将 Z 轴以当前 feed rate 移动至 Z 坐标位置。• Z 轴执行一次 rapid move 动作以清除 Z 轴。假设当前坐标位置为 (X1, Y2, Z3)，且前一行 NC 代码已被解释。这要求采用绝对距离模式（G90）和 OLD_Z 回退模式（G98），并要求执行一次 G",
+      "document_id": 144,
+      "chunk_index": 165,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7664914131164551,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 630,
+      "text": "现在假设您从(X0, Y0, Z0)而非从(X1, Y2, Z3)处执行第一个G81代码块。由于OLD_Z低于R值，其对运动本身不产生任何作用；但由于Z的初始值小于R中指定的值，因此在初步移动阶段将发生一次初始Z轴移动。由于该刀路从（X0，Y0，Z0）开始，解释器会添加初始 Z0 和 R1.8，并快速移动至该位置。在完成该初始 Z 轴移动后，重复功能的工作方式与示例 3 中相同，最终 Z 轴深度为",
+      "document_id": 144,
+      "chunk_index": 172,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.765519380569458,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 378,
+      "text": " 文件 [SCALE] 设置的数值。此即每用户单位对应的步数。• “测试该轴” —此项将打开一个窗口，允许对每个轴分别进行测试。可在填完该轴全部信息后使用。‘Test this axis（测试此轴）’是一个基础测试器，仅输出步进和方向信号，用于尝试不同的加速度和速度值。重要为测试该轴，您必须手动启用该轴（若需如此）。若您的驱动器具有电荷泵，则必须将其旁路。 该轴测试不响应限位开关输入。请谨慎使用。",
+      "document_id": 141,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7631406784057617,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.534099974203855
+}

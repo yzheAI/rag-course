@@ -1,0 +1,375 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-9989a82e3dd6882a-chunk-v1",
+  "question": "tooledit图形界面中所述功能自哪个版本起可用？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "2.5.1及以后版本。",
+  "gold_evidence": [
+    {
+      "source": "gui__tooledit_zh.pdf",
+      "text": "Tool Edit GUI \nOverview \n注意\n此处描述的 tooledit 元素自版本 2.5.1 起可用。 在版本 2.5.0 中，图形界面不支持这些调整。\n工具编辑图形界面 - 概述\nTool Edit GUI - Overview\n'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gui__tooledit_zh.pdf\nTool Edit GUI \nOverview \n注意\n此处描述的 tooledit 元素自版本 2.5.1 起可用。 在版本 2.5.0 中，图形界面不支持这些调整。\n工具编辑图形界面 - 概述\nTool Edit GUI - Overview\n'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。\n\n【资料2】\n来源：gui__tooledit_zh.pdf\n\n刀具表文件可用任意简易文本编辑器（非文字处理软件）进行编辑。\nAXIS 图形界面可选择性地使用 INI 文件设置来指定刀具编辑器程序：\n默认情况下，使用名为 'tooledit' 的程序。该编辑器支持全部刀具表参数，允许添加和删除刀具条目，并对参数值执行若\n干有效性检查。\n\n【资料3】\n来源：gui__tooledit_zh.pdf\n\n当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。'\ntooledit'会检测到文件变更，并显示一条消息：\n'tooledit'刀具表显示界面可通过“重新读取”按钮更新，以读取修改后的文件。\n刀具表文件可用任意简易文本编辑器（非文字处理软件）进行编辑。\n\n【资料4】\n来源：gui__gmoccapy_zh.pdf\n 增减速度的具体数值必须在\n glade 文件中设定。 未来版本中，该功能将集成至设置页面。\n\n【资料5】\n来源：gui__tooledit_zh.pdf\nStand Alone Use \n'tooledit' 程序也可作为独立程序调用。例如，若该程序位于用户 PATH 中，键入 'tooledit' 将显示用法语法：\n独立运行\ntooledit\n用法：\n       tooledit 文件名\n       tooledit [列_1 ...\n【用户问题】\ntooledit图形界面中所述功能自哪个版本起可用？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1483,
+      "text": "Tool Edit GUI \nOverview \n注意\n此处描述的 tooledit 元素自版本 2.5.1 起可用。 在版本 2.5.0 中，图形界面不支持这些调整。\n工具编辑图形界面 - 概述\nTool Edit GUI - Overview\n'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。",
+      "document_id": 153,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 34.15800399826345,
+      "source": "bm25",
+      "rerank_score": 7.786268711090088
+    },
+    {
+      "chunk_id": 1494,
+      "text": "\n刀具表文件可用任意简易文本编辑器（非文字处理软件）进行编辑。\nAXIS 图形界面可选择性地使用 INI 文件设置来指定刀具编辑器程序：\n默认情况下，使用名为 'tooledit' 的程序。该编辑器支持全部刀具表参数，允许添加和删除刀具条目，并对参数值执行若\n干有效性检查。",
+      "document_id": 153,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.81390778067512,
+      "source": "bm25",
+      "rerank_score": 3.834859848022461
+    },
+    {
+      "chunk_id": 1493,
+      "text": "\n当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。'\ntooledit'会检测到文件变更，并显示一条消息：\n'tooledit'刀具表显示界面可通过“重新读取”按钮更新，以读取修改后的文件。\n刀具表文件可用任意简易文本编辑器（非文字处理软件）进行编辑。",
+      "document_id": 153,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 12.711401309724206,
+      "source": "bm25",
+      "rerank_score": 3.3873958587646484
+    },
+    {
+      "chunk_id": 1379,
+      "text": " 增减速度的具体数值必须在\n glade 文件中设定。 未来版本中，该功能将集成至设置页面。",
+      "document_id": 152,
+      "chunk_index": 76,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 10.716323615128722,
+      "source": "bm25",
+      "rerank_score": 2.618043899536133
+    },
+    {
+      "chunk_id": 1490,
+      "text": "Stand Alone Use \n'tooledit' 程序也可作为独立程序调用。例如，若该程序位于用户 PATH 中，键入 'tooledit' 将显示用法语法：\n独立运行\ntooledit\n用法：\n       tooledit 文件名\n       tooledit [列_1 ...",
+      "document_id": 153,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 10.54628191299279,
+      "source": "bm25",
+      "rerank_score": 1.8233661651611328
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1483,
+      "text": "Tool Edit GUI \nOverview \n注意\n此处描述的 tooledit 元素自版本 2.5.1 起可用。 在版本 2.5.0 中，图形界面不支持这些调整。\n工具编辑图形界面 - 概述\nTool Edit GUI - Overview\n'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。",
+      "document_id": 153,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 34.15800399826345,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1494,
+      "text": "\n刀具表文件可用任意简易文本编辑器（非文字处理软件）进行编辑。\nAXIS 图形界面可选择性地使用 INI 文件设置来指定刀具编辑器程序：\n默认情况下，使用名为 'tooledit' 的程序。该编辑器支持全部刀具表参数，允许添加和删除刀具条目，并对参数值执行若\n干有效性检查。",
+      "document_id": 153,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.81390778067512,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1490,
+      "text": "Stand Alone Use \n'tooledit' 程序也可作为独立程序调用。例如，若该程序位于用户 PATH 中，键入 'tooledit' 将显示用法语法：\n独立运行\ntooledit\n用法：\n       tooledit 文件名\n       tooledit [列_1 ...",
+      "document_id": 153,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 10.54628191299279,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1491,
+      "text": "例如，若该程序位于用户 PATH 中，键入 'tooledit' 将显示用法语法：\n独立运行\ntooledit\n用法：\n       tooledit 文件名\n       tooledit [列_1 ... 列_n] 文件名\n为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的\n[EMCIO]TOOL_TABLE文件名相同。",
+      "document_id": 153,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 10.178837585815796,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1493,
+      "text": "\n当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。'\ntooledit'会检测到文件变更，并显示一条消息：\n'tooledit'刀具表显示界面可通过“重新读取”按钮更新，以读取修改后的文件。\n刀具表文件可用任意简易文本编辑器（非文字处理软件）进行编辑。",
+      "document_id": 153,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 12.711401309724206,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1488,
+      "text": "Columns Selection \n默认情况下，'tooledit' 程序将显示所有可能的刀具表参数列。由于极少有机床使用全部参数，因此可通过以下 INI 文件\n设置来限制所显示的列：\nINI 文件语法\n[DISPLAY]\nTOOL_EDITOR = tooledit column_name column_name ...",
+      "document_id": 153,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 7.926767155232903,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 422,
+      "text": "Advanced Usage Of PnCconf \nPnCconf尽力为用户提供灵活的自定义功能。 PnCconf支持自定义信号名称、自定义组件加载、 自定义HAL文件以及自\n定义固件。\n此外，PnCconf始终提供一些信号名称，无论所选选项如何，均供用户自定义HAL文件使用。 经过适当考虑，大多数自\n定义应能正常工作，即使您之后在PnCconf中选择了不同的选项。",
+      "document_id": 140,
+      "chunk_index": 104,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 9.51334393896511,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1492,
+      "text": " 列_n] 文件名\n为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的\n[EMCIO]TOOL_TABLE文件名相同。\n当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。",
+      "document_id": 153,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 8.288141258694958,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1127,
+      "text": " 此列仅为便于人工阅读而设。注释必须以分号开头。\n注意\n早期版本的 LinuxCNC 为铣床和车床分别采用两种不同的刀具表格式，但自 2.4.x 版本起，所有机床均采用统一的刀具\n表格式。",
+      "document_id": 150,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.563416407423524,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1313,
+      "text": "\nGMOCCAPY 正常布局（不含侧边面板）所需的最低屏幕分辨率为 980 x 750 像素，因此应适配所有标准屏幕。 建议使\n用最低分辨率为 1024x768 的屏幕。 另提供一种适配 800x600 屏幕的配置（自 GMOCCAPY 3.4.8 版本起引入）。",
+      "document_id": 152,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.501725208390342,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1460,
+      "text": "Custom Icon Theme \n创建自定义图标主题非常简单。 您只需一个文本编辑器，当然还需要所需的图标（位图或矢量图形格式）。 有关图标主\n题具体构建方式的详细信息，请参阅 Freedesktop 图标主题规范 (https://specifications.freedesktop.org/icon-them\ne-spec/icon-theme-spec-latest.html)。",
+      "document_id": 152,
+      "chunk_index": 157,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6578104496002197,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1314,
+      "text": "How to get GMOCCAPY \nGMOCCAPY 3 自 2.7 版本起已包含在 LinuxCNC 的标准发行版中。 因此，在您的控制计算机上获取 GMOCCAPY 的\n最简便方式，就是直接下载 https://linuxcnc.org/downloads/[ISO 并从 CD/DVD/USB 存储设备安装。 这使您能够通\n过常规 Debian 软件包接收更新。",
+      "document_id": 152,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.508013177370536,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 484,
+      "text": "Options \n高级选项配置\nAdvanced Options Configuration\n• ‘包含 Halui’ —— 此项将添加 Halui 用户界面组件。有关更多信息，请参阅 HALUI Chapter。\n• ‘包含 PyVCP’ —— 此选项将添加 PyVCP 面板基础文件或示例文件供您编辑。有关更多信息，请参阅 PyVCP\nChapter。",
+      "document_id": 141,
+      "chunk_index": 55,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6489558219909668,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 100,
+      "text": "\n• DISABLE_FANUC_STYLE_SUB = 0（默认值：0）\n若需禁用 Fanuc 子程序，请将其设为 1。\n注意\n上述六种选项在 LinuxCNC 2.8 版本之前由 FEATURES 位掩码控制。 此 INI 标签将不再起作用。",
+      "document_id": 137,
+      "chunk_index": 99,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 10.766592023076528,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 342,
+      "text": "\n• 设计为配合鼠标和键盘使用。\n• 基于 tkinter，因此可自然集成 PyVCP（基于 Python 的虚拟控制面板）。\n• 具备一个3D图形窗口。\n• 允许将 VCP 集成在侧边栏或中央标签页中。\nTkLinuxCNC\n• 高对比度亮蓝色屏幕\n• 独立的图形窗口\n• 不集成 VCP\nTouchy\n• Touchy 设计为配合触摸屏、若干基本物理开关以及手轮（MPG）使用。",
+      "document_id": 140,
+      "chunk_index": 24,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6455649733543396,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1379,
+      "text": " 增减速度的具体数值必须在\n glade 文件中设定。 未来版本中，该功能将集成至设置页面。",
+      "document_id": 152,
+      "chunk_index": 76,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 10.716323615128722,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1442,
+      "text": "\n• 发送测试消息 按钮 — 将显示一条消息，以便您无需触发错误即可查看设置变更效果。\n此功能允许用户选择要应用的桌面主题，以及应播放的错误和消息提示音。\n它还允许更改图标主题。 目前有三种主题可用：\n如需创建自定义图标主题，请参阅第Icon Theme节以了解详细信息。",
+      "document_id": 152,
+      "chunk_index": 139,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6451619863510132,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1484,
+      "text": "\n工具编辑图形界面 - 概述\nTool Edit GUI - Overview\n'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。SaveFile 按钮会更新系统文\n件，但需执行单独操作才能更新正在运行的 LinuxCNC 实例所使用的刀具表数据。",
+      "document_id": 153,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 10.603905617582921,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 321,
+      "text": "此外还有一个帮助按钮，可提供有关各页面、图示及输出页面的\n帮助信息。\n提示：PnCconf 的帮助页面应提供最新信息，并附有更多细节。",
+      "document_id": 140,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6449467539787292,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 343,
+      "text": "\nTkLinuxCNC\n• 高对比度亮蓝色屏幕\n• 独立的图形窗口\n• 不集成 VCP\nTouchy\n• Touchy 设计为配合触摸屏、若干基本物理开关以及手轮（MPG）使用。\n• 需要循环启动、中止和单步信号及按钮\n• 还需要选择共享轴的手轮（MPG）点动功能。\n• 基于 GTK，因此能自然集成 GladeVCP（虚拟控制面板）。",
+      "document_id": 140,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6440922021865845,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 163.09909999836236,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "自LinuxCNC 2.5.1起可用。【资料1】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-f76aea10-00dd-93e3-bc09-378e7977167f",
+    "choices": [
+      {
+        "message": {
+          "content": "自LinuxCNC 2.5.1起可用。【资料1】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855960,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 662,
+      "completion_tokens": 17,
+      "prompt_tokens": 645,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 662,
+    "completion_tokens": 17,
+    "prompt_tokens": 645,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 846.6483000083826,
+  "finished_at": "2026-11-28 16:52:41"
+}

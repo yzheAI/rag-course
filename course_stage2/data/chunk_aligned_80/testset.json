@@ -1,0 +1,962 @@
+  [
+  {
+    "question": "INI文件中节（Section）的名称格式是什么？",
+    "answer": "节名称用方括号括起来，例如`[THIS_SECTION]`。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__ini-config_zh.pdf",
+        "text": "Sections \nINI 文件中相关部分被划分为若干节。 节名用方括号括起，例如：[THIS_SECTION]。 各节的顺序无关紧要。 一节从其\n节名开始，到下一个节名之前结束。"
+      }
+    ]
+  },
+  {
+    "question": "若未设置参数，G28或G30指令在G53机床原点位于软限位之外时可能引发什么问题？",
+    "answer": "会触发限位开关，因为在到达目标位置前已超出软限位。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__ini-homing_zh.pdf",
+        "text": " 换言之，回零开关的状态必须反映挡块相对于开关的位置（即挡块在开\n关的 前方 或 后方）， 并且即使挡块沿同一方向越过开关，该状态也必须保持不变。\n注意\n虽然可以将LinuxCNC与G53机床原点设置在软限位范围之外，但若未设置参数而直接使用G28或G30，系统将默认返回\n原点。 这将在到达目标位置前触发限位开关。"
+      }
+    ]
+  },
+  {
+    "question": "LinuxCNC 解释器默认的加工平面是什么？为什么？",
+    "answer": "默认平面是 XY（G17），因为解释器最初是为铣床设计的。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__lathe-config_zh.pdf",
+        "text": "Lathe Configuration \nDefault Plane \nLinuxCNC 解释器最初编写时是为铣床设计的。 因此默认平面为 XY (G17)。普通车床仅使用 XZ 平面 (G18)。要更改默\n认平面，请在 INI 文件的 RS274NGC 小节中添加以下行。\n上述设置可在 G 代码程序中被覆盖，因此务必在 G 代码文件的序言部分设置重要参数。"
+      }
+    ]
+  },
+  {
+    "question": "当 PnCconf 的定制能力不足以满足需求时，用户可采取哪两种替代方案？",
+    "answer": "可以使用 PnCconf 构建基础配置，或使用 LinuxCNC 的示例配置之一，并手动编辑以满足需求。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__pncconf_zh.pdf",
+        "text": " 经过适当考虑，大多数自\n定义应能正常工作，即使您之后在PnCconf中选择了不同的选项。\n最终，若定制需求超出了PnCconf框架的能力范围， 您可以使用PnCconf构建一个基础配置，或直接选用LinuxCNC提\n供的某个示例配置， 然后手动编辑以满足您的任何需求。\n若您希望将某组件连接至自定义 HAL 文件中的某对象，请在组合框输入框中键入唯一的信号名称。"
+      }
+    ]
+  },
+  {
+    "question": "‘home position’（归零位置）必须满足什么约束条件？",
+    "answer": "必须位于‘软限位’（soft limits）范围内，且绝不能恰好等于任一‘软限位’。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__stepconf_zh.pdf",
+        "text": " 在车床上，恒定表面速度模式要\n求：当未启用刀具偏置时，机床的 ‘X=0’ 对应主轴旋转中心。\n‘回零位置’是轴在回零序列结束时将移动到的行程内位置。 该值必须位于‘软限位’范围内。 特别地，‘回零位置’\n绝不可恰好等于任一‘软限位’。"
+      }
+    ]
+  },
+  {
+    "question": "BASE_PERIOD设置过低时，RTAPI错误消息为何仅显示一次？",
+    "answer": "因为如果BASE_PERIOD太低，每秒可能产生数十万条错误消息，所以该错误仅在每个会话中显示一次。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "text": "\n注意\n此错误每会话仅显示一次。若您的 BASE_PERIOD 设置过低，且每次显示多条错误信息，则每秒可能产生数十万条错误\n消息。"
+      }
+    ]
+  },
+  {
+    "question": "LinuxCNC中设置坐标系偏置（如G55）的推荐方法有哪些？",
+    "answer": "推荐使用G10、G52、G92、G28.1等G代码指令设置偏置；直接编辑VAR文件并重启LinuxCNC不是推荐方式。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__coordinates_zh.pdf",
+        "text": "每个图形界面均提供一种方式来设置这些偏移量。您也可以通过直接编辑VAR文件本身，然后重启LinuxCNC，使\nLinuxCNC读取新值；但此方法并不推荐。使用G10、G52、G92、G28.1等是设置这些变量的更好方式。"
+      }
+    ]
+  },
+  {
+    "question": "为什么在G代码编程中不推荐使用半径格式（R格式）编写接近整圆或接近半圆的圆弧？",
+    "answer": "因为端点位置的微小变化会导致圆心位置（以及圆弧中点）发生更大变化，这种放大效应足以使数值舍入误差导致超差切削。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__g-code_zh.pdf",
+        "text": "Radius Format Arcs \n以半径格式编程接近整圆或接近半圆的圆弧并非良好实践，因为端点位置的微小变动会导致圆心位置（进而导致圆弧中\n点位置）发生大得多的变化。这种放大效应十分显著，以至于数值中的舍入误差即可导致超差切削。例如，一段 180\ndegree 圆弧的端点发生 1% 位移，将导致圆弧上 90 degrees 点发生 7% 位移。接近整圆的情况更糟。"
+      }
+    ]
+  },
+  {
+    "question": "M70 和 M72 指令在子程序调用中分别用于什么目的？",
+    "answer": "M70 用于保存模态状态，M72 用于显式恢复模态状态。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__m-code_zh.pdf",
+        "text": "\n以下示例演示了使用 'M70' 和 'M72' 在子程序调用前后显式保存并恢复模态状态。请注意，'imperialsub' 子程序并不\n“知晓”M7x 功能，因此可不经修改直接使用：\nO<showstate> 子程序\n(DEBUG, 英制单位=#<_imperial> 绝对坐标=#<_absolute> 进给率=#<_feed> 主轴转速=#<_rpm>)\nO<showstate> 结束子程序\nO<imperialsub> sub\ng20 (英制单位)\ng91 (增量模式)\nF5 (低进给率)\nS300 (低转速)\n(debug, in subroutine, state now:)\no<showstate> call\nO<imperialsub> endsub\nM70 (save caller state in at global level)\nO<imperialsub> 调用\nM72 (explicitly restore state)\nM73 Save and Autorestore Modal State\n为在子程序内保存模态状态，并在子程序 'endsub' 或任一 'return' 路径上恢复该状态，请编程 'M73'。"
+      }
+    ]
+  },
+  {
+    "question": "当工具长度偏置为零时，'受控点'（controlled point）位于机床的什么位置？",
+    "answer": "位于主轴轴线上、距主轴末端固定距离的一点（常称量规点），通常靠近装入主轴的刀柄末端。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__machining-center_zh.pdf",
+        "text": "该值通常为正在使用的切削刀具的长度，从而使受控点位于切削刀具的末端。在车床上，可为 X\n和 Z 轴分别指定刀具长度偏置，此时受控点位于刀尖处或略超出刀尖处（即由刀具‘正面’与‘侧面’所接触的垂直于\n坐标轴的直线交点所在位置）。"
+      }
+    ]
+  },
+  {
+    "question": "在Fanuc风格子程序中，`O100`定义块与对应调用块`M98 P100`的位置关系要求是什么？",
+    "answer": "`O100`定义块必须位于`M98 P100`调用块之后的文件位置。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__o-code_zh.pdf",
+        "text": "可选的 'L' 字指定循环次数。\n'M30'\n主程序必须以 M02 或 M30（或 M99；参见下文）终止。\n'O-' 子程序定义起始\n标记一个编号子程序定义的起始位置。该程序段 O100 与 o100 sub 类似，但其在文件中的位置必须位于调用块 M98\nP100 之后。"
+      }
+    ]
+  },
+  {
+    "question": "当G84攻丝循环激活且启用了速度和进给电位器时，实际主轴转速可能与编程值不同的原因是什么？",
+    "answer": "因为此时会采用速度和进给电位器中较低的设定值，且转速与进给率保持同步，因此即使速度校正电位器设为100%，实际速度也可能不同于编程值。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__other-code_zh.pdf",
+        "text": "无论主轴是否正在旋转，编程 S 字指令均无妨。若\n启用了转速倍率开关且其设定值不为 100%，则实际转速将与编程值不同。\n如第 Right-hand Tapping Cycle with Dwell 节所述， 若启用 'G84'（攻丝）钻孔循环，且启用了转速与进给电位器，\n则将采用二者中设定值较低者。 主轴转速与进给速率将保持同步。"
+      }
+    ]
+  },
+  {
+    "question": "LinuxCNC中以百分号（%）标记文件起止的规则是什么？",
+    "answer": "文件的第一个非空行可仅包含一个百分号'%'（允许前后有空白字符），文件末尾（通常为结尾）需有类似的一行；若文件中无'M2'或'M30'，则必须使用百分号标记；若开头有百分号而结尾没有，将报错；百分号标记的文件中，有用内容在第二个百分号行之后即终止，其后内容被忽略。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__overview_zh.pdf",
+        "text": "文件可用百分号进行界定，方式如下：文件首行非空行可仅包含一个百分号 '%'（其前后可能有空白字符），而文\n件中稍后位置（通常在文件末尾）亦可存在类似的一行。若文件中包含 'M2' 或 'M30'，则用百分号界定文件为可选项；\n否则为必需项。若文件开头有百分号行而结尾无，则将报错。以百分号界定的文件中，其有效内容在第二个百分号行之\n后即终止；此后所有内容均被忽略。"
+      }
+    ]
+  },
+  {
+    "question": "当 RANDOM_TOOLCHANGER = 1 时，idx 参数代表什么？",
+    "answer": "G代码中 T__n__ 指令所指定刀具号的当前刀位号（pocket number）。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "text": "\n• 对于 RANDOM_TOOLCHANGER = 0，（0 为默认值，表示非随机刀具交换器）idx 是一个数字，指示 tooldata 被\n加载的顺序。\n• 对于 RANDOM_TOOLCHANGER = 1，idx 是 G 代码选刀命令 Tn 所指定刀具号对应的*当前*刀位号。"
+      }
+    ]
+  },
+  {
+    "question": "在AXIS界面中，有哪些方式可以缩放预览图？",
+    "answer": "滚动鼠标滚轮、按住鼠标右键拖拽、或按住Ctrl键并按住鼠标左键拖拽。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gui__axis_zh.pdf",
+        "text": "\n按住鼠标左键并拖动，即可平移预览图。\n按住Shift键并按下鼠标左键拖动，或按下鼠标滚轮拖动，即可旋转预览图。当某条线段被高亮显示时，旋转中心为该线\n段的中心；否则，旋转中心为整个程序的中心。\n通过滚动鼠标滚轮、按住鼠标右键拖动，或按住 Ctrl 键并按住鼠标左键拖动，可对预览图进行缩放。\n通过单击某个“预设视图”图标，或按“V”键，可选择若干预设视图。"
+      }
+    ]
+  },
+  {
+    "question": "gmoccapy提供的三个用于指示程序进度的HAL引脚及其数据类型和含义分别是什么？",
+    "answer": "gmoccapy.program.length（s32 OUT）表示程序总行数；gmoccapy.program.current-line（s32 OUT）表示当前执行行号；gmoccapy.program.progress（float OUT）表示程序执行进度百分比。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gui__gmoccapy_zh.pdf",
+        "text": "\n• gmoccapy.program.current-line（s32 输出）— 指示程序当前正在执行的行号。\n• gmoccapy.program.progress（float 输出）— 以百分比形式表示程序执行进度。\n若正在使用子程序或大型重映射过程，则这些值可能不够准确。 此外，循环也会导致不同数值。"
+      }
+    ]
+  },
+  {
+    "question": "在AXIS GUI中，ReloadTable按钮在什么条件下才启用？",
+    "answer": "仅当机床处于ON且IDLE状态时启用。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gui__tooledit_zh.pdf",
+        "text": "SaveFile 按钮会更新系统文\n件，但需执行单独操作才能更新正在运行的 LinuxCNC 实例所使用的刀具表数据。 在 AXIS 图形界面中，可使用 \nReloadTable（重载刀具表）按钮同时更新文件及 LinuxCNC 当前使用的刀具表数据。 该按钮仅在机床处于开启且空闲\n（ON and IDLE）状态时才启用。"
+      }
+    ]
+  },
+  {
+    "question": "Touchy界面的'Handwheel'标签页提供哪些功能选择的单选按钮？",
+    "answer": "'Handwheel'标签页提供'Feed Override'、'Spindle Override'、'Maximum Velocity'和'Jogging'功能的单选按钮。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gui__touchy_zh.pdf",
+        "text": "\n‘手轮’选项卡包含单选按钮，用于为手轮/手摇脉冲发生器（MPG）输入选择‘进给倍率’、‘主轴倍率’、‘最大速\n度’和‘点动’功能。还提供了用于轴选择和点动增量的单选按钮。"
+      }
+    ]
+  },
+  {
+    "question": "HAL命令`setp`的作用是什么？",
+    "answer": "`setp`命令用于设置引脚（pin）或参数（parameter）的值。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "hal__basic-hal_zh.pdf",
+        "text": "setp \n命令 setp 设置引脚或参数的值。 有效值取决于引脚或参数的类型。 若数据类型不匹配，则视为错误。\n某些组件具有需在使用前设置的参数。参数既可在使用前设置，也可在运行过程中按需设置。 不可对已连接至信号的引\n脚使用setp命令。\nsetp 的语法与示例\nsetp <pin/parameter-name> <value>\nsetp parport.0.pin-08-out TRUE"
+      }
+    ]
+  },
+  {
+    "question": "在Watch Tab Area中，点击某个pin后可以执行哪些操作？",
+    "answer": "可以复制pin名称到剪贴板、设置值、取消链接（如果该pin已链接到信号）、在Tree view中显示该pin（高亮但不滚动到位置）、从列表中移除该pin。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "hal__halshow_zh.pdf",
+        "text": " 若您不希望 Halshow 保存您的监视列表，可在 Settings 中将其禁用。\n• 复制引脚名称到剪贴板\n• 设置一个值\n• 解除引脚链接（若该引脚已链接至信号）\n• 在树状视图中显示该引脚（高亮显示该引脚，但不滚动至其位置）\n• 从列表中移除该引脚"
+      }
+    ]
+  },
+  {
+    "question": "HAL中信号如何通过命名引脚进行传递？",
+    "answer": "可以向该命名引脚发送信号；HAL的每个部分都能读取该引脚所持有的信号值，直到有新信号发送到同一命名引脚以替换先前的值。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "hal__intro_zh.pdf",
+        "text": " 后两种类型使用频率相对\n较低。\n使用 HAL，您可以向该命名引脚发送一个信号。 HAL 的每个部分均可读取该引脚，该引脚保持该信号的值。 该值将持\n续有效，直至向同一命名引脚发送新信号以替换先前的值。 HAL 的核心消息交换系统对 CNC 不敏感，但 HAL 随附大\n量组件，这些组件深度理解 CNC，并透过引脚呈现相关信息。"
+      }
+    ]
+  },
+  {
+    "question": "在siggen.0组件的Pin列表中，哪个Pin是类型为bit、方向为OUT、值为FALSE的？",
+    "answer": "siggen.0.clock",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "hal__tutorial_zh.pdf",
+        "text": " 这是为了允许您在\n实时代码启动前完全配置系统。 当您对配置满意后，可按如下方式启动实时代码：\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float IN              1  siggen.0.amplitude\n     3  bit   OUT         FALSE  siggen.0.clock\n     3  float OUT    -0.1640929  siggen.0.cosine\n     3  float IN              1  siggen.0.frequency\n     3  float IN              0  siggen.0.offset\n     3  float OUT    -0.4475303  siggen.0.sawtooth\n     3  float OUT     0.9864449  siggen.0.sine\n     3  float OUT            -1  siggen.0.square\n     3  float OUT    -0.1049393  siggen.0.triangle\n组件引脚：\n所有者   类型  方向         值    名称\n     3  浮点型 IN              1  siggen.0.amplitude\n     3  布尔型 OUT         FALSE  siggen.0.clock\n     3  浮点型 OUT     0.0507619  siggen.0.cosine\n     3  浮点型 IN              1  siggen.0.frequency\n     3  浮点型 IN              0  siggen.0.offset\n     3  浮点型 OUT     -0.516165  siggen.0.sawtooth\n     3  浮点型 OUT     0.9987108  siggen.0.sine\n     3  浮点型 OUT            -1  siggen.0.square\n     3  浮点型 OUT    0.03232994  siggen.0.triangle\n我们连续快速执行了两次 show pin 命令，您可观察到输出值已不再为零。"
+      }
+    ]
+  },
+  {
+    "question": "在INI文件的[HAL]部分中，POSTGUI=.xxx.hal文件的加载时机及其主要用途是什么？",
+    "answer": "POSTGUI=.xxx.hal文件在GUI加载之后加载；若创建了PyVCP或GladeVCP对象并为其定义了HAL pins，则必须使用postgui HAL文件来连接这些pins。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "text": "INI 文件的 [HAL] 小节指定\nHAL 文件的加载顺序（当使用多个 HAL 文件时）。HAL=xxx.hal 文件加载完毕后，随即加载图形用户界面（GUI），随\n后加载 POSTGUI=.xxx.hal 文件。若您创建了带 HAL 引脚的 PyVCP 或 GladeVCP 对象，则必须使用 postgui HAL 文\n件来连接这些引脚。"
+      }
+    ]
+  },
+  {
+    "question": "路径跟随（Path Following）中速度与精度之间的权衡关系是什么？",
+    "answer": "可以降低速度以获得更好的路径跟随效果，或者保持较高速度而牺牲路径跟随精度。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "user__user-concepts_zh.pdf",
+        "text": "\n• 它还可执行所谓的“平滑过渡（blending）”，即在通过拐角时保持进给速率，从而必须对拐角进行圆角处理，以满\n足机床约束条件。\n您可以看到这里存在一种权衡：您可以降低速度以获得更好的路径跟随效果，或者保持较高速度而接受较差的路径跟随\n效果。 根据具体的切削条件、材料、刀具等因素，程序员可能希望采取不同的折中方案。\n快速移动同样遵循当前的轨迹控制。"
+      }
+    ]
+  },
+  {
+    "question": "INI文件中变量行的语法结构是什么？",
+    "answer": "变量行由变量名、等号（`=`）和值组成；等号后首个非空白字符起至行尾的所有内容均作为值传递，因此可在字符串值中嵌入空格；变量名常被称为关键字。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__ini-config_zh.pdf",
+        "text": "Variables \n变量行由变量名、等号（=）和值组成。 从 = 后第一个非空白字符起至行尾的所有内容均作为值传递， 因此您可根据需\n要或意愿在字符串符号中嵌入空格。 变量名通常称为关键字。\n变量行可通过行尾反斜杠（\\）字符延伸至多行。 最多允许 MAX_EXTEND_LINES（==20）行。 行尾反斜杠字符后不得\n有空白字符。"
+      }
+    ]
+  },
+  {
+    "question": "'HOME_OFFSET'与'HOME'在IN文件中的功能区别是什么？",
+    "answer": "'HOME_OFFSET'首先通过将该值应用到找到原点的位置上来建立机器上的原点位置和标度；'HOME'则指定关节在该标度上应移动到的位置。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__ini-homing_zh.pdf",
+        "text": " 该最终移动将以关节的最大速度执行，除非\n已设置HOME_FINAL_VEL。\n注意\n'HOME_OFFSET'与'HOME'的区别在于：'HOME_OFFSET'首先通过将'HOME_OFFSET'值应用于找到的回零位置，在机\n床上确立原点位置与比例尺；而'HOME'则指明关节应在该比例尺上移动至何处。"
+      }
+    ]
+  },
+  {
+    "question": "在Axis中启用车床模式（lathe mode）所需的INIs设置基于哪种运动学模型？",
+    "answer": "identity kinematics（trivkins）",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__lathe-config_zh.pdf",
+        "text": "INI Settings \n除或替代 INI 文件中的常规设置外，Axis 的车床模式还需要以下 INI 设置。这些历史设置采用恒等运动学（trivkins）及\n对应于坐标 x、y、z 的“三个”关节（0、1、2）。未使用的 y 轴对应的关节 1 在这些历史配置中是必需的，但实际并\n不使用。模拟车床配置可使用这些历史设置。"
+      }
+    ]
+  },
+  {
+    "question": "当在pncconf中选择QtPlasmaC作为GUI时，VCP选项是否可用？",
+    "answer": "不可用",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__pncconf_zh.pdf",
+        "text": "任何非必需的通用选项将被禁用。 若已选择QtPlasmac，则接下来的屏幕将是专用\n于QtPlasmaC的用户按钮设置界面，且VCP选项将不可用。\nVCP选项： 虚拟控制面板允许用户在屏幕上添加自定义控件与显示界面。 AXIS和Touchy可在屏幕指定位置集成这些控\n件。 VCP分为两类：PyVCP使用'Tkinter'绘制界面，GladeVCP使用'GTK'绘制界面。"
+      }
+    ]
+  },
+  {
+    "question": "若在正常运行中触发限位开关（limit switch），LinuxCNC 会执行什么操作？",
+    "answer": "LinuxCNC 会关闭电机放大器。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__stepconf_zh.pdf",
+        "text": " 若在正常运行过程中触碰到限位开关，LinuxCNC 将关闭电机放大器。 ‘硬限位\n’与‘限位开关’之间的距离必须足够长，以允许断电状态下的电机靠惯性滑行停止。\n在‘限位开关’之前存在一个‘软限位’。 这是回零后在软件中强制执行的限位。 若 MDI 命令或 G 代码程序将越过软\n限位，则该命令或程序不会执行。 若点动操作将越过软限位，则该点动操作将在软限位处终止。"
+      }
+    ]
+  },
+  {
+    "question": "用于测试Z轴配置的G代码程序TestZ.ngc中，Z轴的运动范围和次数是多少？",
+    "answer": "该程序使Z轴在0.5英寸到1英寸之间往返运动共200次。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "text": "\n以下程序将测试Z轴配置是否设置正确。将该程序复制到您的~/emc2/nc_files目录中，并将其命名为TestZ.ngc或类似名\n称。将机床归零，使Z = 0.000位于工作台表面。加载并运行该程序。它将在0.5至1之间来回移动200次。如果您存在配\n置问题，则最终位置将不会与轴窗口所显示的数值一致为0.500。如需测试其他轴，只需在G0行中将Z替换为对应轴即可。"
+      }
+    ]
+  },
+  {
+    "question": "G54 至 G59.3 类坐标系指令属于哪种命令类型？其作用范围如何？",
+    "answer": "G54 至 G59.3 是模态命令（modal commands），一旦设定，将作用于其后所有程序段。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__coordinates_zh.pdf",
+        "text": "\n一旦已分配数值，在程序块中调用G55将使零点参考位置按所存储的数值发生偏移。随后的程序行将使各坐标轴移动至\n新的零点位置。与G53不同，G54至G59.3为模态指令。其中任一指令一经设定，即对之后所有程序块生效。使用工件坐\n标系偏置（fixture offsets）运行的程序，仅需为每个位置指定一个坐标系参考，即可完成该位置上的全部加工任务。"
+      }
+    ]
+  },
+  {
+    "question": "G92指令中，若某轴字（axis word）未被使用，该轴的偏移量将被设为什么值？",
+    "answer": "零",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__g-code_zh.pdf",
+        "text": "\nG91.1 将 I、J 与 K 恢复为其默认行为。\nG92 Coordinate System Offset\n警告\n仅在您的机床已定位至期望点后，才可使用 'G92'。\n‘G92’ 使当前点具有您指定的坐标（不产生运动），其中轴字包含您希望设定的轴编号。 所有轴字均为可选项，但至\n少需使用一个。 若某轴未使用轴字，则该轴的偏移量为零。\n当执行'G92'时，所有坐标系的origins将发生移动。"
+      }
+    ]
+  },
+  {
+    "question": "在LinuxCNC中，同时为M66指定P字和E字会导致什么错误？",
+    "answer": "同时为M66指定P字和E字是错误的，因为这会同时选择模拟输入和数字输入。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__m-code_zh.pdf",
+        "text": "\n同时使用 P 字和 E 字编程 M66（即同时选定模拟输入和数字输入）属于错误行为。在 LinuxCNC 中，这些输入未在实\n时环境中被监控，因此不应将其用于对时间要求严格的场合。\n通过在加载运动控制器时使用 num_dio 或 num_aio 参数，可增加 I/O 数量。 有关更多信息，请参阅 Motion 小节。"
+      }
+    ]
+  },
+  {
+    "question": "LinuxCNC中旋转轴的正向旋转方向如何定义？",
+    "answer": "旋转轴的正向旋转方向定义为：从对应X、Y或Z轴的正端观察时的逆时针方向。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__machining-center_zh.pdf",
+        "text": "Rotational Axes \n旋转轴以度为单位测量，作为“绕行线性轴”（wrapped linear axis）处理；其正向旋转方向定义为：从对应 X、Y 或\nZ 轴正向端观察时的逆时针方向。“绕行线性轴”指角位置随轴逆时针转动而无限增大（趋向正无穷），随轴顺时针转\n动而无限减小（趋向负无穷）的轴。无论机械上是否存在旋转限位，均采用绕行线性轴。\n顺时针或逆时针方向均以工件为观察视角。"
+      }
+    ]
+  },
+  {
+    "question": "在O代码子程序嵌套中，示例中o100子程序内嵌套的条件块使用了哪个不同的编号？",
+    "answer": "o110",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__o-code_zh.pdf",
+        "text": "Numbering \n编号示例\n(the start of o100)\no100 sub\n(notice that the if-endif block uses a different number)\n  (the start of o110)\n  o110 if [#2 GT 5]\n    (some code here)\n  (the end of o110)\n  o110 endif\n  (some more code here)\n(the end of o100)\no100 endsub"
+      }
+    ]
+  },
+  {
+    "question": "F指令设置进给率时，进给率应用规则在什么情况下会偏离<<sub:feed-rate,Feed Rate>>节的描述？",
+    "answer": "当启用'逆时间进给率模式'（inverse time feed rate mode）或'每转进给模式'（feed per revolution mode）时，进给率应用规则将遵循<<gcode:g93-g94-g95,G93 G94 G95>>节的描述，而非<<sub:feed-rate,Feed Rate>>节。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__other-code_zh.pdf",
+        "text": "Other Codes \nF: Set Feed Rate \n'Fx' — 将进给速度设为 'x'。'x' 通常以机床单位（英寸或毫米）每分钟表示。\n进给率的应用方式如 Feed Rate 节所述，除非启用了“逆时间进给率模式”或“每转进给模式”，此时进给率则按 G93\nG94 G95 节所述执行。"
+      }
+    ]
+  },
+  {
+    "question": "G代码文件必须以什么指令终止？",
+    "answer": "G代码文件必须以<<mcode:m2-m30,Program End>>终止。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__overview_zh.pdf",
+        "text": "File Requirements \nG 代码文件必须包含一行或多行 G 代码，并以 'Program End' 结束。 程序结束符之后的任何 G 代码均不被解析。\n若未使用程序结束代码，则需使用一对百分号 '%'，其中第一个百分号位于文件首行，随后是一行或多行G代码，最后是\n第二个百分号。第二个百分号之后的任何代码均不被解析执行。"
+      }
+    ]
+  },
+  {
+    "question": "G代码M6命令会触发哪个HAL输出引脚？该引脚的复位依赖于什么条件？",
+    "answer": "G代码M6命令会触发HAL输出引脚`iocontrol.0.tool-change`；该引脚的复位依赖于外部HAL逻辑将相关输入引脚`iocontrol.0.tool-prepared`置位，以表明刀具更换已完成。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "text": "\nG代码 M6 命令将置位HAL输出引脚iocontrol.0.tool-change。相关的HAL输入引脚iocontrol.0.tool-prepared必须由\n外部HAL逻辑置位，以指示刀具更换已完成，从而触发后续对刀具更换引脚的复位。\n刀具数据通过一个有序索引（idx）进行访问，该索引取决于由[EMCIO]RANDOM_TOOLCHANGER=type所指定的刀\n具更换器类型。"
+      }
+    ]
+  },
+  {
+    "question": "当所有关节均配置了回零且具有有效回零序列时，'Home All'按钮的功能是什么？",
+    "answer": "按下'Home All'按钮（或Ctrl-HOME键）将使用各关节定义的回零序列对所有关节执行回零操作。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gui__axis_zh.pdf",
+        "text": "每个关节可配置为带限位开关回零，或配置为“立即”回零。关\n节还可指定一个回零顺序，用以组织各组关节的回零次序。\n若 所有 关节均配置了回零操作且具有有效的 回零序列，则回零按钮将显示为“全部回零”。按下 “全部回零”按钮（\n或 Ctrl+HOME 键）将使用各关节定义的回零序列启动所有关节的回零操作。按下 HOME 键将在当前选定轴所对应的关\n节上执行回零操作，即使该关节未定义回零序列。"
+      }
+    ]
+  },
+  {
+    "question": "gmoccapy.jog.axis.jog-x-plus 是什么类型的HAL引脚？",
+    "answer": "bit IN 类型的HAL引脚。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gui__gmoccapy_zh.pdf",
+        "text": "Jog HAL Pins \nINI 文件中指定的所有坐标轴均具有一个 jog-plus 引脚和一个 jog-minus 引脚，因此可使用硬件瞬动开关来点动各坐标\n轴。\n• gmoccapy.jog.axis.jog-x-plus (位输入)\n• gmoccapy.jog.axis.jog-x-minus (位输入)\n• gmoccapy.jog.axis.jog-y-plus (位输入)\n• gmoccapy.jog.axis.jog-y-minus (位输入)\n• gmoccapy.jog.axis.jog-z-plus (位输入)\n• gmoccapy.jog.axis.jog-z-minus (位输入)\n• gmoccapy.jog.jog-<您的第四轴字母>-plus （位输入）\n• gmoccapy.jog.jog-<您的第四轴字母>-minus （位输入）\n• gmoccapy.jog.axis.jog-c-plus (位输入)\n• gmoccapy.jog.axis.jog-c-minus (位输入)"
+      }
+    ]
+  },
+  {
+    "question": "默认使用的刀具编辑器程序名称是什么？该程序支持哪些功能？",
+    "answer": "默认使用的刀具编辑器程序名称是'tooledit'；该程序支持所有刀具表参数、允许添加和删除刀具条目，并对参数值执行多项有效性检查。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gui__tooledit_zh.pdf",
+        "text": "\n刀具表文件可用任意简易文本编辑器（非文字处理软件）进行编辑。\nAXIS 图形界面可选择性地使用 INI 文件设置来指定刀具编辑器程序：\n默认情况下，使用名为 'tooledit' 的程序。该编辑器支持全部刀具表参数，允许添加和删除刀具条目，并对参数值执行若\n干有效性检查。"
+      }
+    ]
+  },
+  {
+    "question": "在Touchy的INI文件中，配置O字宏应在哪一节添加MACRO行？",
+    "answer": "在'[TOUCHY]'节中添加。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gui__touchy_zh.pdf",
+        "text": "Macros \nTouchy 可通过 MDI 接口调用 O 字宏。要配置此功能，请在 INI 文件的 '[TOUCHY]' 小节中添加一行或多行 'MACRO'。\n每行格式如下：\n在此示例中，increment 是宏的名称，它接受两个参数，分别命名为 xinc 和 yinc。"
+      }
+    ]
+  },
+  {
+    "question": "`newsig`命令中，HAL信号的数据类型可取哪些值？",
+    "answer": "数据类型必须是'bit'、's32'、'u32'或'float'。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "hal__basic-hal_zh.pdf",
+        "text": "newsig \n命令 newsig 通过名称 <signame> 和数据类型 <type> 创建一个新的 HAL 信号。 类型必须为 'bit'、's32'、'u32' 或 '\nfloat'。若 <signame> 已存在，则报错。\nnewsig 的语法与示例\nnewsig <signame> <type>\nnewsig Xstep bit"
+      }
+    ]
+  },
+  {
+    "question": "在halshow的Filter Tree功能中，输入\"lim-sw\"会触发什么操作？",
+    "answer": "过滤树以显示匹配引脚名或树节点的项",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "hal__halshow_zh.pdf",
+        "text": "HAL Tree Area \nFilter Tree \n默认情况下，此条目使用正则表达式按引脚名称或树节点对树进行过滤。 例如，输入 \"lim-sw\" 将把树过滤为以下内容\n：\n对引脚名称中包含子字符串“lim-sw”的过滤树。"
+      }
+    ]
+  },
+  {
+    "question": "HAL中'function'的定义及其在实时组件中的作用是什么？",
+    "answer": "每个function是一段执行特定动作的代码块；在实时组件中，系统集成商可使用'threads'调度一系列function，使其按特定顺序和时间间隔执行。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "hal__intro_zh.pdf",
+        "text": " 但\n软件组件无法“自动”响应。 每个组件都包含特定代码，必须执行这些代码才能完成该组件所应实现的功能。 在某些情\n况下，这些代码作为组件自身的一部分直接运行。 然而在大多数情况下（尤其是实时组件），这些代码必须按特定顺序、\n在特定时间间隔内运行。 例如，应在对输入数据执行计算之前先读取输入， 并且应在所有计算完成之后才写入输出。 在\n此类情况下，这些代码以一个或多个“函数”的形式提供给系统。"
+      }
+    ]
+  },
+  {
+    "question": "如何使用halcmd从文件恢复HAL配置？",
+    "answer": "使用`-f <file name>`参数读取命令文件，并使用`-I`（大写i）参数在执行命令后显示halcmd提示符。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "hal__tutorial_zh.pdf",
+        "text": "Restoring the HAL configuration \n要恢复保存在文件“saved.hal”中的HAL配置，我们需要执行所有这些HAL命令。 为此，我们使用“-f _<file \nname>_”，它从文件中读取命令；并使用“-I”（大写字母i），它在执行完命令后显示halcmd提示符：\n请注意，saved.hal 中没有“start”命令。"
+      }
+    ]
+  },
+  {
+    "question": "当未向linuxcnc脚本传递INI文件时，会加载什么组件以供用户选择并保存示例配置？",
+    "answer": "配置选择器（configuration selector）",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "text": "Configuration Selector \n若未向 linuxcnc 脚本传入 INI 文件，则会加载配置选择器，以便您选择并保存一个示例配置。一旦保存了示例配置，即\n可根据您的应用需求对其进行修改。 配置文件保存在 linuxcnc/configs 目录中。"
+      }
+    ]
+  },
+  {
+    "question": "G64模式下，LinuxCNC规划器如何权衡路径精度与进给速度？",
+    "answer": "G64和G64 P0告诉规划器牺牲路径跟随精度以维持较高的进给速度。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "user__user-concepts_zh.pdf",
+        "text": "\nG64：（无公差平滑模式）G64 是 LinuxCNC 启动时的默认设置。\nG64 仅为平滑处理，且未启用朴素凸轮检测器。 G64 和 G64 P0 指示规划器为维持进给速度而牺牲路径跟随精度。 对\n于某些类型材料或刀具（精确停顿有害的情形），此模式是必需的； 只要程序员谨慎注意， 即工具实际路径将比程序指\n定路径更为弯曲，该模式即可良好运行。"
+      }
+    ]
+  },
+  {
+    "question": "在INI配置中，如何为JOINT_0节中的TYPE变量赋值'LINEAR'，并为SCALE变量赋值'16000'？",
+    "answer": "在[JOINT_0]节中写入：\nTYPE = LINEAR\nSCALE = 16000",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__ini-config_zh.pdf",
+        "text": "Custom Sections and Variables \n大多数示例配置均使用自定义节和变量，以便将所有设置集中放置于一处，便于使用。\n要在现有LinuxCNC节中添加自定义变量，只需将该变量包含在该节内即可。\n自定义变量示例：将值'LINEAR'赋给变量'TYPE'，并将值'16000'赋给变量'SCALE'。\n[JOINT_0]\nTYPE = LINEAR\n..."
+      }
+    ]
+  },
+  {
+    "question": "当 `HOME_USE_INDEX = YES` 时，LinuxCNC 在什么信号边沿进行锁存？",
+    "answer": "LinuxCNC 将在索引脉冲的上升沿（rising edge）进行锁存。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__ini-homing_zh.pdf",
+        "text": "HOME_USE_INDEX \n指定是否存在索引脉冲。 若该标志为真（HOME_USE_INDEX = YES），LinuxCNC 将在索引脉冲的上升沿锁存。 若为\n假，LinuxCNC 将在回零开关的上升沿或下降沿锁存（具体取决于 HOME_SEARCH_VEL 和 HOME_LATCH_VEL 的符号）\n。 默认值为 NO。"
+      }
+    ]
+  },
+  {
+    "question": "在PnCConf GUI配置中，'Display sample panel'按钮的作用是什么？",
+    "answer": "按下'Display sample panel'按钮后，面板的尺寸和位置设置选项将被应用。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__pncconf_zh.pdf",
+        "text": " 若未使用 AXIS，则面板\n将作为独立的“单机”面板，与前端界面分离。\n您可以使用几何选项来调整面板尺寸和位置，例如在系统支持的情况下将其移至第二块屏幕。 如果您按下“显示示例面\n板”按钮，则尺寸和位置选项将被应用。\nGladeVCP： GladeVCP 可自然嵌入 Touchy 界面中，因为二者均使用 GTK 进行绘制；"
+      }
+    ]
+  },
+  {
+    "question": "在‘Finding Maximum Velocity’过程中，确定轴‘Maximum Velocity’的最终取值方法是什么？",
+    "answer": "在找到轴不堵转也不丢步的最高速度后，将其降低10%，并以此作为轴的‘Maximum Velocity’。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__stepconf_zh.pdf",
+        "text": "请降低速度并重新开始测试。\n若无论将速度（Velocity）调至多低，机床均不运动、堵转或失步，请验证以下各项：\n• 步进波形定时正确\n• 接线端口正确，包括步进引脚上的“取反”设置\n• 接线正确且屏蔽良好\n• 电机、电机联轴器、丝杠等物理问题\n一旦您通过该测试程序确定了轴不发生失步或堵转的最大速度，请将该速度降低 10%，并以此作为轴的“最大速度”。"
+      }
+    ]
+  },
+  {
+    "question": "RTAPI 错误通常由什么硬件或配置问题引发？",
+    "answer": "RTAPI 错误可能由硬件导致的延迟或实时线程设置过快引发。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "text": " 若您使用了 StepConf 向导，请再次运行该向导，\n并重新测试基本周期抖动，然后在“基本机床信息”页面上调整“基本周期最大抖动”。 您可能需要让测试长时间运行\n，以查明某些硬件是否引发间歇性问题。\nLinuxCNC 跟踪实时线程两次调用之间所经历的 CPU 周期数。如果您的硬件中某些元件导致延迟，或者您的实时线程设\n置过快，您将收到此错误。\n注意\n此错误每会话仅显示一次。"
+      }
+    ]
+  },
+  {
+    "question": "G92.1代码在MDI窗口中执行的作用是什么？",
+    "answer": "清除之前程序中存储的轴偏移量（5211至5219）和G92启用标志（5210）。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__coordinates_zh.pdf",
+        "text": "\n• 5210 — 启用/禁用标志（1.0/0.0）\n• 5211 — X 轴偏移量\n• 5212 — Y 轴偏移量\n• 5213 — Z 轴偏移量\n• 5214 — A 轴偏移量\n• 5215 — B 轴偏移量\n• 5216 — C 轴偏移量\n• 5217 — U 轴偏移量\n• 5218 — V 轴偏移量\n• 5219 — W 轴偏移量\n其中 5210 是 'G92' 启用标志（1 表示启用，0 表示禁用）， 而 5211 至 5219 是各轴偏移量。若因在先前程序中存储了\n偏移量且未在程序末尾清除该偏移量，导致执行指令移动后出现意外位置， 则可在 MDI 窗口中发出 G92.1 指令以清除\n已存储的偏移量。"
+      }
+    ]
+  },
+  {
+    "question": "使用 G76 螺纹切削循环时，若螺纹起始点不在材料末端且未使用入口锥度，则必须提供什么结构？",
+    "answer": "必须提供一个退刀槽（relief groove）。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__g-code_zh.pdf",
+        "text": "X 位置为‘驱动线’，Z 位置为螺纹起始点。\n刀具将在每次螺纹切削前短暂暂停以进行同步，因此入口处需设置退刀槽，除非螺纹起始点位于材料末端之外，或采用\n了入口锥度。\n除非使用退刀锥度，否则退刀移动不与主轴转速同步，将为 rapid move。在主轴转速较低时，退刀移动可能仅占不到一\n转的小部分。若在完成若干次切削后提高主轴转速，则后续退刀移动将需要更大比例的一转，导致退刀移动期间切削量\n极大。"
+      }
+    ]
+  },
+  {
+    "question": "当S（主轴速度）被设为零或主轴速度倍率开关启用并设为零时，执行M3或M4指令会导致主轴转动吗？",
+    "answer": "不会（spindle will not start turning）。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__m-code_zh.pdf",
+        "text": " 使用 $-1 可操作所有活动主轴。\n本示例将同时启动主轴0、1和2，且转速各不相同：\n本示例随后将反转主轴 1，而其余主轴仍保持正向旋转：\n若省略$符号，则行为与单主轴机床完全相同。\n若 S 主轴转速设为零，则使用 'M3' 或 'M4' 是允许的。若如此操作（或启用了转速倍率开关并将其设为零），主轴将不\n会启动旋转。 若之后将主轴转速设为高于零（或调高倍率开关），主轴将开始旋转。"
+      }
+    ]
+  },
+  {
+    "question": "U、V、W轴在LinuxCNC中被称为什么类型的轴？",
+    "answer": "次线性轴（secondary linear axes）。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__machining-center_zh.pdf",
+        "text": " 此即所谓“运动学”。\n注意\n在 LinuxCNC 中，XYYZ 型龙门机床（单轴配两个电机）的情形，由运动学模块处理比增加一个线性轴更合适。\n主直线轴\nX、Y 和 Z 轴在三个相互正交的方向上产生直线运动。\n次线性轴（Secondary Linear Axes）\nU、V 和 W 轴在三个相互正交的方向上产生线性运动。通常，X 与 U 平行，Y 与 V 平行，Z 与 W 平行。"
+      }
+    ]
+  },
+  {
+    "question": "子程序可以修改哪些参数的值，并使调用代码可见？",
+    "answer": "子程序可以修改编号大于#30的参数的值，以及以下划线\"_\"开头的全局命名参数（即<<gcode:named-parameters,global named parameters>>）的值。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__o-code_zh.pdf",
+        "text": "子程序只能在其定义之后被调用。子程序可被其他函数调用，也可在合理的情况下递归调用自身。\n最大子程序嵌套层级为 10。\n子程序可修改大于#30的参数值，且这些修改对调用代码可见。 子程序还可修改global named parameters（即i.e.参数\n，其名称以字符\"_\"开头）的值。"
+      }
+    ]
+  },
+  {
+    "question": "当LinuxCNC配置为非随机刀库（RANDOM_TOOLCHANGER = 0）时，T0指令有何特殊处理？",
+    "answer": "不选择任何刀具，使主轴保持空置。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__other-code_zh.pdf",
+        "text": "仅最近一次出现的 T 字将在下次刀具更换时生效。\n注意：当 LinuxCNC 配置为非随机刀库（参见 RANDOM_TOOLCHANGER 在 EMCIO Section 中的条目）时， 'T0' 将\n获得特殊处理：不选择任何刀具。这在您希望换刀后主轴为空时非常有用。"
+      }
+    ]
+  },
+  {
+    "question": "M6 属于哪个 M 代码模态组？",
+    "answer": "M6 属于模态组 6（Toolchange）。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__overview_zh.pdf",
+        "text": " 模态组见下表。\nG代码模态组\n模态组含义\n成员字\n非模态代码（第0组）\nG4、G10 G28、G30、G52、G53、G92、G92.1、G92.2、G92.3\n运动（第1组）\nG0、G1、G2、G3、G33、G38.n、G73、G76、G80、G81 G82、G83、G84、G85、G86、\nG87、G88、G89\n模态组含义\n成员字\n平面选择（第2组）\nG17、G18、G19、G17.1、G18.1、G19.1\n距离模式（第3组）\nG90、G91\n圆弧IJK距离模式（第4组）\nG90.1、G91.1\n进给率模式（第5组）\nG93、G94、G95\n单位（第6组）\nG20、G21\n刀具直径补偿（第7组）\nG40、G41、G42、G41.1、G42.1\n刀具长度偏置（第8组）\nG43、G43.1、G49\n固定循环返回模式（第10组）\nG98、G99\n坐标系（第12组）\nG54、G55、G56、G57、G58、G59、G59.1、G59.2、G59.3\n控制模式（第13组）\nG61、G61.1、G64\n主轴转速模式（第14组）\nG96、G97\n车床直径模式（第15组）\nG7、G8\nM代码模态组\n模态组含义\n成员字\n停止（第4组）\nM0、M1、M2、M30、M60\nI/O引脚（第5组）\n（M62–M65为数字输出）、（M66为数字或模拟输入）、 （M67、M68为模拟输出）\n换刀（第6组）\nM6 Tn\n主轴（第7组）\nM3、M4、M5\n冷却液（第8组）\n（M7与M8可同时启用）、M9\n倍率开关（第9组）\nM48、M49\n用户自定义（第10组）\nM100–M199\n对于若干模态组，当加工中心准备就绪可接收指令时，该组中必须有且仅有一个成员处于生效状态。"
+      }
+    ]
+  },
+  {
+    "question": "使用刀具半径补偿时，对切入移动（lead in move）的长度有何要求？",
+    "answer": "切入移动的长度必须至少等于可能使用的最大刀具半径。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "text": "Cutter Radius Compensation \n刀具补偿允许程序员在无需知晓刀具确切直径的情况下编写刀具路径。 唯一需要注意的是：程序员必须确保引入（lead\nin）移动的距离至少等于可能使用的最大刀具半径。\n由于刀具半径补偿可设为位于刀具运动方向线的左侧或右侧（以刀具后方观察者视角为准），因此刀具可能沿两条不同\n路径走刀。 为便于理解，请想象您正站在工件上，跟随刀具在工件表面行进。"
+      }
+    ]
+  },
+  {
+    "question": "在非恒等运动学（Non-Identity Kinematics）配置下，'Home All'按钮何时显示？",
+    "answer": "当所有关节均配置为回零且具有有效的回零序列时，回零按钮显示'Home All'。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gui__axis_zh.pdf",
+        "text": "\n回零（非恒等运动学）\n操作类似于恒等运动学，但回零前，选择单选按钮按关节编号选取关节。若所有关节均配置了回零功能且具有有效的回\n零序列，则回零按钮显示为“全部回零”；否则，回零按钮显示为“关节回零”。\n更多信息请参阅 Homing Configuration Chapter。\n刀具对刀\n按下“刀具对刀”按钮后，当前加载刀具的刀具长度与偏移量将被修改，使得当前刀尖位置与所输入的坐标一致。"
+      }
+    ]
+  },
+  {
+    "question": "GMOCCAPY启动后执行postgui.hal文件的前提条件是什么？",
+    "answer": "该HAL文件在GUI界面构建完成之后执行，以确保小部件的HAL引脚已可用。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gui__gmoccapy_zh.pdf",
+        "text": " 当 GMOCCAPY 启动时，它会为图形用户界\n面创建 HAL 引脚，然后执行 INI 文件中指定的名为 post-GUI HAL 的文件：\n[HAL]\nPOSTGUI_HALFILE=<filename>\n通常 <filename> 是配置的基本名称加上 _postgui.hal、e.g、lathe_postgui.hal，但也可以是任何合法的文件名。 这\n些命令在界面构建完成后执行，从而确保小部件的 HAL 引脚已可用。"
+      }
+    ]
+  },
+  {
+    "question": "tooledit图形界面中所述功能自哪个版本起可用？",
+    "answer": "2.5.1及以后版本。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gui__tooledit_zh.pdf",
+        "text": "Tool Edit GUI \nOverview \n注意\n此处描述的 tooledit 元素自版本 2.5.1 起可用。 在版本 2.5.0 中，图形界面不支持这些调整。\n工具编辑图形界面 - 概述\nTool Edit GUI - Overview\n'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。"
+      }
+    ]
+  },
+  {
+    "question": "Touchy中的宏功能适用于哪些典型任务？",
+    "answer": "适用于边缘/孔探测和其他装夹任务，以及可能通过面板完成的简单操作（如孔铣削），而无需专门编写的G代码程序。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gui__touchy_zh.pdf",
+        "text": "\n若存在多个不同宏，可反复按压宏按钮以循环切换。\n在此简单示例中，若您为xinc输入-1并按下循环启动，将触发一次快速'G0'移动，向左移动一个单位。\n此宏功能适用于边缘/孔探测及其他装夹任务，也可能适用于孔铣削或其他简单操作——这些操作可直接通过操作面板执\n行，无需专门编写G代码程序。"
+      }
+    ]
+  },
+  {
+    "question": "LinuxCNC配置中，'my-mill.hal'、'custom.hal'和'custom_postgui.hal'三个HAL文件的加载顺序及各自用途是什么？",
+    "answer": "'my-mill.hal'最先加载，不应被修改（若使用步进配置向导生成）；'custom.hal'其次加载且在GUI加载前，用于放置需在GUI加载前执行的自定义HAL命令；'custom_postgui.hal'最后加载且在GUI加载后，用于放置需在GUI加载后执行的自定义HAL命令（例如涉及PyVCP小部件的命令）。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "hal__basic-hal_zh.pdf",
+        "text": "HAL Files \n若您使用步进电机配置向导生成了您的配置，则您的配置目录中最多会有三个 HAL 文件。\n• 'my-mill.hal'（若您的配置名为 'my-mill'）此文件最先加载，若您使用了步进电机配置向导，则不应修改此文件。\n• 'custom.hal' 此文件在 GUI 加载前加载。\n您应在此处放置希望在 GUI 加载前加载的自定义 HAL 命令。"
+      }
+    ]
+  },
+  {
+    "question": "在halshow工具中，点击树状结构中的'Components'节点名称后，在'Show'标签页下会显示什么内容？",
+    "answer": "点击'Components'节点名称后，在'Show'标签页下会显示HAL所知的该节点全部内容，其信息展示方式与传统基于文本的HAL分析工具完全一致。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "hal__halshow_zh.pdf",
+        "text": "HAL Show Area \n点击树形结构中的节点名称（例如“Components”），将在“Show”标签页下显示 HAL 所知的该节点内容的全部信\n息。 图 Halshow Show Tab 展示了点击“Components”名称后您将看到的列表。 信息显示方式与传统基于文本的\nHAL 分析工具中所展示的完全一致。"
+      }
+    ]
+  },
+  {
+    "question": "在HAL测试过程中，构建者可能使用哪些仪器来检测限位开关或伺服电机的直流电压？",
+    "answer": "在HAL测试过程中，构建者可能使用万用表（meter）来检测限位开关是否工作或测量供给伺服电机的直流电压。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "hal__intro_zh.pdf",
+        "text": "Testing \n极少有机器首次运行即能正常工作。 在测试过程中，构建者可使用万用表检查限位开关是否工作，或测量供给伺服电机\n的直流电压。 他可连接示波器以检查驱动器的调谐状态，或查找电气噪声。 他可能发现一个问题，需要修改接线图；例\n如某个部件需以不同方式连接，或需完全更换为其他部件。\nHAL 提供了相当于电压表、示波器、信号发生器及其他系统测试与调优所需工具的软件功能。"
+      }
+    ]
+  },
+  {
+    "question": "HAL教程说当前配置会保留到何时？这段话是否证明关停后自动持久化？",
+    "answer": "教程说HAL保留配置直到将它关闭，并提出下次使用时不希望再手工输入命令。这段话本身不证明关停后自动持久化，也没有在所引段落中给出下一次恢复配置的机制。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "hal__tutorial_zh.pdf",
+        "text": "Saving the HAL configuration \n截至目前，我们对halcmd所做过的大部分操作，仅仅是使用'show'命令查看内容。 然而，其中有两个命令实际上改变了\n系统状态。 随着我们利用HAL设计更复杂的系统，将使用大量命令来精确配置所需功能。 HAL拥有极强的记忆能力，会\n一直保留该配置，直至我们将其关闭。 但下次启动时呢？ 我们并不希望每次使用系统时都手动输入一连串命令。"
+      }
+    ]
+  },
+  {
+    "question": "LinuxCNC命令行选项`-k`的作用是什么？",
+    "answer": "`-k`选项用于在HAL文件存在错误时继续运行。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "text": "\n        在非交互式运行 linuxcnc 测试时使用。\n    -l：使用上次使用的 INI 文件\n    -k：在 HAL 文件存在错误时继续运行\n    -t \"tpmodulename [parameters]\"\n            指定自定义轨迹规划模块\n            覆盖可选的 INI 设置 [TRAJ]TPMOD\n    -m \"homemodulename [parameters]\"\n            指定自定义回零模块\n            覆盖可选的 INI 设置 [EMCMOT]HOMEMOD\n    -H \"dirname\"：在搜索 INI 目录和系统库（/home/git/linuxcnc-dev/lib/hallib）前，先在 dirname 目录中搜索 HAL 文件\n注意：\n    -H \"dirname\" 选项可多次指定\n若 linuxcnc 脚本接收一个 INI 文件作为参数，则它将读取该 INI 文件并启动 LinuxCNC。"
+      }
+    ]
+  },
+  {
+    "question": "在‘Blending without tolerance’模式下，受控点如何与每个指定运动交互？",
+    "answer": "受控点将在至少一个点上接触每个指定的运动。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "user__user-concepts_zh.pdf",
+        "text": "\n无公差平滑过渡：控制点将在每个指定运动上至少接触一点。\n机床绝不会以如此高的速度运动，以致其无法在当前运动（或下一个运动，若您在平滑过渡已经开始后暂停）结束时精\n确停止。 从运动终点起的距离将尽可能大，以维持最佳的轮廓加工进给速度。\n朴素 CAM 检测器：连续的 G1 移动（仅涉及 XYZ 轴），\n若其偏离直线的程度小于 Q-，则合并为一条直线。"
+      }
+    ]
+  },
+  {
+    "question": "在INI配置文件中，变量`APP`被定义为`sim_pin`，并关联了哪些具体的INI参数？",
+    "answer": "APP 关联的参数包括 ini.0.max_acceleration、ini.1.max_acceleration、ini.2.max_acceleration、ini.0.max_velocity、ini.1.max_velocity 和 ini.2.max_velocity。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__ini-config_zh.pdf",
+        "text": " 行尾反斜杠字符后不得\n有空白字符。\n带行延伸的变量示例\nAPP = sim_pin \\\nini.0.max_acceleration \\\nini.1.max_acceleration \\\nini.2.max_acceleration \\\nini.0.max_velocity \\\nini.1.max_velocity \\\nini.2.max_velocity\n布尔值可取以下之一表示真/启用：TRUE、YES 或 1；"
+      }
+    ]
+  },
+  {
+    "question": "HOME_ABSOLUTE_ENCODER模式在归零操作中如何工作？",
+    "answer": "用于绝对编码器；当发出归零请求时，当前关节位置被设为`[JOINT_n]HOME_OFFSET`的值。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__ini-homing_zh.pdf",
+        "text": "HOME_ABSOLUTE_ENCODER \n用于绝对式编码器。当发出归零（homing）该坐标轴的请求时，当前坐标轴位置将被设为'[JOINT_n]HOME_OFFSET'\n的值。"
+      }
+    ]
+  },
+  {
+    "question": "INI配置中‘Travel distance’（行程距离）的定义及其正负方向之和的含义是什么？",
+    "answer": "行程距离是轴在每个方向上可移动的最大距离；正负行程距离之和应等于总行程距离。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__pncconf_zh.pdf",
+        "text": " LinuxCNC 使用该点作为所有其他位\n置的参考基准。 该点应位于软件限位范围之内。 LinuxCNC 利用回零开关的位置来计算原点位置（当使用回零开关时）\n；若未使用回零开关，则必须手动设定原点。\n行程距离： 这是轴在每个方向上可移动的最大距离。该距离可能 无法直接从原点测量至限位开关。正向与负向行程距离\n之和 应等于总行程距离。"
+      }
+    ]
+  },
+  {
+    "question": "在StepConf的‘Parallel Port 2 Setup’页面中，是否允许为第二个并口选择步进（step）和方向（direction）信号？",
+    "answer": "不允许（No step and direction signals can be selected）。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__stepconf_zh.pdf",
+        "text": "Parallel Port 2 Setup \n并口2设置页面\nParallel Port 2 Setup Page\n第二个并口（若已选中）可在本页进行配置，并为其引脚分配功能。 不可选择步进和方向信号。 您可选择输入或输出，\n以最大化可用的输入/输出引脚数量。 您可将地址指定为十六进制格式（通常为 0x378），或指定为 Linux 默认端口号\n（可能为 1）。"
+      }
+    ]
+  },
+  {
+    "question": "在步进电机系统中，LinuxCNC如何判定发生跟随误差（following error）？",
+    "answer": "LinuxCNC计算其是否能跟上所要求的运动，若无法跟上，则报跟随误差。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "text": "Error Messages \nFollowing Error \n在讨论步进电机时，“跟随误差”这一概念显得较为奇特。由于步进电机属于开环系统，没有位置反馈来告知您是否实\n际超出了范围。LinuxCNC 会计算其是否能跟上所要求的运动，若无法跟上，则报出跟随误差。在步进系统中，跟随误\n差通常由以下原因之一导致。"
+      }
+    ]
+  },
+  {
+    "question": "当G41或G42指令中未提供D字时，系统使用什么值作为刀具半径？",
+    "answer": "当没有D字时，使用当前加载的刀具的半径；如果未加载刀具且未给出D字，则使用0半径。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__g-code_zh.pdf",
+        "text": "G41, G42 Cutter Compensation \nG41 <D-> (left of programmed path)\nG42 <D-> (right of programmed path)\nD 字为可选项；若无 D 字，则使用当前加载刀具的半径（若未加载刀具且未提供 D 字，则使用半径 0）。\n如果提供了 D 字母字，则其为要使用的刀具编号。"
+      }
+    ]
+  },
+  {
+    "question": "M72指令在恢复模态状态时，为何要先恢复距离单位模式（G20/G21）再恢复进给率（F）？",
+    "answer": "因为进给率（F）的解释依赖于当前的距离单位设置（mm/in），必须先确保距离模式已正确恢复，才能使进给值被正确解释。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__m-code_zh.pdf",
+        "text": "\nM72 Restore Modal State\n可通过执行 'M72' 来恢复 Modal state saved with an 'M70' 代码。\n对 G20/G21 的处理被特别对待，因为进给速率的解释方式取决于 G20/G21：若恢复操作即将更改长度单位（毫米/英寸）\n，则 ‘M72’ 将首先恢复距离模式，然后恢复包括进给在内的所有其他状态，以确保进给值在正确的单位设置下被解释。"
+      }
+    ]
+  },
+  {
+    "question": "工具表（tool table）的默认文件名通常与什么文件同名，但扩展名不同？",
+    "answer": "工具表的默认文件名通常与 INI 文件同名，但扩展名为 `.tbl`。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__machining-center_zh.pdf",
+        "text": "Tool Table \n使用解释器必须提供刀具表。该文件说明了各刀具在刀库中的槽位，以及每把刀具的尺寸与类型。刀具表的名称在 INI\n文件中定义：\n默认文件名可能类似于上述形式，但 您可能更倾向于为您的机床单独建立一个刀具表，其名称与您的 INI 文件相同，但\n扩展名为 tbl：\n有关刀具表格式具体细节的更多信息，请参阅Tool Table Format小节。"
+      }
+    ]
+  },
+  {
+    "question": "在 Fanuc 风格编号程序示例中，参数 `#1` 的初始值是多少？子程序 `O100` 和 `O200` 各被调用了多少次？",
+    "answer": "参数 `#1` 初始化为 `0`；子程序 `O100` 被调用 5 次，每次调用内 `O200` 被调用 5 次，总计 `O200` 被调用 25 次。",
+    "kb_name": "chunk_v2",
+    "category": "fact",
+    "relevant_chunks": [
+      {
+        "source": "gcode__o-code_zh.pdf",
+        "text": "\n• 编号子程序必须位于程序文件中 M98 调用之后。\n若子程序出现在调用块之前，解释器将报错。\n• 参数 #1、#2、……、#30 为全局参数，在编号子程序中可访问，类似于传统风格调用中的高编号参数。\n在子程序内对这些参数的修改属于全局修改，子程序返回后仍保持有效。\n• M98 子程序调用无返回值。\n• M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。"
+      }
+    ]
+  }
+]

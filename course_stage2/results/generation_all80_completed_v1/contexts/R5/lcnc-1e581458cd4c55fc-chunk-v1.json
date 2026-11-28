@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-1e581458cd4c55fc-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 927,
+      "text": "每个子程序必须使用唯一的编号。\n子程序示例\no100 sub\n  G53 G0 X0 Y0 Z0 (rapid move to machine home)\no100 endsub\n有关更多信息，请参阅 G53、G0 和 M2 章节。\nO- 返回\n在子程序内部，可执行 'O- return'。这将立即返回至调用代码，其效果等同于遇到 'O- endsub'。",
+      "document_id": 147,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 37.89957256562133,
+      "source": "bm25",
+      "rerank_score": 6.567466735839844
+    },
+    {
+      "chunk_id": 940,
+      "text": "该程序段 O100 与 o100 sub 类似，但其在文件中的位置必须位于调用块 M98\nP100 之后。\n'M99' 从编号子程序返回\n代码块 M99 类似于传统的 o100 endsub 语法， 但仅可用于终止一个编号程序（本例中为 o100）， 而不可用于终止以\n o100 sub 语法开头的子程序。\n• 编号子程序必须位于程序文件中 M98 调用之后。",
+      "document_id": 147,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 41.19386615870927,
+      "source": "bm25",
+      "rerank_score": 5.133023738861084
+    },
+    {
+      "chunk_id": 931,
+      "text": "\n由于 '1 2 3' 被解析为数字 123，因此参数必须用方括号括起。以下调用一个带有 3 个参数的子程序：\nO- 调用示例\no100 sub\n  (测试参数 #2 是否大于 5)\n  o110 if [#2 GT 5]\n    (若测试为真，则返回子程序顶部)\n    o100 return\n  o110 endif\n    (仅当参数 #2 不大于 5 时才执行此部分)\n    (DEBUG, 参数 1 是 [#1])\n    (DEBUG, 参数 3 是 [#3])\no100 endsub\n子程序体不可嵌套。",
+      "document_id": 147,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.29527559719593,
+      "source": "bm25",
+      "rerank_score": 4.75252628326416
+    },
+    {
+      "chunk_id": 923,
+      "text": "O Codes \nUse of O-codes \nO 代码为 NC 程序提供流程控制功能。每个程序段均关联一个编号，该编号即 O 后所跟的数字。必须谨慎确保 O 编号\n正确匹配。O 代码使用字母 'O' 而非数字零作为编号的首字符，例如 O100 或 o100。",
+      "document_id": 147,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.23808268660528,
+      "source": "bm25",
+      "rerank_score": 4.535769462585449
+    },
+    {
+      "chunk_id": 932,
+      "text": "以下调用一个带有 3 个参数的子程序：\nO- 调用示例\no100 sub\n  (测试参数 #2 是否大于 5)\n  o110 if [#2 GT 5]\n    (若测试为真，则返回子程序顶部)\n    o100 return\n  o110 endif\n    (仅当参数 #2 不大于 5 时才执行此部分)\n    (DEBUG, 参数 1 是 [#1])\n    (DEBUG, 参数 3 是 [#3])\no100 endsub\n子程序体不可嵌套。子程序只能在其定义之后被调用。",
+      "document_id": 147,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 36.38289214317657,
+      "source": "bm25",
+      "rerank_score": 4.480050563812256
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 923,
+      "text": "O Codes \nUse of O-codes \nO 代码为 NC 程序提供流程控制功能。每个程序段均关联一个编号，该编号即 O 后所跟的数字。必须谨慎确保 O 编号\n正确匹配。O 代码使用字母 'O' 而非数字零作为编号的首字符，例如 O100 或 o100。",
+      "document_id": 147,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.23808268660528,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 938,
+      "text": "某些控制器将紧随其后的括号内注释视为程序标题，本例中为 Example 1，\n但该注释在 rs274ngc 解释器中并无特殊含义。\n'M98 P- <L\\->'\n调用一个编号的子程序。块 M98 P100 类似于传统的 o100 call 语法，但仅可用于调用随后以 o100...M99 定义的编号\n子程序。可选的 'L' 字指定循环次数。",
+      "document_id": 147,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 37.69954799475823,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 941,
+      "text": "\n• 编号子程序必须位于程序文件中 M98 调用之后。\n若子程序出现在调用块之前，解释器将报错。\n• 参数 #1、#2、……、#30 为全局参数，在编号子程序中可访问，类似于传统风格调用中的高编号参数。\n在子程序内对这些参数的修改属于全局修改，子程序返回后仍保持有效。\n• M98 子程序调用无返回值。\n• M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。",
+      "document_id": 147,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 36.61522884131552,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 934,
+      "text": "Fanuc-Style Numbered Programs \n编号程序（包括主程序和子程序）、'M98'调用M代码与'M99'返回M代码，以及它们各自语义上的差异，是上述\nrs274ngc子程序的一种替代方案，旨在与FANUC及其他机床控制器兼容。\n编号程序默认启用，可通过在 .ini 文件的 [RS274NGC] 小节中添加 DISABLE_FANUC_STYLE_SUB = 1 来禁用。",
+      "document_id": 147,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.486867247328938,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 748,
+      "text": "\n本示例演示了如何使用 L 字地址重复执行一组增量式钻孔循环，以在相同的 G81 运动模式内对连续的代码块进行操作。\n此处我们使用固定循环模式下的五行代码加工出 12 个孔。",
+      "document_id": 144,
+      "chunk_index": 190,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.540953509994004,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 940,
+      "text": "该程序段 O100 与 o100 sub 类似，但其在文件中的位置必须位于调用块 M98\nP100 之后。\n'M99' 从编号子程序返回\n代码块 M99 类似于传统的 o100 endsub 语法， 但仅可用于终止一个编号程序（本例中为 o100）， 而不可用于终止以\n o100 sub 语法开头的子程序。\n• 编号子程序必须位于程序文件中 M98 调用之后。",
+      "document_id": 147,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 41.19386615870927,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 990,
+      "text": "Subroutine Codes \n也称为 'o 代码'，它们提供程序流程控制（例如 if-else 逻辑和可调用子程序），相关内容在 o-Codes 页面及下方的 \nSubroutine Codes and Parameters 中有完整说明。",
+      "document_id": 149,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7899946570396423,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 933,
+      "text": "子程序只能在其定义之后被调用。子程序可被其他函数调用，也可在合理的情况下递归调用自身。\n最大子程序嵌套层级为 10。\n子程序可修改大于#30的参数值，且这些修改对调用代码可见。 子程序还可修改global named parameters（即i.e.参数\n，其名称以字符\"_\"开头）的值。",
+      "document_id": 147,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 38.51201021266356,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 935,
+      "text": "\n编号程序默认启用，可通过在 .ini 文件的 [RS274NGC] 小节中添加 DISABLE_FANUC_STYLE_SUB = 1 来禁用。\n注意\n带编号的主程序与子程序定义及调用，在语法和执行方式上均不同于传统的rs274ngc。为减少混淆的可能性，若混合使\n用一种风格的定义与另一种风格的调用，解释器将报错。",
+      "document_id": 147,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7669801712036133,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 927,
+      "text": "每个子程序必须使用唯一的编号。\n子程序示例\no100 sub\n  G53 G0 X0 Y0 Z0 (rapid move to machine home)\no100 endsub\n有关更多信息，请参阅 G53、G0 和 M2 章节。\nO- 返回\n在子程序内部，可执行 'O- return'。这将立即返回至调用代码，其效果等同于遇到 'O- endsub'。",
+      "document_id": 147,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 37.89957256562133,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 977,
+      "text": " 这些命令的字称为“G代码”和“M代码”。 同样常见的是以'o-'开头的子\n程序代码，称为“o代码”。\nLinuxCNC 语言没有程序起始标识符。然而，解释器处理的是文件。单个程序可存放于单个文件中，也可分布于多个文\n件中。文件可用百分号进行界定，方式如下：文件首行非空行可仅包含一个百分号 '%'（其前后可能有空白字符），而文\n件中稍后位置（通常在文件末尾）亦可存在类似的一行。",
+      "document_id": 149,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7619392275810242,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1083,
+      "text": "\n以分号引入的注释按定义即为该行的最后一个注释，且始终按活动注释语法进行解释。\n注意：O 字代码不应使用行内注释，请参阅 O 代码 comments 小节以获取更多信息。",
+      "document_id": 149,
+      "chunk_index": 108,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7576624751091003,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 925,
+      "text": "Comments \n与 O 字指令位于同一行的注释不应使用，因为其行为在未来版本中可能发生变更。\n• 同一数字被用于多个程序段。\n• 其他字（word）与 O 字（O-word）出现在同一行中。\n• 注释与 O 字（O-word）出现在同一行中。\n注意\n使用小写字母 'o' 可使其更易于与可能被误输入的 0 区分。 例如，'o100' 比 'O100' 更容易看出它并非 '0'。",
+      "document_id": 147,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7552171945571899,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 932,
+      "text": "以下调用一个带有 3 个参数的子程序：\nO- 调用示例\no100 sub\n  (测试参数 #2 是否大于 5)\n  o110 if [#2 GT 5]\n    (若测试为真，则返回子程序顶部)\n    o100 return\n  o110 endif\n    (仅当参数 #2 不大于 5 时才执行此部分)\n    (DEBUG, 参数 1 是 [#1])\n    (DEBUG, 参数 3 是 [#3])\no100 endsub\n子程序体不可嵌套。子程序只能在其定义之后被调用。",
+      "document_id": 147,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 36.38289214317657,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 38,
+      "text": "\n在多主轴机床上，每个主轴编号均对应一个条目。仅由基于 QtVCP 的用户界面使用。\n• 已弃用 — 请改用 [SPINDLE_n] 小节。\n• PROGRAM_PREFIX = ~/linuxcnc/nc_files — G 代码文件、命名子程序及用户自定义 M 代码的默认目录。",
+      "document_id": 137,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7542458772659302,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 931,
+      "text": "\n由于 '1 2 3' 被解析为数字 123，因此参数必须用方括号括起。以下调用一个带有 3 个参数的子程序：\nO- 调用示例\no100 sub\n  (测试参数 #2 是否大于 5)\n  o110 if [#2 GT 5]\n    (若测试为真，则返回子程序顶部)\n    o100 return\n  o110 endif\n    (仅当参数 #2 不大于 5 时才执行此部分)\n    (DEBUG, 参数 1 是 [#1])\n    (DEBUG, 参数 3 是 [#3])\no100 endsub\n子程序体不可嵌套。",
+      "document_id": 147,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.29527559719593,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 975,
+      "text": "G-code Overview \nOverview \nLinuxCNC G 代码语言基于 RS274/NGC 语言。 G 代码语言基于若干行代码。 每一行（也称为一个“块”）可包含执行\n若干不同操作的指令。 多行代码可汇集于一个文件中以构成一个程序。\n典型代码行由开头可选的行号及一个或多个“字（word）”组成。一个字由一个字母后跟一个数字（或可求值为数字的\n表达式）构成。",
+      "document_id": 149,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7527222633361816,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1000,
+      "text": "全局命名参数以及编号自\n31 起的编号参数均为全局作用域。RS274/NGC 使用“词法作用域”——在子程序中，仅该子程序内定义的局部变量及\n任何全局变量可见；调用过程的局部变量在被调用过程中不可见。\n未初始化参数的行为：\n• 未初始化的全局参数及未使用的子程序参数，在表达式中使用时返回值零。\n• 未初始化的命名参数，在表达式中使用时将报错。\n模式：大多数参数为可读写，可在赋值语句中被赋值。",
+      "document_id": 149,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.926078591279897,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 902,
+      "text": "主程序级别仅有一个状态存储位置；若连续执行多个'M70'指令，则仅最近保存的状态会在执行'\nM72'时被恢复。\n• 在G代码子程序内执行。子程序内使用'M70'保存的状态行为与局部命名参数完全相同——仅可在本次子程序调用内通\n过'M72'引用，且子程序退出后该参数即消失。",
+      "document_id": 146,
+      "chunk_index": 58,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.96586973312207,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1099,
+      "text": "G-code Order of Execution \n一行中各项目的执行顺序并非由其在行内的位置决定，而是由以下列表规定：\n• O字命令（可选地后跟注释，但同一行上不允许其他任何词）\n• 注释（含消息）\n• 设置进给率模式（G93、G94）。\n• 设置进给率（F）。\n• 设置主轴转速（S）。\n• 选择刀具（T）。\n• HAL引脚输入/输出（M62-M68）。",
+      "document_id": 149,
+      "chunk_index": 124,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7514652013778687,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 224.9685999704525
+}

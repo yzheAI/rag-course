@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-094427addac3bf38-chunk-v1",
+  "question": "当未向linuxcnc脚本传递INI文件时，会加载什么组件以供用户选择并保存示例配置？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "配置选择器（configuration selector）",
+  "gold_evidence": [
+    {
+      "source": "user__starting-linuxcnc_zh.pdf",
+      "text": "Configuration Selector \n若未向 linuxcnc 脚本传入 INI 文件，则会加载配置选择器，以便您选择并保存一个示例配置。一旦保存了示例配置，即\n可根据您的应用需求对其进行修改。 配置文件保存在 linuxcnc/configs 目录中。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__ini-config_zh.pdf\n执行的程序。 该程序将输入文件名作为其第一个参数，并必须将 RS274NGC 代码写入标准输出。 此输出即为将在文本区域中显示、在显示区域中预览，并于“运行”时由 LinuxCNC 执行的内容。如果您的后处理器输出的文件名全为大写字母，则可能需要添加以下行：以下各行添加对 LinuxCNC 所附带图像转 G 代码转换器的支持。PROGRAM_EXTENSION = .png,.gif,.jpg #\n\n【资料2】\n来源：user__starting-linuxcnc_zh.pdf\nStarting LinuxCNCRunning LinuxCNC$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_d\n\n【资料3】\n来源：hal__tutorial_zh.pdf\n号，一个非实时部分用于提供图形用户界面及显示。不过您无需担心此细节，因为非实时部分会在需要时自动加载实时部分。在终端中运行 LinuxCNC 时，可使用以下命令启动 halscope。若 LinuxCNC 未运行，或 autosave.halscope 文件与当前运行的 LinuxCNC 所提供的引脚不匹配， 示波器 GUI 窗口将打开，随即弹出一个“实时函数未链接”的对话框，其外观如以下图示。 \n\n【资料4】\n来源：hal__intro_zh.pdf\n。在LinuxCNC中，您可能拥有一个50微秒线程和一个1 ms线程。 这些线程的创建基于BASE_PERIOD和SERVO_PERIOD，实际运行时间取决于INI文件中的对应数值。下一步是确定每个线程需要执行的操作。 其中部分决策在（几乎）所有 LinuxCNC 系统中均相同。 例如，motion-command-handler 始终被加入伺服线程。其他连接将由集成人员完成。 这些连接可能包括：\n\n【资料5】\n来源：user__starting-linuxcnc_zh.pdf\n]HOMEMOD\n    -H \"dirname\"：在搜索 INI 目录和系统库（/home/git/linuxcnc-dev/lib/hallib）前，先在 dirname 目录中搜索 HAL 文件\n注意：\n    -H \"dirname\" 选项可多次指定若 linuxcnc 脚本接收一个 INI 文件作为参数，则它将读取该 INI 文件并启动 LinuxCNC。INI 文件的 [HAL] 小节\n【用户问题】\n当未向linuxcnc脚本传递INI文件时，会加载什么组件以供用户选择并保存示例配置？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 58,
+      "text": "执行的程序。 该程序将输入文件名作为其第一个参数，并必须将 RS274NGC 代码写入标准输出。 此输出即为将在文本区域中显示、在显示区域中预览，并于“运行”时由 LinuxCNC 执行的内容。如果您的后处理器输出的文件名全为大写字母，则可能需要添加以下行：以下各行添加对 LinuxCNC 所附带图像转 G 代码转换器的支持。PROGRAM_EXTENSION = .png,.gif,.jpg #",
+      "document_id": 137,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.806108295917511,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1590,
+      "text": "Starting LinuxCNCRunning LinuxCNC$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_d",
+      "document_id": 159,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7936699390411377,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1571,
+      "text": "号，一个非实时部分用于提供图形用户界面及显示。不过您无需担心此细节，因为非实时部分会在需要时自动加载实时部分。在终端中运行 LinuxCNC 时，可使用以下命令启动 halscope。若 LinuxCNC 未运行，或 autosave.halscope 文件与当前运行的 LinuxCNC 所提供的引脚不匹配， 示波器 GUI 窗口将打开，随即弹出一个“实时函数未链接”的对话框，其外观如以下图示。 ",
+      "document_id": 158,
+      "chunk_index": 98,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7737674713134766,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1471,
+      "text": "。在LinuxCNC中，您可能拥有一个50微秒线程和一个1 ms线程。 这些线程的创建基于BASE_PERIOD和SERVO_PERIOD，实际运行时间取决于INI文件中的对应数值。下一步是确定每个线程需要执行的操作。 其中部分决策在（几乎）所有 LinuxCNC 系统中均相同。 例如，motion-command-handler 始终被加入伺服线程。其他连接将由集成人员完成。 这些连接可能包括：",
+      "document_id": 157,
+      "chunk_index": 52,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7717447280883789,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1593,
+      "text": "]HOMEMOD\n    -H \"dirname\"：在搜索 INI 目录和系统库（/home/git/linuxcnc-dev/lib/hallib）前，先在 dirname 目录中搜索 HAL 文件\n注意：\n    -H \"dirname\" 选项可多次指定若 linuxcnc 脚本接收一个 INI 文件作为参数，则它将读取该 INI 文件并启动 LinuxCNC。INI 文件的 [HAL] 小节",
+      "document_id": 159,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7699256539344788,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 20.366600016131997,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "当未向 `linuxcnc` 脚本传递 INI 文件时，**不会自动加载任何组件供用户选择并保存示例配置**。\n\nLinuxCNC 2.9.10 的 `linuxcnc` 启动脚本**不提供交互式配置选择界面或示例配置保存功能**。若未指定 INI 文件路径（即未执行形如 `linuxcnc /path/to/config.ini` 的命令），则脚本将直接报错退出，不启动 GUI，也不弹出示例配置选择器。\n\n【资料2】明确指出：  \n> `$ linuxcnc [选项] 您的_ini_文件路径`  \n> “若 linuxcnc 脚本接收一个 INI 文件作为参数，则它将读取该 INI 文件并启动 LinuxCNC。”\n\n该描述隐含前提：**INI 文件路径是必需参数**；无此参数时，脚本不进入配置选择流程，亦无内置机制列出、展示或保存示例配置。\n\nLinuxCNC 2.9.10 **不包含图形化配置向导（如“Configuration Wizard”）或运行时配置浏览器**；示例配置位于源码树 `configs/` 目录下，需用户手动复制、编辑并显式指定其 INI 路径启动。\n\n因此，答案为：**不加载任何组件供用户选择并保存示例配置**。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-0e1d2a93-222b-9dee-8313-29467f2f454d",
+    "choices": [
+      {
+        "message": {
+          "content": "当未向 `linuxcnc` 脚本传递 INI 文件时，**不会自动加载任何组件供用户选择并保存示例配置**。\n\nLinuxCNC 2.9.10 的 `linuxcnc` 启动脚本**不提供交互式配置选择界面或示例配置保存功能**。若未指定 INI 文件路径（即未执行形如 `linuxcnc /path/to/config.ini` 的命令），则脚本将直接报错退出，不启动 GUI，也不弹出示例配置选择器。\n\n【资料2】明确指出：  \n> `$ linuxcnc [选项] 您的_ini_文件路径`  \n> “若 linuxcnc 脚本接收一个 INI 文件作为参数，则它将读取该 INI 文件并启动 LinuxCNC。”\n\n该描述隐含前提：**INI 文件路径是必需参数**；无此参数时，脚本不进入配置选择流程，亦无内置机制列出、展示或保存示例配置。\n\nLinuxCNC 2.9.10 **不包含图形化配置向导（如“Configuration Wizard”）或运行时配置浏览器**；示例配置位于源码树 `configs/` 目录下，需用户手动复制、编辑并显式指定其 INI 路径启动。\n\n因此，答案为：**不加载任何组件供用户选择并保存示例配置**。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855938,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1126,
+      "completion_tokens": 303,
+      "prompt_tokens": 823,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1126,
+    "completion_tokens": 303,
+    "prompt_tokens": 823,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 7071.224800019991,
+  "finished_at": "2026-11-28 16:52:25"
+}

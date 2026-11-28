@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-f72a3bb5419df3e5",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 475,
+      "text": "'G3'（逆时针弧）指定。方向（顺时针、逆时针）是从发生圆周运动的轴的正端观察所得。圆或螺旋线的轴线必须平行于机床坐标系的X、Y或Z轴。 轴线（或等效地，垂直于该轴线的平面）通过“G17”（Z轴，XY平面）、“G18”（Y轴，XZ平面）或“G19”（X轴，YZ平面）来选择。 目前不支持平面“17.1”、“18.1”和“19.1”。 如果圆弧为圆形，则其位于一个平行于所选平面的平面内。要编程一个螺旋",
+      "document_id": 144,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8201415538787842,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 672,
+      "text": "r axis）处理；其正向旋转方向定义为：从对应 X、Y 或Z 轴正向端观察时的逆时针方向。“绕行线性轴”指角位置随轴逆时针转动而无限增大（趋向正无穷），随轴顺时针转动而无限减小（趋向负无穷）的轴。无论机械上是否存在旋转限位，均采用绕行线性轴。顺时针或逆时针方向均以工件为观察视角。 若工件固定于一个绕旋转轴转动的转台上，则从工件视角看为逆时针的转动， 在大多数常见机床配置下，对站在机床旁的观察者而",
+      "document_id": 145,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7876500487327576,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 671,
+      "text": "near AxesX、Y 和 Z 轴构成标准右手系正交线性坐标系。三个线性运动机构的位置使用这些坐标轴上的坐标表示。U、V和W轴也构成标准右手坐标系。X与U轴平行，Y与V轴平行，Z与W轴平行（当A、B、C轴旋转至零位时）。Rotational Axes旋转轴以度为单位测量，作为“绕行线性轴”（wrapped linear axis）处理；其正向旋转方向定义为：从对应 X、Y 或Z 轴正向端观察时的",
+      "document_id": 145,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7486470937728882,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 45,
+      "text": "对应轴X、Y、Z的旋转。• 字母U、V、W指定沿相关轴X、Y、Z的平移。• 每个指定的字母必须出现在[TRAJ]COORDINATES中才生效。• 任意字母前加“*-”字符将反转该操作的方向。• 平移与旋转操作按*从右至左*顺序求值。因此，使用GEOMETRY=XYZBC表示先执行C旋转，再执行B旋转，最后执行Z、Y、X平移。 连续出现的平移字母顺序无关紧要。• 正确的GEOMETRY字符串取决于",
+      "document_id": 137,
+      "chunk_index": 44,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7272442579269409,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 474,
+      "text": "。G2, G3 Arc MoveG2 or G3 axes offsets (center format)\nG2 or G3 axes R- (radius format)\nG2 or G3 offsets|R- <P-> (full circles)圆弧或螺旋线弧由当前feed rate处的 'G2'（顺时针弧）或 'G3'（逆时针弧）指定。方向（顺时针、逆时针）是从发生圆周运动的轴的正端观察所",
+      "document_id": 144,
+      "chunk_index": 16,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.716681957244873,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 61.84079998638481
+}

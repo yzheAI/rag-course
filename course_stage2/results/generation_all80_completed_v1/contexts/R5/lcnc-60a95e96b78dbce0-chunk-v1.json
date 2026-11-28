@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-60a95e96b78dbce0-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 1154,
+      "text": "Cutter Radius Compensation \n刀具补偿允许程序员在无需知晓刀具确切直径的情况下编写刀具路径。 唯一需要注意的是：程序员必须确保引入（lead\nin）移动的距离至少等于可能使用的最大刀具半径。\n由于刀具半径补偿可设为位于刀具运动方向线的左侧或右侧（以刀具后方观察者视角为准），因此刀具可能沿两条不同\n路径走刀。 为便于理解，请想象您正站在工件上，跟随刀具在工件表面行进。",
+      "document_id": 150,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 38.92954769941557,
+      "source": "bm25",
+      "rerank_score": 6.975257873535156
+    },
+    {
+      "chunk_id": 674,
+      "text": "\n要启动刀具半径补偿（向零件轮廓右侧），请使用 G42。 G42 在编程轨迹线的右侧启动刀具半径补偿，该方向定义为：\n从垂直于当前工作平面的坐标轴正方向端点观察该轨迹线时的右侧。\n切入运动长度至少应等于刀具半径。 切入运动可以是快速移动。\n刀具补偿启用时加工中心的行为在 Cutter Compensation 章节中描述，并附有代码示例。\n• D 数字不是有效刀具号或 0。",
+      "document_id": 144,
+      "chunk_index": 116,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 43.125510162343126,
+      "source": "bm25",
+      "rerank_score": 5.65007209777832
+    },
+    {
+      "chunk_id": 1157,
+      "text": "Programming Entry Moves \n任何足够长以执行补偿的移动均可作为进入移动。 最小长度为刀具半径。这可以是工件上方的快速移动。 若在 G41/42\n后发出多个快速移动，则仅最后一个快速移动会将刀具移至补偿后的位置。\n在下图中，您可以看到切入移动被补偿到直线右侧。 在此情况下，这使得刀具中心位于 X0 的右侧。",
+      "document_id": 150,
+      "chunk_index": 45,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 38.91284914140859,
+      "source": "bm25",
+      "rerank_score": 5.493743896484375
+    },
+    {
+      "chunk_id": 667,
+      "text": "\n• 探针已处于目标状态。\nG40 Compensation Off\n• 'G40' — 关闭刀具半径补偿。若此前已启用刀具补偿，则下一次移动必须是直线运动，且长度须大于刀具直径。\n在刀具补偿已关闭的情况下再次执行该指令亦无妨。",
+      "document_id": 144,
+      "chunk_index": 109,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.595896025195216,
+      "source": "bm25",
+      "rerank_score": 5.202905654907227
+    },
+    {
+      "chunk_id": 1823,
+      "text": "Tool Radius Offset \n刀具半径补偿（G41/42）要求刀具必须能在每段编程轨迹上某处接触工件，且不得切入相邻两段轨迹。 若当前刀具直径\n无法满足此条件，则将报错。 较小直径的刀具可能在同一路径上运行而不报错。 这意味着您可以编程让一把比路径更宽\n的刀具沿窄于其直径的路径通过，而不会产生任何错误。 更多信息请参阅 Cutter Compensation 章节。",
+      "document_id": 160,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.626071734177124,
+      "source": "bm25",
+      "rerank_score": 4.2729926109313965
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1154,
+      "text": "Cutter Radius Compensation \n刀具补偿允许程序员在无需知晓刀具确切直径的情况下编写刀具路径。 唯一需要注意的是：程序员必须确保引入（lead\nin）移动的距离至少等于可能使用的最大刀具半径。\n由于刀具半径补偿可设为位于刀具运动方向线的左侧或右侧（以刀具后方观察者视角为准），因此刀具可能沿两条不同\n路径走刀。 为便于理解，请想象您正站在工件上，跟随刀具在工件表面行进。",
+      "document_id": 150,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 38.92954769941557,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1157,
+      "text": "Programming Entry Moves \n任何足够长以执行补偿的移动均可作为进入移动。 最小长度为刀具半径。这可以是工件上方的快速移动。 若在 G41/42\n后发出多个快速移动，则仅最后一个快速移动会将刀具移至补偿后的位置。\n在下图中，您可以看到切入移动被补偿到直线右侧。 在此情况下，这使得刀具中心位于 X0 的右侧。",
+      "document_id": 150,
+      "chunk_index": 45,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 38.91284914140859,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 674,
+      "text": "\n要启动刀具半径补偿（向零件轮廓右侧），请使用 G42。 G42 在编程轨迹线的右侧启动刀具半径补偿，该方向定义为：\n从垂直于当前工作平面的坐标轴正方向端点观察该轨迹线时的右侧。\n切入运动长度至少应等于刀具半径。 切入运动可以是快速移动。\n刀具补偿启用时加工中心的行为在 Cutter Compensation 章节中描述，并附有代码示例。\n• D 数字不是有效刀具号或 0。",
+      "document_id": 144,
+      "chunk_index": 116,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 43.125510162343126,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1823,
+      "text": "Tool Radius Offset \n刀具半径补偿（G41/42）要求刀具必须能在每段编程轨迹上某处接触工件，且不得切入相邻两段轨迹。 若当前刀具直径\n无法满足此条件，则将报错。 较小直径的刀具可能在同一路径上运行而不报错。 这意味着您可以编程让一把比路径更宽\n的刀具沿窄于其直径的路径通过，而不会产生任何错误。 更多信息请参阅 Cutter Compensation 章节。",
+      "document_id": 160,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.626071734177124,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1152,
+      "text": " 还请注意，当以相对坐标观察 Z 轴位置时，长度补偿的效果是立即显现的； 但在编程 Z 轴运动之前，长\n度补偿对实际机床位置不产生任何影响。\n刀具长度测试程序。刀具 #1 长一英寸。",
+      "document_id": 150,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.410411915044012,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1124,
+      "text": "\n在典型的铣床上，您可能需要为 Z 轴（刀具长度补偿）设置一项。 在典型的车床上，您可能需要为 X 轴（X 向刀具偏置）\n和 Z 轴（Z 向刀具偏置）各设置一项。 在典型使用刀具直径补偿（cutter comp）的铣床上，您可能还需要添加一项 D\n（刀具直径）。 在典型使用刀尖圆弧半径补偿（tool comp）的车床上，您可能还需要添加一项 D（刀尖圆弧半径）。",
+      "document_id": 150,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.64650444123995,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 667,
+      "text": "\n• 探针已处于目标状态。\nG40 Compensation Off\n• 'G40' — 关闭刀具半径补偿。若此前已启用刀具补偿，则下一次移动必须是直线运动，且长度须大于刀具直径。\n在刀具补偿已关闭的情况下再次执行该指令亦无妨。",
+      "document_id": 144,
+      "chunk_index": 109,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.595896025195216,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1208,
+      "text": " “刀具锥体”不提供关于刀具形状、长度或半径的任何指导。\n当加载一把刀具时（例如，使用 MDI 指令 'T1 M6'）， 锥形图标将变为圆柱体，其直径显示为刀具表文件中所定义的该\n刀具直径。\n回溯轨迹\n当机床运动时，会留下一条称为回溯轨迹的轨迹。 线条的颜色表示运动类型： 黄色表示点动，浅绿色表示快速移动， 红\n色表示以进给速度进行的直线运动， 品红色表示以进给速度进行的圆弧运动。",
+      "document_id": 151,
+      "chunk_index": 48,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.28459632106028,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 986,
+      "text": "\n词语及其含义\n字母\n含义\nA\n机床的A轴\nB\n机床的B轴\nC\n机床的C轴\nD\n刀具半径补偿号\nF\n进给率\nG\n通用功能（参见表 G-code Modal Groups）\nH\n刀具长度偏置索引\nI\n圆弧及 G87 固定循环中的X轴偏置\nJ\n圆弧及 G87 固定循环中的Y轴偏置\nK\n圆弧及 G87 固定循环中的Z轴偏置。\n主轴-运动比，用于 G33 同步运动。",
+      "document_id": 149,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.53759804183768,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 820,
+      "text": "Controlled Point \n受控点是指其位置与运动速率受到控制的点。当刀具长度偏置为零（默认值）时，该点位于主轴轴线上（常称为量规点）\n，且距主轴末端有一定固定距离，通常靠近装入主轴的刀柄末端。通过指定一个正值作为刀具长度偏置，可沿主轴轴线\n向外移动受控点位置。该值通常为正在使用的切削刀具的长度，从而使受控点位于切削刀具的末端。",
+      "document_id": 145,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.25898293434686,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1155,
+      "text": " 为便于理解，请想象您正站在工件上，跟随刀具在工件表面行进。 G41 是该线的左侧，G42 是该线的右侧。\n每次移动的终点取决于下一次移动。 如果下一次移动形成外角，则本次移动将到达补偿切削线的终点。 如果下一次移动\n形成内角，则本次移动将提前停止，以避免切削过深损伤工件。 下图展示了根据下一次移动的不同，补偿移动将在不同\n位置停止。\n补偿终点\nCompensation End Point",
+      "document_id": 150,
+      "chunk_index": 43,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.14191239930931,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 679,
+      "text": " G43 本身不引起任何运动。下一次被补偿轴发生运动\n时，该轴的终点位置即为经补偿后的位置。\n实际应用于运动的刀具长度补偿值存储在编号参数 '5081-5089' 中。编号参数 '5401-5409' 则存储已加载刀具的保存偏\n移量，该偏移量在换刀（'M6'）以及 'G10 L1'/'L10'/'L11' 时刷新。\n注意\n'G43 H0' 具有特殊性。",
+      "document_id": 144,
+      "chunk_index": 121,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.6305357829634,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1151,
+      "text": "\n2。若编程了 G49，则调用 USE_TOOL_LENGTH_OFFSET(0.0)，工具长度偏置在机床设置模板中被重置为 0.0， 并调整\n模型中 current_z 的当前值。 工具长度补偿的效果如下图所示。 请注意，工具长度从 Z 轴减去，以使编程的控制点对应\n于刀具尖端。 还请注意，当以相对坐标观察 Z 轴位置时，长度补偿的效果是立即显现的；",
+      "document_id": 150,
+      "chunk_index": 39,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.592882168674553,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1126,
+      "text": "该数值仅在启用此刀具的刀具补偿时使用。 若补偿期间的编程路径为被切材料边缘，则该值\n应为表示刀具实测直径的正实数。 若补偿期间的编程路径为名义直径刀具的路径， 则该值应为一个很小的数（可正可负\n，但接近零），仅表示刀具实测直径与名义直径之间的差值。 若某刀具未使用刀具补偿，则该列中填写任何数值均无影\n响。\n‘注释’列可选地用于描述刀具。任何类型的描述均可接受。 此列仅为便于人工阅读而设。",
+      "document_id": 150,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.452833479227873,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 610,
+      "text": "已存在的 G43 刀具长度补偿值将持续有效，直至被新的 G43 命令更新。\nG10 L1 Set Tool Table\n• 'P' — 刀具号\n• 'R' — 刀具半径\n• 'I' — 前角（车床）\n• 'J' — 后角（车床）\n• 'Q' — 方向（车床）\nG10 L1 示例行\nG10 L1 P1 Z1.5 (set tool 1 Z offset from the machine origin to 1.5)\nG10 L1 P2 R0.015 Q3 (lathe example setting tool 2 radius to 0.015 and orientation to 3)\n• 刀具半径补偿已启用\n• P 号未指定\n• P 号不是刀具表中有效的刀具编号\n• P 号为 0\n有关 'Q' 字所用刀具方向的更多信息，请参见 Lathe Tool Orientation 示意图。",
+      "document_id": 144,
+      "chunk_index": 52,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.278398446926058,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 579,
+      "text": "\n如果启用了刀具半径补偿，则运动轨迹将不同于上文；请参阅Cutter Compensation章节。\n圆弧中心为绝对坐标或相对坐标，具体取决于G90.1 or G91.1的设置。",
+      "document_id": 144,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8088355660438538,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 821,
+      "text": "该值通常为正在使用的切削刀具的长度，从而使受控点位于切削刀具的末端。在车床上，可为 X\n和 Z 轴分别指定刀具长度偏置，此时受控点位于刀尖处或略超出刀尖处（即由刀具‘正面’与‘侧面’所接触的垂直于\n坐标轴的直线交点所在位置）。",
+      "document_id": 145,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8002257347106934,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 609,
+      "text": " 上电默认为 G8。\nG10 L0 Reload Tool Table Data\nG10 L0 重新加载全部刀具表数据。要求主轴上未装载当前刀具。\n当使用 G10 L0 时，刀具参数（#5401-#5413）将立即更新，且任何已更改的刀具直径将用于后续的 G41、42 刀具半\n径补偿命令。已存在的 G43 刀具长度补偿值将持续有效，直至被新的 G43 命令更新。",
+      "document_id": 144,
+      "chunk_index": 51,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.219640632253373,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 678,
+      "text": "若未指定 L 字地址，则其默认值为 0。\n• YZ平面处于激活状态。\n• L编号不在0至9（含）范围内。\n• 当XZ平面未激活时，L编号被使用。\n• 刀具补偿指令要求开启，但此时刀具补偿已处于开启状态。\nG43 Tool Length Offset\n• 'G43' — 启用刀具长度补偿。\nG43 通过将轴坐标偏置一个等于偏置长度的量，来改变后续运动。 G43 本身不引起任何运动。",
+      "document_id": 144,
+      "chunk_index": 120,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.765347563946733,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 985,
+      "text": " 表示轴名称的字母在无对应轴的机床上无效。\n词语及其含义\n字母\n含义\nA\n机床的A轴\nB\n机床的B轴\nC\n机床的C轴\nD\n刀具半径补偿号\nF\n进给率\nG\n通用功能（参见表 G-code Modal Groups）\nH\n刀具长度偏置索引\nI\n圆弧及 G87 固定循环中的X轴偏置\nJ\n圆弧及 G87 固定循环中的Y轴偏置\nK\n圆弧及 G87 固定循环中的Z轴偏置。",
+      "document_id": 149,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.794842004776001,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 297.45239997282624
+}

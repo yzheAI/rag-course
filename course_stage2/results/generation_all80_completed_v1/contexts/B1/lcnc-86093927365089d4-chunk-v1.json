@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-86093927365089d4-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 242,
+      "text": "的关节，且您希望在 AXIS 图形界面中单击“全部回零”按钮时，该关节于当前位置执行回零操作， 则需为该关节配置以下 INI 条目。HOME_SEARCH_VEL = 0\nHOME_LATCH_VEL = 0\nHOME_USE_INDEX = NO\nHOME_OFFSET = 0 (Or the home position offset (HOME))\nHOME_SEQUENCE = 0 (or ",
+      "document_id": 138,
+      "chunk_index": 38,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7957762479782104,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1300,
+      "text": "构成严重风险。若您使用车床，请务必注意，此时快捷键将有所不同，请参阅 Lathe Specific Section。常规• F1 — 触发急停（即使键盘快捷键已被禁用，此功能仍有效）• F2 — 切换机床开启/关闭• F3 — 手动模式• F5 — MDI 模式• ESC — 中止• _Arrow_Left_ 或 _NumPad_Left_ — X 轴负向点动• _Arrow_Right_ 或 _",
+      "document_id": 152,
+      "chunk_index": 150,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7813238501548767,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 246,
+      "text": " 关节 点动。 该逻辑还应置位 motion.homing-inhibit 引脚，以确保启用 关节 点动时不会意外触发回零操作。示例：同步关节 0、1 使用负序 (-1) 进行带开关（allow_jjog）的同步回零；该开关在回零前选择正序 (1) 以进行单个关节 点动（部分 HAL 代码）：loadrt mux2           names=home_sequence_mux\nloadrt ",
+      "document_id": 138,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7754597663879395,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 240,
+      "text": "1]HOME_SEQUENCE =  0\n[JOINT_2]HOME_SEQUENCE =  0[JOINT_0]HOME_SEQUENCE = -1\n[JOINT_1]HOME_SEQUENCE = -1\n[JOINT_2]HOME_SEQUENCE = -1VOLATILE_HOME如果启用此设置，则每当机床进入 OFF 状态时，该关节即变为未回零状态。 对于驱动器断电后无法保持位置的任何关节",
+      "document_id": 138,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7747763395309448,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 244,
+      "text": "些参数。 通常应包含有效的HOME_SEQUENCE编号，因为如上所述，省略HOME_SEQUENCE将导致该关节从*全部回零（HOME ALL）*行为中排除。Inhibiting Homing提供了一个HAL引脚（motion.homing-inhibit），用于禁止“全部回零”及各轴单独回零操作的启动。某些系统利用由负数 [JOINT_N]HOME_SEQUENCE= INI 文件项控制的最终",
+      "document_id": 138,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7711340188980103,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.876700032502413
+}

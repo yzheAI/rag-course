@@ -1,0 +1,375 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-8523ed8d47a8cfb2-chunk-v1",
+  "question": "U、V、W轴在LinuxCNC中被称为什么类型的轴？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "次线性轴（secondary linear axes）。",
+  "gold_evidence": [
+    {
+      "source": "gcode__machining-center_zh.pdf",
+      "text": " 此即所谓“运动学”。\n注意\n在 LinuxCNC 中，XYYZ 型龙门机床（单轴配两个电机）的情形，由运动学模块处理比增加一个线性轴更合适。\n主直线轴\nX、Y 和 Z 轴在三个相互正交的方向上产生直线运动。\n次线性轴（Secondary Linear Axes）\nU、V 和 W 轴在三个相互正交的方向上产生线性运动。通常，X 与 U 平行，Y 与 V 平行，Z 与 W 平行。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gcode__machining-center_zh.pdf\n 此即所谓“运动学”。\n注意\n在 LinuxCNC 中，XYYZ 型龙门机床（单轴配两个电机）的情形，由运动学模块处理比增加一个线性轴更合适。\n主直线轴\nX、Y 和 Z 轴在三个相互正交的方向上产生直线运动。\n次线性轴（Secondary Linear Axes）\nU、V 和 W 轴在三个相互正交的方向上产生线性运动。通常，X 与 U 平行，Y 与 V 平行，Z 与 W 平行。\n\n【资料2】\n来源：config__ini-config_zh.pdf\n 默认轴类型为：X、Y、Z、U、V、W = LINEAR（线性），A、B、C =\nANGULAR（角位）。 此设置在 AXIS 图形界面中生效，但请注意其他图形界面可能以不同方式处理。\n• MAX_VELOCITY = 1.2 - 此轴的最大速度，单位为每秒 machine units。\n• MAX_ACCELERATION = 20.0 - 此轴的最大加速度，单位为每秒平方的机床单位。\n\n【资料3】\n来源：config__ini-config_zh.pdf\n[AXIS_<letter>] Section \n<字母> 表示以下之一：X Y Z A B C U V W\n• TYPE = LINEAR - 此轴的类型，为 LINEAR 或 ANGULAR 之一。\n若此轴非默认轴类型，则此项为必需项。 默认轴类型为：X、Y、Z、U、V、W = LINEAR（线性），A、B、C =\nANGULAR（角位）。\n\n【资料4】\n来源：config__ini-config_zh.pdf\n\n通常（对于采用‘trivkins运动学’的系统），关节与轴坐标字母之间存在1:1的一一对应关系）：\n• JOINT_0 = X\n• JOINT_1 = Y\n• JOINT_2 = Z\n• JOINT_3 = A\n• JOINT_4 = B\n• JOINT_5 = C\n• JOINT_6 = U\n• JOINT_7 = V\n• JOINT_8 = W\n其他具有单位运动学的运动学模块可用于支持仅包含部分轴的配置。 例如，使用 trivkins 并设置 coordinates=XZ 时，\n关节轴与坐标轴之间的关系为：\n有关运动学模块的更多信息，请参阅手册页 'kins'（在 UNIX 终端中输入 man kins）。\n\n【资料5】\n来源：gcode__machining-center_zh.pdf\nControl and Data Components \nLinear Axes \nX、Y 和 Z 轴构成标准右手系正交线性坐标系。三个线性运动机构的位置使用这些坐标轴上的坐标表示。\nU、V和W轴也构成标准右手坐标系。X与U轴平行，Y与V轴平行，Z与W轴平行（当A、B、C轴旋转至零位时）。\n【用户问题】\nU、V、W轴在LinuxCNC中被称为什么类型的轴？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 810,
+      "text": " 此即所谓“运动学”。\n注意\n在 LinuxCNC 中，XYYZ 型龙门机床（单轴配两个电机）的情形，由运动学模块处理比增加一个线性轴更合适。\n主直线轴\nX、Y 和 Z 轴在三个相互正交的方向上产生直线运动。\n次线性轴（Secondary Linear Axes）\nU、V 和 W 轴在三个相互正交的方向上产生线性运动。通常，X 与 U 平行，Y 与 V 平行，Z 与 W 平行。",
+      "document_id": 145,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.41327817827488,
+      "source": "bm25",
+      "rerank_score": 6.84741735458374
+    },
+    {
+      "chunk_id": 170,
+      "text": " 默认轴类型为：X、Y、Z、U、V、W = LINEAR（线性），A、B、C =\nANGULAR（角位）。 此设置在 AXIS 图形界面中生效，但请注意其他图形界面可能以不同方式处理。\n• MAX_VELOCITY = 1.2 - 此轴的最大速度，单位为每秒 machine units。\n• MAX_ACCELERATION = 20.0 - 此轴的最大加速度，单位为每秒平方的机床单位。",
+      "document_id": 137,
+      "chunk_index": 169,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.550834336117564,
+      "source": "bm25",
+      "rerank_score": 5.617363929748535
+    },
+    {
+      "chunk_id": 169,
+      "text": "[AXIS_<letter>] Section \n<字母> 表示以下之一：X Y Z A B C U V W\n• TYPE = LINEAR - 此轴的类型，为 LINEAR 或 ANGULAR 之一。\n若此轴非默认轴类型，则此项为必需项。 默认轴类型为：X、Y、Z、U、V、W = LINEAR（线性），A、B、C =\nANGULAR（角位）。",
+      "document_id": 137,
+      "chunk_index": 168,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.76664983353235,
+      "source": "bm25",
+      "rerank_score": 5.121761798858643
+    },
+    {
+      "chunk_id": 181,
+      "text": "\n通常（对于采用‘trivkins运动学’的系统），关节与轴坐标字母之间存在1:1的一一对应关系）：\n• JOINT_0 = X\n• JOINT_1 = Y\n• JOINT_2 = Z\n• JOINT_3 = A\n• JOINT_4 = B\n• JOINT_5 = C\n• JOINT_6 = U\n• JOINT_7 = V\n• JOINT_8 = W\n其他具有单位运动学的运动学模块可用于支持仅包含部分轴的配置。 例如，使用 trivkins 并设置 coordinates=XZ 时，\n关节轴与坐标轴之间的关系为：\n有关运动学模块的更多信息，请参阅手册页 'kins'（在 UNIX 终端中输入 man kins）。",
+      "document_id": 137,
+      "chunk_index": 180,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6413407325744629,
+      "source": "faiss",
+      "rerank_score": 3.4192397594451904
+    },
+    {
+      "chunk_id": 817,
+      "text": "Control and Data Components \nLinear Axes \nX、Y 和 Z 轴构成标准右手系正交线性坐标系。三个线性运动机构的位置使用这些坐标轴上的坐标表示。\nU、V和W轴也构成标准右手坐标系。X与U轴平行，Y与V轴平行，Z与W轴平行（当A、B、C轴旋转至零位时）。",
+      "document_id": 145,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.29866323586377,
+      "source": "bm25",
+      "rerank_score": 3.380300760269165
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 817,
+      "text": "Control and Data Components \nLinear Axes \nX、Y 和 Z 轴构成标准右手系正交线性坐标系。三个线性运动机构的位置使用这些坐标轴上的坐标表示。\nU、V和W轴也构成标准右手坐标系。X与U轴平行，Y与V轴平行，Z与W轴平行（当A、B、C轴旋转至零位时）。",
+      "document_id": 145,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.29866323586377,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 169,
+      "text": "[AXIS_<letter>] Section \n<字母> 表示以下之一：X Y Z A B C U V W\n• TYPE = LINEAR - 此轴的类型，为 LINEAR 或 ANGULAR 之一。\n若此轴非默认轴类型，则此项为必需项。 默认轴类型为：X、Y、Z、U、V、W = LINEAR（线性），A、B、C =\nANGULAR（角位）。",
+      "document_id": 137,
+      "chunk_index": 168,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.76664983353235,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 988,
+      "text": "\n与 G10 配合使用的关键字。\nQ\nG73、G83 固定循环中的进给增量\nR\n圆弧半径或固定循环平面\nS\n主轴转速\nT\n刀具选择\nU\n机床的U轴\nV\n机床的V轴\nW\n机床的W轴\nX\n机床的X轴\nY\n机床的Y轴\nZ\n机床的Z轴",
+      "document_id": 149,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.57628647311986,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 731,
+      "text": "例如，在 'G17.1' 平面中，固定循环的动作沿 W 方向进行，而位置\n或增量则以 U 和 V 给出。此时，在以下说明中应以 U、V、W 替代 X、Y、Z。\n固定循环中不允许使用旋转轴字。当活动平面属于XYZ族之一时，不允许使用UVW轴字；同理，当活动平面属于UVW族\n之一时，不允许使用XYZ轴字。",
+      "document_id": 144,
+      "chunk_index": 173,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.62654845780064,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 810,
+      "text": " 此即所谓“运动学”。\n注意\n在 LinuxCNC 中，XYYZ 型龙门机床（单轴配两个电机）的情形，由运动学模块处理比增加一个线性轴更合适。\n主直线轴\nX、Y 和 Z 轴在三个相互正交的方向上产生直线运动。\n次线性轴（Secondary Linear Axes）\nU、V 和 W 轴在三个相互正交的方向上产生线性运动。通常，X 与 U 平行，Y 与 V 平行，Z 与 W 平行。",
+      "document_id": 145,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.41327817827488,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 732,
+      "text": "Common Words \n所有固定循环均使用X、Y、Z或U、V、W组（取决于所选平面）以及R字。R（通常表示回退）位置位于垂直于当前选定\n平面的轴上（例如XY平面对应Z轴等）。部分固定循环还使用额外参数。",
+      "document_id": 144,
+      "chunk_index": 174,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.437153054710627,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 58,
+      "text": "\n• GEOMETRY = XYZABCUVW — 控制运动的*预览*和*回放*。\n此项由一系列轴字母和控制字符组成，可选地以减号（\"-\"）开头：\n• 字母X、Y、Z指定沿对应坐标轴的平移。\n• 字母A、B、C指定绕对应轴X、Y、Z的旋转。\n• 字母U、V、W指定沿相关轴X、Y、Z的平移。\n• 每个指定的字母必须出现在[TRAJ]COORDINATES中才生效。",
+      "document_id": 137,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.80419258653233,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 182,
+      "text": " 例如，使用 trivkins 并设置 coordinates=XZ 时，\n关节轴与坐标轴之间的关系为：\n有关运动学模块的更多信息，请参阅手册页 'kins'（在 UNIX 终端中输入 man kins）。\n• TYPE = LINEAR — 关节类型，为 LINEAR 或 ANGULAR 之一。",
+      "document_id": 137,
+      "chunk_index": 181,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6685090065002441,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 81,
+      "text": " 更多 G 代码生成器可在 LinuxCNC 维基网站 https://wiki.linuxcnc.org/\n(https://wiki.linuxcnc.org/) 上找到。\n此示例程序对一个文件进行过滤，并添加一个W轴以匹配Z轴。 它依赖于各轴字之间存在空格才能正常工作。",
+      "document_id": 137,
+      "chunk_index": 80,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6682817339897156,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1015,
+      "text": "持久性。\n• '5301-5310' — 坐标系 5、G58，对应 X、Y、Z、A、B、C、U、V、W 和 R 轴。持久性。\n• '5321-5330' — 坐标系 6、G59，对应 X、Y、Z、A、B、C、U、V、W 和 R 轴。持久性。\n• '5341-5350' — 坐标系 7、G59.1，对应 X、Y、Z、A、B、C、U、V、W 和 R 轴。持久性。",
+      "document_id": 149,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.259811423337535,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 153,
+      "text": "\n仅在 COORDINATES 中命名的轴才可在 G 代码中使用。 允许重复书写同一轴名（例如 e.g., X Y Y Z，适用于龙门式机\n床）。 对于常见的 'trivkins 运动学'，关节编号将根据 trivkins 参数 'coordinates=' 按顺序分配。 因此，对于 trivkins '\ncoordinates=xz'，joint0 对应 X，joint1 对应 Z。",
+      "document_id": 137,
+      "chunk_index": 152,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.657728910446167,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1014,
+      "text": "\n持久性。\n• '5241-5250' — 坐标系 2、G55，对应 X、Y、Z、A、B、C、U、V、W 和 R 轴。持久性。\n• '5261-5270' — 坐标系 3、G56，对应 X、Y、Z、A、B、C、U、V、W 和 R 轴。持久性。\n• '5281-5290' — 坐标系 4、G57，对应 X、Y、Z、A、B、C、U、V、W 和 R 轴。持久性。",
+      "document_id": 149,
+      "chunk_index": 39,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.210125078844097,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 181,
+      "text": "\n通常（对于采用‘trivkins运动学’的系统），关节与轴坐标字母之间存在1:1的一一对应关系）：\n• JOINT_0 = X\n• JOINT_1 = Y\n• JOINT_2 = Z\n• JOINT_3 = A\n• JOINT_4 = B\n• JOINT_5 = C\n• JOINT_6 = U\n• JOINT_7 = V\n• JOINT_8 = W\n其他具有单位运动学的运动学模块可用于支持仅包含部分轴的配置。 例如，使用 trivkins 并设置 coordinates=XZ 时，\n关节轴与坐标轴之间的关系为：\n有关运动学模块的更多信息，请参阅手册页 'kins'（在 UNIX 终端中输入 man kins）。",
+      "document_id": 137,
+      "chunk_index": 180,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6413407325744629,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 152,
+      "text": "\n最后，无论怎样调整，都无法加快包含大量微小、急转弯的刀具路径，因为您受限于拐角加速度。\n• SPINDLES = 3 — 支持的主轴数量。该数值必须与传递给运动模块的 \"num_spindles\" 参数相匹配。\n• COORDINATES = X Y Z — 被控制轴的名称。仅 X、Y、Z、A、B、C、U、V、W 是有效名称。\n仅在 COORDINATES 中命名的轴才可在 G 代码中使用。",
+      "document_id": 137,
+      "chunk_index": 151,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.055179750276682,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 575,
+      "text": "方向（顺时针、逆时针）是从发生圆\n周运动的轴的正端观察所得。\n圆或螺旋线的轴线必须平行于机床坐标系的X、Y或Z轴。 轴线（或等效地，垂直于该轴线的平面）通过“G17”（Z轴，\nXY平面）、“G18”（Y轴，XZ平面）或“G19”（X轴，YZ平面）来选择。 目前不支持平面“17.1”、“18.1”和\n“19.1”。 如果圆弧为圆形，则其位于一个平行于所选平面的平面内。",
+      "document_id": 144,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6411021947860718,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1011,
+      "text": "易失性。\n• '5161-5169' — X、Y、Z、A、B、C、U、V 和 W 轴的 \"G28\" 回零点。持久性。\n• '5181-5189' — X、Y、Z、A、B、C、U、V 和 W 轴的 \"G30\" 回零点。持久性。\n• '5210' — 若当前应用了 \"G52\" 或 \"G92\" 偏置，则为 1；否则为 0。默认为持久性；",
+      "document_id": 149,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.90667232590419,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 574,
+      "text": "G2, G3 Arc Move \nG2 or G3 axes offsets (center format)\nG2 or G3 axes R- (radius format)\nG2 or G3 offsets|R- <P-> (full circles)\n圆弧或螺旋线弧由当前feed rate处的 'G2'（顺时针弧）或 'G3'（逆时针弧）指定。方向（顺时针、逆时针）是从发生圆\n周运动的轴的正端观察所得。",
+      "document_id": 144,
+      "chunk_index": 16,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6396604180335999,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 170,
+      "text": " 默认轴类型为：X、Y、Z、U、V、W = LINEAR（线性），A、B、C =\nANGULAR（角位）。 此设置在 AXIS 图形界面中生效，但请注意其他图形界面可能以不同方式处理。\n• MAX_VELOCITY = 1.2 - 此轴的最大速度，单位为每秒 machine units。\n• MAX_ACCELERATION = 20.0 - 此轴的最大加速度，单位为每秒平方的机床单位。",
+      "document_id": 137,
+      "chunk_index": 169,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.550834336117564,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1016,
+      "text": "持久性。\n• '5361-5370' — 坐标系 8、G59.2，对应 X、Y、Z、A、B、C、U、V、W 和 R 轴。持久性。\n• '5381-5390' — 坐标系 9、G59.3，对应 X、Y、Z、A、B、C、U、V、W 和 R 轴。持久性。\n• '5399' — M66 的结果 — 检查或等待输入。易失性。\n• '5400' — 刀具号。易失性。",
+      "document_id": 149,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.302543612653306,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 627,
+      "text": "\n• 编程中指定了一个在配置中未定义的坐标轴。\nG17 - G19.1 Plane Select\n• 'G17' - XY（默认）\n• 'G18' - ZX\n• 'G19' - YZ\n• 'G17.1' - UV\n• 'G18.1' - WU\n• 'G19.1' - VW\n在每个 G 代码文件的程序头中包含一个平面选择指令是良好的做法。",
+      "document_id": 144,
+      "chunk_index": 69,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6355137228965759,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 229.0367999812588,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "U、V、W轴在LinuxCNC中被称为**次线性轴（Secondary Linear Axes）**。  \n其轴类型默认为 **LINEAR**，与X、Y、Z同属线性轴，但独立于主直线轴（X/Y/Z）定义。  \n【资料1】明确指出：“U、V 和 W 轴在三个相互正交的方向上产生线性运动。通常，X 与 U 平行，Y 与 V 平行，Z 与 W 平行。”  \n【资料2】和【资料3】共同确认：U、V、W 的默认 TYPE = LINEAR。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-37c2b90d-d973-9c3d-85e5-75657ec16988",
+    "choices": [
+      {
+        "message": {
+          "content": "U、V、W轴在LinuxCNC中被称为**次线性轴（Secondary Linear Axes）**。  \n其轴类型默认为 **LINEAR**，与X、Y、Z同属线性轴，但独立于主直线轴（X/Y/Z）定义。  \n【资料1】明确指出：“U、V 和 W 轴在三个相互正交的方向上产生线性运动。通常，X 与 U 平行，Y 与 V 平行，Z 与 W 平行。”  \n【资料2】和【资料3】共同确认：U、V、W 的默认 TYPE = LINEAR。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856033,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1012,
+      "completion_tokens": 139,
+      "prompt_tokens": 873,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1012,
+    "completion_tokens": 139,
+    "prompt_tokens": 873,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 3571.555799979251,
+  "finished_at": "2026-11-28 16:53:57"
+}

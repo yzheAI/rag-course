@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-5aa82bf21560ce93-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 263,
+      "text": "示：使用公制单位时，默认值不会被自动转换，请确保它们是合理的数值！伺服周期设定了系统的节拍。 延迟指计算机响应时间超出该周期的时长。 就像铁路系统一样，LinuxCNC要求所有操作严格且一致地遵循精确的时间线，否则将发生严重问题。 LinuxCNC要求并使用一种“实时”操作系统，其含义仅是：当LinuxCNC需要执行计算时，系统具有较低的延迟（即滞后）响应时间；且在LinuxCNC执行计算期间，不",
+      "document_id": 140,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7465858459472656,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1455,
+      "text": "能意在连接到设备上的 物理引脚 以实现通信，因此得名。 但大多数情况下并非如此。 想象一下对手动车床/铣床进行改造升级。 LinuxCNC 所实现的是机床对外呈现的方式， 至于画圆功能是在机床上已实现还是由 LinuxCNC 提供，属于次要问题。 向假想的改造升级系统中添加按钮以 发出 某种动作信号（例如急停）也很常见。 LinuxCNC 与机床融为一体。而这种融合正是通过 HAL 实现的。参数：",
+      "document_id": 157,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7364625930786133,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 998,
+      "text": "观察感兴趣区域，可清除先前高亮显示的路径。• '显示指令位置' — 此为 LinuxCNC 尝试到达的位置。运动停止后，此即为 LinuxCNC 尝试保持的位置。• '显示实际位置' — 实际位置是系统编码器读取（或步进发生器模拟）的测量位置。因 PID 调整、物理约束或位置量化等多种原因，该位置可能与指令位置略有差异。• '显示机床位置' — 此为经回零确立的未偏置坐标系下的位置。• '显示相对",
+      "document_id": 151,
+      "chunk_index": 30,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7302506566047668,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1471,
+      "text": "。在LinuxCNC中，您可能拥有一个50微秒线程和一个1 ms线程。 这些线程的创建基于BASE_PERIOD和SERVO_PERIOD，实际运行时间取决于INI文件中的对应数值。下一步是确定每个线程需要执行的操作。 其中部分决策在（几乎）所有 LinuxCNC 系统中均相同。 例如，motion-command-handler 始终被加入伺服线程。其他连接将由集成人员完成。 这些连接可能包括：",
+      "document_id": 157,
+      "chunk_index": 52,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7229295969009399,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 205,
+      "text": "开关、开关加编码器索引，或使用绝对编码器进行回零。 回零看似简单——仅需将每个关节移至已知位置，并相应设置LinuxCNC的内部变量即可。 然而，不同机床具有不同要求，回零操作实际上相当复杂。注意尽管可以在不使用回零开关/回零程序或限位开关的情况下运行LinuxCNC， 但这会削弱软限位所提供的额外安全性。Prerequisite• 负方向与正方向基于 Tool Movement，其可能与机床的实",
+      "document_id": 138,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7222684621810913,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.0013999924995
+}

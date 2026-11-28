@@ -1,0 +1,28 @@
+{
+  "kb_id": 85,
+  "kb_name": "chunk_v2",
+  "owner_id": 1,
+  "documents": 24,
+  "embedding_model": "shibing624/text2vec-base-chinese",
+  "embedding_revision": "183bb99aa7af74355fb58d16edf8c13ae7c5433e",
+  "embedding_dim": 768,
+  "vector_normalized": true,
+  "fixed": {
+    "size_chars": 200,
+    "overlap_chars": 40
+  },
+  "structured": {
+    "size_chars_soft": 200,
+    "overlap_sentences": 1
+  },
+  "counts": {
+    "fixed": 1629,
+    "structured": 1835
+  },
+  "limitations": [
+    "Chunking contrast includes boundary and overlap policy; not an isolated font-size ablation.",
+    "Same PDF extraction/pre-filtering used; inherited parser/chunker limitations remain.",
+    "IDs are local experiment IDs, not MySQL chunk IDs."
+  ],
+  "chunking_implementation_sha256": "9438f630c8c805969024553b1d83431ca7b7d35553add49f0ac74c7d5339c3f4"
+}

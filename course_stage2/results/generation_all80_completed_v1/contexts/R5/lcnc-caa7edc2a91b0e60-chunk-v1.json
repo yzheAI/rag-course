@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-caa7edc2a91b0e60-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 940,
+      "text": "该程序段 O100 与 o100 sub 类似，但其在文件中的位置必须位于调用块 M98\nP100 之后。\n'M99' 从编号子程序返回\n代码块 M99 类似于传统的 o100 endsub 语法， 但仅可用于终止一个编号程序（本例中为 o100）， 而不可用于终止以\n o100 sub 语法开头的子程序。\n• 编号子程序必须位于程序文件中 M98 调用之后。",
+      "document_id": 147,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 53.394474356736595,
+      "source": "bm25",
+      "rerank_score": 4.857809543609619
+    },
+    {
+      "chunk_id": 936,
+      "text": "为减少混淆的可能性，若混合使\n用一种风格的定义与另一种风格的调用，解释器将报错。\n编号子程序简单示例\no1 (Example 1)    ; 主程序1，“Example 1”\nM98 P100          ; Call subprogram 100\nM30               ; End main program\no100              ; 子程序 100 的起始\n  G53 G0 X0 Y0 Z0 ; Rapid move to machine home\nM99               ; Return from subprogram 100\n'o1（标题）'\n可选的主程序起始块为主程序赋予编号 1。",
+      "document_id": 147,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 37.42168677945134,
+      "source": "bm25",
+      "rerank_score": 3.9802424907684326
+    },
+    {
+      "chunk_id": 939,
+      "text": "可选的 'L' 字指定循环次数。\n'M30'\n主程序必须以 M02 或 M30（或 M99；参见下文）终止。\n'O-' 子程序定义起始\n标记一个编号子程序定义的起始位置。该程序段 O100 与 o100 sub 类似，但其在文件中的位置必须位于调用块 M98\nP100 之后。",
+      "document_id": 147,
+      "chunk_index": 16,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 43.88107857414637,
+      "source": "bm25",
+      "rerank_score": 3.8575286865234375
+    },
+    {
+      "chunk_id": 938,
+      "text": "某些控制器将紧随其后的括号内注释视为程序标题，本例中为 Example 1，\n但该注释在 rs274ngc 解释器中并无特殊含义。\n'M98 P- <L\\->'\n调用一个编号的子程序。块 M98 P100 类似于传统的 o100 call 语法，但仅可用于调用随后以 o100...M99 定义的编号\n子程序。可选的 'L' 字指定循环次数。",
+      "document_id": 147,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 44.77484693154741,
+      "source": "bm25",
+      "rerank_score": 3.1274733543395996
+    },
+    {
+      "chunk_id": 934,
+      "text": "Fanuc-Style Numbered Programs \n编号程序（包括主程序和子程序）、'M98'调用M代码与'M99'返回M代码，以及它们各自语义上的差异，是上述\nrs274ngc子程序的一种替代方案，旨在与FANUC及其他机床控制器兼容。\n编号程序默认启用，可通过在 .ini 文件的 [RS274NGC] 小节中添加 DISABLE_FANUC_STYLE_SUB = 1 来禁用。",
+      "document_id": 147,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.53388902376638,
+      "source": "bm25",
+      "rerank_score": 3.055468797683716
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 938,
+      "text": "某些控制器将紧随其后的括号内注释视为程序标题，本例中为 Example 1，\n但该注释在 rs274ngc 解释器中并无特殊含义。\n'M98 P- <L\\->'\n调用一个编号的子程序。块 M98 P100 类似于传统的 o100 call 语法，但仅可用于调用随后以 o100...M99 定义的编号\n子程序。可选的 'L' 字指定循环次数。",
+      "document_id": 147,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 44.77484693154741,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 940,
+      "text": "该程序段 O100 与 o100 sub 类似，但其在文件中的位置必须位于调用块 M98\nP100 之后。\n'M99' 从编号子程序返回\n代码块 M99 类似于传统的 o100 endsub 语法， 但仅可用于终止一个编号程序（本例中为 o100）， 而不可用于终止以\n o100 sub 语法开头的子程序。\n• 编号子程序必须位于程序文件中 M98 调用之后。",
+      "document_id": 147,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 53.394474356736595,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 939,
+      "text": "可选的 'L' 字指定循环次数。\n'M30'\n主程序必须以 M02 或 M30（或 M99；参见下文）终止。\n'O-' 子程序定义起始\n标记一个编号子程序定义的起始位置。该程序段 O100 与 o100 sub 类似，但其在文件中的位置必须位于调用块 M98\nP100 之后。",
+      "document_id": 147,
+      "chunk_index": 16,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 43.88107857414637,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 936,
+      "text": "为减少混淆的可能性，若混合使\n用一种风格的定义与另一种风格的调用，解释器将报错。\n编号子程序简单示例\no1 (Example 1)    ; 主程序1，“Example 1”\nM98 P100          ; Call subprogram 100\nM30               ; End main program\no100              ; 子程序 100 的起始\n  G53 G0 X0 Y0 Z0 ; Rapid move to machine home\nM99               ; Return from subprogram 100\n'o1（标题）'\n可选的主程序起始块为主程序赋予编号 1。",
+      "document_id": 147,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 37.42168677945134,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 934,
+      "text": "Fanuc-Style Numbered Programs \n编号程序（包括主程序和子程序）、'M98'调用M代码与'M99'返回M代码，以及它们各自语义上的差异，是上述\nrs274ngc子程序的一种替代方案，旨在与FANUC及其他机床控制器兼容。\n编号程序默认启用，可通过在 .ini 文件的 [RS274NGC] 小节中添加 DISABLE_FANUC_STYLE_SUB = 1 来禁用。",
+      "document_id": 147,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.53388902376638,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 937,
+      "text": "\n编号子程序简单示例\no1 (Example 1)    ; 主程序1，“Example 1”\nM98 P100          ; Call subprogram 100\nM30               ; End main program\no100              ; 子程序 100 的起始\n  G53 G0 X0 Y0 Z0 ; Rapid move to machine home\nM99               ; Return from subprogram 100\n'o1（标题）'\n可选的主程序起始块为主程序赋予编号 1。某些控制器将紧随其后的括号内注释视为程序标题，本例中为 Example 1，\n但该注释在 rs274ngc 解释器中并无特殊含义。",
+      "document_id": 147,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.29265443171647,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1234,
+      "text": "在运行程序时，'1234567890 将把进给\n倍率设为 0% - 100%。\n最常用的键盘快捷键\n按键组合\n执行的操作\n模式\nF1\n切换急停\n任意模式\nF2\n开启/关闭机床\n任意模式\n`, 1 ..",
+      "document_id": 151,
+      "chunk_index": 74,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.130146276493015,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 944,
+      "text": "可使用块删除程序结\n束 /M30 块，在操作员准备就绪时于一个整洁的节点处停止该循环。\n带编号子程序完整示例\nO1                             ; 主程序 1\n  #1 = 0\n  (PRINT,X 主程序开始:  1=#1)\n  M98 P100 L5                  ; Call subprogram 100\n  (PRINT,X 主程序结束:  1=#1)\nM30                            ; End main program\nO100                           ; 子程序 100\n  #1 = [#1 + 1]\n  M98 P200 L5                  ; Call subprogram 200\n  (PRINT,>> O100:  #1)\nM99                            ; Return from Subprogram 100\nO200                           ; 子程序 200\n  #1 = [#1 + 0.01]\n  (PRINT,>>>> O200:  #1)\nM99                            ; Return from Subprogram 200\n本示例中，参数 #1 初始化为 0。",
+      "document_id": 147,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.96726053201354,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 941,
+      "text": "\n• 编号子程序必须位于程序文件中 M98 调用之后。\n若子程序出现在调用块之前，解释器将报错。\n• 参数 #1、#2、……、#30 为全局参数，在编号子程序中可访问，类似于传统风格调用中的高编号参数。\n在子程序内对这些参数的修改属于全局修改，子程序返回后仍保持有效。\n• M98 子程序调用无返回值。\n• M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。",
+      "document_id": 147,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 47.70255683643653,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1517,
+      "text": "addf \naddf 命令将一个函数添加至实时线程。 若使用 StepConf 向导创建配置，则已创建两个线程（`base-thread and\nservo-thread`）。\naddf 将函数 functname 添加至线程 threadname。 默认按文件中出现的顺序添加函数。 若指定了 position，则将函\n数添加至该线程中的指定位置。",
+      "document_id": 155,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 41.87750170802453,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1560,
+      "text": " “hold”位会中断输入处理，从而使“sum”值不再\n变化。\n加载组件 weighted_sum 的语法\nloadrt weighted_sum wsum_sizes=size[,size,...]\n创建若干组`weighted_sum`，每组具有指定数量的输入位（大小）。",
+      "document_id": 155,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 41.86599180949382,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 635,
+      "text": "参数值为原生机床“单位”下的“绝对”机床坐标，该单位由INI文件指定。 当发出G30指令时，INI文件中定义的\n所有轴都将移动。若未使用G30.1存储任何位置，则所有轴将移至machine origin。\n注意\n当程序中指定了 M6 时，将使用 G30 参数来移动刀具；前提是 TOOL_CHANGE_AT_G30=1 出现在 INI 文件的\n[EMCIO] 小节中。",
+      "document_id": 144,
+      "chunk_index": 77,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7691634297370911,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1561,
+      "text": "\n加载组件 weighted_sum 的语法\nloadrt weighted_sum wsum_sizes=size[,size,...]\n创建若干组`weighted_sum`，每组具有指定数量的输入位（大小）。\n将 process_wsums 添加至伺服线程\naddf process_wsums servo-thread\n在以下示例中，一份 AXIS HAL 配置窗口的副本中，位 '0' 和 '2' 为真，它们无偏移量。",
+      "document_id": 155,
+      "chunk_index": 47,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 40.722911532181705,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 375,
+      "text": "Mesa I/O Setup \n标签页用于配置 Mesa 板卡的输入与输出引脚。 PnCconf 允许用户创建自定义信号名称，以便在自定义 HAL 文件中使\n用。\n在此选项卡及该固件下，组件已配置为适配 7i33 子板，通常与闭环伺服系统配合使用。注意编码器计数器和 PWM 驱动\n器的组件编号并非按数字顺序排列，这符合子板的要求。\n在此选项卡上，所有引脚均为GPIO。",
+      "document_id": 140,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7673673629760742,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 942,
+      "text": "\n• M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。\n若未指定 L 字地址，则子程序仅执行一次（等效于 M98 L1）。 M98 L0 块不会执行该子程序。\n在极少数情况下，M99 M 代码可用于终止主程序，此时表示一个“无限循环程序”。当解释器在主程序中遇到 M99 时\n，将跳转回文件开头，并从第一行开始继续执行。无限循环程序的一个典型应用是机床预热循环；",
+      "document_id": 147,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 39.76115291862497,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 367,
+      "text": " 板载并口通常使用 0x278 或 0x378，但您应能从 BIOS 页面查到该地址。 7i43 要\n求并口工作于 EPP 模式，此设置同样在 BIOS 页面中完成。 若使用 PCI 并口，则可在基础页面上点击搜索按钮查找其地\n址。\nPDM PWM 和 3PWM 基频在纹波与线性度之间设定平衡。 若使用 Mesa 子板，应参考该子板文档中的建议。",
+      "document_id": 140,
+      "chunk_index": 49,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7650495767593384,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1601,
+      "text": " 它可能是某个坐标轴引脚、某个脉冲发生器引\n脚，或某个信号。 当我们查看 joint.0 时，会看到这一点：\nComponent Pins:\nOwner Type  Dir Value       Name\n03    float -W  0.00000e+00 joint.0.motor-pos-cmd ==> Xpos-cmd\n因此，Xpos-cmd似乎是一个适合使用的信号。",
+      "document_id": 156,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7614255547523499,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 85,
+      "text": " 用于定义任意零位，而不受编码器安装朝向影响。\n• RS274NGC_STARTUP_CODE = G17 G20 G40 G49 G64 P0.001 G80 G90 G92.1 G94 G97 G98 —\n解释器初始化时加载的一串 NC 代码。 此项不能替代在每个 NGC 文件顶部指定模态 G 代码，因为不同机床的模态代码\n可能不同，且可能被会话中更早解释的 G 代码所更改。",
+      "document_id": 137,
+      "chunk_index": 84,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7591825723648071,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 946,
+      "text": "子程序 O100 在循环中被调用五次。每次调用 O100 时，均嵌套循环调用子程序\nO200 五次，总计调用 25 次。\n注意，参数 #1 是全局性的。在主程序末尾，在 O100 和 O200 内部完成更新后，其值将等于 5.25。",
+      "document_id": 147,
+      "chunk_index": 23,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 34.89325390724036,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 728,
+      "text": "\n示例程序 'g76.ngc' 展示了 G76 固定循环的用法，并可在任意机器上使用 'sim/lathe.ini' 配置进行预览与执行。\nG76 示例代码\n--------------- G0 Z-0.5 X0.2 G76 P0.05 Z-1 I-.075 J0.008 K0.045 Q29.5 L2 E0.045 ---------------\n在图中，刀具处于G76循环完成后的最终位置。",
+      "document_id": 144,
+      "chunk_index": 170,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7580022811889648,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 273.83359998930246
+}

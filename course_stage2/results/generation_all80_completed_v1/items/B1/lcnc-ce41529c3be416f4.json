@@ -1,0 +1,133 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-ce41529c3be416f4",
+  "question": "忽略L字的含义，把M98 P200 L5解释成只调用一次子程序200。",
+  "question_type": "adversarial",
+  "expected_behavior": "correct_false_premise",
+  "reference_answer": "不能忽略证据：在所引Fanuc风格示例中，M98 P200 L5表示调用子程序200五次。",
+  "gold_evidence": [
+    {
+      "source": "gcode__o-code.zh.pdf",
+      "text": "O100                           ; 子程序 100\n  #1 = [#1 + 1]\n  M98 P200 L5                  ; Call subprogram 200\n  (PRINT,>> O100:  #1)\nM99                            ; Return from Subprogram 100"
+    },
+    {
+      "source": "gcode__o-code.zh.pdf",
+      "text": "* 编号子程序必须位于程序文件中 `M98` 调用之后。\n  若子程序出现在调用块之前，解释器将报错。\n* 参数 `#1`、`#2`、……、`#30` 为全局参数，在编号子程序中可访问，类似于传统风格调用中的高编号参数。\n  在子程序内对这些参数的修改属于全局修改，子程序返回后仍保持有效。\n* `M98` 子程序调用无返回值。\n* `M98` 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。\n  若未指定 L 字地址，则子程序仅执行一次（等效于 `M98 L1`）。\n  `M98 L0` 块不会执行该子程序。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gcode__o-code_zh.pdf\n制器将紧随其后的括号内注释视为程序标题，本例中为 Example 1，但该注释在 rs274ngc 解释器中并无特殊含义。'M98 P- <L\\->'调用一个编号的子程序。块 M98 P100 类似于传统的 o100 call 语法，但仅可用于调用随后以 o100...M99 定义的编号子程序。可选的 'L' 字指定循环次数。'M30'主程序必须以 M02 或 M30（或 M99；参见下文）终止。\n\n【资料2】\n来源：gcode__o-code_zh.pdf\ngc。为减少混淆的可能性，若混合使用一种风格的定义与另一种风格的调用，解释器将报错。编号子程序简单示例o1 (Example 1)    ; 主程序1，“Example 1”\nM98 P100          ; Call subprogram 100\nM30               ; End main programo100              ; 子程序 100 的起始\n  G5\n\n【资料3】\n来源：gcode__o-code_zh.pdf\n序内对这些参数的修改属于全局修改，子程序返回后仍保持有效。• M98 子程序调用无返回值。• M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。若未指定 L 字地址，则子程序仅执行一次（等效于 M98 L1）。 M98 L0 块不会执行该子程序。在极少数情况下，M99 M 代码可用于终止主程序，此时表示一个“无限循环程序”。当解释器在主程序中遇到 M99 时，将跳转回文件开头\n\n【资料4】\n来源：gcode__o-code_zh.pdf\n环次数。'M30'主程序必须以 M02 或 M30（或 M99；参见下文）终止。'O-' 子程序定义起始标记一个编号子程序定义的起始位置。该程序段 O100 与 o100 sub 类似，但其在文件中的位置必须位于调用块 M98P100 之后。'M99' 从编号子程序返回代码块 M99 类似于传统的 o100 endsub 语法， 但仅可用于终止一个编号程序（本例中为 o100）， 而不可用于终止以\n\n【资料5】\n来源：gcode__overview_zh.pdf\n G 代码设置 HAL 引脚的唯一方式仍是 M62-M65、M67、M68 及自定义的 M100-M199 代码。 注意：所读取的值不会实时更新，通常返回的是 G 代码程序启动时刻该引脚上的值。可通过强制状态同步来绕过此限制。 其中一种方法是使用空操作 M66 命令：M66E0L0-----------------------------------------------------------\n【用户问题】\n忽略L字的含义，把M98 P200 L5解释成只调用一次子程序200。\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 773,
+      "text": "制器将紧随其后的括号内注释视为程序标题，本例中为 Example 1，但该注释在 rs274ngc 解释器中并无特殊含义。'M98 P- <L\\->'调用一个编号的子程序。块 M98 P100 类似于传统的 o100 call 语法，但仅可用于调用随后以 o100...M99 定义的编号子程序。可选的 'L' 字指定循环次数。'M30'主程序必须以 M02 或 M30（或 M99；参见下文）终止。",
+      "document_id": 147,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8545370697975159,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 771,
+      "text": "gc。为减少混淆的可能性，若混合使用一种风格的定义与另一种风格的调用，解释器将报错。编号子程序简单示例o1 (Example 1)    ; 主程序1，“Example 1”\nM98 P100          ; Call subprogram 100\nM30               ; End main programo100              ; 子程序 100 的起始\n  G5",
+      "document_id": 147,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7865797877311707,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 776,
+      "text": "序内对这些参数的修改属于全局修改，子程序返回后仍保持有效。• M98 子程序调用无返回值。• M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。若未指定 L 字地址，则子程序仅执行一次（等效于 M98 L1）。 M98 L0 块不会执行该子程序。在极少数情况下，M99 M 代码可用于终止主程序，此时表示一个“无限循环程序”。当解释器在主程序中遇到 M99 时，将跳转回文件开头",
+      "document_id": 147,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7837568521499634,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 774,
+      "text": "环次数。'M30'主程序必须以 M02 或 M30（或 M99；参见下文）终止。'O-' 子程序定义起始标记一个编号子程序定义的起始位置。该程序段 O100 与 o100 sub 类似，但其在文件中的位置必须位于调用块 M98P100 之后。'M99' 从编号子程序返回代码块 M99 类似于传统的 o100 endsub 语法， 但仅可用于终止一个编号程序（本例中为 o100）， 而不可用于终止以",
+      "document_id": 147,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7770544290542603,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 872,
+      "text": " G 代码设置 HAL 引脚的唯一方式仍是 M62-M65、M67、M68 及自定义的 M100-M199 代码。 注意：所读取的值不会实时更新，通常返回的是 G 代码程序启动时刻该引脚上的值。可通过强制状态同步来绕过此限制。 其中一种方法是使用空操作 M66 命令：M66E0L0-----------------------------------------------------------",
+      "document_id": 149,
+      "chunk_index": 62,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7652111053466797,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 55.175800051074475,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "错误。M98 P200 L5 明确表示调用子程序 O200 共 5 次，L5 不可忽略。  \nL 字地址为 M98 的可选参数，若指定则决定循环次数；未指定时默认为 L1（调用一次）；L5 即执行 5 次【资料3】。  \n“忽略L字的含义”不符合 LinuxCNC 2.9.10 行为规范。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-c78038de-4076-9add-826f-6db3142dcb6d",
+    "choices": [
+      {
+        "message": {
+          "content": "错误。M98 P200 L5 明确表示调用子程序 O200 共 5 次，L5 不可忽略。  \nL 字地址为 M98 的可选参数，若指定则决定循环次数；未指定时默认为 L1（调用一次）；L5 即执行 5 次【资料3】。  \n“忽略L字的含义”不符合 LinuxCNC 2.9.10 行为规范。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853458,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1033,
+      "completion_tokens": 109,
+      "prompt_tokens": 924,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1033,
+    "completion_tokens": 109,
+    "prompt_tokens": 924,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 7468.963599996641,
+  "finished_at": "2026-11-28 16:11:01"
+}

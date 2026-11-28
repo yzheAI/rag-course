@@ -1,0 +1,12 @@
+{
+  "completed": 32,
+  "usage": {
+    "prompt_tokens": 40568,
+    "completion_tokens": 6980,
+    "total_tokens": 47548
+  },
+  "same_contexts": true,
+  "same_generation_parameters": true,
+  "prompt_sha256": "182d8421eb0b3c2c70bf01a1aef92e866b4f9af511c7e4b63faefd8ad5a4c875",
+  "human_reviewed": 0
+}

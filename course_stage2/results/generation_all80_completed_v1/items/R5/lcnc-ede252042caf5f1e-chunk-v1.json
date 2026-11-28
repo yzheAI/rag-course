@@ -1,0 +1,375 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-ede252042caf5f1e-chunk-v1",
+  "question": "当 `HOME_USE_INDEX = YES` 时，LinuxCNC 在什么信号边沿进行锁存？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "LinuxCNC 将在索引脉冲的上升沿（rising edge）进行锁存。",
+  "gold_evidence": [
+    {
+      "source": "config__ini-homing_zh.pdf",
+      "text": "HOME_USE_INDEX \n指定是否存在索引脉冲。 若该标志为真（HOME_USE_INDEX = YES），LinuxCNC 将在索引脉冲的上升沿锁存。 若为\n假，LinuxCNC 将在回零开关的上升沿或下降沿锁存（具体取决于 HOME_SEARCH_VEL 和 HOME_LATCH_VEL 的符号）\n。 默认值为 NO。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__ini-homing_zh.pdf\nHOME_USE_INDEX \n指定是否存在索引脉冲。 若该标志为真（HOME_USE_INDEX = YES），LinuxCNC 将在索引脉冲的上升沿锁存。 若为\n假，LinuxCNC 将在回零开关的上升沿或下降沿锁存（具体取决于 HOME_SEARCH_VEL 和 HOME_LATCH_VEL 的符号）\n。 默认值为 NO。\n\n【资料2】\n来源：config__ini-homing_zh.pdf\n （此时，LinuxCNC 首先从开关处退离，再以锁存速度重新朝开关方向移动。） 若\nHOME_SEARCH_VEL 和 HOME_LATCH_VEL 符号相反，则锁存阶段将在与搜索阶段相反的方向上进行。 这意味着\nLinuxCNC 将在离开开关后锁存第一个脉冲。 若 HOME_SEARCH_VEL 为零（表示无回零开关），且此参数非零，则\nLinuxCNC 将继续执行索引脉冲搜索。\n\n【资料3】\n来源：config__ini-config_zh.pdf\n\n 此值必须为正数。\n• HOME_USE_INDEX = NO —\n若本关节所用编码器具有索引脉冲，且运动控制卡支持该信号，则可将其设为 yes。 设为 yes 时，将影响所采用的归零\n模式类型。 当前，除非您使用处于速度模式并配合 PID 的 StepGen，否则无法对步进电机执行基于索引脉冲的归零。\n\n【资料4】\n来源：config__ini-homing_zh.pdf\nHOME_LATCH_VEL \n指定 LinuxCNC 在最终精确确定回零开关（若存在）及索引脉冲位置（若存在）时所用的速度与方向。 该速度通常比搜\n索速度更慢，以最大限度提高精度。 若 HOME_SEARCH_VEL 和 HOME_LATCH_VEL 符号相同，则锁存阶段将在与搜\n索阶段相同的方向上进行。 （此时，LinuxCNC 首先从开关处退离，再以锁存速度重新朝开关方向移动。\n\n【资料5】\n来源：config__pncconf_zh.pdf\n启动 LinuxCNC 时，若收到“处于限\n位状态”（on-limit）警告，而实际轴并未触碰开关，则对信号取反很可能是解决方案。（可使用 HALMETER 检查对应\n HAL 信号，例如：joint.0.pos-lim-sw-in X 轴正向限位开关）\n若您使用限位开关，则不妨同时将其用作回零开关。\n【用户问题】\n当 `HOME_USE_INDEX = YES` 时，LinuxCNC 在什么信号边沿进行锁存？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 284,
+      "text": "HOME_USE_INDEX \n指定是否存在索引脉冲。 若该标志为真（HOME_USE_INDEX = YES），LinuxCNC 将在索引脉冲的上升沿锁存。 若为\n假，LinuxCNC 将在回零开关的上升沿或下降沿锁存（具体取决于 HOME_SEARCH_VEL 和 HOME_LATCH_VEL 的符号）\n。 默认值为 NO。",
+      "document_id": 138,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 57.35897133597849,
+      "source": "bm25",
+      "rerank_score": 8.694380760192871
+    },
+    {
+      "chunk_id": 279,
+      "text": " （此时，LinuxCNC 首先从开关处退离，再以锁存速度重新朝开关方向移动。） 若\nHOME_SEARCH_VEL 和 HOME_LATCH_VEL 符号相反，则锁存阶段将在与搜索阶段相反的方向上进行。 这意味着\nLinuxCNC 将在离开开关后锁存第一个脉冲。 若 HOME_SEARCH_VEL 为零（表示无回零开关），且此参数非零，则\nLinuxCNC 将继续执行索引脉冲搜索。",
+      "document_id": 138,
+      "chunk_index": 20,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 43.13796400006836,
+      "source": "bm25",
+      "rerank_score": 6.9790520668029785
+    },
+    {
+      "chunk_id": 206,
+      "text": "\n 此值必须为正数。\n• HOME_USE_INDEX = NO —\n若本关节所用编码器具有索引脉冲，且运动控制卡支持该信号，则可将其设为 yes。 设为 yes 时，将影响所采用的归零\n模式类型。 当前，除非您使用处于速度模式并配合 PID 的 StepGen，否则无法对步进电机执行基于索引脉冲的归零。",
+      "document_id": 137,
+      "chunk_index": 205,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 42.83382145167855,
+      "source": "bm25",
+      "rerank_score": 6.076176166534424
+    },
+    {
+      "chunk_id": 278,
+      "text": "HOME_LATCH_VEL \n指定 LinuxCNC 在最终精确确定回零开关（若存在）及索引脉冲位置（若存在）时所用的速度与方向。 该速度通常比搜\n索速度更慢，以最大限度提高精度。 若 HOME_SEARCH_VEL 和 HOME_LATCH_VEL 符号相同，则锁存阶段将在与搜\n索阶段相同的方向上进行。 （此时，LinuxCNC 首先从开关处退离，再以锁存速度重新朝开关方向移动。",
+      "document_id": 138,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 42.796760930831404,
+      "source": "bm25",
+      "rerank_score": 5.929378986358643
+    },
+    {
+      "chunk_id": 398,
+      "text": "启动 LinuxCNC 时，若收到“处于限\n位状态”（on-limit）警告，而实际轴并未触碰开关，则对信号取反很可能是解决方案。（可使用 HALMETER 检查对应\n HAL 信号，例如：joint.0.pos-lim-sw-in X 轴正向限位开关）\n若您使用限位开关，则不妨同时将其用作回零开关。",
+      "document_id": 140,
+      "chunk_index": 80,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7568777203559875,
+      "source": "faiss",
+      "rerank_score": 3.9583139419555664
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 284,
+      "text": "HOME_USE_INDEX \n指定是否存在索引脉冲。 若该标志为真（HOME_USE_INDEX = YES），LinuxCNC 将在索引脉冲的上升沿锁存。 若为\n假，LinuxCNC 将在回零开关的上升沿或下降沿锁存（具体取决于 HOME_SEARCH_VEL 和 HOME_LATCH_VEL 的符号）\n。 默认值为 NO。",
+      "document_id": 138,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 57.35897133597849,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 278,
+      "text": "HOME_LATCH_VEL \n指定 LinuxCNC 在最终精确确定回零开关（若存在）及索引脉冲位置（若存在）时所用的速度与方向。 该速度通常比搜\n索速度更慢，以最大限度提高精度。 若 HOME_SEARCH_VEL 和 HOME_LATCH_VEL 符号相同，则锁存阶段将在与搜\n索阶段相同的方向上进行。 （此时，LinuxCNC 首先从开关处退离，再以锁存速度重新朝开关方向移动。",
+      "document_id": 138,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 42.796760930831404,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 285,
+      "text": " 默认值为 NO。\n注意\nHOME_USE_INDEX 需要在您的 HAL 文件中连接至 joint.n.index-enable，其来源为 encoder.n.index-enable。",
+      "document_id": 138,
+      "chunk_index": 26,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 42.57029861454901,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 279,
+      "text": " （此时，LinuxCNC 首先从开关处退离，再以锁存速度重新朝开关方向移动。） 若\nHOME_SEARCH_VEL 和 HOME_LATCH_VEL 符号相反，则锁存阶段将在与搜索阶段相反的方向上进行。 这意味着\nLinuxCNC 将在离开开关后锁存第一个脉冲。 若 HOME_SEARCH_VEL 为零（表示无回零开关），且此参数非零，则\nLinuxCNC 将继续执行索引脉冲搜索。",
+      "document_id": 138,
+      "chunk_index": 20,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 43.13796400006836,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 286,
+      "text": "HOME_INDEX_NO_ENCODER_RESET \n默认值为NO。 若用于该关节的编码器在关节index_enable HAL引脚置位后检测到索引脉冲时并不重置其计数器，则应\n使用YES。 仅适用于HOME_USE_INDEX = YES。",
+      "document_id": 138,
+      "chunk_index": 27,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 54.99657110341601,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 282,
+      "text": "HOME_IGNORE_LIMITS \n可取值为 YES / NO。此参数的默认值为 NO。 该标志决定LinuxCNC在回零过程中是否忽略该关节的限位开关输入。 此\n设置不会忽略其他关节的限位输入。 若您未设置独立的回零开关，请将其设为 YES，并在HAL中将限位开关信号连接至\n该关节的回零开关输入端。 LinuxCNC将在该关节回零过程中忽略其限位开关输入。",
+      "document_id": 138,
+      "chunk_index": 23,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 39.199916358858545,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 207,
+      "text": " 当前，除非您使用处于速度模式并配合 PID 的 StepGen，否则无法对步进电机执行基于索引脉冲的归零。\n• HOME_INDEX_NO_ENCODER_RESET = NO —\n若本关节所用编码器在检测到索引脉冲后、关节 index_enable HAL 引脚置位时不会重置其计数器，则应设为 YES。 仅\n适用于 HOME_USE_INDEX = YES。",
+      "document_id": 137,
+      "chunk_index": 206,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 53.359901242163986,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 281,
+      "text": "HOME_FINAL_VEL \n它指定 LinuxCNC 从 HOME_OFFSET 移动至 HOME 位置时所用的速度。若 INI 文件中缺失 HOME_FINAL_VEL， 则该\n移动将采用关节最大速度。 该值必须为正数。",
+      "document_id": 138,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.72560762879247,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 294,
+      "text": "当发出归零（homing）该坐标轴的请求时，当前坐标轴位置将被设为'[JOINT_n]HOME_OFFSET'\n的值。\n最终移至 '[JOINT_n]HOME' 位置的操作是可选的，具体取决于 'HOME_ABSOLUTE_ENCODER' 设置：\nHOME_ABSOLUTE_ENCODER = 0 (Default) joint does not use an absolute encoder\nHOME_ABSOLUTE_ENCODER = 1 Absolute encoder, final move to [JOINT_n]HOME\nHOME_ABSOLUTE_ENCODER = 2 Absolute encoder, NO final move to [JOINT_n]HOME",
+      "document_id": 138,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.26825475009521,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 208,
+      "text": " 仅\n适用于 HOME_USE_INDEX = YES。\n• HOME_IGNORE_LIMITS = NO —\n当您将限位开关用作归零开关时，此项应设为 YES。 设为 YES 后，在归零过程中将忽略该关节的限位开关。 您必须配\n置归零过程，确保归零运动结束时归零/限位开关不处于触发状态；否则归零运动结束后将报限位开关错误。",
+      "document_id": 137,
+      "chunk_index": 207,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 54.19808586458641,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 398,
+      "text": "启动 LinuxCNC 时，若收到“处于限\n位状态”（on-limit）警告，而实际轴并未触碰开关，则对信号取反很可能是解决方案。（可使用 HALMETER 检查对应\n HAL 信号，例如：joint.0.pos-lim-sw-in X 轴正向限位开关）\n若您使用限位开关，则不妨同时将其用作回零开关。",
+      "document_id": 140,
+      "chunk_index": 80,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7568777203559875,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 305,
+      "text": "Immediate Homing \n若某关节无回零开关，或为旋转关节等无逻辑回零位置的关节，且您希望在 AXIS 图形界面中单击“全部回零”按钮时，\n该关节于当前位置执行回零操作， 则需为该关节配置以下 INI 条目。\nHOME_SEARCH_VEL = 0\nHOME_LATCH_VEL = 0\nHOME_USE_INDEX = NO\nHOME_OFFSET = 0 (Or the home position offset (HOME))\nHOME_SEQUENCE = 0 (or other valid sequence number)\n注意\n未指定的HOME_SEARCH_VEL、HOME_LATCH_VEL、HOME_USE_INDEX、HOME及HOME_OFFSET的默认值均为*\n零*，因此在请求立即回零时可省略这些参数。",
+      "document_id": 138,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 47.98154083971505,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 293,
+      "text": "HOME_ABSOLUTE_ENCODER \n用于绝对式编码器。当发出归零（homing）该坐标轴的请求时，当前坐标轴位置将被设为'[JOINT_n]HOME_OFFSET'\n的值。",
+      "document_id": 138,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7563940286636353,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 306,
+      "text": "\nHOME_SEARCH_VEL = 0\nHOME_LATCH_VEL = 0\nHOME_USE_INDEX = NO\nHOME_OFFSET = 0 (Or the home position offset (HOME))\nHOME_SEQUENCE = 0 (or other valid sequence number)\n注意\n未指定的HOME_SEARCH_VEL、HOME_LATCH_VEL、HOME_USE_INDEX、HOME及HOME_OFFSET的默认值均为*\n零*，因此在请求立即回零时可省略这些参数。 通常应包含有效的HOME_SEQUENCE编号，因为如上所述，省略\nHOME_SEQUENCE将导致该关节从*全部回零（HOME ALL）*行为中排除。",
+      "document_id": 138,
+      "chunk_index": 47,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 47.513255842937234,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1569,
+      "text": "\n       独立运行时，LinuxCNC必须处于运行状态。\n限制浮点数小数位数的示例，并在当前目录中使用名为 my.halshow 的文件：\n有关格式的更多信息，请参阅 https://www.tcl.tk/man/tcl/TclCmd/format.html[the Tcl 格式手册页。\n如上图所示，其显示界面左侧为树状视图，类似于您在文件浏览器中所见。",
+      "document_id": 156,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7547995448112488,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 206,
+      "text": "\n 此值必须为正数。\n• HOME_USE_INDEX = NO —\n若本关节所用编码器具有索引脉冲，且运动控制卡支持该信号，则可将其设为 yes。 设为 yes 时，将影响所采用的归零\n模式类型。 当前，除非您使用处于速度模式并配合 PID 的 StepGen，否则无法对步进电机执行基于索引脉冲的归零。",
+      "document_id": 137,
+      "chunk_index": 205,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 42.83382145167855,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1787,
+      "text": "\n        在非交互式运行 linuxcnc 测试时使用。\n    -l：使用上次使用的 INI 文件\n    -k：在 HAL 文件存在错误时继续运行\n    -t \"tpmodulename [parameters]\"\n            指定自定义轨迹规划模块\n            覆盖可选的 INI 设置 [TRAJ]TPMOD\n    -m \"homemodulename [parameters]\"\n            指定自定义回零模块\n            覆盖可选的 INI 设置 [EMCMOT]HOMEMOD\n    -H \"dirname\"：在搜索 INI 目录和系统库（/home/git/linuxcnc-dev/lib/hallib）前，先在 dirname 目录中搜索 HAL 文件\n注意：\n    -H \"dirname\" 选项可多次指定\n若 linuxcnc 脚本接收一个 INI 文件作为参数，则它将读取该 INI 文件并启动 LinuxCNC。",
+      "document_id": 159,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7498202919960022,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1785,
+      "text": "Starting LinuxCNC \nRunning LinuxCNC \n$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件\n选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_debug.txt 的行为。",
+      "document_id": 159,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7498161196708679,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1786,
+      "text": "Starting LinuxCNC \nRunning LinuxCNC \n$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件\n选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_debug.txt 的行为。\n        在非交互式运行 linuxcnc 测试时使用。",
+      "document_id": 159,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7488293647766113,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 252,
+      "text": "\n• HOME_SEQUENCE = 0 - FIXME: Spindle homing not yet working\nControls where in the general homing sequence the spindle homing rotations occur. Set the\n`HOME_SEARCH_VELOCITY 设为零，以避免回零序列期间主轴旋转。",
+      "document_id": 137,
+      "chunk_index": 251,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 42.19666624429144,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 274.12070002174005,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在 `HOME_USE_INDEX = YES` 时，LinuxCNC 在索引脉冲的**上升沿**锁存。  \n【资料1】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-9a8a17ec-928b-94f7-b868-bfa7ca82a096",
+    "choices": [
+      {
+        "message": {
+          "content": "在 `HOME_USE_INDEX = YES` 时，LinuxCNC 在索引脉冲的**上升沿**锁存。  \n【资料1】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855936,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 808,
+      "completion_tokens": 32,
+      "prompt_tokens": 776,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 808,
+    "completion_tokens": 32,
+    "prompt_tokens": 776,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 1143.639699963387,
+  "finished_at": "2026-11-28 16:52:17"
+}

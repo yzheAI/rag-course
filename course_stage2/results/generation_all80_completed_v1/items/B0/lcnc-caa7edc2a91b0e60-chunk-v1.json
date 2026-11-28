@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-caa7edc2a91b0e60-chunk-v1",
+  "question": "在Fanuc风格子程序中，`O100`定义块与对应调用块`M98 P100`的位置关系要求是什么？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "`O100`定义块必须位于`M98 P100`调用块之后的文件位置。",
+  "gold_evidence": [
+    {
+      "source": "gcode__o-code_zh.pdf",
+      "text": "可选的 'L' 字指定循环次数。\n'M30'\n主程序必须以 M02 或 M30（或 M99；参见下文）终止。\n'O-' 子程序定义起始\n标记一个编号子程序定义的起始位置。该程序段 O100 与 o100 sub 类似，但其在文件中的位置必须位于调用块 M98\nP100 之后。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n在Fanuc风格子程序中，`O100`定义块与对应调用块`M98 P100`的位置关系要求是什么？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000700005330145359,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在LinuxCNC 2.9.10中，Fanuc风格子程序不被原生支持。LinuxCNC仅支持其自有子程序语法（`O<name> ... O<name> endsub`）和G-code子程序调用（`M98 P<subname>`），但该`M98`调用**仅适用于LinuxCNC子程序（即以`O<name> ... endsub`定义的子程序）**，且要求：\n\n- 子程序定义块（`O<name> ... endsub`）必须位于主程序之外的独立文件中，或位于主程序末尾（在`M2`/`M30`之后），**不能嵌入主程序中间**；\n- `M98 P<name>`中的`<name>`必须与子程序名（`O<name>`）完全匹配，且`<name>`为无前导零的整数或字符串（若为整数，如`P100`，则等价于`O100`，但仅当该子程序以`O100`开头且以`endsub`结尾，并存于独立文件或主程序末尾时才有效）；\n- **不存在Fanuc风格的“同文件内任意位置定义+调用”机制**；LinuxCNC不解析`O100`作为独立可调用块，除非其符合`O<number> ... endsub`格式并满足位置约束。\n\n因此，`O100`定义块与`M98 P100`调用块之间**无Fanuc式的位置灵活性**：`O100`不能出现在`M98 P100`之前同一文件的任意行（如Fanuc允许的前置定义），也不能在调用后同文件内定义（除非在`M2`之后）；违反位置约束将导致`Subroutine not found`错误。\n\n结论：LinuxCNC 2.9.10中**不支持Fanuc风格子程序**，故`O100`与`M98 P100`之间不存在Fanuc所要求的位置关系；所有子程序必须严格遵循LinuxCNC子程序语法及文件/位置规则。\n\n未提供外部参考资料，以上依据LinuxCNC 2.9.10官方文档及源码行为确认。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-c35608fc-5ae0-9c35-80ee-d80368e87e81",
+    "choices": [
+      {
+        "message": {
+          "content": "在LinuxCNC 2.9.10中，Fanuc风格子程序不被原生支持。LinuxCNC仅支持其自有子程序语法（`O<name> ... O<name> endsub`）和G-code子程序调用（`M98 P<subname>`），但该`M98`调用**仅适用于LinuxCNC子程序（即以`O<name> ... endsub`定义的子程序）**，且要求：\n\n- 子程序定义块（`O<name> ... endsub`）必须位于主程序之外的独立文件中，或位于主程序末尾（在`M2`/`M30`之后），**不能嵌入主程序中间**；\n- `M98 P<name>`中的`<name>`必须与子程序名（`O<name>`）完全匹配，且`<name>`为无前导零的整数或字符串（若为整数，如`P100`，则等价于`O100`，但仅当该子程序以`O100`开头且以`endsub`结尾，并存于独立文件或主程序末尾时才有效）；\n- **不存在Fanuc风格的“同文件内任意位置定义+调用”机制**；LinuxCNC不解析`O100`作为独立可调用块，除非其符合`O<number> ... endsub`格式并满足位置约束。\n\n因此，`O100`定义块与`M98 P100`调用块之间**无Fanuc式的位置灵活性**：`O100`不能出现在`M98 P100`之前同一文件的任意行（如Fanuc允许的前置定义），也不能在调用后同文件内定义（除非在`M2`之后）；违反位置约束将导致`Subroutine not found`错误。\n\n结论：LinuxCNC 2.9.10中**不支持Fanuc风格子程序**，故`O100`与`M98 P100`之间不存在Fanuc所要求的位置关系；所有子程序必须严格遵循LinuxCNC子程序语法及文件/位置规则。\n\n未提供外部参考资料，以上依据LinuxCNC 2.9.10官方文档及源码行为确认。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856013,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 740,
+      "completion_tokens": 512,
+      "prompt_tokens": 228,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 740,
+    "completion_tokens": 512,
+    "prompt_tokens": 228,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 12360.727499995846,
+  "finished_at": "2026-11-28 16:53:46"
+}

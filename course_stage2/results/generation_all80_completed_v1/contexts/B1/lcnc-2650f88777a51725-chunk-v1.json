@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-2650f88777a51725-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 1342,
+      "text": "”中。若屏幕底部被截断，请降低 DPI 设置。MacrosTouchy 可通过 MDI 接口调用 O 字宏。要配置此功能，请在 INI 文件的 '[TOUCHY]' 小节中添加一行或多行 'MACRO'。每行格式如下：在此示例中，increment 是宏的名称，它接受两个参数，分别命名为 xinc 和 yinc。现在，将宏放入一个名为 'increment.ngc' 的文件中，存放在 'PROGR",
+      "document_id": 154,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6697931885719299,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1175,
+      "text": "s您可向GMOCCAPY添加宏，方式类似于Touchy。 宏本质上就是一个NGC文件。 您只需按下一个按钮，即可在MDI模式下执行完整的CNC程序。 为此，您首先必须指定宏的搜索路径：配置五个将在 MDI 按钮列表中显示的宏[MACROS]\nMACRO = i_am_lost\nMACRO = hello_world\nMACRO = jog_around\nMACRO = increment xinc",
+      "document_id": 152,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6524426341056824,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1180,
+      "text": "一个名为 'go_to_position.ngc' 的文件，其内容如下：; 测试文件 \"移动至指定位置\"\n; 将使机床以点动方式移动至给定位置单击“执行宏按钮”后， 系统将提示您输入“X-pos Y-pos Z-pos”的值；仅当所有值均已提供时，宏才会运行。注意若您希望使用不涉及任何运动的宏，请另参阅 known problems 中的说明。使用“移动到位置”宏的宏示例Embedded Tabs",
+      "document_id": 152,
+      "chunk_index": 30,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6421317458152771,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 284,
+      "text": "hy 使用 GTK 绘制其界面，而 GTK 支持主题。主题控制程序的基本外观和风格。 您可以从网络下载主题，或自行编辑主题。 计算机上当前可用的主题列表可供您从中选择。 为使部分文本更醒目，PnCconf 允许您覆盖主题的默认设置。 位置和力最大值选项可用于在系统支持的情况下将 Touchy 移动到第二台显示器。QtPlasmaC选项专用于QtPlasmac；任何非必需的通用选项将被禁用。 若已选",
+      "document_id": 140,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6398202180862427,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1343,
+      "text": "将宏放入一个名为 'increment.ngc' 的文件中，存放在 'PROGRAM_PREFIX' 目录下，或 'SUBROUTINE_PATH' 中的任意目录内。O<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub请注意子程序名称与文件名及宏名称完全一致，包括大小写。当您在 Touchy 的 MDI 选项卡上按下宏按钮调用宏时，可输入 ",
+      "document_id": 154,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6331404447555542,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.82690000254661
+}

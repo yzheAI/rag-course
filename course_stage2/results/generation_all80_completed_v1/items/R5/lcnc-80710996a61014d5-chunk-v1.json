@@ -1,0 +1,375 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-80710996a61014d5-chunk-v1",
+  "question": "在‘Finding Maximum Velocity’过程中，确定轴‘Maximum Velocity’的最终取值方法是什么？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "在找到轴不堵转也不丢步的最高速度后，将其降低10%，并以此作为轴的‘Maximum Velocity’。",
+  "gold_evidence": [
+    {
+      "source": "config__stepconf_zh.pdf",
+      "text": "请降低速度并重新开始测试。\n若无论将速度（Velocity）调至多低，机床均不运动、堵转或失步，请验证以下各项：\n• 步进波形定时正确\n• 接线端口正确，包括步进引脚上的“取反”设置\n• 接线正确且屏蔽良好\n• 电机、电机联轴器、丝杠等物理问题\n一旦您通过该测试程序确定了轴不发生失步或堵转的最大速度，请将该速度降低 10%，并以此作为轴的“最大速度”。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__stepconf_zh.pdf\nFinding Maximum Acceleration \n利用上一步中确定的最大速度， 输入待测试的加速度值。 采用与上述相同的步骤， 必要时向上或向下调整加速度值。\n在此测试中，重要的是加速度与测试区域的组合必须允许机床达到所选定的速度。 一旦找到一个在本测试过程中轴不发\n生失步或丢步的加速度值， 将其减小 10%，并以此作为该轴的最大加速度。\n\n【资料2】\n来源：config__stepconf_zh.pdf\nFinding Maximum Velocity \n从较低的加速度开始\n（例如， 2 inches/秒^2 或 50 mm/s^2） 以及您希望达到的速度。 使用提供的按钮，点动轴至行程中心附近。 请注\n意：由于加速度值较低，轴减速至停止所需的距离可能出乎意料地长。\n在测量可用行程量后，在“测试区域”中输入一个安全距离，并注意：电机失速后，可能随即朝意外方向运动。 然后单\n击“运行”。\n\n【资料3】\n来源：config__ini-config_zh.pdf\n\n对此稍作展开说明：该值可在一定程度上任意选择。 以下公式可用于估算特定配置所需的‘深度’：\n# n = v_max / (2.0 * a_max * t_c)\n# where:\n# n = optimization depth\n# v_max = max axis velocity (UU / sec)\n# a_max = max axis acceleration (UU / sec)\n# t_c = servo period (seconds)\n因此，一台最大轴速度为 10 英寸/秒（IPS）、最大加速度为 100 英寸/秒²（IPS^2）、伺服周期为 0.001 秒的机床，需\n要：\n10 / (2.0 100 0.001) = 50 段，才能始终沿最快轴达到最大速度。\n\n【资料4】\n来源：config__stepconf_zh.pdf\n 若机床运动方向错误，请在此处输入负数而非正数，或反转该轴的方向信号引脚。\n• “最大速度” —\n以每秒单位数为单位，输入该轴的最大速度。\n• “最大加速度” —\n这些项目的正确值只能通过实验确定。请参阅 Finding Maximum Velocity 设置速度，以及 Finding Maximum\nAcceleration 设置加速度。\n\n【资料5】\n来源：gui__gmoccapy_zh.pdf\n 最大速度（max velocity）已不再存在，因\n众多用户需求而被快速进给倍率（rapid override）所取代。\n• gmoccapy.jog.jog-velocity.counts (s32 输入) - 点动速度\n• gmoccapy.jog.jog-velocity.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.feed.feed-override.counts (s32 输入) - 进给倍率\n• gmoccapy.feed.feed-override.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.feed.reset-feed-override (位 输入) - 将进给倍率重置为 *0%\n• gmoccapy.spindle.spindle-override.counts (s32 输入) - 主轴倍率\n• gmoccapy.spindle.spindle-override.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.spindle.reset-spindle-override (位 输入) - 将主轴倍率重置为 *0%\n• gmoccapy.rapid.rapid-override.counts (s32 输入) - *chine 的最大速度\n• gmoccapy.rapid.rapid-override.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.jog.jog-velocity.direct-value （浮点型输入） — 用于调节点动速度滑块\n• gmoccapy.jog.jog-velocity.analog-enable （位型输入） — 必须为真，才允许模拟输入\n• gmoccapy.feed.feed-override.direct-value （浮点型输入） — 用于调节进给倍率滑块\n• gmoccapy.feed.feed-override.analog-enable （位型输入） — 必须为真，才允许模拟输入\n• gmoccapy.spindle.spindle-override.direct-value （浮点型输入） — 用于调节主轴倍率滑块\n• gmoccapy.spindle.spindle-override.analog-enable （位型输入） — 必须为真，才允许模拟输入\n• gmoccapy.rapid.rapid-override.direct-value （浮点型） — 用于调节最大速度滑块\n• gmoccapy.rapid.rapid-override.analog-enable （位型输入） — 必须为真，才允许模拟输入\n此外，GMOCCAPY 3 还提供了额外的 HAL 引脚，用于通过瞬动开关控制新型滑块小部件。\n【用户问题】\n在‘Finding Maximum Velocity’过程中，确定轴‘Maximum Velocity’的最终取值方法是什么？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 473,
+      "text": "Finding Maximum Acceleration \n利用上一步中确定的最大速度， 输入待测试的加速度值。 采用与上述相同的步骤， 必要时向上或向下调整加速度值。\n在此测试中，重要的是加速度与测试区域的组合必须允许机床达到所选定的速度。 一旦找到一个在本测试过程中轴不发\n生失步或丢步的加速度值， 将其减小 10%，并以此作为该轴的最大加速度。",
+      "document_id": 141,
+      "chunk_index": 44,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 47.80677978855862,
+      "source": "bm25",
+      "rerank_score": 7.407487392425537
+    },
+    {
+      "chunk_id": 469,
+      "text": "Finding Maximum Velocity \n从较低的加速度开始\n（例如， 2 inches/秒^2 或 50 mm/s^2） 以及您希望达到的速度。 使用提供的按钮，点动轴至行程中心附近。 请注\n意：由于加速度值较低，轴减速至停止所需的距离可能出乎意料地长。\n在测量可用行程量后，在“测试区域”中输入一个安全距离，并注意：电机失速后，可能随即朝意外方向运动。 然后单\n击“运行”。",
+      "document_id": 141,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 47.44181188202899,
+      "source": "bm25",
+      "rerank_score": 7.156439304351807
+    },
+    {
+      "chunk_id": 139,
+      "text": "\n对此稍作展开说明：该值可在一定程度上任意选择。 以下公式可用于估算特定配置所需的‘深度’：\n# n = v_max / (2.0 * a_max * t_c)\n# where:\n# n = optimization depth\n# v_max = max axis velocity (UU / sec)\n# a_max = max axis acceleration (UU / sec)\n# t_c = servo period (seconds)\n因此，一台最大轴速度为 10 英寸/秒（IPS）、最大加速度为 100 英寸/秒²（IPS^2）、伺服周期为 0.001 秒的机床，需\n要：\n10 / (2.0 100 0.001) = 50 段，才能始终沿最快轴达到最大速度。",
+      "document_id": 137,
+      "chunk_index": 138,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7207501530647278,
+      "source": "faiss",
+      "rerank_score": 6.003368854522705
+    },
+    {
+      "chunk_id": 460,
+      "text": " 若机床运动方向错误，请在此处输入负数而非正数，或反转该轴的方向信号引脚。\n• “最大速度” —\n以每秒单位数为单位，输入该轴的最大速度。\n• “最大加速度” —\n这些项目的正确值只能通过实验确定。请参阅 Finding Maximum Velocity 设置速度，以及 Finding Maximum\nAcceleration 设置加速度。",
+      "document_id": 141,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 62.78503519675971,
+      "source": "bm25",
+      "rerank_score": 5.443877696990967
+    },
+    {
+      "chunk_id": 1377,
+      "text": " 最大速度（max velocity）已不再存在，因\n众多用户需求而被快速进给倍率（rapid override）所取代。\n• gmoccapy.jog.jog-velocity.counts (s32 输入) - 点动速度\n• gmoccapy.jog.jog-velocity.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.feed.feed-override.counts (s32 输入) - 进给倍率\n• gmoccapy.feed.feed-override.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.feed.reset-feed-override (位 输入) - 将进给倍率重置为 *0%\n• gmoccapy.spindle.spindle-override.counts (s32 输入) - 主轴倍率\n• gmoccapy.spindle.spindle-override.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.spindle.reset-spindle-override (位 输入) - 将主轴倍率重置为 *0%\n• gmoccapy.rapid.rapid-override.counts (s32 输入) - *chine 的最大速度\n• gmoccapy.rapid.rapid-override.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.jog.jog-velocity.direct-value （浮点型输入） — 用于调节点动速度滑块\n• gmoccapy.jog.jog-velocity.analog-enable （位型输入） — 必须为真，才允许模拟输入\n• gmoccapy.feed.feed-override.direct-value （浮点型输入） — 用于调节进给倍率滑块\n• gmoccapy.feed.feed-override.analog-enable （位型输入） — 必须为真，才允许模拟输入\n• gmoccapy.spindle.spindle-override.direct-value （浮点型输入） — 用于调节主轴倍率滑块\n• gmoccapy.spindle.spindle-override.analog-enable （位型输入） — 必须为真，才允许模拟输入\n• gmoccapy.rapid.rapid-override.direct-value （浮点型） — 用于调节最大速度滑块\n• gmoccapy.rapid.rapid-override.analog-enable （位型输入） — 必须为真，才允许模拟输入\n此外，GMOCCAPY 3 还提供了额外的 HAL 引脚，用于通过瞬动开关控制新型滑块小部件。",
+      "document_id": 152,
+      "chunk_index": 74,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.713514506816864,
+      "source": "faiss",
+      "rerank_score": 5.3796305656433105
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 469,
+      "text": "Finding Maximum Velocity \n从较低的加速度开始\n（例如， 2 inches/秒^2 或 50 mm/s^2） 以及您希望达到的速度。 使用提供的按钮，点动轴至行程中心附近。 请注\n意：由于加速度值较低，轴减速至停止所需的距离可能出乎意料地长。\n在测量可用行程量后，在“测试区域”中输入一个安全距离，并注意：电机失速后，可能随即朝意外方向运动。 然后单\n击“运行”。",
+      "document_id": 141,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 47.44181188202899,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 201,
+      "text": " If MIN_FERROR is present in the INI file, velocity-proportional following errors are used. 此处，最大\n允许跟随误差与速度成正比， 其中 FERROR 适用于由 [TRAJ]MAX_VELOCITY 设定的快速移动速率，并随速度降低而成\n比例减小跟随误差。 最大允许跟随误差始终大于 MIN_FERROR。",
+      "document_id": 137,
+      "chunk_index": 200,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.721875786781311,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 460,
+      "text": " 若机床运动方向错误，请在此处输入负数而非正数，或反转该轴的方向信号引脚。\n• “最大速度” —\n以每秒单位数为单位，输入该轴的最大速度。\n• “最大加速度” —\n这些项目的正确值只能通过实验确定。请参阅 Finding Maximum Velocity 设置速度，以及 Finding Maximum\nAcceleration 设置加速度。",
+      "document_id": 141,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 62.78503519675971,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 139,
+      "text": "\n对此稍作展开说明：该值可在一定程度上任意选择。 以下公式可用于估算特定配置所需的‘深度’：\n# n = v_max / (2.0 * a_max * t_c)\n# where:\n# n = optimization depth\n# v_max = max axis velocity (UU / sec)\n# a_max = max axis acceleration (UU / sec)\n# t_c = servo period (seconds)\n因此，一台最大轴速度为 10 英寸/秒（IPS）、最大加速度为 100 英寸/秒²（IPS^2）、伺服周期为 0.001 秒的机床，需\n要：\n10 / (2.0 100 0.001) = 50 段，才能始终沿最快轴达到最大速度。",
+      "document_id": 137,
+      "chunk_index": 138,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7207501530647278,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 461,
+      "text": "请参阅 Finding Maximum Velocity 设置速度，以及 Finding Maximum\nAcceleration 设置加速度。\n• “回零位置” —\n该轴完成回零操作后机床所移动至的位置。对于无回零开关的机床，此即操作员在按下“回零”按钮前手动将机床移至\n的位置。若回零开关与限位开关共用，则必须从开关上移开至回零位置，否则将触发关节限位错误。",
+      "document_id": 141,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 56.67835568354444,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 565,
+      "text": "Rapid Velocity Rate \nINI文件[TRAJ]节中的MAX_VELOCITY设置定义了最大快速移动速率。在协调运动期间，最大快速移动速率可高于各轴单\n独的MAX_VELOCITY设置。若某轴的MAX_VELOCITY或轨迹约束限制了该速率，则最大快速移动速率可能低于[TRAJ]\n节中的MAX_VELOCITY设置。",
+      "document_id": 144,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7192550897598267,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 473,
+      "text": "Finding Maximum Acceleration \n利用上一步中确定的最大速度， 输入待测试的加速度值。 采用与上述相同的步骤， 必要时向上或向下调整加速度值。\n在此测试中，重要的是加速度与测试区域的组合必须允许机床达到所选定的速度。 一旦找到一个在本测试过程中轴不发\n生失步或丢步的加速度值， 将其减小 10%，并以此作为该轴的最大加速度。",
+      "document_id": 141,
+      "chunk_index": 44,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 47.80677978855862,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1377,
+      "text": " 最大速度（max velocity）已不再存在，因\n众多用户需求而被快速进给倍率（rapid override）所取代。\n• gmoccapy.jog.jog-velocity.counts (s32 输入) - 点动速度\n• gmoccapy.jog.jog-velocity.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.feed.feed-override.counts (s32 输入) - 进给倍率\n• gmoccapy.feed.feed-override.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.feed.reset-feed-override (位 输入) - 将进给倍率重置为 *0%\n• gmoccapy.spindle.spindle-override.counts (s32 输入) - 主轴倍率\n• gmoccapy.spindle.spindle-override.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.spindle.reset-spindle-override (位 输入) - 将主轴倍率重置为 *0%\n• gmoccapy.rapid.rapid-override.counts (s32 输入) - *chine 的最大速度\n• gmoccapy.rapid.rapid-override.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.jog.jog-velocity.direct-value （浮点型输入） — 用于调节点动速度滑块\n• gmoccapy.jog.jog-velocity.analog-enable （位型输入） — 必须为真，才允许模拟输入\n• gmoccapy.feed.feed-override.direct-value （浮点型输入） — 用于调节进给倍率滑块\n• gmoccapy.feed.feed-override.analog-enable （位型输入） — 必须为真，才允许模拟输入\n• gmoccapy.spindle.spindle-override.direct-value （浮点型输入） — 用于调节主轴倍率滑块\n• gmoccapy.spindle.spindle-override.analog-enable （位型输入） — 必须为真，才允许模拟输入\n• gmoccapy.rapid.rapid-override.direct-value （浮点型） — 用于调节最大速度滑块\n• gmoccapy.rapid.rapid-override.analog-enable （位型输入） — 必须为真，才允许模拟输入\n此外，GMOCCAPY 3 还提供了额外的 HAL 引脚，用于通过瞬动开关控制新型滑块小部件。",
+      "document_id": 152,
+      "chunk_index": 74,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.713514506816864,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 143,
+      "text": " 经验法则是：\n# min_length ~= v_req * t_c\n# where:\n# v_req = desired velocity in UU / sec\n# t_c = servo period (seconds)\n若希望以 1 英寸/秒（IPS）= 60 英寸/分钟（IPM）的速度沿路径运动，且伺服周期为 0.001 秒，则任何短于\nmin_length 的段均会减慢路径速度。 若将朴素 CAM 容差设为约该 min_length 值，则过短段将被合并，从而消除此瓶\n颈。",
+      "document_id": 137,
+      "chunk_index": 142,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7126079797744751,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 490,
+      "text": " 在车床上，恒定表面速度模式要\n求：当未启用刀具偏置时，机床的 ‘X=0’ 对应主轴旋转中心。\n‘回零位置’是轴在回零序列结束时将移动到的行程内位置。 该值必须位于‘软限位’范围内。 特别地，‘回零位置’\n绝不可恰好等于任一‘软限位’。",
+      "document_id": 141,
+      "chunk_index": 61,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 44.05045107433004,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 244,
+      "text": " 此处“最大”指主轴转速的绝对值大小。\n• MIN_REVERSE_VELOCITY = 3000`\nThis setting is equivalent to MIN_FORWARD_VELOCITY but for reverse spindle rotation. It will default to the\nMIN_FORWARD_VELOCITY if omitted.",
+      "document_id": 137,
+      "chunk_index": 243,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7083378434181213,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 773,
+      "text": "\nG83 Peck Drilling Cycle\n‘G83’循环（通常称为断续钻孔）适用于深孔钻削或带断屑功能的铣削。该循环中的退刀动作可清除孔内切屑，并切\n断任何长条状切屑（在铝材钻孔中常见）。该循环接受一个Q数值，表示Z轴方向上的‘增量’。在最终深度前的退刀始\n终退至‘退刀平面’，即使启用了G98亦如此。最终退刀将遵循当前生效的G98/99。",
+      "document_id": 144,
+      "chunk_index": 215,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 43.38978235074217,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 193,
+      "text": " 对于无限制旋转的旋转关节，若其\n在 [JOINT_N] 小节中未定义 MAX_LIMIT，则采用值 1e99。\n注意\n对于 恒等 运动学，[JOINT_N]MIN_LIMIT/MAX_LIMIT 设置值必须等于或超过对应的（一一对应的恒等）[AXIS_L] 限值。\n 当指定 trivkins 运动学模块时，这些设置将在启动时验证。",
+      "document_id": 137,
+      "chunk_index": 192,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7077252268791199,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 488,
+      "text": " 若在正常运行过程中触碰到限位开关，LinuxCNC 将关闭电机放大器。 ‘硬限位\n’与‘限位开关’之间的距离必须足够长，以允许断电状态下的电机靠惯性滑行停止。\n在‘限位开关’之前存在一个‘软限位’。 这是回零后在软件中强制执行的限位。 若 MDI 命令或 G 代码程序将越过软\n限位，则该命令或程序不会执行。 若点动操作将越过软限位，则该点动操作将在软限位处终止。",
+      "document_id": 141,
+      "chunk_index": 59,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 43.06447629360095,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 49,
+      "text": "\n• MIN_ANGULAR_VELOCITY = .01 — 角度点动滑块的大致最小值。\n• MAX_ANGULAR_VELOCITY = 1.0 — 角度点动的最大速度，单位为每秒机床单位。\n• INCREMENTS = 1 mm, .5 in, ... — 定义增量点动可用的增量值。\n可使用 INCREMENTS 覆盖默认值。",
+      "document_id": 137,
+      "chunk_index": 48,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7070711851119995,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 489,
+      "text": " 若点动操作将越过软限位，则该点动操作将在软限位处终止。\n‘回零开关’可安装于行程内任意位置（即两硬限位之间）。只要外部硬件在触达限位开关时未使电机放大器失能，则\n任一限位开关皆可用作回零开关。\n‘零位’是轴上在机床坐标系中为 0 的位置。 通常，‘零位’位于‘软限位’范围内。 在车床上，恒定表面速度模式要\n求：当未启用刀具偏置时，机床的 ‘X=0’ 对应主轴旋转中心。",
+      "document_id": 141,
+      "chunk_index": 60,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 42.233822205809126,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 144,
+      "text": " 若将朴素 CAM 容差设为约该 min_length 值，则过短段将被合并，从而消除此瓶\n颈。 当然，容差设得过高会导致路径大幅偏离，因此需反复调试以找到合适值。 建议从 min_length 的 1/2 开始，再视\n需要逐步上调。\n• ARC_BLEND_GAP_CYCLES = 4 — 上一段轨迹必须多短，轨迹规划器才会将其“吞并”。\n通常，圆弧平滑过渡会在各平滑段之间留下很短的直线段。",
+      "document_id": 137,
+      "chunk_index": 143,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7035738229751587,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1829,
+      "text": "G54-59.3 User Coordinates \n通常您使用G54坐标系。 当对当前用户坐标系应用偏移时，若AXIS的DRO显示为‘位置：相对实际’，则一个小的蓝色\n球体带线标记将位于machine origin处。 若您的偏移是临时性的，请从‘机器’菜单中选择‘零坐标系’，或在G代码\n文件末尾编写‘G10 L2 P1 X0 Y0 Z0’。 请根据希望清除偏移的坐标系修改‘P’编号。",
+      "document_id": 160,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 41.90577074420561,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 242,
+      "text": " 此设置亦会将 MAX_REVERSE_VELOCITY 设为负值，除非另行覆盖。\n• MIN_FORWARD_VELOCITY = 3000\n指定主轴的最小转速（单位：rpm）。可选。 许多主轴具有最低运行转速限制，低于该限制则不应运行。 任何低于此限\n值的主轴转速指令均将被 /提高/ 至该限值。",
+      "document_id": 137,
+      "chunk_index": 241,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7022640109062195,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 593,
+      "text": "接近整圆的情况更糟。其他尺寸的圆弧\n（范围从极小到 165 degrees 或 195 到 345 degrees）是 OK。\n在半径格式中，需指定所选平面内圆弧终点的坐标以及圆弧的半径。 程序‘G2’的‘axes’指令使用‘R-’（或用\n‘G3’代替‘G2’）。R表示半径。各轴字均为可选项，但所选平面内的两个轴字中至少须使用一个。R数值即为半径。",
+      "document_id": 144,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 41.42066371067724,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 624.2816000012681,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在‘Finding Maximum Velocity’过程中，确定轴‘Maximum Velocity’的最终取值方法是：  \n**通过实验测试，在不发生失步或丢步的前提下，找到轴能稳定达到的最高速度值，并以此作为该轴的最大速度。**  \n\n该值必须通过实际运行测试确定，不能仅凭理论计算；且需确保测试区域足够长，使轴能在给定加速度下加速至目标速度并安全减速停止【资料2】【资料4】。  \n最终取值即为实测确认不丢步的最高速度值，单位为“每秒单位数（UU/s）”【资料4】。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-6807c0af-2004-9ab4-80de-2e85d23545f2",
+    "choices": [
+      {
+        "message": {
+          "content": "在‘Finding Maximum Velocity’过程中，确定轴‘Maximum Velocity’的最终取值方法是：  \n**通过实验测试，在不发生失步或丢步的前提下，找到轴能稳定达到的最高速度值，并以此作为该轴的最大速度。**  \n\n该值必须通过实际运行测试确定，不能仅凭理论计算；且需确保测试区域足够长，使轴能在给定加速度下加速至目标速度并安全减速停止【资料2】【资料4】。  \n最终取值即为实测确认不丢步的最高速度值，单位为“每秒单位数（UU/s）”【资料4】。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856029,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1443,
+      "completion_tokens": 136,
+      "prompt_tokens": 1307,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1443,
+    "completion_tokens": 136,
+    "prompt_tokens": 1307,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 3490.1251000119373,
+  "finished_at": "2026-11-28 16:53:53"
+}

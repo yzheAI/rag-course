@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-acc106a542c10ba6",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 1120,
+      "text": " 尽管刀具表允许刀具编号以任意顺\n序排列。\n一行最多可包含 16 个条目，但实际通常远少于此数。 T（刀具号）和 P（刀位号）条目为必需项。 最后一个条目（以分\n号开头的备注或注释）为可选项。 若按表格所示将各条目对齐成列，将更便于阅读；但唯一格式要求是：每行各条目后\n至少需有一个空格或制表符，且每行末尾需有换行符。\n各条目的含义以及应填入每条目中的数据类型如下。",
+      "document_id": 150,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7197104692459106,
+      "source": "faiss",
+      "rerank_score": 0.5134446024894714
+    },
+    {
+      "chunk_id": 1484,
+      "text": "\n工具编辑图形界面 - 概述\nTool Edit GUI - Overview\n'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。SaveFile 按钮会更新系统文\n件，但需执行单独操作才能更新正在运行的 LinuxCNC 实例所使用的刀具表数据。",
+      "document_id": 153,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.225474781468728,
+      "source": "bm25",
+      "rerank_score": -0.49086788296699524
+    },
+    {
+      "chunk_id": 1493,
+      "text": "\n当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。'\ntooledit'会检测到文件变更，并显示一条消息：\n'tooledit'刀具表显示界面可通过“重新读取”按钮更新，以读取修改后的文件。\n刀具表文件可用任意简易文本编辑器（非文字处理软件）进行编辑。",
+      "document_id": 153,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.096687127218626,
+      "source": "bm25",
+      "rerank_score": -0.9907631874084473
+    },
+    {
+      "chunk_id": 1134,
+      "text": "IO for non-random toolchanger \n• 刀具号 n == 0 表示无刀具。\n• 刀具的刀库号在从其数据源（[EMCIO]TOOL_TABLE 或 [EMCIO]DB_PROGRAM）加载或重新加载刀具数据时设定。",
+      "document_id": 150,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7150083780288696,
+      "source": "faiss",
+      "rerank_score": -1.7829645872116089
+    },
+    {
+      "chunk_id": 1116,
+      "text": "Tool Table \n“刀具表”是一个文本文件，其中包含每把刀具的信息。 该文件位于您的配置文件所在目录，默认文件名为‘tool.tbl’。\n可通过INI文件[EMCIO]节下的TOOL_TABLE设置指定文件名。 刀具可能安装在刀库中，也可能手动更换。 该文件可用\n文本编辑器编辑，或使用G10 L1进行更新。 有关车床刀具表格式的示例，请参阅Lathe Tool Table章节。",
+      "document_id": 150,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.049341632746167,
+      "source": "bm25",
+      "rerank_score": -2.29825496673584
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1116,
+      "text": "Tool Table \n“刀具表”是一个文本文件，其中包含每把刀具的信息。 该文件位于您的配置文件所在目录，默认文件名为‘tool.tbl’。\n可通过INI文件[EMCIO]节下的TOOL_TABLE设置指定文件名。 刀具可能安装在刀库中，也可能手动更换。 该文件可用\n文本编辑器编辑，或使用G10 L1进行更新。 有关车床刀具表格式的示例，请参阅Lathe Tool Table章节。",
+      "document_id": 150,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.049341632746167,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 838,
+      "text": "Tool Table \n使用解释器必须提供刀具表。该文件说明了各刀具在刀库中的槽位，以及每把刀具的尺寸与类型。刀具表的名称在 INI\n文件中定义：\n默认文件名可能类似于上述形式，但 您可能更倾向于为您的机床单独建立一个刀具表，其名称与您的 INI 文件相同，但\n扩展名为 tbl：\n有关刀具表格式具体细节的更多信息，请参阅Tool Table Format小节。",
+      "document_id": 145,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.336356492501405,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1449,
+      "text": "Advanced Settings \n注意\n如果该部件不敏感，则您没有有效的 INI 文件配置来使用刀具测量。\n• 启用自动刀具测量 — 若勾选此项，则每次换刀后将执行一次刀具测量，\n测量结果将存入刀具表，并在换刀完成后执行 G43。\n探针信息：\n以下信息取自您的INI文件，且必须以绝对坐标形式给出：\n• X 位置 —— 刀具开关的 X 坐标。\n• Y 位置 —— 刀具开关的 Y 坐标。",
+      "document_id": 152,
+      "chunk_index": 146,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.304263234535135,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1494,
+      "text": "\n刀具表文件可用任意简易文本编辑器（非文字处理软件）进行编辑。\nAXIS 图形界面可选择性地使用 INI 文件设置来指定刀具编辑器程序：\n默认情况下，使用名为 'tooledit' 的程序。该编辑器支持全部刀具表参数，允许添加和删除刀具条目，并对参数值执行若\n干有效性检查。",
+      "document_id": 153,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.98635837830305,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1122,
+      "text": "\n刀库编号通常从 1 开始，递增至您的刀具交换器上可用的最高编号刀库。 但并非所有刀具交换器都遵循此模式。 您的刀\n库编号将由您的刀具交换器用于指代各刀库的编号决定。 因此，您所使用的刀库编号将由您的刀具交换器所采用的编号\n方案决定， 且您所使用的刀库编号必须与您的机床相匹配。\n数据偏移编号（可选）\n“数据偏移”列（XYZABCUVW）包含表示各轴刀具偏移量的实数。",
+      "document_id": 150,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.307462316192824,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1208,
+      "text": " “刀具锥体”不提供关于刀具形状、长度或半径的任何指导。\n当加载一把刀具时（例如，使用 MDI 指令 'T1 M6'）， 锥形图标将变为圆柱体，其直径显示为刀具表文件中所定义的该\n刀具直径。\n回溯轨迹\n当机床运动时，会留下一条称为回溯轨迹的轨迹。 线条的颜色表示运动类型： 黄色表示点动，浅绿色表示快速移动， 红\n色表示以进给速度进行的直线运动， 品红色表示以进给速度进行的圆弧运动。",
+      "document_id": 151,
+      "chunk_index": 48,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.064121183049751,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1484,
+      "text": "\n工具编辑图形界面 - 概述\nTool Edit GUI - Overview\n'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。SaveFile 按钮会更新系统文\n件，但需执行单独操作才能更新正在运行的 LinuxCNC 实例所使用的刀具表数据。",
+      "document_id": 153,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.225474781468728,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 433,
+      "text": "\n• “导入”——导入一个 Mach 配置文件，并尝试将其转换为 LinuxCNC 配置文件。\n导入完成后，您将依次浏览 StepConf 的各页面，以确认或修改各项条目。 原始的 Mach XML 文件不会被更改。\n接下来的这些选项将被记录到偏好设置文件中，供StepConf下次运行时使用。\n• “创建桌面快捷方式”——这将在您的桌面上放置一个指向这些文件的链接。",
+      "document_id": 141,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.033656825862334,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1123,
+      "text": "\n数据偏移编号（可选）\n“数据偏移”列（XYZABCUVW）包含表示各轴刀具偏移量的实数。 当启用刀具长度偏移且当前选中该刀具时，将使用\n此数值。 这些数值可以为正、零或负，实际上完全是可选的。 尽管您很可能希望在此处至少填写一项，否则一开始就在\n刀具表中添加条目便几乎毫无意义。\n在典型的铣床上，您可能需要为 Z 轴（刀具长度补偿）设置一项。",
+      "document_id": 150,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7284202575683594,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 432,
+      "text": " 如果您对主 HAL 文件或 INI 文件进行了任何修改\n，这些修改将会丢失。 对 custom.hal 和 custom_postgui.hal 所做的修改不会被 StepConf 向导更改。 StepConf 将\n高亮显示最近一次构建的 lastconf。\n• “导入”——导入一个 Mach 配置文件，并尝试将其转换为 LinuxCNC 配置文件。",
+      "document_id": 141,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.22686482706055,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1120,
+      "text": " 尽管刀具表允许刀具编号以任意顺\n序排列。\n一行最多可包含 16 个条目，但实际通常远少于此数。 T（刀具号）和 P（刀位号）条目为必需项。 最后一个条目（以分\n号开头的备注或注释）为可选项。 若按表格所示将各条目对齐成列，将更便于阅读；但唯一格式要求是：每行各条目后\n至少需有一个空格或制表符，且每行末尾需有换行符。\n各条目的含义以及应填入每条目中的数据类型如下。",
+      "document_id": 150,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7197104692459106,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1646,
+      "text": " 它使得‘系统接线图’能够展示控制器的部分内部结构，\n而不仅是一个大黑盒。 最重要的是，它允许系统集成商使用与处理其余硬件相同的方法，来测试和修改控制器。\n电机、驱动器和编码器等术语对大多数机床集成商而言十分熟悉。 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？",
+      "document_id": 157,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.005995908115825,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1134,
+      "text": "IO for non-random toolchanger \n• 刀具号 n == 0 表示无刀具。\n• 刀具的刀库号在从其数据源（[EMCIO]TOOL_TABLE 或 [EMCIO]DB_PROGRAM）加载或重新加载刀具数据时设定。",
+      "document_id": 150,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7150083780288696,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1647,
+      "text": " 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？”\nHAL 的使用同样需要此类思维方式，但具体的思维路径可能需要稍加适应才能理顺。 初看 HAL 术语或许略显陌生，但\n“从一个连接推进至下一个连接”的概念是相同的。\n将接线图扩展至控制器内部这一理念，正是 HAL 的核心所在。",
+      "document_id": 157,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.861201117723423,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1121,
+      "text": "\n各条目的含义以及应填入每条目中的数据类型如下。\n刀具号（必需）\n'T' 列包含一个无符号整数，代表该刀具的代码编号。 用户可为任意刀具指定任意代码，只要这些代码均为无符号整数即\n可。\n刀库编号（必需）\n“P”列包含一个无符号整数，表示刀具换刀机构刀位槽中该刀具所在的刀位编号（槽号）。 本列中的所有条目必须互\n不相同。\n刀库编号通常从 1 开始，递增至您的刀具交换器上可用的最高编号刀库。",
+      "document_id": 150,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7062801718711853,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1113,
+      "text": "\n• 输入对刀仪读数或实测尺寸，然后点击确定。\n刀具表将使用正确的Z轴长度进行更新，以使DRO显示正确的Z轴位置，并发出一个G43命令，从而使新刀具的Z轴长度\n生效。 仅当通过'Tn M6'加载了刀具时，才可使用刀具表对刀功能。",
+      "document_id": 150,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7054966688156128,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1194,
+      "text": "\n在加载新 G 代码程序，或检查需多少工件偏置才能使 G 代码程序处于机床行程限位范围内时，此功能十分有用。 若无\n需此功能，可将其关闭。\n• '显示速度' — 有时显示速度有助于了解机床运行速度与其设计速度的接近程度。可依需禁用。\n• '显示剩余距离' — 运行未知 G 代码程序首次运行时，'剩余距离' 是一项非常实用的信息。\n结合快速倍率和进给率倍率控制，可避免意外的刀具及机床损坏。",
+      "document_id": 151,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.708976454506184,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 258,
+      "text": " 更多信息请参见 G-code Parameters\n和 G-code G30-G30.1。\n• RANDOM_TOOLCHANGER = 1 -\n此参数适用于无法将刀具放回其原始刀库槽位的机床。 例如，在活动刀库槽位中交换刀具与主轴中刀具的机床。",
+      "document_id": 137,
+      "chunk_index": 257,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7049316167831421,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 232,
+      "text": "Stepper \n警告\n以下是您可能在示例 INI 文件或向导生成的文件中找到的自定义 INI 文件条目。 这些条目不被 LinuxCNC 软件使用，仅\n用于将所有设置集中放置于一处。 有关自定义 INI 文件条目的更多信息，请参阅 Custom Sections and Variables 小节。",
+      "document_id": 137,
+      "chunk_index": 231,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.31762542621295,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1493,
+      "text": "\n当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。'\ntooledit'会检测到文件变更，并显示一条消息：\n'tooledit'刀具表显示界面可通过“重新读取”按钮更新，以读取修改后的文件。\n刀具表文件可用任意简易文本编辑器（非文字处理软件）进行编辑。",
+      "document_id": 153,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.096687127218626,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 2290.650800045114
+}

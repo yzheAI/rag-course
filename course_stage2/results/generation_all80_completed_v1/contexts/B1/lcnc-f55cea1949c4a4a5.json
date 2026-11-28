@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-f55cea1949c4a4a5",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 241,
+      "text": "OFF 状态时，该关节即变为未回零状态。 对于驱动器断电后无法保持位置的任何关节，此设置均适用。 某些步进驱动器（尤其是微步驱动器）可能需要此设置。LOCKING_INDEXER若该关节为锁定式旋转分度器，则将在回零前解锁，并在回零后锁定。Immediate Homing若某关节无回零开关，或为旋转关节等无逻辑回零位置的关节，且您希望在 AXIS 图形界面中单击“全部回零”按钮时，该关节于当前位置",
+      "document_id": 138,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8158184885978699,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 373,
+      "text": "Finding MaximumAcceleration 设置加速度。• “回零位置” —该轴完成回零操作后机床所移动至的位置。对于无回零开关的机床，此即操作员在按下“回零”按钮前手动将机床移至的位置。若回零开关与限位开关共用，则必须从开关上移开至回零位置，否则将触发关节限位错误。• “工作台行程” —基于机床原点，该轴的行程范围。 回零位置必须位于“工作台行程”范围内，且不得等于“工作台行程”的任",
+      "document_id": 141,
+      "chunk_index": 26,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8136325478553772,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 399,
+      "text": "下运行。 如果机床装有限位开关但没有回零开关， 则最好将限位开关用作回零开关 （e.g，在引脚分配中选择“最小限位 + X 回零”）。 如果机床完全没有开关，或因其他原因无法将限位 开关用作回零开关，则必须通过目测或使用对齐标记进行回零。目测回零的重复性不如使用开关回零，但仍可使软限位功能有效。Home and Limit Switch wiring options外部开关的理想接线方式为每个开关",
+      "document_id": 141,
+      "chunk_index": 52,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.807930052280426,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 397,
+      "text": "硬件在触达限位开关时未使电机放大器失能，则任一限位开关皆可用作回零开关。‘零位’是轴上在机床坐标系中为 0 的位置。 通常，‘零位’位于‘软限位’范围内。 在车床上，恒定表面速度模式要求：当未启用刀具偏置时，机床的 ‘X=0’ 对应主轴旋转中心。‘回零位置’是轴在回零序列结束时将移动到的行程内位置。 该值必须位于‘软限位’范围内。 特别地，‘回零位置’绝不可恰好等于任一‘软限位’。Operatin",
+      "document_id": 141,
+      "chunk_index": 50,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8039137125015259,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 245,
+      "text": "由负数 [JOINT_N]HOME_SEQUENCE= INI 文件项控制的最终关节回零运动同步机制。 默认情况下，同步机制禁止在回零完成前进行 关节 点动，以防止可能造成机床失准（例如龙门架扭曲）的 关节 点动。系统集成商可通过 HAL 逻辑切换 [JOINT_N]HOME_SEQUENCE 项，从而允许在回零前进行 关节 点动。 该逻辑还应置位 motion.homing-inhibit 引脚",
+      "document_id": 138,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8026644587516785,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 72.65029998961836
+}

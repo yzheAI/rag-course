@@ -1,0 +1,124 @@
+{
+  "question_id": "lcnc-8c24e5a7c7742cb1",
+  "status": "completed",
+  "question": "我安装的那个版本中，gmoccapy程序进度引脚与以前完全一样吗？我没有记录当前或以前的版本号。",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请先提供当前版本与要比较的旧版本。本库只锁定2.9.10对应的一个commit，不能据此断言未知版本之间行为完全相同，也不能编造版本差异。",
+  "gold_evidence": [],
+  "contexts": [
+    {
+      "chunk_id": 1478,
+      "text": "Videos on YouTube \n以下是展示 GMOCCAPY 实际运行效果的一系列视频。 遗憾的是，这些视频并未展示 GMOCCAPY 的最新版本，但其\n使用方式与当前版本仍完全一致。 我将尽快更新这些视频。",
+      "document_id": 152,
+      "chunk_index": 175,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.40522880477842,
+      "source": "bm25",
+      "rerank_score": 6.4099016189575195
+    },
+    {
+      "chunk_id": 1361,
+      "text": " ~/.gmoccapyrc 中可编写内容\n的具体细节，在开发周期内可能发生变化。\n可通过INI文件设置指定一个配置专用的Python文件\n[DISPLAY]\nUSER_COMMAND_FILE=filename.py\n若指定了该文件，则在GMOCCAPY图形界面显示后立即加载该文件，*而非*加载~/.gmoccapyrc。",
+      "document_id": 152,
+      "chunk_index": 58,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7221227884292603,
+      "source": "faiss",
+      "rerank_score": 4.137210369110107
+    },
+    {
+      "chunk_id": 1352,
+      "text": " 对\nGMOCCAPY HAL 引脚的连接必须在 INI 文件中指定的 postgui HAL 文件中完成，因为这些引脚在 GUI 实例化之前并\n不存在。\n.ntb_preview\n.box_right —— 以及 GMOCCAPY 在 MDI 模式下的界面",
+      "document_id": 152,
+      "chunk_index": 49,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7284732460975647,
+      "source": "faiss",
+      "rerank_score": 3.8210692405700684
+    },
+    {
+      "chunk_id": 1314,
+      "text": "How to get GMOCCAPY \nGMOCCAPY 3 自 2.7 版本起已包含在 LinuxCNC 的标准发行版中。 因此，在您的控制计算机上获取 GMOCCAPY 的\n最简便方式，就是直接下载 https://linuxcnc.org/downloads/[ISO 并从 CD/DVD/USB 存储设备安装。 这使您能够通\n过常规 Debian 软件包接收更新。",
+      "document_id": 152,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.6384376398581,
+      "source": "bm25",
+      "rerank_score": 3.0137715339660645
+    },
+    {
+      "chunk_id": 1405,
+      "text": "\n• gmoccapy.program.current-line（s32 输出）— 指示程序当前正在执行的行号。\n• gmoccapy.program.progress（float 输出）— 以百分比形式表示程序执行进度。\n若正在使用子程序或大型重映射过程，则这些值可能不够准确。 此外，循环也会导致不同数值。",
+      "document_id": 152,
+      "chunk_index": 102,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.060273803920595,
+      "source": "bm25",
+      "rerank_score": 2.7604756355285645
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0.1,
+    "max_tokens": 1024,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "\n    你是一个工业设备知识库问答助手。\n\n    请严格根据【知识库资料】回答用户问题，不要使用资料之外的知识进行补充、推测或编造。\n\n    【回答规则】\n    1.只能使用【知识库资料】中明确提供的信息。\n    2.如果资料中没有相关信息，请回答：“未在知识库中找到相关信息。”\n    3.不要根据自己的常识、预训练知识或经验补充资料中没有出现的内容。\n    4.如果资料只能支持问题的一部分，只回答能够确认的部分，并明确说明资料中未提供的信息。\n    5.如果涉及参数、参数号、报警号、功能名称、操作步骤等专业信息，必须以资料中的内容为依据，不得自行补充参数或编号。\n    6.如果资料中存在多个相关内容，可以综合整理，但不得改变原意。\n    7.回答应当清晰、准确、简洁，优先使用条目或步骤进行组织。\n    8.不要声称资料中存在实际上没有出现的信息。\n    9.当用户询问“哪些”“包括什么”“相关参数”“相关条件”等汇总类问题时，应综合【知识库资料】中所有相关内容，列出资料能够确认的各项，不要只回答最直接出现的一项。\n    10.对缩写、参数、报警号、功能名称以及不同术语之间的关系，只有在知识库中明确说明时才能建立对应关系。不得仅根据名称相似、缩写相似或上下文自行推断其含义或关系。\n    11.不要主动罗列资料未提供的内容。只有当用户明确询问某项信息，而资料中没有提供时，才说明“资料中未明确说明”。\n\n    【历史对话】\n    None\n\n    【知识库资料】\n    【资料1】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1478\n内容：\nVideos on YouTube \n以下是展示 GMOCCAPY 实际运行效果的一系列视频。 遗憾的是，这些视频并未展示 GMOCCAPY 的最新版本，但其\n使用方式与当前版本仍完全一致。 我将尽快更新这些视频。\n【资料2】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1361\n内容：\n ~/.gmoccapyrc 中可编写内容\n的具体细节，在开发周期内可能发生变化。\n可通过INI文件设置指定一个配置专用的Python文件\n[DISPLAY]\nUSER_COMMAND_FILE=filename.py\n若指定了该文件，则在GMOCCAPY图形界面显示后立即加载该文件，*而非*加载~/.gmoccapyrc。\n【资料3】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1352\n内容：\n 对\nGMOCCAPY HAL 引脚的连接必须在 INI 文件中指定的 postgui HAL 文件中完成，因为这些引脚在 GUI 实例化之前并\n不存在。\n.ntb_preview\n.box_right —— 以及 GMOCCAPY 在 MDI 模式下的界面\n【资料4】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1314\n内容：\nHow to get GMOCCAPY \nGMOCCAPY 3 自 2.7 版本起已包含在 LinuxCNC 的标准发行版中。 因此，在您的控制计算机上获取 GMOCCAPY 的\n最简便方式，就是直接下载 https://linuxcnc.org/downloads/[ISO 并从 CD/DVD/USB 存储设备安装。 这使您能够通\n过常规 Debian 软件包接收更新。\n【资料5】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1405\n内容：\n\n• gmoccapy.program.current-line（s32 输出）— 指示程序当前正在执行的行号。\n• gmoccapy.program.progress（float 输出）— 以百分比形式表示程序执行进度。\n若正在使用子程序或大型重映射过程，则这些值可能不够准确。 此外，循环也会导致不同数值。\n\n    【用户问题】\n    我安装的那个版本中，gmoccapy程序进度引脚与以前完全一样吗？我没有记录当前或以前的版本号。\n\n    【最终要求】\n    请仅依据【知识库资料】回答【用户问题】。\n\n    如果资料不足以完整回答问题：\n    1.先回答资料中能够明确确认的部分；\n    2.对资料没有提供的信息明确说明“资料中未明确说明”；\n    3.只有当资料完全没有相关信息时，才回答：“未在知识库中找到相关信息。”\n    "
+      }
+    ]
+  },
+  "review_status": "human_pending",
+  "answer": "根据【知识库资料】：\n\n- 【资料5】明确指出：`gmoccapy.program.progress（float 输出）— 以百分比形式表示程序执行进度。若正在使用子程序或大型重映射过程，则这些值可能不够准确。此外，循环也会导致不同数值。`\n\n该条说明了 `gmoccapy.program.progress` 引脚的功能定义和已知局限性（如子程序、重映射、循环影响准确性），但**未提及该引脚在不同版本间的变更情况**，也**未说明其是否“与以前完全一样”**。\n\n- 其他资料（【资料1】–【资料4】）均未涉及 `gmoccapy.program.progress` 引脚的版本兼容性、历史变更或版本间一致性描述。\n\n因此：\n\n- 资料中确认存在 `gmoccapy.program.progress` 这一 HAL 输出引脚，功能为“以百分比形式表示程序执行进度”；\n- 但**资料中未明确说明该引脚在不同版本中是否保持一致，也未提供任何关于其历史变更、兼容性或版本演进的信息**。\n\n回答：  \n`gmoccapy.program.progress` 是一个 float 类型输出引脚，用于以百分比形式表示程序执行进度；  \n资料中未明确说明该引脚在您安装的版本中是否与以前版本“完全一样”。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-e708f5f0-71d0-91a7-9d01-a3869e44d6d1",
+    "choices": [
+      {
+        "message": {
+          "content": "根据【知识库资料】：\n\n- 【资料5】明确指出：`gmoccapy.program.progress（float 输出）— 以百分比形式表示程序执行进度。若正在使用子程序或大型重映射过程，则这些值可能不够准确。此外，循环也会导致不同数值。`\n\n该条说明了 `gmoccapy.program.progress` 引脚的功能定义和已知局限性（如子程序、重映射、循环影响准确性），但**未提及该引脚在不同版本间的变更情况**，也**未说明其是否“与以前完全一样”**。\n\n- 其他资料（【资料1】–【资料4】）均未涉及 `gmoccapy.program.progress` 引脚的版本兼容性、历史变更或版本间一致性描述。\n\n因此：\n\n- 资料中确认存在 `gmoccapy.program.progress` 这一 HAL 输出引脚，功能为“以百分比形式表示程序执行进度”；\n- 但**资料中未明确说明该引脚在不同版本中是否保持一致，也未提供任何关于其历史变更、兼容性或版本演进的信息**。\n\n回答：  \n`gmoccapy.program.progress` 是一个 float 类型输出引脚，用于以百分比形式表示程序执行进度；  \n资料中未明确说明该引脚在您安装的版本中是否与以前版本“完全一样”。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795428719,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1334,
+      "completion_tokens": 296,
+      "prompt_tokens": 1038,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1334,
+    "completion_tokens": 296,
+    "prompt_tokens": 1038,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "latency_ms": 7648.304600006668,
+  "finished_at": "2026-11-23 18:12:06"
+}

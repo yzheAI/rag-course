@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-d0f7ca3371f104e9-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 397,
+      "text": "硬件在触达限位开关时未使电机放大器失能，则任一限位开关皆可用作回零开关。‘零位’是轴上在机床坐标系中为 0 的位置。 通常，‘零位’位于‘软限位’范围内。 在车床上，恒定表面速度模式要求：当未启用刀具偏置时，机床的 ‘X=0’ 对应主轴旋转中心。‘回零位置’是轴在回零序列结束时将移动到的行程内位置。 该值必须位于‘软限位’范围内。 特别地，‘回零位置’绝不可恰好等于任一‘软限位’。Operatin",
+      "document_id": 141,
+      "chunk_index": 50,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7691927552223206,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 134,
+      "text": "2 - 此轴的最大速度，单位为每秒 machine units。• MAX_ACCELERATION = 20.0 - 此轴的最大加速度，单位为每秒平方的机床单位。• MIN_LIMIT = -1000 - 轴运动的最小限位（软限位），单位为机床单位。当超出此限位时，控制器将中止该轴运动。 在 MIN_LIMIT 生效前，该轴必须已完成回零操作。 对于无旋转限制的旋转轴（A、B、C 类型），若其在",
+      "document_id": 137,
+      "chunk_index": 133,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7650147676467896,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 373,
+      "text": "Finding MaximumAcceleration 设置加速度。• “回零位置” —该轴完成回零操作后机床所移动至的位置。对于无回零开关的机床，此即操作员在按下“回零”按钮前手动将机床移至的位置。若回零开关与限位开关共用，则必须从开关上移开至回零位置，否则将触发关节限位错误。• “工作台行程” —基于机床原点，该轴的行程范围。 回零位置必须位于“工作台行程”范围内，且不得等于“工作台行程”的任",
+      "document_id": 141,
+      "chunk_index": 26,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7621512413024902,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 374,
+      "text": "的行程范围。 回零位置必须位于“工作台行程”范围内，且不得等于“工作台行程”的任一端点值。• “回零开关位置” —回零开关触发或释放位置相对于机床原点的坐标。当在并口引脚配置中选择了回零开关时，此项及以下两项才会显示。若回零开关与限位开关共用，则回零开关位置不得与回零位置相同，否则将触发关节限位错误。• “回零搜索速度” —搜索回零开关时所采用的速度。若开关靠近行程末端，则必须选择合适的速度，确保",
+      "document_id": 141,
+      "chunk_index": 27,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7546869516372681,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 124,
+      "text": "AX_LINEAR_VELOCITY = 5.0 — 任意轴或联动运动的最大速度，单位为“机床单位/秒”。所显示的值等于 300 单位/分钟。• MAX_LINEAR_ACCELERATION = 20.0 — 任意轴或联动轴运动的最大加速度，单位为“机床单位/秒²”。• POSITION_FILE = position.txt — 若设为非空值，则关节位置将在各次运行之间保存至该文件中。这使得机",
+      "document_id": 137,
+      "chunk_index": 123,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7510523796081543,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.701199976727366
+}

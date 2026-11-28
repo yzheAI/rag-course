@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-7f5b0d2baa07b036-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 507,
+      "text": "\n注意\n此错误每会话仅显示一次。若您的 BASE_PERIOD 设置过低，且每次显示多条错误信息，则每秒可能产生数十万条错误\n消息。",
+      "document_id": 142,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 42.358494660930354,
+      "source": "bm25",
+      "rerank_score": 8.276297569274902
+    },
+    {
+      "chunk_id": 505,
+      "text": "RTAPI Error \n此错误由 rtapi 根据 RTAI 提供的超期指示生成。 通常表明 ini 文件 [EMCMOT] 小节中的 'BASE_PERIOD' 设置过低。 \n您应长时间运行延迟测试，以检查是否存在可能导致此问题的延迟。 若您使用了 StepConf 向导，请再次运行该向导，\n并重新测试基本周期抖动，然后在“基本机床信息”页面上调整“基本周期最大抖动”。",
+      "document_id": 142,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.14369235342305,
+      "source": "bm25",
+      "rerank_score": 7.036638259887695
+    },
+    {
+      "chunk_id": 501,
+      "text": "在步进系统中，跟随误\n差通常由以下原因之一导致。\n• FERROR过小\n• MIN_FERROR过小\n• MAX_VELOCITY过快\n• MAX_ACCELERATION过快\n• BASE_PERIOD设置过长\n• 为某轴添加了反向间隙\n上述任何一种情况都可能导致实时脉冲无法跟上所要求的步进速率。",
+      "document_id": 142,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.924482613238307,
+      "source": "bm25",
+      "rerank_score": 3.238203525543213
+    },
+    {
+      "chunk_id": 1682,
+      "text": " 在此情况下，您只需将所需的RTOS和RTAPI模块加\n载到内存中。 请仅在终端窗口中运行以下命令：\n在实时操作系统和 RTAPI 加载完成后，我们可以进入第一个 示例。请注意，此时提示符已显示为 'halcmd:'。 这是因为\n后续命令将被解释为 HAL 命令， 而非 shell 命令。\n在第一个示例中，我们将使用一个名为“siggen”的HAL组件，它是一个简单的信号发生器。",
+      "document_id": 158,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 12.551751827082192,
+      "source": "bm25",
+      "rerank_score": 3.0593910217285156
+    },
+    {
+      "chunk_id": 506,
+      "text": " 若您使用了 StepConf 向导，请再次运行该向导，\n并重新测试基本周期抖动，然后在“基本机床信息”页面上调整“基本周期最大抖动”。 您可能需要让测试长时间运行\n，以查明某些硬件是否引发间歇性问题。\nLinuxCNC 跟踪实时线程两次调用之间所经历的 CPU 周期数。如果您的硬件中某些元件导致延迟，或者您的实时线程设\n置过快，您将收到此错误。\n注意\n此错误每会话仅显示一次。",
+      "document_id": 142,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.20790448594804,
+      "source": "bm25",
+      "rerank_score": 3.0412051677703857
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 507,
+      "text": "\n注意\n此错误每会话仅显示一次。若您的 BASE_PERIOD 设置过低，且每次显示多条错误信息，则每秒可能产生数十万条错误\n消息。",
+      "document_id": 142,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 42.358494660930354,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 505,
+      "text": "RTAPI Error \n此错误由 rtapi 根据 RTAI 提供的超期指示生成。 通常表明 ini 文件 [EMCMOT] 小节中的 'BASE_PERIOD' 设置过低。 \n您应长时间运行延迟测试，以检查是否存在可能导致此问题的延迟。 若您使用了 StepConf 向导，请再次运行该向导，\n并重新测试基本周期抖动，然后在“基本机床信息”页面上调整“基本周期最大抖动”。",
+      "document_id": 142,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.14369235342305,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1682,
+      "text": " 在此情况下，您只需将所需的RTOS和RTAPI模块加\n载到内存中。 请仅在终端窗口中运行以下命令：\n在实时操作系统和 RTAPI 加载完成后，我们可以进入第一个 示例。请注意，此时提示符已显示为 'halcmd:'。 这是因为\n后续命令将被解释为 HAL 命令， 而非 shell 命令。\n在第一个示例中，我们将使用一个名为“siggen”的HAL组件，它是一个简单的信号发生器。",
+      "document_id": 158,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 12.551751827082192,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 501,
+      "text": "在步进系统中，跟随误\n差通常由以下原因之一导致。\n• FERROR过小\n• MIN_FERROR过小\n• MAX_VELOCITY过快\n• MAX_ACCELERATION过快\n• BASE_PERIOD设置过长\n• 为某轴添加了反向间隙\n上述任何一种情况都可能导致实时脉冲无法跟上所要求的步进速率。",
+      "document_id": 142,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.924482613238307,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 99,
+      "text": "\n• OWORD_WARNONLY = 0（默认值：0）+\n在 O 字词子程序发生错误时发出警告而非报错。\n• DISABLE_G92_PERSISTENCE = 0（默认值：0）\n允许在配置启动时自动清除 G92 偏置。\n• DISABLE_FANUC_STYLE_SUB = 0（默认值：0）\n若需禁用 Fanuc 子程序，请将其设为 1。",
+      "document_id": 137,
+      "chunk_index": 98,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7248246669769287,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 502,
+      "text": "\n• FERROR过小\n• MIN_FERROR过小\n• MAX_VELOCITY过快\n• MAX_ACCELERATION过快\n• BASE_PERIOD设置过长\n• 为某轴添加了反向间隙\n上述任何一种情况都可能导致实时脉冲无法跟上所要求的步进速率。如果运行延迟测试的时间不够长，未能获得一个良\n好的数值以输入到步进配置向导（StepConf Wizard）中，或者将最大速度或最大加速度设置得过高，就可能发生这种\n情况。",
+      "document_id": 142,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.856576516786276,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 120,
+      "text": " 信号通常包含一个或多个输入连接和一个输出（但两者均非严格必需）。 系统提\n供了一个库文件，用于检查这些条件，并向 stdout 和弹出式 GUI 报告：\n注意\nLIB:halcheck.tcl 行应为最后一个 [HAL]HALFILE。 指定 'nopopup' 选项可抑制弹出消息并允许立即启动。 使用 \nPOSTGUI_HALFILE 建立的连接不会被检查。",
+      "document_id": 137,
+      "chunk_index": 119,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7230989933013916,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1441,
+      "text": "\n• 最大消息数 — 您希望同时显示的最大消息数量。\n若将此项设为 10，则第 11^th 条消息将删除第一条消息，因此您仅能看到最后 10 条消息。\n• 字体 — 您希望用于显示消息的字体及字号。\n• 使用边框 — 若勾选此复选框，每条消息将以边框形式显示，\n从而更易于区分各条消息。但会占用稍多空间。\n• 发送测试消息 按钮 — 将显示一条消息，以便您无需触发错误即可查看设置变更效果。",
+      "document_id": 152,
+      "chunk_index": 138,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.324571379424633,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 200,
+      "text": "\n若指令位置与感知位置之差超过该值，控制器将禁用伺服计算， sets all the outputs to 0.0, and disables the\namplifiers. If MIN_FERROR is present in the INI file, velocity-proportional following errors are used.",
+      "document_id": 137,
+      "chunk_index": 199,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7226580381393433,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 479,
+      "text": "启\n用此选项并设置‘足够接近’的容差范围。\n• ‘转速显示滤波增益’——用于调节视觉主轴转速显示稳定性的设置。\n• ‘每转周期数’——主轴每旋转一圈时‘主轴 A’信号的周期数。仅当某输入被设为‘主轴相位 A’时，此选项才启\n用。\n• ‘螺纹加工中的最大转速’——螺纹加工所用的最大主轴转速。对于高主轴转速或高分辨率主轴编码器，需设置较低\n的 'BASE_PERIOD' 值。",
+      "document_id": 141,
+      "chunk_index": 50,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.565007297185385,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1398,
+      "text": "\n• gmoccapy.messages.yesnodialog-response （位输出）— 若用户点击“确定”，该引脚将变为'1'；其他所有情况\n下，该引脚均为'0'。\n此引脚将保持为'1'，直至再次调用该对话框。\n要添加用户自定义消息，需将该消息添加至 INI 文件的 DISPLAY 小节中。 参见 Configuration of User Created\nMessages。",
+      "document_id": 152,
+      "chunk_index": 95,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7206949591636658,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 106,
+      "text": "\n• BASE_PERIOD = 50000 —— “基础”任务周期，单位为纳秒。\n• SERVO_PERIOD = 1000000 —— “伺服”任务周期，单位为纳秒。\n• TRAJ_PERIOD = 100000 —— “轨迹规划器”任务周期，单位为纳秒。",
+      "document_id": 137,
+      "chunk_index": 105,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.39296912308683,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1393,
+      "text": "Error/Warning Pins \n• gmoccapy.error （位输出）—— 指示错误，因此可点亮指示灯，甚至可停止机床。它将通过引脚\ngmoccapy.delete-message 复位。\n• gmoccapy.delete-message （位输入）—— 将清除首个错误，并在最后一个错误被清除后将 gmoccapy.error 引脚\n复位为假。",
+      "document_id": 152,
+      "chunk_index": 90,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7191972732543945,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 506,
+      "text": " 若您使用了 StepConf 向导，请再次运行该向导，\n并重新测试基本周期抖动，然后在“基本机床信息”页面上调整“基本周期最大抖动”。 您可能需要让测试长时间运行\n，以查明某些硬件是否引发间歇性问题。\nLinuxCNC 跟踪实时线程两次调用之间所经历的 CPU 周期数。如果您的硬件中某些元件导致延迟，或者您的实时线程设\n置过快，您将收到此错误。\n注意\n此错误每会话仅显示一次。",
+      "document_id": 142,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.20790448594804,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1040,
+      "text": "用于调试。\n• '#<_remap_level>' - 当前重映射堆栈的层级。每个块中的重映射操作会使重映射层级加一。用于调试。",
+      "document_id": 149,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.715650200843811,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1442,
+      "text": "\n• 发送测试消息 按钮 — 将显示一条消息，以便您无需触发错误即可查看设置变更效果。\n此功能允许用户选择要应用的桌面主题，以及应播放的错误和消息提示音。\n它还允许更改图标主题。 目前有三种主题可用：\n如需创建自定义图标主题，请参阅第Icon Theme节以了解详细信息。",
+      "document_id": 152,
+      "chunk_index": 139,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.170974505117158,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1062,
+      "text": "\n若使用编号参数或表达式，则视为错误。 以下是“EXISTS”函数的使用示例：\no<test> sub\no10 if [EXISTS[#<_global>]]\n    (debug, _global 存在且其值为 #<_global>)\no10 else\n    (debug, _global 不存在)\no10 endif\no<test> endsub",
+      "document_id": 149,
+      "chunk_index": 87,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7117405533790588,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1670,
+      "text": "\n在LinuxCNC中，您可能拥有一个50微秒线程和一个1 ms线程。 这些线程的创建基于BASE_PERIOD和SERVO_PERIOD\n，实际运行时间取决于INI文件中的对应数值。\n下一步是确定每个线程需要执行的操作。 其中部分决策在（几乎）所有 LinuxCNC 系统中均相同。 例如，\nmotion-command-handler 始终被加入伺服线程。\n其他连接将由集成人员完成。",
+      "document_id": 157,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.655841423865965,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 444,
+      "text": "\n• '单/双并口（One / Two Parport）' — 选择需配置的并行端口数量。\n• '基础周期最大抖动（Base Period Maximum Jitter）' —\n在此处输入延迟测试的结果。 要运行延迟测试，请按下“测试基础周期抖动（Test Base Period Jitter）”按钮。更多详\n情请参见Latency Test章节。",
+      "document_id": 141,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7117217779159546,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1439,
+      "text": " 鼠标滚轮在所有模式下仍用于缩放预览。\n提示\n若在预览中选择某个元素，则所选元素将被用作旋转中心点；在自动模式下，对应代码行将被高亮显示。\n这将显示小型弹出窗口，用于显示消息或错误文本，其样式与 AXIS 中已知的弹出窗口类似。 您可通过点击其关闭按钮\n来删除特定消息。 若要删除最后一条消息，只需按键盘上的 WINDOWS 键；或使用 Control + Space 一键删除全部消\n息。",
+      "document_id": 152,
+      "chunk_index": 136,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.766340580477793,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 204.84740001847968
+}

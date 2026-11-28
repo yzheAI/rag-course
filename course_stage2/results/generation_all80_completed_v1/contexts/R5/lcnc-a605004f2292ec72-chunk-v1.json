@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-a605004f2292ec72-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 1509,
+      "text": "Macros \nTouchy 可通过 MDI 接口调用 O 字宏。要配置此功能，请在 INI 文件的 '[TOUCHY]' 小节中添加一行或多行 'MACRO'。\n每行格式如下：\n在此示例中，increment 是宏的名称，它接受两个参数，分别命名为 xinc 和 yinc。",
+      "document_id": 154,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.814684062663815,
+      "source": "bm25",
+      "rerank_score": 9.15572452545166
+    },
+    {
+      "chunk_id": 1334,
+      "text": " 为此，您首先必须指定宏的搜索路径：\n配置五个将在 MDI 按钮列表中显示的宏\n[MACROS]\nMACRO = i_am_lost\nMACRO = hello_world\nMACRO = jog_around\nMACRO = increment xinc yinc\nMACRO = go_to_position X-pos Y-pos Z-pos\n然后，您必须提供相应的NGC文件，这些文件需遵循以下规则：\n• 文件名必须与宏行中提到的名称完全相同，仅需添加 \".ngc\" 扩展名（区分大小写）。\n• 文件必须包含一个子程序，例如 'O<i_am_lost> sub'，该子程序的名称必须与宏的名称完全匹配（区分大小写）。",
+      "document_id": 152,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.20492400138042,
+      "source": "bm25",
+      "rerank_score": 2.764803647994995
+    },
+    {
+      "chunk_id": 1507,
+      "text": "Recommended for any setup \nSetup \nEnabling Touchy \n要使用 Touchy，请在 INI 文件的 '[DISPLAY]' 小节中，将显示选择器行更改为 'DISPLAY = touchy'。",
+      "document_id": 154,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.88435069997841,
+      "source": "bm25",
+      "rerank_score": 2.648200750350952
+    },
+    {
+      "chunk_id": 1498,
+      "text": " 这些命令在界面构建完成之后执行，从而确保小部件的 HAL 引脚\n已就绪可用。 您可在 INI 文件中设置多行 'POSTGUI_HALFILE=<filename>'。 每一行将按其在 INI 文件中出现的顺序\n依次执行。\n注意\nTouchy过去要求您在配置目录（即INI文件所在目录）中创建一个名为'touchy.hal'的文件。",
+      "document_id": 154,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.892344751945465,
+      "source": "bm25",
+      "rerank_score": 1.7548460960388184
+    },
+    {
+      "chunk_id": 1499,
+      "text": "\n注意\nTouchy过去要求您在配置目录（即INI文件所在目录）中创建一个名为'touchy.hal'的文件。出于向后兼容考虑，此方式\n仍可继续使用，但推荐采用基于INI文件的postgui文件。\n有关HAL文件和net命令的更多信息，请参阅HAL Basics。",
+      "document_id": 154,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.75953286978775,
+      "source": "bm25",
+      "rerank_score": 1.6681679487228394
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1509,
+      "text": "Macros \nTouchy 可通过 MDI 接口调用 O 字宏。要配置此功能，请在 INI 文件的 '[TOUCHY]' 小节中添加一行或多行 'MACRO'。\n每行格式如下：\n在此示例中，increment 是宏的名称，它接受两个参数，分别命名为 xinc 和 yinc。",
+      "document_id": 154,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.814684062663815,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1333,
+      "text": " 您只需按下一个按钮，即可在MDI模\n式下执行完整的CNC程序。 为此，您首先必须指定宏的搜索路径：\n配置五个将在 MDI 按钮列表中显示的宏\n[MACROS]\nMACRO = i_am_lost\nMACRO = hello_world\nMACRO = jog_around\nMACRO = increment xinc yinc\nMACRO = go_to_position X-pos Y-pos Z-pos\n然后，您必须提供相应的NGC文件，这些文件需遵循以下规则：\n• 文件名必须与宏行中提到的名称完全相同，仅需添加 \".ngc\" 扩展名（区分大小写）。",
+      "document_id": 152,
+      "chunk_index": 30,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.982941596885745,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1334,
+      "text": " 为此，您首先必须指定宏的搜索路径：\n配置五个将在 MDI 按钮列表中显示的宏\n[MACROS]\nMACRO = i_am_lost\nMACRO = hello_world\nMACRO = jog_around\nMACRO = increment xinc yinc\nMACRO = go_to_position X-pos Y-pos Z-pos\n然后，您必须提供相应的NGC文件，这些文件需遵循以下规则：\n• 文件名必须与宏行中提到的名称完全相同，仅需添加 \".ngc\" 扩展名（区分大小写）。\n• 文件必须包含一个子程序，例如 'O<i_am_lost> sub'，该子程序的名称必须与宏的名称完全匹配（区分大小写）。",
+      "document_id": 152,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.20492400138042,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 351,
+      "text": " 除非您已手动向该文件中添加了命令，否则允许覆盖是安全的。 位置和强制最大化选项可用于在系统\n支持的情况下将 AXIS 移动到第二台显示器。\nTouchy 的默认值是专属于 Touchy 的选项。 Touchy 的大多数选项可在 Touchy 运行时通过首选项页面进行更改。\nTouchy 使用 GTK 绘制其界面，而 GTK 支持主题。主题控制程序的基本外观和风格。",
+      "document_id": 140,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.60913603385773,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1332,
+      "text": "Macro Buttons \n您可向GMOCCAPY添加宏，方式类似于Touchy。 宏本质上就是一个NGC文件。 您只需按下一个按钮，即可在MDI模\n式下执行完整的CNC程序。",
+      "document_id": 152,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.009990441442703,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1498,
+      "text": " 这些命令在界面构建完成之后执行，从而确保小部件的 HAL 引脚\n已就绪可用。 您可在 INI 文件中设置多行 'POSTGUI_HALFILE=<filename>'。 每一行将按其在 INI 文件中出现的顺序\n依次执行。\n注意\nTouchy过去要求您在配置目录（即INI文件所在目录）中创建一个名为'touchy.hal'的文件。",
+      "document_id": 154,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.892344751945465,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1361,
+      "text": " ~/.gmoccapyrc 中可编写内容\n的具体细节，在开发周期内可能发生变化。\n可通过INI文件设置指定一个配置专用的Python文件\n[DISPLAY]\nUSER_COMMAND_FILE=filename.py\n若指定了该文件，则在GMOCCAPY图形界面显示后立即加载该文件，*而非*加载~/.gmoccapyrc。",
+      "document_id": 152,
+      "chunk_index": 58,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.129193831953266,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1507,
+      "text": "Recommended for any setup \nSetup \nEnabling Touchy \n要使用 Touchy，请在 INI 文件的 '[DISPLAY]' 小节中，将显示选择器行更改为 'DISPLAY = touchy'。",
+      "document_id": 154,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.88435069997841,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 433,
+      "text": "\n• “导入”——导入一个 Mach 配置文件，并尝试将其转换为 LinuxCNC 配置文件。\n导入完成后，您将依次浏览 StepConf 的各页面，以确认或修改各项条目。 原始的 Mach XML 文件不会被更改。\n接下来的这些选项将被记录到偏好设置文件中，供StepConf下次运行时使用。\n• “创建桌面快捷方式”——这将在您的桌面上放置一个指向这些文件的链接。",
+      "document_id": 141,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7827488780021667,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1499,
+      "text": "\n注意\nTouchy过去要求您在配置目录（即INI文件所在目录）中创建一个名为'touchy.hal'的文件。出于向后兼容考虑，此方式\n仍可继续使用，但推荐采用基于INI文件的postgui文件。\n有关HAL文件和net命令的更多信息，请参阅HAL Basics。",
+      "document_id": 154,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.75953286978775,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1431,
+      "text": "也可通过向本\n地文件夹添加启动器来实现。\n对于 matchbox-keyboard，您需要自行创建布局；如需德语布局，请在论坛中咨询。\nGMOCCAPY 在编辑模式下使用机载键盘\n机载键盘\n此选项用于决定在单击对应底部按钮进入触碰设定（touch off）模式时，是显示预览标签页还是偏置页面标签页。\nDRO 选项\n您可以选择不同 DRO 状态的背景颜色。",
+      "document_id": 152,
+      "chunk_index": 128,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7631394863128662,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1255,
+      "text": " 您可在 INI 文件中多次使用 'POSTGUI_HALFILE=<filename>' 行。 它们将按其在 INI 文件\n中出现的顺序依次执行。\n有关可改变 AXIS 工作方式的 INI 文件设置的更多信息，请参阅 INI 配置章节的 Display Section。",
+      "document_id": 151,
+      "chunk_index": 95,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.089655252917332,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1338,
+      "text": " 首个被找到的文件将被采用。\nGMOCCAPY 还可接受请求参数的宏，例如：\n[MACROS]\nMACRO = go_to_position X-pos Y-pos Z-pos\n各参数之间须以空格分隔。",
+      "document_id": 152,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7523993253707886,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1339,
+      "text": "\nGMOCCAPY 还可接受请求参数的宏，例如：\n[MACROS]\nMACRO = go_to_position X-pos Y-pos Z-pos\n各参数之间须以空格分隔。 本示例调用一个名为 'go_to_position.ngc' 的文件，其内容如下：\n; 测试文件 \"移动至指定位置\"\n; 将使机床以点动方式移动至给定位置\n单击“执行宏按钮”后， 系统将提示您输入“X-pos Y-pos Z-pos”的值；",
+      "document_id": 152,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7496267557144165,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 315,
+      "text": "Lathe Configuration \nDefault Plane \nLinuxCNC 解释器最初编写时是为铣床设计的。 因此默认平面为 XY (G17)。普通车床仅使用 XZ 平面 (G18)。要更改默\n认平面，请在 INI 文件的 RS274NGC 小节中添加以下行。\n上述设置可在 G 代码程序中被覆盖，因此务必在 G 代码文件的序言部分设置重要参数。",
+      "document_id": 139,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "config__lathe-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.00450937321292,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1362,
+      "text": "\n可通过INI文件设置指定一个配置专用的Python文件\n[DISPLAY]\nUSER_COMMAND_FILE=filename.py\n若指定了该文件，则在GMOCCAPY图形界面显示后立即加载该文件，*而非*加载~/.gmoccapyrc。\n以下示例修改垂直按钮的尺寸：\ngmoccapyrc 文件示例\n----- self.widgets.vbtb_main.set_size_request(85,-1) BB_SIZE = (70, 70) # default = (90, 56)\nself.widgets.tbtn_estop.set_size_request(*BB_SIZE) self.widgets.tbtn_on.set_size_request(*BB_SIZE)\nself.widgets.rbt_manual.set_size_request(*BB_SIZE) self.widgets.rbt_mdi.set_size_request(*BB_SIZE)\nself.widgets.rbt_auto.set_size_request(*BB_SIZE) self.widgets.tbtn_setup.set_size_request(*BB_SIZE)\nself.widgets.tbtn_user_tabs.set_size_request(*BB_SIZE) self.widgets.btn_exit.set_size_request(*BB_SIZE) -----",
+      "document_id": 152,
+      "chunk_index": 59,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7488638758659363,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 324,
+      "text": " 某些文件不会被覆盖，PnCconf 会在这些文件中添加\n注释。 它还允许您选择桌面快捷方式/启动器选项。 桌面快捷方式将在桌面上放置一个指向您的新配置文件的文件夹图\n标。 否则，您必须在您的主目录下的 linuxcnc/configs 中查找。\n桌面启动器将在桌面上添加一个图标，用于直接启动您的配置。",
+      "document_id": 140,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.74854335512007,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1105,
+      "text": " 虽然允许在数字中间插入空白字符，但并无必要这样做。\n使用圆心格式圆弧 圆心格式圆弧（使用 'I- J- K-' 而非 'R-'）的行为比 R 格式圆弧更一致，尤其在包含角接近 180 或 \n360 degrees 时。\n使用序言（Preamble）设置模态组\n当您的程序正确执行依赖于模态设置时，请务必在零件程序开头设置这些模态。模态设置可能从先前的程序或MDI命令\n中继承下来。",
+      "document_id": 149,
+      "chunk_index": 130,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7480161190032959,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 323,
+      "text": "Create or Edit \n这允许您选择一个先前保存的配置，或创建一个新配置。 如果您选择“修改一个配置”，然后按“下一步”，将显示一\n个文件选择框。 PnCconf 会预先选中您上次保存的文件。 请选择您希望编辑的配置。 如果您对主 HAL 或 INI 文件进行\n了任何更改，PnCconf 将覆盖 这些文件，且这些更改将会丢失。 某些文件不会被覆盖，PnCconf 会在这些文件中添加\n注释。",
+      "document_id": 140,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.0748935909173,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1340,
+      "text": " 本示例调用一个名为 'go_to_position.ngc' 的文件，其内容如下：\n; 测试文件 \"移动至指定位置\"\n; 将使机床以点动方式移动至给定位置\n单击“执行宏按钮”后， 系统将提示您输入“X-pos Y-pos Z-pos”的值；仅当所有值均已提供时，宏才会运行。\n注意\n若您希望使用不涉及任何运动的宏，请另参阅 known problems 中的说明。\n使用“移动到位置”宏的宏示例",
+      "document_id": 152,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7473374605178833,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 451.48089999565855
+}

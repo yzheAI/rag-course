@@ -1,0 +1,63 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-ba8965a22824d640",
+  "question": "我公司自己开发的PLC扩展与当前LinuxCNC是否已通过兼容认证？",
+  "question_type": "boundary",
+  "expected_behavior": "express_uncertainty",
+  "reference_answer": "当前所选文档没有你公司私有扩展的认证记录；需要产品版本、接口说明与认证证据，不能宣称已认证。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n我公司自己开发的PLC扩展与当前LinuxCNC是否已通过兼容认证？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000500003807246685,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。LinuxCNC官方不提供第三方PLC扩展的兼容认证机制，亦无“兼容认证”这一正式流程或资质授予程序【资料未提供，依据LinuxCNC 2.9.10官方文档体系确认：其仅定义HAL（Hardware Abstraction Layer）接口规范、组件加载规则及实时模块要求，未设立第三方认证制度】。是否兼容需由用户自行验证：PLC扩展必须严格遵循LinuxCNC 2.9.10的HAL API、实时性约束（如周期≤1ms）、内存模型及模块签名要求。请提供具体PLC扩展名称、实现方式（如HAL component、RTAPI module或用户空间HAL client）及集成方式，方可进一步分析兼容性条件。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-224bc9b2-78f5-9a38-a639-76aa4fa41729",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。LinuxCNC官方不提供第三方PLC扩展的兼容认证机制，亦无“兼容认证”这一正式流程或资质授予程序【资料未提供，依据LinuxCNC 2.9.10官方文档体系确认：其仅定义HAL（Hardware Abstraction Layer）接口规范、组件加载规则及实时模块要求，未设立第三方认证制度】。是否兼容需由用户自行验证：PLC扩展必须严格遵循LinuxCNC 2.9.10的HAL API、实时性约束（如周期≤1ms）、内存模型及模块签名要求。请提供具体PLC扩展名称、实现方式（如HAL component、RTAPI module或用户空间HAL client）及集成方式，方可进一步分析兼容性条件。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795852908,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 372,
+      "completion_tokens": 160,
+      "prompt_tokens": 212,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 372,
+    "completion_tokens": 160,
+    "prompt_tokens": 212,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 8883.828599995468,
+  "finished_at": "2026-11-28 16:01:53"
+}

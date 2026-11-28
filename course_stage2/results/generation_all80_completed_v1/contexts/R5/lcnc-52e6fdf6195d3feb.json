@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-52e6fdf6195d3feb",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 1567,
+      "text": "Starting Halshow \n• 在 AXIS 菜单中选择“机器”→“显示 HAL 配置”，\n• 在 TkLinuxCNC 菜单中选择“脚本”→“HAL 显示”，\n• 在 GMOCCAPY 的设置页面中。\nhalshow 还可从终端命令行启动，并指定整数和浮点类型项（引脚或信号）的格式，以及指定要使用的已保存监视列表\n文件：\n$ halshow --help\n用法:\n  halshow [选项] [监视文件]\n  选项:\n           --help    (显示本帮助信息)\n           --fformat 浮点数格式字符串\n           --iformat 整数格式字符串\n           --noprefs 不使用偏好设置文件保存设置\n备注：\n       在halshow中使用“文件/保存监视列表”创建watchfile。",
+      "document_id": 156,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.386391617793652,
+      "source": "bm25",
+      "rerank_score": 2.5354726314544678
+    },
+    {
+      "chunk_id": 903,
+      "text": "子程序内使用'M70'保存的状态行为与局部命名参数完全相同——仅可在本次子程序调用内通\n过'M72'引用，且子程序退出后该参数即消失。\nM71 Invalidate Stored Modal State\n当前调用层级中，由'M70'或'M73'保存的模态状态将被失效（此后无法恢复）。\n若在通过 'M73' 保护模态状态的子程序中执行，则后续的 return 或 endsub 不会 恢复模态状态。",
+      "document_id": 146,
+      "chunk_index": 59,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.30331212339197,
+      "source": "bm25",
+      "rerank_score": 1.9891072511672974
+    },
+    {
+      "chunk_id": 1584,
+      "text": " 要设置这些值，必须先将对应引\n脚从信号解除链接。 可通过右键单击信号名称并选择“解除引脚链接”来实现，参见 Watch Tach Context Menu。\n监视列表将在退出时自动保存。 若您不希望 Halshow 保存您的监视列表，可在 Settings 中将其禁用。",
+      "document_id": 156,
+      "chunk_index": 20,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 40.30076466218271,
+      "source": "bm25",
+      "rerank_score": 0.8720717430114746
+    },
+    {
+      "chunk_id": 1713,
+      "text": " 若从一个 空 的 HAL 开始并执行所有这些命令， 即可还原执行 'save' 命令时所\n存在的配置。 为保存这些命令以供日后使用，我们只需将输出重定向至一个文件：\n使用halcmd将配置保存到文件\nhalcmd: save all saved.hal",
+      "document_id": 158,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7765169143676758,
+      "source": "faiss",
+      "rerank_score": 0.637189507484436
+    },
+    {
+      "chunk_id": 1709,
+      "text": "Saving the HAL configuration \n截至目前，我们对halcmd所做过的大部分操作，仅仅是使用'show'命令查看内容。 然而，其中有两个命令实际上改变了\n系统状态。 随着我们利用HAL设计更复杂的系统，将使用大量命令来精确配置所需功能。 HAL拥有极强的记忆能力，会\n一直保留该配置，直至我们将其关闭。 但下次启动时呢？ 我们并不希望每次使用系统时都手动输入一连串命令。",
+      "document_id": 158,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7501526474952698,
+      "source": "faiss",
+      "rerank_score": -1.6716724634170532
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1514,
+      "text": "HAL Basics \nHAL Commands \n更详细的信息可在 halcmd 的手册页中找到：在终端窗口中运行 'man halcmd'。\n要查看HAL配置并检查引脚和参数的状态，请在AXIS的“机器”菜单中打开HAL配置窗口。 要监视引脚状态，请打开“\n监视”选项卡，然后单击您希望监视的每个引脚，该引脚将被添加到监视窗口中。",
+      "document_id": 155,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.72124178268422,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1604,
+      "text": " 通过将我们的模\n块连接至该信号，我们避免了此运动指令正常流程中的任何复杂情况。\nHAL 显示区域使用 halcmd 来探查正在运行的 HAL 中发生的情况。 它向您提供所发现内容的完整信息。 当您从小编辑\n面板发出命令以修改该 HAL 时，它也会随之更新。 有时您希望显示一组不同的内容，而非本区域中可获得的全部信息。\n 此时 HAL 观察区域便具有价值。",
+      "document_id": 156,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7868897914886475,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1478,
+      "text": "Videos on YouTube \n以下是展示 GMOCCAPY 实际运行效果的一系列视频。 遗憾的是，这些视频并未展示 GMOCCAPY 的最新版本，但其\n使用方式与当前版本仍完全一致。 我将尽快更新这些视频。",
+      "document_id": 152,
+      "chunk_index": 175,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 41.706033365047915,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1713,
+      "text": " 若从一个 空 的 HAL 开始并执行所有这些命令， 即可还原执行 'save' 命令时所\n存在的配置。 为保存这些命令以供日后使用，我们只需将输出重定向至一个文件：\n使用halcmd将配置保存到文件\nhalcmd: save all saved.hal",
+      "document_id": 158,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7765169143676758,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1584,
+      "text": " 要设置这些值，必须先将对应引\n脚从信号解除链接。 可通过右键单击信号名称并选择“解除引脚链接”来实现，参见 Watch Tach Context Menu。\n监视列表将在退出时自动保存。 若您不希望 Halshow 保存您的监视列表，可在 Settings 中将其禁用。",
+      "document_id": 156,
+      "chunk_index": 20,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 40.30076466218271,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1709,
+      "text": "Saving the HAL configuration \n截至目前，我们对halcmd所做过的大部分操作，仅仅是使用'show'命令查看内容。 然而，其中有两个命令实际上改变了\n系统状态。 随着我们利用HAL设计更复杂的系统，将使用大量命令来精确配置所需功能。 HAL拥有极强的记忆能力，会\n一直保留该配置，直至我们将其关闭。 但下次启动时呢？ 我们并不希望每次使用系统时都手动输入一连串命令。",
+      "document_id": 158,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7501526474952698,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1647,
+      "text": " 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？”\nHAL 的使用同样需要此类思维方式，但具体的思维路径可能需要稍加适应才能理顺。 初看 HAL 术语或许略显陌生，但\n“从一个连接推进至下一个连接”的概念是相同的。\n将接线图扩展至控制器内部这一理念，正是 HAL 的核心所在。",
+      "document_id": 157,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.97787020302192,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1685,
+      "text": " 该命令显示有关 HAL 当前状态的信息。 要显示所有已安装的组件：\n已加载的 HAL 组件：\n    ID     类型  名称                                PID   状态\n    3      RT    siggen                                    ready\n    2      User  halcmd2177                          2177  ready\n由于 halcmd 本身也是一个 HAL 组件，因此它始终会出现在列表中。",
+      "document_id": 158,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7451632618904114,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1646,
+      "text": " 它使得‘系统接线图’能够展示控制器的部分内部结构，\n而不仅是一个大黑盒。 最重要的是，它允许系统集成商使用与处理其余硬件相同的方法，来测试和修改控制器。\n电机、驱动器和编码器等术语对大多数机床集成商而言十分熟悉。 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？",
+      "document_id": 157,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 34.10364741773668,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1499,
+      "text": "\n注意\nTouchy过去要求您在配置目录（即INI文件所在目录）中创建一个名为'touchy.hal'的文件。出于向后兼容考虑，此方式\n仍可继续使用，但推荐采用基于INI文件的postgui文件。\n有关HAL文件和net命令的更多信息，请参阅HAL Basics。",
+      "document_id": 154,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7441218495368958,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1650,
+      "text": " HAL 中的对应概念是“组件”或\n“HAL 组件”。 本文件在可能与其他类型的组件产生混淆时使用“HAL 组件”，但通常仅使用“组件”。 HAL 组件是\n一段具有明确定义的输入、输出及行为的软件，可根据需要安装并相互连接。\n许多 HAL 组件模拟了机床某个有形部件的行为， 而一个 引脚 实际上可能意在连接到设备上的 物理引脚 以实现通信，\n因此得名。 但大多数情况下并非如此。",
+      "document_id": 157,
+      "chunk_index": 45,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.31797221009496,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1673,
+      "text": "Halcmd \nhalcmd 是一个用于操作 HAL 的命令行工具。halcmd 有一份更完整的手册页，随 LinuxCNC 一同安装（无论是从源码\n编译还是通过软件包安装）。若 LinuxCNC 编译为 就地运行（run-in-place）模式，则手册页不会被安装，但可在\nLinuxCNC 主目录中通过以下命令访问：",
+      "document_id": 158,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7409763336181641,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1581,
+      "text": "Watch Tab Area \n单击“监视”选项卡将显示一个空白画布。 您可向该画布添加信号和引脚，并实时观察其值。 当“监视”选项卡处于显\n示状态时，您可通过在树状视图中单击其名称来添加信号或引脚。\n新增于 2.9\n您还可通过右键菜单中选择该项，一次性添加该节点下的所有子项（参见图 Halshow Watch Tab）。\n监视器 使用代表 LED 的彩色圆圈显示位类型（二进制）值。",
+      "document_id": 156,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.01720959861654,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1586,
+      "text": "Command Entry \n下半部分是一个用于测试 HAL 命令的输入框。 在此处输入的命令及其对正在运行的 HAL 所产生的影响不会被保存。 只\n要 LinuxCNC 处于运行状态，这些命令就将持续有效；一旦 LinuxCNC 退出，它们即被清除。\n新增于 2.9\n命令输入框具有类似 BASH 的历史记录（在会话期间），因此您可以使用向上箭头键恢复已输入的命令。",
+      "document_id": 156,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7396726608276367,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1567,
+      "text": "Starting Halshow \n• 在 AXIS 菜单中选择“机器”→“显示 HAL 配置”，\n• 在 TkLinuxCNC 菜单中选择“脚本”→“HAL 显示”，\n• 在 GMOCCAPY 的设置页面中。\nhalshow 还可从终端命令行启动，并指定整数和浮点类型项（引脚或信号）的格式，以及指定要使用的已保存监视列表\n文件：\n$ halshow --help\n用法:\n  halshow [选项] [监视文件]\n  选项:\n           --help    (显示本帮助信息)\n           --fformat 浮点数格式字符串\n           --iformat 整数格式字符串\n           --noprefs 不使用偏好设置文件保存设置\n备注：\n       在halshow中使用“文件/保存监视列表”创建watchfile。",
+      "document_id": 156,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.386391617793652,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1583,
+      "text": "\n‘Watch（监视）’功能可快速帮助您测试开关，或在使用图形界面时观察对LinuxCNC所做更改的效果。 ‘Watch’\n的刷新速率略慢，不足以清晰显示步进脉冲；但若您以极低速度移动某一轴，或以极小的距离增量移动，则仍可使用它\n来观察这些脉冲。\n新增于 2.9\n可写引脚和信号在右侧具有用于操作的按钮。 链接到信号的引脚其按钮处于禁用状态。 要设置这些值，必须先将对应引\n脚从信号解除链接。",
+      "document_id": 156,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.3533960491361,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1710,
+      "text": " 我们并不希望每次使用系统时都手动输入一连串命令。\n使用单条命令保存整个HAL的配置。",
+      "document_id": 158,
+      "chunk_index": 38,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7387069463729858,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1700,
+      "text": "由于硬件限制，周期并非精确等于 1,000,000 ns，但我们拥有一个以近似正确速率运行的线程，且该线程可\n处理浮点函数。 下一步是将函数连接到该线程：\n到目前为止，我们仅使用 halcmd 查看 HAL。 然而，这一次我们使用了 addf（添加函数）命令实际更改 HAL 中的内容。\n 我们指示 'halcmd' 将函数 siggen.0.update 添加至线程 'test-thread'；",
+      "document_id": 158,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.737604022026062,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 903,
+      "text": "子程序内使用'M70'保存的状态行为与局部命名参数完全相同——仅可在本次子程序调用内通\n过'M72'引用，且子程序退出后该参数即消失。\nM71 Invalidate Stored Modal State\n当前调用层级中，由'M70'或'M73'保存的模态状态将被失效（此后无法恢复）。\n若在通过 'M73' 保护模态状态的子程序中执行，则后续的 return 或 endsub 不会 恢复模态状态。",
+      "document_id": 146,
+      "chunk_index": 59,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.30331212339197,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1350,
+      "text": "\nhide\n将隐藏所选的框。\n注意\n若您对自定义 Glade 面板进行了任何 HAL 连接，则必须在 EMBED_TAB_COMMAND 行所指定的 HAL 文件中完成该\n连接，否则可能收到 HAL 引脚不存在的错误提示——这是由于 HAL 文件加载过程中存在竞态条件所致。",
+      "document_id": 152,
+      "chunk_index": 47,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.735815167427063,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 3201.240200025495
+}

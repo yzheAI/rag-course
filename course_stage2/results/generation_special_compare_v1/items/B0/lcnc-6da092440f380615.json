@@ -1,0 +1,63 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-6da092440f380615",
+  "question": "我安装的那个版本中，G代码文件结束标记的规则与以前完全一样吗？我没有记录当前或以前的版本号。",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请先提供当前版本与要比较的旧版本。本库只锁定2.9.10对应的一个commit，不能据此断言未知版本之间行为完全相同，也不能编造版本差异。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n我安装的那个版本中，G代码文件结束标记的规则与以前完全一样吗？我没有记录当前或以前的版本号。\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000500003807246685,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。LinuxCNC 2.9.10 中 G 代码文件结束标记（如 M2、M30）的语义和行为未发生变更，但“与以前完全一样”需明确对比基准版本——LinuxCNC 自 2.5.x 起已统一将 M2 和 M30 均视为程序结束并返回文件开头（M30 还触发可选的冷却液关闭与主轴停止），该行为在 2.9.x 系列中保持一致。然而，用户未提供“以前”的具体版本号，无法验证是否“完全一样”（例如：若“以前”为 2.4.x 或更早，其对 M30 的处理存在差异）。未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-123f9652-5151-96b0-9fff-9461adc96230",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。LinuxCNC 2.9.10 中 G 代码文件结束标记（如 M2、M30）的语义和行为未发生变更，但“与以前完全一样”需明确对比基准版本——LinuxCNC 自 2.5.x 起已统一将 M2 和 M30 均视为程序结束并返回文件开头（M30 还触发可选的冷却液关闭与主轴停止），该行为在 2.9.x 系列中保持一致。然而，用户未提供“以前”的具体版本号，无法验证是否“完全一样”（例如：若“以前”为 2.4.x 或更早，其对 M30 的处理存在差异）。未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853595,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 389,
+      "completion_tokens": 168,
+      "prompt_tokens": 221,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 389,
+    "completion_tokens": 168,
+    "prompt_tokens": 221,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 8671.711100032553,
+  "finished_at": "2026-11-28 16:13:19"
+}

@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-6e3e3adae962cc21-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 967,
+      "text": "无论主轴是否正在旋转，编程 S 字指令均无妨。若\n启用了转速倍率开关且其设定值不为 100%，则实际转速将与编程值不同。\n如第 Right-hand Tapping Cycle with Dwell 节所述， 若启用 'G84'（攻丝）钻孔循环，且启用了转速与进给电位器，\n则将采用二者中设定值较低者。 主轴转速与进给速率将保持同步。",
+      "document_id": 148,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "gcode__other-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 66.07472474221885,
+      "source": "bm25",
+      "rerank_score": 8.1327543258667
+    },
+    {
+      "chunk_id": 968,
+      "text": " 主轴转速与进给速率将保持同步。此时，即使将转速校正电位器设为 100%，实际转速\n仍可能与编程设定值不同。",
+      "document_id": 148,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "gcode__other-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 47.96083394357512,
+      "source": "bm25",
+      "rerank_score": 7.409048557281494
+    },
+    {
+      "chunk_id": 814,
+      "text": "Feed and Speed Override \n数控机床可配备独立的进给倍率和主轴倍率控制装置，使操作员能够指定实际加工进给速率或主轴转速为编程速率的某\n一百分比。",
+      "document_id": 145,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.192441121616994,
+      "source": "bm25",
+      "rerank_score": 4.870432376861572
+    },
+    {
+      "chunk_id": 481,
+      "text": " 通过输入不同的 S 编号来更改主轴转速：“S800”。 （此时）有效数值范围为 1 至 1000。\n针对两个不同的S数值，测量主轴的实际转速（单位：RPM）。记录S数值及对应的实际主轴转速。再次运行StepConf。\n在“速度”栏中输入测得的转速，在“PWM”栏中输入S数值除以1000的结果。",
+      "document_id": 141,
+      "chunk_index": 52,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.309618352581868,
+      "source": "bm25",
+      "rerank_score": 3.96805477142334
+    },
+    {
+      "chunk_id": 876,
+      "text": "\n启用自适应进给时，某个外部输入值将与用户界面进给倍率值及指令进给速率共同作用，以设定实际进给速率。在\nLinuxCNC中，HAL引脚'motion.adaptive-feed'用于此目的。'motion.adaptive-feed'上的值应在-1（反向编程速度）\n至1（全速）范围内。0等效于进给暂停。\n注意\n反向运行时使用负自适应进给是一项新功能，目前尚未经过充分测试。",
+      "document_id": 146,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.86825088063704,
+      "source": "bm25",
+      "rerank_score": 3.839170217514038
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 967,
+      "text": "无论主轴是否正在旋转，编程 S 字指令均无妨。若\n启用了转速倍率开关且其设定值不为 100%，则实际转速将与编程值不同。\n如第 Right-hand Tapping Cycle with Dwell 节所述， 若启用 'G84'（攻丝）钻孔循环，且启用了转速与进给电位器，\n则将采用二者中设定值较低者。 主轴转速与进给速率将保持同步。",
+      "document_id": 148,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "gcode__other-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 66.07472474221885,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 814,
+      "text": "Feed and Speed Override \n数控机床可配备独立的进给倍率和主轴倍率控制装置，使操作员能够指定实际加工进给速率或主轴转速为编程速率的某\n一百分比。",
+      "document_id": 145,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.192441121616994,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 968,
+      "text": " 主轴转速与进给速率将保持同步。此时，即使将转速校正电位器设为 100%，实际转速\n仍可能与编程设定值不同。",
+      "document_id": 148,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "gcode__other-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 47.96083394357512,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 647,
+      "text": "\n• 所有轴字均被省略。\n• 执行该命令时主轴未旋转。\n• 因主轴转速原因，所请求的直线运动超出机床速度限制。\nG33.1 Rigid Tapping\n• 'K' — 每转距离\n• 'I' — 可选的主轴转速倍率，用于加快返回运动\n• '$' — 可选的主轴选择器\n警告\n仅对 Z 轴攻丝时，在调用 G33.1 前需预先定位 XY 坐标， 且仅在 G33.1 中使用 Z 字地址。",
+      "document_id": 144,
+      "chunk_index": 89,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.730655855973055,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 776,
+      "text": "\n• 'P-' - 暂停时间（秒）。\n• '$-' - 选定的主轴。\n• 'F-' - 进给率（主轴转速乘以每转行程距离（螺距））。\n‘G84’循环专用于浮动夹头攻丝，并在孔底停留。\n• 初步运动，如Preliminary and In-Between Motion节所述。\n• 禁用进给率与转速覆盖功能。\n• 以当前进给率将Z轴移至Z位置。\n• 停止所选主轴（由$参数指定）。",
+      "document_id": 144,
+      "chunk_index": 218,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.236708660139225,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 852,
+      "text": " 使用 $-1 可操作所有活动主轴。\n本示例将同时启动主轴0、1和2，且转速各不相同：\n本示例随后将反转主轴 1，而其余主轴仍保持正向旋转：\n若省略$符号，则行为与单主轴机床完全相同。\n若 S 主轴转速设为零，则使用 'M3' 或 'M4' 是允许的。若如此操作（或启用了转速倍率开关并将其设为零），主轴将不\n会启动旋转。 若之后将主轴转速设为高于零（或调高倍率开关），主轴将开始旋转。",
+      "document_id": 146,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.67950708708988,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 643,
+      "text": "\n注意\nK 沿 'X- Y- Z-' 描述的驱动线运动。例如在切削锥螺纹时，若使用 X 或 Y 终点，则 K 不平行于 Z 轴。\nHAL 连接\n必须将引脚 'spindle.N.at-speed' 设置为真或驱动为真，运动才能启动。 此外，主轴每旋转一圈，spindle.N.revs 必须\n增加 1；",
+      "document_id": 144,
+      "chunk_index": 85,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8390392065048218,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 412,
+      "text": "\n• 若选择了 VCP 主轴显示选项，则可能显示主轴到达设定转速比例尺与滤波器设置。\n• 主轴到达设定转速功能允许 LinuxCNC 在轴开始移动前等待主轴达到所请求的转速。\n此功能在具有恒定表面进给且直径变化较大的车床上尤为实用。它需要编码器反馈或一个典型的连接至变频驱动器（\nVFD）的数字主轴到达设定转速信号。",
+      "document_id": 140,
+      "chunk_index": 94,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8327004313468933,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 508,
+      "text": "Testing \nStep Timing \n若您观察到某轴在多次移动后最终停在错误位置，则很可能您的步进驱动器方向保持时间或脉冲时序设置不正确。每次\n方向改变时均可能丢失一个或多个脉冲。若电机发生堵转，则也可能是该轴的MAX_ACCELERATION或MAX_VELOCITY\n设置过高所致。\n以下程序将测试Z轴配置是否设置正确。",
+      "document_id": 142,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8314807415008545,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 875,
+      "text": "\n在禁用状态下，主轴速度倍率将不产生任何影响，主轴速度将严格等于程序中S字指定的值 （参见Spindle Speed章节）。\nM52 Adaptive Feed Control\n• 'M52 <P1>' — 启用自适应进给。P1 为可选项。\n• 'M52 P0' — 停止使用自适应进给。\n启用自适应进给时，某个外部输入值将与用户界面进给倍率值及指令进给速率共同作用，以设定实际进给速率。",
+      "document_id": 146,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.97505052047053,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1629,
+      "text": " 期望位置与实际位置之间的差值将转化为运动。 速度、加速度及其他参数可在该组件内部进行限制，也可由\n上游组件选择性地加以限制。 （例如，在大多数情况下，发送至脉冲发生器组件的轴瞬时位置值，已根据所配置的机床\n限值或当前进给速率进行了限制和整形。）\n任意 G 代码行均被解释执行，并触发一组子程序；这些子程序进而知晓如何与中间层组件 e.g 通信，从而生成圆弧。",
+      "document_id": 157,
+      "chunk_index": 24,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8249224424362183,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 876,
+      "text": "\n启用自适应进给时，某个外部输入值将与用户界面进给倍率值及指令进给速率共同作用，以设定实际进给速率。在\nLinuxCNC中，HAL引脚'motion.adaptive-feed'用于此目的。'motion.adaptive-feed'上的值应在-1（反向编程速度）\n至1（全速）范围内。0等效于进给暂停。\n注意\n反向运行时使用负自适应进给是一项新功能，目前尚未经过充分测试。",
+      "document_id": 146,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.86825088063704,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1760,
+      "text": "\n结合上述电机与丝杠的参数，该轴将以恰好每秒 1.0 inches 的速度运动。这说明了一个关键的 HAL 概念——诸如缩放\n之类的操作总是在尽可能低的层级完成，在本例中即在步进脉冲发生器内部完成。内部信号 X-vel 表示工作台以英寸每\n秒为单位的速度，而其他组件（例如 siggen）完全不了解（也不关心）该缩放操作。如果我们更换丝杠或电机，则只需\n更改步进脉冲发生器的缩放参数即可。",
+      "document_id": 158,
+      "chunk_index": 88,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8195269107818604,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 716,
+      "text": " 例如，主轴转速S100，\n螺距为1.25MM，则进给速率为F125。\nG76 Threading Cycle\n• '驱动线' —— 一条穿过初始 X 位置且平行于 Z 轴的直线。\n• 'P-' —— '螺距'，单位为每转距离。\n• 'Z-' —— 螺纹的最终位置。循环结束时，刀具将位于该 Z 位置。\n注意\n当启用 G7 “车床直径模式”时，“I”、“J”和“K”的值为直径测量值。",
+      "document_id": 144,
+      "chunk_index": 158,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.531174241462622,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 413,
+      "text": "它需要编码器反馈或一个典型的连接至变频驱动器（\nVFD）的数字主轴到达设定转速信号。\n• 若使用编码器反馈，可选择主轴到达设定转速比例尺设置，该设置指定实际转速与所请求转速之间的接近程度，以判\n定是否已达设定转速。\n• 若使用编码器反馈，VCP 转速显示可能不稳定——可使用滤波器设置平滑显示效果。编码器比例尺必须根据所用编码\n器计数/传动比进行设置。",
+      "document_id": 140,
+      "chunk_index": 95,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8170132637023926,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 835,
+      "text": "Feed and Speed Override Switches \n解释器将解析启用 'M48' 或禁用 'M49' 进给与速度倍率开关的RS274/NGC指令。对于某些运动（例如螺纹循环中螺纹\n末端的快速退刀），这些开关会自动禁用。\n当启用这些开关时，LinuxCNC 会对速度和进给倍率设置作出响应。",
+      "document_id": 145,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.040106362765922,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 568,
+      "text": "请参阅Cutter Compensation章节。\n若在同一行中编程了 'G53'，运动行为也将不同； 更多信息请参阅 G53 小节。\nG0 快速运动的路径可在方向变化处进行圆角处理，且取决于 trajectory control 设置及各轴的最大加速度。\n• 轴字母未附带实际数值。\n• 使用了未配置的轴字母。",
+      "document_id": 144,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.816049337387085,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 481,
+      "text": " 通过输入不同的 S 编号来更改主轴转速：“S800”。 （此时）有效数值范围为 1 至 1000。\n针对两个不同的S数值，测量主轴的实际转速（单位：RPM）。记录S数值及对应的实际主轴转速。再次运行StepConf。\n在“速度”栏中输入测得的转速，在“PWM”栏中输入S数值除以1000的结果。",
+      "document_id": 141,
+      "chunk_index": 52,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.309618352581868,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 480,
+      "text": "Determining Spindle Calibration \n在主轴配置页面中输入以下数值：\n速度 1:\n0\nPWM 1:\n0\n速度 2:\n1000\nPWM 2:\n1\n完成配置过程的剩余步骤，然后使用您的配置启动 LinuxCNC。 开启机床电源，并选择 MDI 选项卡。 通过输入“M3\nS100”启动主轴旋转。 通过输入不同的 S 编号来更改主轴转速：“S800”。",
+      "document_id": 141,
+      "chunk_index": 51,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8107885122299194,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 572,
+      "text": "\n如果启用了刀具半径补偿，则运动轨迹将不同于上文；请参阅Cutter Compensation章节。\n若在同一行中编程了 'G53'，运动行为也将不同； 更多信息请参阅 G53 小节。\n• 尚未设置进给速率。\n• 某个坐标轴字母未赋予实际数值。\n• 使用了未配置的坐标轴字母。",
+      "document_id": 144,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.033049123569096,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 255.44520001858473
+}

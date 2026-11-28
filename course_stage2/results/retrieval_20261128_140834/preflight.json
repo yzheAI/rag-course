@@ -1,0 +1,11 @@
+{
+  "index_counts": {
+    "fixed": 1629,
+    "structured": 1835
+  },
+  "missing_reference_sources": {
+    "fixed": [],
+    "structured": []
+  },
+  "generative_api_calls": 0
+}

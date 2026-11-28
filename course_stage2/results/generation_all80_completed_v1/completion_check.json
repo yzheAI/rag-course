@@ -1,0 +1,10 @@
+{
+  "records": 240,
+  "successful": 240,
+  "reused_special_outputs": 96,
+  "new_requests": 144,
+  "new_requests_wall_seconds": 157.46443769999314,
+  "concurrency": 4,
+  "index_unchanged": true,
+  "human_review": "not_completed"
+}

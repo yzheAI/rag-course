@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-5aa82bf21560ce93-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 500,
+      "text": "Error Messages \nFollowing Error \n在讨论步进电机时，“跟随误差”这一概念显得较为奇特。由于步进电机属于开环系统，没有位置反馈来告知您是否实\n际超出了范围。LinuxCNC 会计算其是否能跟上所要求的运动，若无法跟上，则报出跟随误差。在步进系统中，跟随误\n差通常由以下原因之一导致。",
+      "document_id": 142,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 42.08704061680049,
+      "source": "bm25",
+      "rerank_score": 7.832282066345215
+    },
+    {
+      "chunk_id": 395,
+      "text": " 如果限位开关的信号错误，\nLinuxCNC 将始终认为机床处于限位末端。 如果回零开关搜索逻辑错误， LinuxCNC 将看似朝错误方向回零。 实际上，\n它正试图从回零开关上“退回”。\n限位开关是软件限位的后备措施，以防发生电气故障，e.g，例如伺服失控 runaway 的情况。 限位开关的安装位置应确\n保机床不会撞到轴运动的物理终点。请记住，若轴高速运动，其惯性将导致其越过触点位置。",
+      "document_id": 140,
+      "chunk_index": 77,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.74424809217453,
+      "source": "faiss",
+      "rerank_score": 5.089261054992676
+    },
+    {
+      "chunk_id": 198,
+      "text": " 若 MIN_FERROR 小于 FERROR，则二者共\n同构成一个误差跳闸点的斜坡曲线。 可将其想象为一张图表，其中一个维度是速度，另一个维度是允许的跟随误差。 随\n着速度增加，允许的跟随误差也相应增大，趋近于 FERROR 值。\n• FERROR = 1.0 - FERROR 是以机床单位表示的最大允许跟随误差。",
+      "document_id": 137,
+      "chunk_index": 197,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.75540711815604,
+      "source": "bm25",
+      "rerank_score": 5.025834560394287
+    },
+    {
+      "chunk_id": 202,
+      "text": " 最大允许跟随误差始终大于 MIN_FERROR。 这可防止静止轴因微小跟随误差而意外中止运动。 微\n小跟随误差总会因振动等因素而存在。\n• LOCKING_INDEXER = 1 - 表示该关节用作锁紧式分度器。",
+      "document_id": 137,
+      "chunk_index": 201,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.453736381064864,
+      "source": "bm25",
+      "rerank_score": 4.819786548614502
+    },
+    {
+      "chunk_id": 389,
+      "text": " 这将允许你安装并读\n取百分表，以检查是否发生丢步。\n步进电机时序： 步进电机时序需根据步进控制器的要求进行调整。 PnCconf 提供若干默认控制器时序，或允许自定义时\n序设置。 参阅 https://wiki.linuxcnc.org/cgi-bin/wiki.pl?Stepper_Drive_Timing 获取一些已知的时序数值（欢迎添加\n您已确定的数值）。",
+      "document_id": 140,
+      "chunk_index": 71,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.6987035123616,
+      "source": "bm25",
+      "rerank_score": 4.501540660858154
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 500,
+      "text": "Error Messages \nFollowing Error \n在讨论步进电机时，“跟随误差”这一概念显得较为奇特。由于步进电机属于开环系统，没有位置反馈来告知您是否实\n际超出了范围。LinuxCNC 会计算其是否能跟上所要求的运动，若无法跟上，则报出跟随误差。在步进系统中，跟随误\n差通常由以下原因之一导致。",
+      "document_id": 142,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 42.08704061680049,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 328,
+      "text": " 就像铁路系统一样，LinuxCNC要求所有操作\n严格且一致地遵循精确的时间线，否则将发生严重问题。 LinuxCNC要求并使用一种“实时”操作系统，其含义仅是：\n当LinuxCNC需要执行计算时，系统具有较低的延迟（即滞后）响应时间；且在LinuxCNC执行计算期间，不得被低优先\n级请求（例如屏幕按钮的用户输入或图形绘制等）中断。\n测试延迟时间极为重要，且是早期必须检查的关键事项。",
+      "document_id": 140,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.216160036903872,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 389,
+      "text": " 这将允许你安装并读\n取百分表，以检查是否发生丢步。\n步进电机时序： 步进电机时序需根据步进控制器的要求进行调整。 PnCconf 提供若干默认控制器时序，或允许自定义时\n序设置。 参阅 https://wiki.linuxcnc.org/cgi-bin/wiki.pl?Stepper_Drive_Timing 获取一些已知的时序数值（欢迎添加\n您已确定的数值）。",
+      "document_id": 140,
+      "chunk_index": 71,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.6987035123616,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 395,
+      "text": " 如果限位开关的信号错误，\nLinuxCNC 将始终认为机床处于限位末端。 如果回零开关搜索逻辑错误， LinuxCNC 将看似朝错误方向回零。 实际上，\n它正试图从回零开关上“退回”。\n限位开关是软件限位的后备措施，以防发生电气故障，e.g，例如伺服失控 runaway 的情况。 限位开关的安装位置应确\n保机床不会撞到轴运动的物理终点。请记住，若轴高速运动，其惯性将导致其越过触点位置。",
+      "document_id": 140,
+      "chunk_index": 77,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.74424809217453,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 201,
+      "text": " If MIN_FERROR is present in the INI file, velocity-proportional following errors are used. 此处，最大\n允许跟随误差与速度成正比， 其中 FERROR 适用于由 [TRAJ]MAX_VELOCITY 设定的快速移动速率，并随速度降低而成\n比例减小跟随误差。 最大允许跟随误差始终大于 MIN_FERROR。",
+      "document_id": 137,
+      "chunk_index": 200,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.94779682230439,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 198,
+      "text": " 若 MIN_FERROR 小于 FERROR，则二者共\n同构成一个误差跳闸点的斜坡曲线。 可将其想象为一张图表，其中一个维度是速度，另一个维度是允许的跟随误差。 随\n着速度增加，允许的跟随误差也相应增大，趋近于 FERROR 值。\n• FERROR = 1.0 - FERROR 是以机床单位表示的最大允许跟随误差。",
+      "document_id": 137,
+      "chunk_index": 197,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.75540711815604,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1196,
+      "text": "\n为重复运行程序，或更清晰地观察感兴趣区域，可清除先前高亮显示的路径。\n• '显示指令位置' — 此为 LinuxCNC 尝试到达的位置。运动停止后，此即为 LinuxCNC 尝试保持的位置。\n• '显示实际位置' — 实际位置是系统编码器读取（或步进发生器模拟）的测量位置。\n因 PID 调整、物理约束或位置量化等多种原因，该位置可能与指令位置略有差异。",
+      "document_id": 151,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7332381010055542,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1761,
+      "text": "如果我们更换丝杠或电机，则只需\n更改步进脉冲发生器的缩放参数即可。\nRun it!\n现在我们已完成全部配置，准备启动系统。 与第一个示例一样，我们使用 start 命令。\n虽然表面上无任何现象，但计算机内部的脉冲发生器正持续输出步进脉冲，每秒在10 kHz正向与10 kHz反向之间反复切\n换。本教程后续部分将介绍如何将这些内部信号引出以驱动现实世界中的电机，但首先我们需观察这些信号以了解其行\n为。",
+      "document_id": 158,
+      "chunk_index": 89,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.427426199758845,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1764,
+      "text": "\n在终端中运行 LinuxCNC 时，可使用以下命令启动 halscope。\n若 LinuxCNC 未运行，或 autosave.halscope 文件与当前运行的 LinuxCNC 所提供的引脚不匹配， 示波器 GUI 窗口将\n打开，随即弹出一个“实时函数未链接”的对话框，其外观如以下图示。 要更改采样率，请在样本数框上单击鼠标左键。\n此对话框用于设置示波器的采样率。",
+      "document_id": 158,
+      "chunk_index": 92,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7279036641120911,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 388,
+      "text": " 该值对正负两侧均对称应用。\n调谐测试： 不幸的是，调谐测试仅适用于基于步进电机的系统。 再次确认坐标轴方向是否正确。 然后通过来回运行坐标\n轴来测试系统；若加速度或最高速度过高，将发生丢步。 在点动过程中，请注意：加速度较低的坐标轴可能需要较长时\n间才能停止。 限位开关在此测试期间不生效。你可以设置暂停时间，使测试运动在每一端均暂停。 这将允许你安装并读\n取百分表，以检查是否发生丢步。",
+      "document_id": 140,
+      "chunk_index": 70,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.34252333100876,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 260,
+      "text": " LinuxCNC可通过目测（对齐标记）、开关、开关加编码器索引，或使用绝对编码器进行回零。 回零看似简单——\n仅需将每个关节移至已知位置，并相应设置LinuxCNC的内部变量即可。 然而，不同机床具有不同要求，回零操作实际\n上相当复杂。\n注意\n尽管可以在不使用回零开关/回零程序或限位开关的情况下运行LinuxCNC， 但这会削弱软限位所提供的额外安全性。",
+      "document_id": 138,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.72422856092453,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1203,
+      "text": "若显示为“实际位置”，则显示机床实际移动到的位\n置。由于跟随误差、死区、编码器分辨率或步长等因素，这些值可能与指令位置不同。例如，若您在铣床上发出指令移\n动至X 0.0033，但您的步进电机一步或编码器一个计数为0.00125，则“指令位置”可能为0.0033，而“实际位置”则\n为0.0025（2步）或0.00375（3步）。\n预览绘图\n当加载一个文件时，其预览将在显示区域中显示。",
+      "document_id": 151,
+      "chunk_index": 43,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.08902068081379,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 278,
+      "text": "HOME_LATCH_VEL \n指定 LinuxCNC 在最终精确确定回零开关（若存在）及索引脉冲位置（若存在）时所用的速度与方向。 该速度通常比搜\n索速度更慢，以最大限度提高精度。 若 HOME_SEARCH_VEL 和 HOME_LATCH_VEL 符号相同，则锁存阶段将在与搜\n索阶段相同的方向上进行。 （此时，LinuxCNC 首先从开关处退离，再以锁存速度重新朝开关方向移动。",
+      "document_id": 138,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7217296361923218,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1609,
+      "text": " 例如，一次互联\n网搜索发现了一个天文应用案例，即使用 LinuxCNC 控制望远镜。 电机驱动望远镜到达正确位置，而系统需知晓如何将\n电机动作映射到现实世界中的定位效果。 此类电机位置与现实世界位置的同步，类似于 CNC 机床或航天器所需完成的\n工作。",
+      "document_id": 157,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.961746640011516,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1670,
+      "text": "\n在LinuxCNC中，您可能拥有一个50微秒线程和一个1 ms线程。 这些线程的创建基于BASE_PERIOD和SERVO_PERIOD\n，实际运行时间取决于INI文件中的对应数值。\n下一步是确定每个线程需要执行的操作。 其中部分决策在（几乎）所有 LinuxCNC 系统中均相同。 例如，\nmotion-command-handler 始终被加入伺服线程。\n其他连接将由集成人员完成。",
+      "document_id": 157,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7203917503356934,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1627,
+      "text": " 当期望状态与当前状态存在差异时，则执行某\n些操作以减小该差异， 同时持续将当前状态的更新写回HAL数据空间。\n存在专门用于与步进电机通信的组件，而其他组件则知晓如何控制伺服电机。 在更高层级上，某些组件了解机床各轴在\n3D空间中的布置方式，而另一些组件则知晓如何从空间中一点平滑地移动至另一点。 车床、铣床和机器人所激活的\nLinuxCNC 组件不同，即这些组件由该机床的 HAL 配置文件加载。",
+      "document_id": 157,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.273368990089285,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 279,
+      "text": " （此时，LinuxCNC 首先从开关处退离，再以锁存速度重新朝开关方向移动。） 若\nHOME_SEARCH_VEL 和 HOME_LATCH_VEL 符号相反，则锁存阶段将在与搜索阶段相反的方向上进行。 这意味着\nLinuxCNC 将在离开开关后锁存第一个脉冲。 若 HOME_SEARCH_VEL 为零（表示无回零开关），且此参数非零，则\nLinuxCNC 将继续执行索引脉冲搜索。",
+      "document_id": 138,
+      "chunk_index": 20,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7193735241889954,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 202,
+      "text": " 最大允许跟随误差始终大于 MIN_FERROR。 这可防止静止轴因微小跟随误差而意外中止运动。 微\n小跟随误差总会因振动等因素而存在。\n• LOCKING_INDEXER = 1 - 表示该关节用作锁紧式分度器。",
+      "document_id": 137,
+      "chunk_index": 201,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.453736381064864,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 429,
+      "text": "Stepper Configuration Wizard \nIntroduction \nLinuxCNC 能够通过多种不同的硬件接口控制范围广泛的机械设备。\nStepConf 是一个为特定类型 CNC 机床生成 LinuxCNC 配置文件的程序： 此类机床通过“标准并口”进行控制，且由\n“脉冲+方向”类型的信号控制。",
+      "document_id": 141,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7183117866516113,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1638,
+      "text": "Interconnection Design \n硬件系统的设计者不仅需要选择元器件，还需决定这些元器件如何相互连接。 每个黑盒都有端子，可能仅有两个（如一\n个简单开关），也可能多达数十个（如伺服驱动器或PLC）。它们需要被布线连接起来。 电机连接至伺服放大器，限位\n开关连接至控制器，等等。 在设计过程中，机床制造者会绘制一张大型接线图，以显示所有元器件应如何相互连接。",
+      "document_id": 157,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.93154614256291,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 208.9447999605909
+}

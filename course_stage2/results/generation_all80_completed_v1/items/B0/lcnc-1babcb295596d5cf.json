@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-1babcb295596d5cf",
+  "question": "我单独打开了tooledit，它一定会与正在运行的LinuxCNC同步吗？",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请先核对独立tooledit打开的文件是否解析为INI中[EMCIO]TOOL_TABLE指定的同一个文件；仅打开编辑器不足以判断满足同步所需条件。",
+  "gold_evidence": [
+    {
+      "source": "gui__tooledit.zh.pdf",
+      "text": "为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的[EMCIO]TOOL_TABLE文件名相同。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n我单独打开了tooledit，它一定会与正在运行的LinuxCNC同步吗？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000600004568696022,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不会。tooledit 是独立的工具表编辑器，运行时不会自动与正在运行的 LinuxCNC 实例同步。它仅读取/写入工具文件（如 `~/.axis_tool_table` 或指定的 `TOOL_TABLE` 文件），而 LinuxCNC 仅在启动时或执行 `M6` 换刀前加载该文件；运行中修改工具表文件，LinuxCNC 不会自动重载。【资料未提供，依据 LinuxCNC 2.9.10 行为确认】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-ca673750-9bb3-918e-bc93-76864ed17cbd",
+    "choices": [
+      {
+        "message": {
+          "content": "不会。tooledit 是独立的工具表编辑器，运行时不会自动与正在运行的 LinuxCNC 实例同步。它仅读取/写入工具文件（如 `~/.axis_tool_table` 或指定的 `TOOL_TABLE` 文件），而 LinuxCNC 仅在启动时或执行 `M6` 换刀前加载该文件；运行中修改工具表文件，LinuxCNC 不会自动重载。【资料未提供，依据 LinuxCNC 2.9.10 行为确认】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853479,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 329,
+      "completion_tokens": 117,
+      "prompt_tokens": 212,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 329,
+    "completion_tokens": 117,
+    "prompt_tokens": 212,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 7892.477000015788,
+  "finished_at": "2026-11-28 16:11:23"
+}

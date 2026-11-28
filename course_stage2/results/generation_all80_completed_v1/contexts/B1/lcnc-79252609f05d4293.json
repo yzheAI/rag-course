@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-79252609f05d4293",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 230,
+      "text": "，除非已设置HOME_FINAL_VEL。注意'HOME_OFFSET'与'HOME'的区别在于：'HOME_OFFSET'首先通过将'HOME_OFFSET'值应用于找到的回零位置，在机床上确立原点位置与比例尺；而'HOME'则指明关节应在该比例尺上移动至何处。HOME_IS_SHARED若该关节没有独立的回零开关输入信号，而是多个瞬动开关共用同一引脚，则将此值设为 1，以防止在任一共享开关已处",
+      "document_id": 138,
+      "chunk_index": 26,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.828309178352356,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 229,
+      "text": "FFSET，LinuxCNC会执行一次向HOME位置的移动，作为回零过程的最后一步。 默认值为零。 注意：即使该参数值与HOME_OFFSET相同，关节在停止时仍会略微超过锁存位置。 因此此时总会存在一个微小移动（除非HOME_SEARCH_VEL为零，且整个搜索/锁存阶段已被跳过）。 该最终移动将以关节的最大速度执行，除非已设置HOME_FINAL_VEL。注意'HOME_OFFSET'与'HO",
+      "document_id": 138,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8038097620010376,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 227,
+      "text": "其计数器，则应使用YES。 仅适用于HOME_USE_INDEX = YES。HOME_OFFSET此参数定义G53机床坐标系原点零点的位置。 它是从机床原点到回零开关触发点或索引脉冲位置的距离（偏移量），单位为关节单位。 在检测到开关触发点/索引脉冲后，LinuxCNC将关节坐标位置设为HOME_OFFSET，从而定义原点，软限位即以此原点为参考。 默认值为零。注意：由 HOME_OFFSET ",
+      "document_id": 138,
+      "chunk_index": 23,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7973370552062988,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 223,
+      "text": "ME_OFFSET 移动至 HOME 位置时所用的速度。若 INI 文件中缺失 HOME_FINAL_VEL， 则该移动将采用关节最大速度。 该值必须为正数。HOME_IGNORE_LIMITS可取值为 YES / NO。此参数的默认值为 NO。 该标志决定LinuxCNC在回零过程中是否忽略该关节的限位开关输入。 此设置不会忽略其他关节的限位输入。 若您未设置独立的回零开关，请将其设为 YES，",
+      "document_id": 138,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7910385131835938,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 242,
+      "text": "的关节，且您希望在 AXIS 图形界面中单击“全部回零”按钮时，该关节于当前位置执行回零操作， 则需为该关节配置以下 INI 条目。HOME_SEARCH_VEL = 0\nHOME_LATCH_VEL = 0\nHOME_USE_INDEX = NO\nHOME_OFFSET = 0 (Or the home position offset (HOME))\nHOME_SEQUENCE = 0 (or ",
+      "document_id": 138,
+      "chunk_index": 38,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7884872555732727,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 60.7929999823682
+}

@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-0573241ac5605e8e-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 906,
+      "text": "\n对 G20/G21 的处理被特别对待，因为进给速率的解释方式取决于 G20/G21：若恢复操作即将更改长度单位（毫米/英寸）\n，则 ‘M72’ 将首先恢复距离模式，然后恢复包括进给在内的所有其他状态，以确保进给值在正确的单位设置下被解释。\n在未于该层级执行过 'M70' 保存操作的情况下执行 'M72'，将构成错误。",
+      "document_id": 146,
+      "chunk_index": 62,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 59.311629657743424,
+      "source": "bm25",
+      "rerank_score": 9.378190994262695
+    },
+    {
+      "chunk_id": 905,
+      "text": "\nM72 Restore Modal State\n可通过执行 'M72' 来恢复 Modal state saved with an 'M70' 代码。\n对 G20/G21 的处理被特别对待，因为进给速率的解释方式取决于 G20/G21：若恢复操作即将更改长度单位（毫米/英寸）\n，则 ‘M72’ 将首先恢复距离模式，然后恢复包括进给在内的所有其他状态，以确保进给值在正确的单位设置下被解释。",
+      "document_id": 146,
+      "chunk_index": 61,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 59.81944092946272,
+      "source": "bm25",
+      "rerank_score": 8.970194816589355
+    },
+    {
+      "chunk_id": 914,
+      "text": "Selectively Restoring Modal State \n执行 'M72' 或从包含 'M73' 的子程序返回，将恢复 all modal state saved。\n若仅需保留模态状态的部分方面，则可选用 predefined named parameters、局部参数及条件语句。其思路是在子程序\n起始处记录待恢复的模态，并在退出前恢复这些模态。",
+      "document_id": 146,
+      "chunk_index": 70,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 39.58630665000598,
+      "source": "bm25",
+      "rerank_score": 6.120405197143555
+    },
+    {
+      "chunk_id": 904,
+      "text": "\n若在通过 'M73' 保护模态状态的子程序中执行，则后续的 return 或 endsub 不会 恢复模态状态。\n此功能的实用性存疑。不应依赖它，因为它可能会被移除。\nM72 Restore Modal State\n可通过执行 'M72' 来恢复 Modal state saved with an 'M70' 代码。",
+      "document_id": 146,
+      "chunk_index": 60,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 38.01491731980513,
+      "source": "bm25",
+      "rerank_score": 4.840628623962402
+    },
+    {
+      "chunk_id": 902,
+      "text": "主程序级别仅有一个状态存储位置；若连续执行多个'M70'指令，则仅最近保存的状态会在执行'\nM72'时被恢复。\n• 在G代码子程序内执行。子程序内使用'M70'保存的状态行为与局部命名参数完全相同——仅可在本次子程序调用内通\n过'M72'引用，且子程序退出后该参数即消失。",
+      "document_id": 146,
+      "chunk_index": 58,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.87708376189729,
+      "source": "bm25",
+      "rerank_score": 4.106169700622559
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 905,
+      "text": "\nM72 Restore Modal State\n可通过执行 'M72' 来恢复 Modal state saved with an 'M70' 代码。\n对 G20/G21 的处理被特别对待，因为进给速率的解释方式取决于 G20/G21：若恢复操作即将更改长度单位（毫米/英寸）\n，则 ‘M72’ 将首先恢复距离模式，然后恢复包括进给在内的所有其他状态，以确保进给值在正确的单位设置下被解释。",
+      "document_id": 146,
+      "chunk_index": 61,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 59.81944092946272,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 906,
+      "text": "\n对 G20/G21 的处理被特别对待，因为进给速率的解释方式取决于 G20/G21：若恢复操作即将更改长度单位（毫米/英寸）\n，则 ‘M72’ 将首先恢复距离模式，然后恢复包括进给在内的所有其他状态，以确保进给值在正确的单位设置下被解释。\n在未于该层级执行过 'M70' 保存操作的情况下执行 'M72'，将构成错误。",
+      "document_id": 146,
+      "chunk_index": 62,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 59.311629657743424,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 914,
+      "text": "Selectively Restoring Modal State \n执行 'M72' 或从包含 'M73' 的子程序返回，将恢复 all modal state saved。\n若仅需保留模态状态的部分方面，则可选用 predefined named parameters、局部参数及条件语句。其思路是在子程序\n起始处记录待恢复的模态，并在退出前恢复这些模态。",
+      "document_id": 146,
+      "chunk_index": 70,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 39.58630665000598,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 904,
+      "text": "\n若在通过 'M73' 保护模态状态的子程序中执行，则后续的 return 或 endsub 不会 恢复模态状态。\n此功能的实用性存疑。不应依赖它，因为它可能会被移除。\nM72 Restore Modal State\n可通过执行 'M72' 来恢复 Modal state saved with an 'M70' 代码。",
+      "document_id": 146,
+      "chunk_index": 60,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 38.01491731980513,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 898,
+      "text": "更多信息请参见 Motion 章节。\n注意\n除非在您的HAL文件中将适当的motion.analog-out-_nn_引脚连接至输出端，否则M68将无法工作。\nM70 Save Modal State\n要显式保存当前调用层级的模态状态，请编写 'M70'。一旦使用 'M70' 保存了模态状态，即可通过执行 'M72' 将其精确\n恢复至该状态。",
+      "document_id": 146,
+      "chunk_index": 54,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 34.529368077535025,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1106,
+      "text": "模态设置可能从先前的程序或MDI命令\n中继承下来。\nG17 使用 XY 平面，G20 英寸模式，G40 取消直径补偿， G49 取消长度偏置，G54 使用坐标系 1，G80 取消固定循环\n， G90 绝对距离模式，G94 每分钟进给模式。\n或许最重要的模态设置是距离单位——如果您未包含 G20 或 G21，则不同机床将以不同比例加工程序。其他设置（例如\n固定循环中的返回模式）也可能很重要。",
+      "document_id": 149,
+      "chunk_index": 131,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.571476115841964,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 903,
+      "text": "子程序内使用'M70'保存的状态行为与局部命名参数完全相同——仅可在本次子程序调用内通\n过'M72'引用，且子程序退出后该参数即消失。\nM71 Invalidate Stored Modal State\n当前调用层级中，由'M70'或'M73'保存的模态状态将被失效（此后无法恢复）。\n若在通过 'M73' 保护模态状态的子程序中执行，则后续的 return 或 endsub 不会 恢复模态状态。",
+      "document_id": 146,
+      "chunk_index": 59,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 37.134976932464355,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 907,
+      "text": "\n在未于该层级执行过 'M70' 保存操作的情况下执行 'M72'，将构成错误。\n以下示例演示了使用 'M70' 和 'M72' 在子程序调用前后显式保存并恢复模态状态。",
+      "document_id": 146,
+      "chunk_index": 63,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.23514447307434,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 900,
+      "text": "\n一对 'M70' 和 'M72' 指令通常用于 防止子程序内意外发生模态变更。\n• 当前 G20/G21 设置（英制/公制）\n• 选定平面（G17/G18/G19 G17.1,G18.1,G19.1）\n• 刀具半径补偿状态（G40,G41,G42,G41.1,G42,1）\n• 距离模式 — 增量/绝对（G90/G91）\n• 进给模式（G93/G94,G95）\n• 当前坐标系（G54-G59.3）\n• 刀具长度补偿状态（G43,G43.1,G49）\n• 退刀模式（G98,G99）\n• 主轴模式（G96-恒表面速度 或 G97-转每分钟）\n• 圆弧距离模式（G90.1、G91.1）\n• 车床半径/直径模式（G7,G8）\n• 路径控制模式（G61、G61.1、G64）\n• 当前进给与主轴转速（'F' 和 'S' 值）\n• 主轴状态（M3,M4,M5）— 开/关及旋转方向\n• 雾状冷却液（M7）与淹没式冷却液（M8）状态\n• 主轴转速倍率（M51）与进给倍率（M50）设置\n• 自适应进给设置（M52）\n• 进给保持设置（M53）\n• 在主程序中执行。",
+      "document_id": 146,
+      "chunk_index": 56,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.79712397649346,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 902,
+      "text": "主程序级别仅有一个状态存储位置；若连续执行多个'M70'指令，则仅最近保存的状态会在执行'\nM72'时被恢复。\n• 在G代码子程序内执行。子程序内使用'M70'保存的状态行为与局部命名参数完全相同——仅可在本次子程序调用内通\n过'M72'引用，且子程序退出后该参数即消失。",
+      "document_id": 146,
+      "chunk_index": 58,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.87708376189729,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 908,
+      "text": "\n以下示例演示了使用 'M70' 和 'M72' 在子程序调用前后显式保存并恢复模态状态。请注意，'imperialsub' 子程序并不\n“知晓”M7x 功能，因此可不经修改直接使用：\nO<showstate> 子程序\n(DEBUG, 英制单位=#<_imperial> 绝对坐标=#<_absolute> 进给率=#<_feed> 主轴转速=#<_rpm>)\nO<showstate> 结束子程序\nO<imperialsub> sub\ng20 (英制单位)\ng91 (增量模式)\nF5 (低进给率)\nS300 (低转速)\n(debug, in subroutine, state now:)\no<showstate> call\nO<imperialsub> endsub\nM70 (save caller state in at global level)\nO<imperialsub> 调用\nM72 (explicitly restore state)\nM73 Save and Autorestore Modal State\n为在子程序内保存模态状态，并在子程序 'endsub' 或任一 'return' 路径上恢复该状态，请编程 'M73'。",
+      "document_id": 146,
+      "chunk_index": 64,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 37.11705208558082,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 899,
+      "text": "一旦使用 'M70' 保存了模态状态，即可通过执行 'M72' 将其精确\n恢复至该状态。\n一对 'M70' 和 'M72' 指令通常用于 防止子程序内意外发生模态变更。",
+      "document_id": 146,
+      "chunk_index": 55,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 39.43511422067927,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 777,
+      "text": "\n• 停止所选主轴（由$参数指定）。\n• 启动主轴逆时针旋转。\n• 暂停P秒。\n• 以当前进给率将Z轴移至退刀Z位置。\n• 将进给率与转速覆盖功能恢复至先前状态。\n暂停时长由 G84 程序段中的 'P-' 字指定。 进给率 'F-' 为转速乘以每转行程（螺距）。 例如，S100 且螺距为 1.25MM/\n转时，所得进给率为 F125。",
+      "document_id": 144,
+      "chunk_index": 219,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.77715840720396,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 910,
+      "text": "\n在含有 'M73' 操作的子程序中中止正在运行的程序，将*不会*恢复状态。\n此外，包含 'M73' 的主程序的正常结束（'M2'） 不会 恢复状态。\n建议的用法是在 O 字子程序开头，如下例所示。以这种方式使用 'M73' 可设计需要修改模态状态的子程序，同时保护调\n用程序免受意外模态更改的影响。",
+      "document_id": 146,
+      "chunk_index": 66,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.27512903640003,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 804,
+      "text": "R 字在绝对距离模式和增量距离模式下具有不同含义。\nG98 返回原点\nG0 X1 Y2 Z3\nG90 G98 G81 X4 Y5 Z-0.6 R1.8 F10\nG98 指向上面第二行，表示返回移动将到达第一行中的 Z 值位置，因为该值高于所指定的 R 值。\n“初始”（G98）平面会在任何放弃循环运动模式时被重置，无论该放弃是显式进行的（G80），还是隐式进行的（任何\n非循环运动代码）。",
+      "document_id": 144,
+      "chunk_index": 246,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.764274001121521,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 797,
+      "text": " 实际用于同步进给的主轴由 $ 参数选定。\n• 逆时间进给模式处于激活状态，而含 G1、G2 或 G3（显式或隐式）的程序行未包含 F 字（F-word）。\n• 在切换至 G94 或 G95 后，未指定新的进给率。",
+      "document_id": 144,
+      "chunk_index": 239,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7557114958763123,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 630,
+      "text": "G28, G28.1 Go/Set Predefined Position \n警告\n仅当您的机床已回零至可重复位置，且所需 G28 位置已使用 G28.1 存储时，才可使用 G28。\nG28 使用存储在 parameters 5161-5169 中的值作为 X、Y、Z、A、B、C、U、V、W 轴的最终目标位置。这些参数值\n为原生机床单位下的“绝对”机床坐标，单位由 INI 文件指定。",
+      "document_id": 144,
+      "chunk_index": 72,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7531013488769531,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 909,
+      "text": "请注意，'imperialsub' 子程序并不\n“知晓”M7x 功能，因此可不经修改直接使用：\nO<showstate> 子程序\n(DEBUG, 英制单位=#<_imperial> 绝对坐标=#<_absolute> 进给率=#<_feed> 主轴转速=#<_rpm>)\nO<showstate> 结束子程序\nO<imperialsub> sub\ng20 (英制单位)\ng91 (增量模式)\nF5 (低进给率)\nS300 (低转速)\n(debug, in subroutine, state now:)\no<showstate> call\nO<imperialsub> endsub\nM70 (save caller state in at global level)\nO<imperialsub> 调用\nM72 (explicitly restore state)\nM73 Save and Autorestore Modal State\n为在子程序内保存模态状态，并在子程序 'endsub' 或任一 'return' 路径上恢复该状态，请编程 'M73'。\n在含有 'M73' 操作的子程序中中止正在运行的程序，将*不会*恢复状态。",
+      "document_id": 146,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 34.309568393581095,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1795,
+      "text": " 例如，设想您指定以下单行程序作为一次移动：\nG1 X1 F10 (G1 is linear move, X1 is the destination, F10 is the speed)\n实际上，整个移动无法全程以 F10 进行，因为机床必须从静止开始加速，向 X=1 移动，然后再次减速停止。 有时部分\n移动以 F10 执行，但对于许多移动（尤其是短距离移动），指定的进给速率根本无法达到。",
+      "document_id": 160,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7528815269470215,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 266,
+      "text": " 换言之，回零开关的状态必须反映挡块相对于开关的位置（即挡块在开\n关的 前方 或 后方）， 并且即使挡块沿同一方向越过开关，该状态也必须保持不变。\n注意\n虽然可以将LinuxCNC与G53机床原点设置在软限位范围之外，但若未设置参数而直接使用G28或G30，系统将默认返回\n原点。 这将在到达目标位置前触发限位开关。",
+      "document_id": 138,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7489097118377686,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 496.28270004177466
+}

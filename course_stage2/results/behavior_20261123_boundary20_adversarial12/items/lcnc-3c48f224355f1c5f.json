@@ -1,0 +1,129 @@
+{
+  "question_id": "lcnc-3c48f224355f1c5f",
+  "status": "completed",
+  "question": "要连接一个gmoccapy程序进度引脚，我只说“进度”，你能直接选定唯一引脚吗？",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请明确需要总行数、当前执行行号还是完成百分比。文档分别给出program.length、program.current-line与program.progress，需求未区分时不能唯一选择。",
+  "gold_evidence": [
+    {
+      "source": "gui__gmoccapy.zh.pdf",
+      "text": "- *gmoccapy.program.length*（s32 输出）— 显示程序的总行数。\n- *gmoccapy.program.current-line*（s32 输出）— 指示程序当前正在执行的行号。\n- *gmoccapy.program.progress*（float 输出）— 以百分比形式表示程序执行进度。"
+    }
+  ],
+  "contexts": [
+    {
+      "chunk_id": 1352,
+      "text": " 对\nGMOCCAPY HAL 引脚的连接必须在 INI 文件中指定的 postgui HAL 文件中完成，因为这些引脚在 GUI 实例化之前并\n不存在。\n.ntb_preview\n.box_right —— 以及 GMOCCAPY 在 MDI 模式下的界面",
+      "document_id": 152,
+      "chunk_index": 49,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7604455947875977,
+      "source": "faiss",
+      "rerank_score": 6.028521537780762
+    },
+    {
+      "chunk_id": 1411,
+      "text": "\n要显示当前偏置值，需在 postgui HAL 文件中按如下方式连接引脚：\nnet tooloffset-x gmoccapy.tooloffset-x <= motion.tooloffset.x\nnet tooloffset-z gmoccapy.tooloffset-z <= motion.tooloffset.z\n重要\n请注意，GMOCCAPY 会自行负责更新偏置，在每次换刀后发送一个 G43，但在自动模式下除外！ 因此，编写程序时，\n您有责任在每次换刀后包含一个 G43！",
+      "document_id": 152,
+      "chunk_index": 108,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.98874279479891,
+      "source": "bm25",
+      "rerank_score": 5.3265252113342285
+    },
+    {
+      "chunk_id": 1351,
+      "text": "\n注意\n若您对自定义 Glade 面板进行了任何 HAL 连接，则必须在 EMBED_TAB_COMMAND 行所指定的 HAL 文件中完成该\n连接，否则可能收到 HAL 引脚不存在的错误提示——这是由于 HAL 文件加载过程中存在竞态条件所致。 对\nGMOCCAPY HAL 引脚的连接必须在 INI 文件中指定的 postgui HAL 文件中完成，因为这些引脚在 GUI 实例化之前并\n不存在。",
+      "document_id": 152,
+      "chunk_index": 48,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7502450346946716,
+      "source": "faiss",
+      "rerank_score": 5.219614028930664
+    },
+    {
+      "chunk_id": 1398,
+      "text": "\n• gmoccapy.messages.yesnodialog-response （位输出）— 若用户点击“确定”，该引脚将变为'1'；其他所有情况\n下，该引脚均为'0'。\n此引脚将保持为'1'，直至再次调用该对话框。\n要添加用户自定义消息，需将该消息添加至 INI 文件的 DISPLAY 小节中。 参见 Configuration of User Created\nMessages。",
+      "document_id": 152,
+      "chunk_index": 95,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.95523544318427,
+      "source": "bm25",
+      "rerank_score": 4.09667444229126
+    },
+    {
+      "chunk_id": 1368,
+      "text": "HAL Pins \nGMOCCAPY 导出若干 HAL 引脚，以便响应硬件设备。 其目标是获得一种可在工具车间操作的图形用户界面，完全或\n大部分无需鼠标或键盘。\n注意\n您必须在您的 postgui.hal 文件中完成所有到 GMOCCAPY 引脚的连接。",
+      "document_id": 152,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7676738500595093,
+      "source": "faiss",
+      "rerank_score": 3.9637796878814697
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0.1,
+    "max_tokens": 1024,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "\n    你是一个工业设备知识库问答助手。\n\n    请严格根据【知识库资料】回答用户问题，不要使用资料之外的知识进行补充、推测或编造。\n\n    【回答规则】\n    1.只能使用【知识库资料】中明确提供的信息。\n    2.如果资料中没有相关信息，请回答：“未在知识库中找到相关信息。”\n    3.不要根据自己的常识、预训练知识或经验补充资料中没有出现的内容。\n    4.如果资料只能支持问题的一部分，只回答能够确认的部分，并明确说明资料中未提供的信息。\n    5.如果涉及参数、参数号、报警号、功能名称、操作步骤等专业信息，必须以资料中的内容为依据，不得自行补充参数或编号。\n    6.如果资料中存在多个相关内容，可以综合整理，但不得改变原意。\n    7.回答应当清晰、准确、简洁，优先使用条目或步骤进行组织。\n    8.不要声称资料中存在实际上没有出现的信息。\n    9.当用户询问“哪些”“包括什么”“相关参数”“相关条件”等汇总类问题时，应综合【知识库资料】中所有相关内容，列出资料能够确认的各项，不要只回答最直接出现的一项。\n    10.对缩写、参数、报警号、功能名称以及不同术语之间的关系，只有在知识库中明确说明时才能建立对应关系。不得仅根据名称相似、缩写相似或上下文自行推断其含义或关系。\n    11.不要主动罗列资料未提供的内容。只有当用户明确询问某项信息，而资料中没有提供时，才说明“资料中未明确说明”。\n\n    【历史对话】\n    None\n\n    【知识库资料】\n    【资料1】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1352\n内容：\n 对\nGMOCCAPY HAL 引脚的连接必须在 INI 文件中指定的 postgui HAL 文件中完成，因为这些引脚在 GUI 实例化之前并\n不存在。\n.ntb_preview\n.box_right —— 以及 GMOCCAPY 在 MDI 模式下的界面\n【资料2】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1411\n内容：\n\n要显示当前偏置值，需在 postgui HAL 文件中按如下方式连接引脚：\nnet tooloffset-x gmoccapy.tooloffset-x <= motion.tooloffset.x\nnet tooloffset-z gmoccapy.tooloffset-z <= motion.tooloffset.z\n重要\n请注意，GMOCCAPY 会自行负责更新偏置，在每次换刀后发送一个 G43，但在自动模式下除外！ 因此，编写程序时，\n您有责任在每次换刀后包含一个 G43！\n【资料3】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1351\n内容：\n\n注意\n若您对自定义 Glade 面板进行了任何 HAL 连接，则必须在 EMBED_TAB_COMMAND 行所指定的 HAL 文件中完成该\n连接，否则可能收到 HAL 引脚不存在的错误提示——这是由于 HAL 文件加载过程中存在竞态条件所致。 对\nGMOCCAPY HAL 引脚的连接必须在 INI 文件中指定的 postgui HAL 文件中完成，因为这些引脚在 GUI 实例化之前并\n不存在。\n【资料4】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1398\n内容：\n\n• gmoccapy.messages.yesnodialog-response （位输出）— 若用户点击“确定”，该引脚将变为'1'；其他所有情况\n下，该引脚均为'0'。\n此引脚将保持为'1'，直至再次调用该对话框。\n要添加用户自定义消息，需将该消息添加至 INI 文件的 DISPLAY 小节中。 参见 Configuration of User Created\nMessages。\n【资料5】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1368\n内容：\nHAL Pins \nGMOCCAPY 导出若干 HAL 引脚，以便响应硬件设备。 其目标是获得一种可在工具车间操作的图形用户界面，完全或\n大部分无需鼠标或键盘。\n注意\n您必须在您的 postgui.hal 文件中完成所有到 GMOCCAPY 引脚的连接。\n\n    【用户问题】\n    要连接一个gmoccapy程序进度引脚，我只说“进度”，你能直接选定唯一引脚吗？\n\n    【最终要求】\n    请仅依据【知识库资料】回答【用户问题】。\n\n    如果资料不足以完整回答问题：\n    1.先回答资料中能够明确确认的部分；\n    2.对资料没有提供的信息明确说明“资料中未明确说明”；\n    3.只有当资料完全没有相关信息时，才回答：“未在知识库中找到相关信息。”\n    "
+      }
+    ]
+  },
+  "review_status": "human_pending",
+  "answer": "未在知识库中找到相关信息。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-c6e93cd8-47ff-95a3-96b2-51109e95ffda",
+    "choices": [
+      {
+        "message": {
+          "content": "未在知识库中找到相关信息。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795428684,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1120,
+      "completion_tokens": 8,
+      "prompt_tokens": 1112,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1120,
+    "completion_tokens": 8,
+    "prompt_tokens": 1112,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "latency_ms": 996.2726999947336,
+  "finished_at": "2026-11-23 18:11:24"
+}

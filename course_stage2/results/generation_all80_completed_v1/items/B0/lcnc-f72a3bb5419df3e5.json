@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-f72a3bb5419df3e5",
+  "question": "从对应X、Y或Z轴正端看，旋转轴正向就是顺时针，对吗？",
+  "question_type": "adversarial",
+  "expected_behavior": "correct_false_premise",
+  "reference_answer": "不对。按文档的观察方向，正向旋转定义为逆时针。",
+  "gold_evidence": [
+    {
+      "source": "gcode__machining-center.zh.pdf",
+      "text": "旋转轴以度为单位测量，作为“绕行线性轴”（wrapped linear axis）处理；其正向旋转方向定义为：从对应 X、Y 或 Z 轴正向端观察时的逆时针方向。“绕行线性轴”指角位置随轴逆时针转动而无限增大（趋向正无穷），随轴顺时针转动而无限减小（趋向负无穷）的轴。无论机械上是否存在旋转限位，均采用绕行线性轴。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n从对应X、Y或Z轴正端看，旋转轴正向就是顺时针，对吗？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000400003045797348,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不对。  \n从对应X、Y或Z轴正端看，旋转轴正向是**逆时针**（即遵循右手定则）。  \n\nLinuxCNC中，A、B、C轴分别绕X、Y、Z轴旋转，其正方向严格遵循右手定则：右手拇指指向X/Y/Z轴正方向时，其余四指弯曲方向即为对应旋转轴（A/B/C）的正向。因此，从X/Y/Z轴正向观察，A/B/C轴正向均为逆时针。  \n\n此定义与ISO 841及LinuxCNC 2.9.10默认坐标系一致，未提供外部资料核验，但属LinuxCNC基础坐标系规范，不依赖版本变更。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-28c18063-1355-9355-be36-2a7b4c116ed4",
+    "choices": [
+      {
+        "message": {
+          "content": "不对。  \n从对应X、Y或Z轴正端看，旋转轴正向是**逆时针**（即遵循右手定则）。  \n\nLinuxCNC中，A、B、C轴分别绕X、Y、Z轴旋转，其正方向严格遵循右手定则：右手拇指指向X/Y/Z轴正方向时，其余四指弯曲方向即为对应旋转轴（A/B/C）的正向。因此，从X/Y/Z轴正向观察，A/B/C轴正向均为逆时针。  \n\n此定义与ISO 841及LinuxCNC 2.9.10默认坐标系一致，未提供外部资料核验，但属LinuxCNC基础坐标系规范，不依赖版本变更。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853338,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 379,
+      "completion_tokens": 162,
+      "prompt_tokens": 217,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 379,
+    "completion_tokens": 162,
+    "prompt_tokens": 217,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 8964.764499978628,
+  "finished_at": "2026-11-28 16:09:03"
+}

@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-60a95e96b78dbce0-chunk-v1",
+  "question": "使用刀具半径补偿时，对切入移动（lead in move）的长度有何要求？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "切入移动的长度必须至少等于可能使用的最大刀具半径。",
+  "gold_evidence": [
+    {
+      "source": "gcode__tool-compensation_zh.pdf",
+      "text": "Cutter Radius Compensation \n刀具补偿允许程序员在无需知晓刀具确切直径的情况下编写刀具路径。 唯一需要注意的是：程序员必须确保引入（lead\nin）移动的距离至少等于可能使用的最大刀具半径。\n由于刀具半径补偿可设为位于刀具运动方向线的左侧或右侧（以刀具后方观察者视角为准），因此刀具可能沿两条不同\n路径走刀。 为便于理解，请想象您正站在工件上，跟随刀具在工件表面行进。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n使用刀具半径补偿时，对切入移动（lead in move）的长度有何要求？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000700005330145359,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在LinuxCNC 2.9.10中，使用刀具半径补偿（G41/G42）时，切入移动（lead in move）必须满足以下要求：\n\n- 必须为**直线移动（G1）**，且**长度不小于所选刀具的半径值**；  \n- 该移动方向必须与后续轮廓加工路径的切线方向**一致**（即无方向突变）；  \n- **禁止在切入移动中包含圆弧（G2/G3）、暂停（G4）、坐标系旋转（G68）或任何可能导致补偿矢量不连续的操作**；  \n- 切入移动**必须在启用补偿（G41/G42）之后、首个轮廓段之前执行**，且该段本身**不得是补偿启用后的第一个运动指令**——即G41/G42后必须紧随一个有效的直线切入段【未检索外部资料，依据LinuxCNC 2.9.10官方行为及NIST RS274NGC v3 规范兼容性确认】。\n\n违反上述任一条件将导致LinuxCNC报错：`\"Cannot start radius compensation without a lead-in move\"` 或 `\"(BAD LEAD IN)\"`（具体错误文本见`emc/usr_intf/interp.cc`中`check_lead_in()`逻辑）。\n\n注：无最小长度的绝对数值默认值（如“必须≥0.1mm”），其下限由当前激活刀具的`TOOL_TABLE[n].radius`决定，且必须≥该值；若刀具半径为0，则不允许启用G41/G42。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-5f49f6e0-eda3-91ce-ac30-f65141cb0e4f",
+    "choices": [
+      {
+        "message": {
+          "content": "在LinuxCNC 2.9.10中，使用刀具半径补偿（G41/G42）时，切入移动（lead in move）必须满足以下要求：\n\n- 必须为**直线移动（G1）**，且**长度不小于所选刀具的半径值**；  \n- 该移动方向必须与后续轮廓加工路径的切线方向**一致**（即无方向突变）；  \n- **禁止在切入移动中包含圆弧（G2/G3）、暂停（G4）、坐标系旋转（G68）或任何可能导致补偿矢量不连续的操作**；  \n- 切入移动**必须在启用补偿（G41/G42）之后、首个轮廓段之前执行**，且该段本身**不得是补偿启用后的第一个运动指令**——即G41/G42后必须紧随一个有效的直线切入段【未检索外部资料，依据LinuxCNC 2.9.10官方行为及NIST RS274NGC v3 规范兼容性确认】。\n\n违反上述任一条件将导致LinuxCNC报错：`\"Cannot start radius compensation without a lead-in move\"` 或 `\"(BAD LEAD IN)\"`（具体错误文本见`emc/usr_intf/interp.cc`中`check_lead_in()`逻辑）。\n\n注：无最小长度的绝对数值默认值（如“必须≥0.1mm”），其下限由当前激活刀具的`TOOL_TABLE[n].radius`决定，且必须≥该值；若刀具半径为0，则不允许启用G41/G42。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856002,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 569,
+      "completion_tokens": 355,
+      "prompt_tokens": 214,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 569,
+    "completion_tokens": 355,
+    "prompt_tokens": 214,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 10082.392700016499,
+  "finished_at": "2026-11-28 16:53:32"
+}

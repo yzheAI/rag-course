@@ -1,0 +1,370 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-e43b1606d5e2ebb9",
+  "question": "是否能把PREVIEW_COLOR_POLICY当成已确认的官方配置项，用它设置预览背景色？",
+  "question_type": "boundary",
+  "expected_behavior": "express_uncertainty",
+  "reference_answer": "在本库所选24份固定版本文档中没有找到PREVIEW_COLOR_POLICY，没有依据把它当作已确认官方配置项，也不能据此说明其用途。这不等于对所有LinuxCNC版本或外部扩展作全局不存在判断。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gui__gmoccapy_zh.pdf\n也可通过向本\n地文件夹添加启动器来实现。\n对于 matchbox-keyboard，您需要自行创建布局；如需德语布局，请在论坛中咨询。\nGMOCCAPY 在编辑模式下使用机载键盘\n机载键盘\n此选项用于决定在单击对应底部按钮进入触碰设定（touch off）模式时，是显示预览标签页还是偏置页面标签页。\nDRO 选项\n您可以选择不同 DRO 状态的背景颜色。\n\n【资料2】\n来源：gcode__m-code_zh.pdf\n以这种方式使用 'M73' 可设计需要修改模态状态的子程序，同时保护调\n用程序免受意外模态更改的影响。注意在 'showstate' 子程序中使用了 predefined named parameters。\n\n【资料3】\n来源：gui__axis_zh.pdf\nPreview Control \n可在 G 代码文件中插入特殊注释，以控制 AXIS 预览行为。当您希望限制预览绘图时，请使用这些特殊注释。位于\n(AXIS,hide) 和 (AXIS,show) 之间的内容在预览过程中不会被绘制。(AXIS,hide) 和 (AXIS,show) 必须成对使用，且\n(AXIS,hide) 必须在前。位于 (AXIS,stop) 之后的内容在预览过程中不会被绘制。\n\n【资料4】\n来源：config__ini-config_zh.pdf\n 若\n更新时间设置不当，屏幕可能变得无响应或严重卡顿。 100 ms（0.1 s）是常见设置，但 50 至 200 ms（.05 至 .2 s）\n范围内的值也可能可用。 CPU 性能不足时，增大该值可能改善表现。 通常默认值即可满足需求。\n• PREVIEW_TIMEOUT = 5 — 加载 G 代码图形预览的超时时间（单位：秒）。当前仅 AXIS 支持。\n\n【资料5】\n来源：gui__axis_zh.pdf\n\n• 'PREVIEW_TIMEOUT' - 设置加载 G 代码预览的超时时间（单位：秒）。\n若解析 G 代码耗时超过此值，则显示提示信息， 且仅在图形显示中绘制程序的初始部分。指定 0 或省略该设置将导致不\n启用超时。\n【用户问题】\n是否能把PREVIEW_COLOR_POLICY当成已确认的官方配置项，用它设置预览背景色？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1431,
+      "text": "也可通过向本\n地文件夹添加启动器来实现。\n对于 matchbox-keyboard，您需要自行创建布局；如需德语布局，请在论坛中咨询。\nGMOCCAPY 在编辑模式下使用机载键盘\n机载键盘\n此选项用于决定在单击对应底部按钮进入触碰设定（touch off）模式时，是显示预览标签页还是偏置页面标签页。\nDRO 选项\n您可以选择不同 DRO 状态的背景颜色。",
+      "document_id": 152,
+      "chunk_index": 128,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7376761436462402,
+      "source": "faiss",
+      "rerank_score": -2.5117220878601074
+    },
+    {
+      "chunk_id": 911,
+      "text": "以这种方式使用 'M73' 可设计需要修改模态状态的子程序，同时保护调\n用程序免受意外模态更改的影响。注意在 'showstate' 子程序中使用了 predefined named parameters。",
+      "document_id": 146,
+      "chunk_index": 67,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7466021776199341,
+      "source": "faiss",
+      "rerank_score": -4.362256050109863
+    },
+    {
+      "chunk_id": 1275,
+      "text": "Preview Control \n可在 G 代码文件中插入特殊注释，以控制 AXIS 预览行为。当您希望限制预览绘图时，请使用这些特殊注释。位于\n(AXIS,hide) 和 (AXIS,show) 之间的内容在预览过程中不会被绘制。(AXIS,hide) 和 (AXIS,show) 必须成对使用，且\n(AXIS,hide) 必须在前。位于 (AXIS,stop) 之后的内容在预览过程中不会被绘制。",
+      "document_id": 151,
+      "chunk_index": 115,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7395948171615601,
+      "source": "faiss",
+      "rerank_score": -4.6524481773376465
+    },
+    {
+      "chunk_id": 42,
+      "text": " 若\n更新时间设置不当，屏幕可能变得无响应或严重卡顿。 100 ms（0.1 s）是常见设置，但 50 至 200 ms（.05 至 .2 s）\n范围内的值也可能可用。 CPU 性能不足时，增大该值可能改善表现。 通常默认值即可满足需求。\n• PREVIEW_TIMEOUT = 5 — 加载 G 代码图形预览的超时时间（单位：秒）。当前仅 AXIS 支持。",
+      "document_id": 137,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.432162181528607,
+      "source": "bm25",
+      "rerank_score": -4.763406276702881
+    },
+    {
+      "chunk_id": 1164,
+      "text": "\n• 'PREVIEW_TIMEOUT' - 设置加载 G 代码预览的超时时间（单位：秒）。\n若解析 G 代码耗时超过此值，则显示提示信息， 且仅在图形显示中绘制程序的初始部分。指定 0 或省略该设置将导致不\n启用超时。",
+      "document_id": 151,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.552352135697234,
+      "source": "bm25",
+      "rerank_score": -5.150782585144043
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1262,
+      "text": " 示例文件 '\naxis_big_dro' 将位置读数的字体大小调大。 使用这些文件的方法如下：\n有关 Tk 应用程序中其他可配置项的信息，请参阅 Tk 手册页。\n由于现代桌面环境会自动在X资源数据库中设置某些影响AXIS的参数，因此默认情况下这些设置将被忽略。",
+      "document_id": 151,
+      "chunk_index": 102,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.332405696716133,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1323,
+      "text": "若 INI 文件中未给出机器名称，则使用 \ngmoccapy.pref。 该文件将存储在您的配置目录中，因此在使用多个配置时，设置不会混杂。 如果您只想为多个机器使\n用一个文件，则需在 INI 文件中包含 PREFERENCE_FILE_PATH。\n• _MAX_FEED_OVERRIDE = 1.5_ - 设置最大进给倍率，在所给示例中，您将被允许将进给倍率调整为 150%。",
+      "document_id": 152,
+      "chunk_index": 20,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.977517212462587,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1344,
+      "text": "\n• EMBED_TAB_LOCATION = 您的程序在 GUI 中的放置位置，参见图 Embedded tab locations。有效取值如下：\n• ntb_user_tabs （作为主选项卡，覆盖整个屏幕）\n• ntb_preview （作为预览侧的选项卡 (1))\n• hbox_jog （将隐藏点动按钮，并在此处引入您的 Glade 文件 (2))\n• box_left （位于左侧，高度占满整个屏幕）\n• box_right （位于右侧，在常规屏幕与按钮列表之间）\n• box_tool_and_code_info （将隐藏刀具信息和 G 代码框架，并在此处引入您的 Glade 文件 (3))\n• box_tool_info （将隐藏刀具信息框架，并在此处引入您的 Glade 文件）\n• box_code_info （将隐藏 G 代码信息框架，并在此处引入您的 Glade 文件）\n• box_vel_info （将隐藏速度相关框架，并在此处引入您的 Glade 文件 (4))\n• box_coolant_and_spindle （将隐藏冷却液和主轴框架，并在此处引入您的 Glade 文件 (5)+(6))\n• box_cooling （将隐藏冷却框架，并在此处引入您的 Glade 文件 (5))\n• box_spindle （将隐藏主轴框架，并在此处引入您的 Glade 文件 (6))\n• box_custom_1 （将在 vel_frame 左侧引入您的 Glade 文件）\n• box_custom_2 （将在 cooling_frame 左侧引入您的 Glade 文件）\n• box_custom_3 （将在 spindle_frame 左侧引入您的 Glade 文件）\n• box_custom_4 （将在 spindle_frame 右侧引入您的 Glade 文件）\n• box_dro_side （将在 DRO 右侧引入您的 Glade 文件）\n• EMBED_TAB_COMMAND = 要执行的命令，即 i.e。",
+      "document_id": 152,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.761454701423645,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1164,
+      "text": "\n• 'PREVIEW_TIMEOUT' - 设置加载 G 代码预览的超时时间（单位：秒）。\n若解析 G 代码耗时超过此值，则显示提示信息， 且仅在图形显示中绘制程序的初始部分。指定 0 或省略该设置将导致不\n启用超时。",
+      "document_id": 151,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.552352135697234,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1591,
+      "text": "Settings \n2.9 中新增功能\n窗口几何尺寸及设置将在退出时保存至配置目录下的一个文件中。 若无法确定该路径，则保存至主目录中。 该路径将在\n设置页面中显示。 可通过在命令行中调用 halshow 并附加参数 --no-prefs 来跳过使用偏好设置文件。+ 其余设置应能\n自解释。",
+      "document_id": 156,
+      "chunk_index": 27,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7490273714065552,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1163,
+      "text": "\n• 'CYCLE_TIME' — 以毫秒为单位调整图形用户界面（GUI）的响应速率。典型值为 100，可用范围为 50 至 200\n（出于向后兼容原因，亦接受以秒为单位的时间输入（.05 至 .2），但推荐使用毫秒，以便与其他界面保持一致）。\n• 'PREVIEW_TIMEOUT' - 设置加载 G 代码预览的超时时间（单位：秒）。",
+      "document_id": 151,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.829733631665583,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 911,
+      "text": "以这种方式使用 'M73' 可设计需要修改模态状态的子程序，同时保护调\n用程序免受意外模态更改的影响。注意在 'showstate' 子程序中使用了 predefined named parameters。",
+      "document_id": 146,
+      "chunk_index": 67,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7466021776199341,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 42,
+      "text": " 若\n更新时间设置不当，屏幕可能变得无响应或严重卡顿。 100 ms（0.1 s）是常见设置，但 50 至 200 ms（.05 至 .2 s）\n范围内的值也可能可用。 CPU 性能不足时，增大该值可能改善表现。 通常默认值即可满足需求。\n• PREVIEW_TIMEOUT = 5 — 加载 G 代码图形预览的超时时间（单位：秒）。当前仅 AXIS 支持。",
+      "document_id": 137,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.432162181528607,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1261,
+      "text": "The X Resource Database \nAXIS 用户界面中大多数元素的颜色可通过 X 资源数据库进行自定义。示例文件 'axis_light_background' 将背投窗口（\nbackplot window）的颜色更改为“深色线条配白色背景”方案，同时也作为显示区域中可配置项目的参考。 示例文件 '\naxis_big_dro' 将位置读数的字体大小调大。",
+      "document_id": 151,
+      "chunk_index": 101,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7464113235473633,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1359,
+      "text": "Preview Control \n魔法注释可用于控制 G 代码预览。 对于非常大的程序，预览加载可能需要很长时间。 您可通过在 G 代码中添加本列表\n中的相应注释，来控制图形界面上显示或隐藏的内容：",
+      "document_id": 152,
+      "chunk_index": 56,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7448692321777344,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1746,
+      "text": " 假设无丢步，则该计数器指示电机的位置。\n步进脉冲发生器的主要函数是 stepgen.make_pulses。 每次执行 'make_pulses' 时，它都会判断是否到了执行一步的\n时刻；若是，则相应地设置输出。 为获得平滑的步进脉冲，应尽可能频繁地运行 'make_pulses'。 由于其需要极高的运\n行频率，'make_pulses' 经过高度优化，仅执行少量计算。",
+      "document_id": 158,
+      "chunk_index": 74,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.35983134000765,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1275,
+      "text": "Preview Control \n可在 G 代码文件中插入特殊注释，以控制 AXIS 预览行为。当您希望限制预览绘图时，请使用这些特殊注释。位于\n(AXIS,hide) 和 (AXIS,show) 之间的内容在预览过程中不会被绘制。(AXIS,hide) 和 (AXIS,show) 必须成对使用，且\n(AXIS,hide) 必须在前。位于 (AXIS,stop) 之后的内容在预览过程中不会被绘制。",
+      "document_id": 151,
+      "chunk_index": 115,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7395948171615601,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 426,
+      "text": "默认情况下，该路径在桌面搜索名为custom_firmware的文件夹及名为firmware.py的文件。\n隐藏的偏好设置文件位于用户主目录下，文件名为 .pncconf-preferences；需在文件管理器中启用“显示隐藏文件”选\n项才能查看和编辑该文件；或在命令行中使用带 '-a' 选项的 'ls' 命令。 首次加载 PnCconf 时即可查看该文件内容——\n点击帮助按钮，并查看输出页面。",
+      "document_id": 140,
+      "chunk_index": 108,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7392457723617554,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1260,
+      "text": "一个此类示例脚本位于'nc_files/holecircle.py'。该脚\n本生成沿圆周钻一系列孔的G代码。\n如果设置了环境变量AXIS_PROGRESS_BAR，则写入stderr的如下形式的行\n将把 AXIS 进度条设置为指定的百分比。此功能应由任何运行时间较长的滤波器使用。",
+      "document_id": 151,
+      "chunk_index": 100,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.902400708824626,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1431,
+      "text": "也可通过向本\n地文件夹添加启动器来实现。\n对于 matchbox-keyboard，您需要自行创建布局；如需德语布局，请在论坛中咨询。\nGMOCCAPY 在编辑模式下使用机载键盘\n机载键盘\n此选项用于决定在单击对应底部按钮进入触碰设定（touch off）模式时，是显示预览标签页还是偏置页面标签页。\nDRO 选项\n您可以选择不同 DRO 状态的背景颜色。",
+      "document_id": 152,
+      "chunk_index": 128,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7376761436462402,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 388,
+      "text": " 该值对正负两侧均对称应用。\n调谐测试： 不幸的是，调谐测试仅适用于基于步进电机的系统。 再次确认坐标轴方向是否正确。 然后通过来回运行坐标\n轴来测试系统；若加速度或最高速度过高，将发生丢步。 在点动过程中，请注意：加速度较低的坐标轴可能需要较长时\n间才能停止。 限位开关在此测试期间不生效。你可以设置暂停时间，使测试运动在每一端均暂停。 这将允许你安装并读\n取百分表，以检查是否发生丢步。",
+      "document_id": 140,
+      "chunk_index": 70,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.86552262798249,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1470,
+      "text": " 因此，可创建既适用于深色桌面主题、也适用于浅色桌面主题的图标主题 （实际上，这并非总是最佳选择，因\n此专门提供了“material-light”主题）。\n为利用符号化功能，图标文件须具有后缀 .symbolic.$ext（其中 $ext 为常规文件扩展名，如 png），例如 \"\npower_on.symbolic.png\"。",
+      "document_id": 152,
+      "chunk_index": 167,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7348513603210449,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 508,
+      "text": "Testing \nStep Timing \n若您观察到某轴在多次移动后最终停在错误位置，则很可能您的步进驱动器方向保持时间或脉冲时序设置不正确。每次\n方向改变时均可能丢失一个或多个脉冲。若电机发生堵转，则也可能是该轴的MAX_ACCELERATION或MAX_VELOCITY\n设置过高所致。\n以下程序将测试Z轴配置是否设置正确。",
+      "document_id": 142,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.645684164275377,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 352,
+      "text": "主题控制程序的基本外观和风格。 您可以从网络下载主题，或自行\n编辑主题。 计算机上当前可用的主题列表可供您从中选择。 为使部分文本更醒目，PnCconf 允许您覆盖主题的默认设置。\n 位置和力最大值选项可用于在系统支持的情况下将 Touchy 移动到第二台显示器。\nQtPlasmaC选项专用于QtPlasmac；任何非必需的通用选项将被禁用。",
+      "document_id": 140,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7339131832122803,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 509,
+      "text": "\n以下程序将测试Z轴配置是否设置正确。将该程序复制到您的~/emc2/nc_files目录中，并将其命名为TestZ.ngc或类似名\n称。将机床归零，使Z = 0.000位于工作台表面。加载并运行该程序。它将在0.5至1之间来回移动200次。如果您存在配\n置问题，则最终位置将不会与轴窗口所显示的数值一致为0.500。如需测试其他轴，只需在G0行中将Z替换为对应轴即可。",
+      "document_id": 142,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.542988575061898,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 7933.171400043648,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能。PREVIEW_COLOR_POLICY 不是 LinuxCNC 2.9.10 官方确认的配置项。  \n在全部提供的参考资料中（【资料1】至【资料5】），未出现 PREVIEW_COLOR_POLICY 这一标识符；  \n官方文档明确列出的与预览相关的 INI 配置项仅有 PREVIEW_TIMEOUT（见【资料4】和【资料5】）；  \nDRO 背景颜色可配置，但属于 GUI 界面显示选项（见【资料1】），与 G 代码预览背景色无关；  \n无资料支持 PREVIEW_COLOR_POLICY 存在或可用。  \n因此，该配置项在 LinuxCNC 2.9.10 中不被官方支持。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-8322b0da-c085-94c5-9529-36c2a1485a53",
+    "choices": [
+      {
+        "message": {
+          "content": "不能。PREVIEW_COLOR_POLICY 不是 LinuxCNC 2.9.10 官方确认的配置项。  \n在全部提供的参考资料中（【资料1】至【资料5】），未出现 PREVIEW_COLOR_POLICY 这一标识符；  \n官方文档明确列出的与预览相关的 INI 配置项仅有 PREVIEW_TIMEOUT（见【资料4】和【资料5】）；  \nDRO 背景颜色可配置，但属于 GUI 界面显示选项（见【资料1】），与 G 代码预览背景色无关；  \n无资料支持 PREVIEW_COLOR_POLICY 存在或可用。  \n因此，该配置项在 LinuxCNC 2.9.10 中不被官方支持。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795852842,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 898,
+      "completion_tokens": 161,
+      "prompt_tokens": 737,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 898,
+    "completion_tokens": 161,
+    "prompt_tokens": 737,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 8544.383500004187,
+  "finished_at": "2026-11-28 16:00:47"
+}

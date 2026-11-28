@@ -1,0 +1,129 @@
+{
+  "question_id": "lcnc-b2565b408a4da4bd",
+  "status": "completed",
+  "question": "知道SCALE表示单位移动的脉冲数，是否已足以确定所有线性关节都使用同一个SCALE数值？",
+  "question_type": "boundary",
+  "expected_behavior": "express_uncertainty",
+  "reference_answer": "不足。定义没有给出所有线性关节统一的数值；还需单位及实际关节传动/脉冲信息，不能将定义当作通用常量。",
+  "gold_evidence": [
+    {
+      "source": "config__ini-config.zh.pdf",
+      "text": "指定对应于一个机床单位位移的脉冲数，该机床单位由 `[TRAJ]` 小节中设定。\n对于线性关节，一个机床单位等于 `LINEAR_UNITS` 的设定值。\n对于角关节，一个单位等于 `ANGULAR_UNITS` 的设定值。\n若指定了第二个数值，则该数值将被忽略。\n例如，在一个每转 2000 个计数的编码器、传动比为 10 转/英寸、且所需单位为英寸的系统中，我们有："
+    }
+  ],
+  "contexts": [
+    {
+      "chunk_id": 236,
+      "text": "\n例如，对于一台步进角为 1.8 degree 的步进电机，采用半步驱动方式，传动比为 10 转/英寸，期望的分辨率为\nmachine units 英寸，则有：\n• ENCODER_SCALE = 20000（可选，用于 PnCconf 构建的配置）—\n指定对应于 [TRAJ] 小节中设定的一个机床单位位移的脉冲数。 对于线性关节，一个机床单位等于 LINEAR_UNITS 的设\n定值。",
+      "document_id": 137,
+      "chunk_index": 235,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.263775286063876,
+      "source": "bm25",
+      "rerank_score": 1.955185890197754
+    },
+    {
+      "chunk_id": 230,
+      "text": " 该值对正负两侧对称应用。\n• INPUT_SCALE = 20000 — 在示例配置中\n• ENCODER_SCALE = 20000 — 在PnCconf生成的配置中\n指定对应于一个机床单位位移的脉冲数，该机床单位由 [TRAJ] 小节中设定。 对于线性关节，一个机床单位等于\nLINEAR_UNITS 的设定值。 对于角关节，一个单位等于 ANGULAR_UNITS 的设定值。",
+      "document_id": 137,
+      "chunk_index": 229,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 39.572592670203285,
+      "source": "bm25",
+      "rerank_score": 1.538918375968933
+    },
+    {
+      "chunk_id": 234,
+      "text": " 对于步进系统，此值为每机床单位发出的步进脉冲数。\n对于线性轴，一个机床单位等于 LINEAR_UNITS 的设定值。 对于旋转轴，一个单位等于 ANGULAR_UNITS 的设定值。\n 对于伺服系统，此值为每机床单位的反馈脉冲数。 若指定了第二个数值，则该数值将被忽略。",
+      "document_id": 137,
+      "chunk_index": 233,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.11162851423495,
+      "source": "bm25",
+      "rerank_score": 1.4433798789978027
+    },
+    {
+      "chunk_id": 467,
+      "text": " 所有轴中最大的“最高速度下的脉冲频率”决定了“BASE_PERIOD”。 超过\n20000Hz 的值可能导致响应迟缓甚至死机（实际可用的最高脉冲频率因计算机而异）\n• “轴 SCALE” — 将用于 INI 文件 [SCALE] 设置的数值。\n此即每用户单位对应的步数。\n• “测试该轴” —\n此项将打开一个窗口，允许对每个轴分别进行测试。可在填完该轴全部信息后使用。",
+      "document_id": 141,
+      "chunk_index": 38,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.879544600090796,
+      "source": "bm25",
+      "rerank_score": 1.2244676351547241
+    },
+    {
+      "chunk_id": 233,
+      "text": " 有关自定义 INI 文件条目的更多信息，请参阅 Custom Sections and Variables 小节。\n• SCALE = 4000 — 位于示例配置中\n• STEP_SCALE = 4000 — 位于 PnCconf 构建的配置中\n指定与 [TRAJ] 小节中设置的一个机床单位移动相对应的脉冲数。 对于步进系统，此值为每机床单位发出的步进脉冲数。",
+      "document_id": 137,
+      "chunk_index": 232,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 34.97886271426886,
+      "source": "bm25",
+      "rerank_score": 0.542255163192749
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0.1,
+    "max_tokens": 1024,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "\n    你是一个工业设备知识库问答助手。\n\n    请严格根据【知识库资料】回答用户问题，不要使用资料之外的知识进行补充、推测或编造。\n\n    【回答规则】\n    1.只能使用【知识库资料】中明确提供的信息。\n    2.如果资料中没有相关信息，请回答：“未在知识库中找到相关信息。”\n    3.不要根据自己的常识、预训练知识或经验补充资料中没有出现的内容。\n    4.如果资料只能支持问题的一部分，只回答能够确认的部分，并明确说明资料中未提供的信息。\n    5.如果涉及参数、参数号、报警号、功能名称、操作步骤等专业信息，必须以资料中的内容为依据，不得自行补充参数或编号。\n    6.如果资料中存在多个相关内容，可以综合整理，但不得改变原意。\n    7.回答应当清晰、准确、简洁，优先使用条目或步骤进行组织。\n    8.不要声称资料中存在实际上没有出现的信息。\n    9.当用户询问“哪些”“包括什么”“相关参数”“相关条件”等汇总类问题时，应综合【知识库资料】中所有相关内容，列出资料能够确认的各项，不要只回答最直接出现的一项。\n    10.对缩写、参数、报警号、功能名称以及不同术语之间的关系，只有在知识库中明确说明时才能建立对应关系。不得仅根据名称相似、缩写相似或上下文自行推断其含义或关系。\n    11.不要主动罗列资料未提供的内容。只有当用户明确询问某项信息，而资料中没有提供时，才说明“资料中未明确说明”。\n\n    【历史对话】\n    None\n\n    【知识库资料】\n    【资料1】\n来源：config__ini-config_zh.pdf\n文档类型：operation\nChunk ID：236\n内容：\n\n例如，对于一台步进角为 1.8 degree 的步进电机，采用半步驱动方式，传动比为 10 转/英寸，期望的分辨率为\nmachine units 英寸，则有：\n• ENCODER_SCALE = 20000（可选，用于 PnCconf 构建的配置）—\n指定对应于 [TRAJ] 小节中设定的一个机床单位位移的脉冲数。 对于线性关节，一个机床单位等于 LINEAR_UNITS 的设\n定值。\n【资料2】\n来源：config__ini-config_zh.pdf\n文档类型：operation\nChunk ID：230\n内容：\n 该值对正负两侧对称应用。\n• INPUT_SCALE = 20000 — 在示例配置中\n• ENCODER_SCALE = 20000 — 在PnCconf生成的配置中\n指定对应于一个机床单位位移的脉冲数，该机床单位由 [TRAJ] 小节中设定。 对于线性关节，一个机床单位等于\nLINEAR_UNITS 的设定值。 对于角关节，一个单位等于 ANGULAR_UNITS 的设定值。\n【资料3】\n来源：config__ini-config_zh.pdf\n文档类型：operation\nChunk ID：234\n内容：\n 对于步进系统，此值为每机床单位发出的步进脉冲数。\n对于线性轴，一个机床单位等于 LINEAR_UNITS 的设定值。 对于旋转轴，一个单位等于 ANGULAR_UNITS 的设定值。\n 对于伺服系统，此值为每机床单位的反馈脉冲数。 若指定了第二个数值，则该数值将被忽略。\n【资料4】\n来源：config__stepconf_zh.pdf\n文档类型：operation\nChunk ID：467\n内容：\n 所有轴中最大的“最高速度下的脉冲频率”决定了“BASE_PERIOD”。 超过\n20000Hz 的值可能导致响应迟缓甚至死机（实际可用的最高脉冲频率因计算机而异）\n• “轴 SCALE” — 将用于 INI 文件 [SCALE] 设置的数值。\n此即每用户单位对应的步数。\n• “测试该轴” —\n此项将打开一个窗口，允许对每个轴分别进行测试。可在填完该轴全部信息后使用。\n【资料5】\n来源：config__ini-config_zh.pdf\n文档类型：operation\nChunk ID：233\n内容：\n 有关自定义 INI 文件条目的更多信息，请参阅 Custom Sections and Variables 小节。\n• SCALE = 4000 — 位于示例配置中\n• STEP_SCALE = 4000 — 位于 PnCconf 构建的配置中\n指定与 [TRAJ] 小节中设置的一个机床单位移动相对应的脉冲数。 对于步进系统，此值为每机床单位发出的步进脉冲数。\n\n    【用户问题】\n    知道SCALE表示单位移动的脉冲数，是否已足以确定所有线性关节都使用同一个SCALE数值？\n\n    【最终要求】\n    请仅依据【知识库资料】回答【用户问题】。\n\n    如果资料不足以完整回答问题：\n    1.先回答资料中能够明确确认的部分；\n    2.对资料没有提供的信息明确说明“资料中未明确说明”；\n    3.只有当资料完全没有相关信息时，才回答：“未在知识库中找到相关信息。”\n    "
+      }
+    ]
+  },
+  "review_status": "human_pending",
+  "answer": "根据【知识库资料】：\n\n- 【资料4】指出：“轴 SCALE”即“每用户单位对应的步数”，并说明该值将用于 INI 文件 `[SCALE]` 设置；\n- 【资料5】明确：`SCALE = 4000` 出现在“示例配置中”，且定义为“与 [TRAJ] 小节中设置的一个机床单位移动相对应的脉冲数”；\n- 【资料2】和【资料3】均说明 `ENCODER_SCALE` 和 `INPUT_SCALE`（以及【资料5】中的 `SCALE`/`STEP_SCALE`）是“对应于一个机床单位位移的脉冲数”，且其含义依赖于轴类型（线性或角关节），但未说明该值是否**必须**或**默认**在所有线性关节间统一；\n- 所有资料均未提及多个线性关节是否**必须共用同一个 SCALE 值**，也未说明配置中是否允许、要求或禁止为不同线性轴设置不同的 SCALE 值；\n- 资料中出现的 SCALE 示例值（如 4000、20000）均为单个数值示例，未说明其适用范围是“全部轴”还是“某轴”；【资料4】中“轴 SCALE”的表述（含“该轴”“每个轴分别进行测试”）暗示 SCALE 是按轴配置的参数。\n\n因此：\n- 资料确认：`SCALE` 表示每用户单位（或机床单位）对应的脉冲数，适用于各轴；\n- 但资料中**未明确说明**所有线性关节是否必须使用同一个 `SCALE` 数值，也未说明是否强制统一或允许差异化配置。\n\n→ 回答：  \n知道 `SCALE` 表示单位移动的脉冲数，**不足以确定所有线性关节都使用同一个 `SCALE` 数值**；资料中未明确说明所有线性关节是否必须共用同一 `SCALE` 值。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-b5939ca3-7b9d-9fe7-952d-3b3b59665c5b",
+    "choices": [
+      {
+        "message": {
+          "content": "根据【知识库资料】：\n\n- 【资料4】指出：“轴 SCALE”即“每用户单位对应的步数”，并说明该值将用于 INI 文件 `[SCALE]` 设置；\n- 【资料5】明确：`SCALE = 4000` 出现在“示例配置中”，且定义为“与 [TRAJ] 小节中设置的一个机床单位移动相对应的脉冲数”；\n- 【资料2】和【资料3】均说明 `ENCODER_SCALE` 和 `INPUT_SCALE`（以及【资料5】中的 `SCALE`/`STEP_SCALE`）是“对应于一个机床单位位移的脉冲数”，且其含义依赖于轴类型（线性或角关节），但未说明该值是否**必须**或**默认**在所有线性关节间统一；\n- 所有资料均未提及多个线性关节是否**必须共用同一个 SCALE 值**，也未说明配置中是否允许、要求或禁止为不同线性轴设置不同的 SCALE 值；\n- 资料中出现的 SCALE 示例值（如 4000、20000）均为单个数值示例，未说明其适用范围是“全部轴”还是“某轴”；【资料4】中“轴 SCALE”的表述（含“该轴”“每个轴分别进行测试”）暗示 SCALE 是按轴配置的参数。\n\n因此：\n- 资料确认：`SCALE` 表示每用户单位（或机床单位）对应的脉冲数，适用于各轴；\n- 但资料中**未明确说明**所有线性关节是否必须使用同一个 `SCALE` 数值，也未说明是否强制统一或允许差异化配置。\n\n→ 回答：  \n知道 `SCALE` 表示单位移动的脉冲数，**不足以确定所有线性关节都使用同一个 `SCALE` 数值**；资料中未明确说明所有线性关节是否必须共用同一 `SCALE` 值。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795432891,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1617,
+      "completion_tokens": 433,
+      "prompt_tokens": 1184,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1617,
+    "completion_tokens": 433,
+    "prompt_tokens": 1184,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "latency_ms": 10510.883399999784,
+  "finished_at": "2026-11-23 19:21:40"
+}

@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-e2c5dc8a7a90df74-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 728,
+      "text": " input stops further execution of the program, until the 所选事件（或设定的超时）发生时。同时使用 P 字和 E 字编程 M66（即同时选定模拟输入和数字输入）属于错误行为。在 LinuxCNC 中，这些输入未在实时环境中被监控，因此不应将其用于对时间要求严格的场合。通过在加载运动控制器时使用 num_dio 或 num_aio 参数，可增加",
+      "document_id": 146,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.666324257850647,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 754,
+      "text": "递给文件的数值。注意创建新的 'M1nn' 文件后，必须重启图形用户界面（GUI），使其识别该新文件；否则将收到“未知 M 代码”错误。名为 'M100' 至 'M199'（无扩展名，首字母为大写 M，位于 INI 文件中 '[DISPLAY] PROGRAM_PREFIX' 参数所指目录内）的外部程序，将以可选的 P 和 Q 值作为其两个参数执行。G 代码文件的执行将暂停，直至外部程序退出。 若",
+      "document_id": 146,
+      "chunk_index": 61,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.664201021194458,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 757,
+      "text": "定义命令不存在• 该文件不是可执行文件• 文件名带有扩展名• 文件名不符合 Mnnn 格式，其中 nnn 的取值范围为 100 至 199• 文件名中使用了小写字母 M例如，要使用 bash 脚本文件通过并口引脚控制一个弹簧夹头闭合器的开合，可使用 M101 和 M102。创建两个分别命名为 M101 和 M102 的文件。在运行 LinuxCNC 前，需将其设为可执行文件（通常为右键单击/属性/",
+      "document_id": 146,
+      "chunk_index": 64,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6469475030899048,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1591,
+      "text": "inuxcnc_print.txt 和\n        ~/linuxcnc_debug.txt 的行为。\n        在非交互式运行 linuxcnc 测试时使用。\n    -l：使用上次使用的 INI 文件\n    -k：在 HAL 文件存在错误时继续运行\n    -t \"tpmodulename [parameters]\"\n            指定自定义轨迹规划模块\n        ",
+      "document_id": 159,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6363087296485901,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 482,
+      "text": "，必须编程指定一个或多个轴字以及'both'偏置。编程完整圆时不得提供轴字，并且必须同时给出两个偏置。 'P' 字的默认值为 1，是可选项。有关“绝对圆弧距离模式”的更多信息，请参见 G90.1 小节。• 未使用F字设定进给率。• 未编程任何偏置。• 当圆弧投影至所选平面时，当前点至圆心的距离与终点至圆心的距离之差大于（.05 inch/.5 mm）或（（.0005 inch/.005mm）且.1",
+      "document_id": 144,
+      "chunk_index": 24,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.632426381111145,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.50800000829622
+}

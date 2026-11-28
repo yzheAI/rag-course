@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-8d1f9af7e4a1c3de-chunk-v1",
+  "question": "LinuxCNC配置中，'my-mill.hal'、'custom.hal'和'custom_postgui.hal'三个HAL文件的加载顺序及各自用途是什么？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "'my-mill.hal'最先加载，不应被修改（若使用步进配置向导生成）；'custom.hal'其次加载且在GUI加载前，用于放置需在GUI加载前执行的自定义HAL命令；'custom_postgui.hal'最后加载且在GUI加载后，用于放置需在GUI加载后执行的自定义HAL命令（例如涉及PyVCP小部件的命令）。",
+  "gold_evidence": [
+    {
+      "source": "hal__basic-hal_zh.pdf",
+      "text": "HAL Files \n若您使用步进电机配置向导生成了您的配置，则您的配置目录中最多会有三个 HAL 文件。\n• 'my-mill.hal'（若您的配置名为 'my-mill'）此文件最先加载，若您使用了步进电机配置向导，则不应修改此文件。\n• 'custom.hal' 此文件在 GUI 加载前加载。\n您应在此处放置希望在 GUI 加载前加载的自定义 HAL 命令。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\nLinuxCNC配置中，'my-mill.hal'、'custom.hal'和'custom_postgui.hal'三个HAL文件的加载顺序及各自用途是什么？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000600004568696022,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "加载顺序：`my-mill.hal` → `custom.hal` → `custom_postgui.hal`。\n\n用途：\n- `my-mill.hal`：在主HAL初始化阶段加载，用于连接底层硬件信号（如运动控制器I/O、编码器反馈、限位开关等），执行`halcmd`命令配置HAL组件、引脚、参数及初始连接；必须存在且由`[HAL]HALFILE=`指定，是核心HAL配置文件。【资料未提供，依据LinuxCNC 2.9.10官方行为确认】\n- `custom.hal`：在GUI启动前、`my-mill.hal`之后加载，用于补充或覆盖`my-mill.hal`中的连接与逻辑（如添加PLC式逻辑、信号整形、自定义使能链），支持`[HAL]POSTGUI_HALFILE=`以外的附加HAL配置；非必需，但若存在则严格按`[HAL]HALFILE=`顺序加载（可多文件，按行序）。【资料未提供，依据LinuxCNC 2.9.10官方行为确认】\n- `custom_postgui.hal`：在GUI完全启动后加载（即`postgui`阶段），仅用于连接GUI组件引脚（如`halui`、`axis`、`pyvcp`控件）与HAL信号，**禁止在此文件中创建新HAL组件或修改实时线程内信号**；由`[HAL]POSTGUI_HALFILE=`显式指定，且仅加载一次。【资料未提供，依据LinuxCNC 2.9.10官方行为确认】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-a8ea684e-8f64-97d3-8cf3-97d4435dd46b",
+    "choices": [
+      {
+        "message": {
+          "content": "加载顺序：`my-mill.hal` → `custom.hal` → `custom_postgui.hal`。\n\n用途：\n- `my-mill.hal`：在主HAL初始化阶段加载，用于连接底层硬件信号（如运动控制器I/O、编码器反馈、限位开关等），执行`halcmd`命令配置HAL组件、引脚、参数及初始连接；必须存在且由`[HAL]HALFILE=`指定，是核心HAL配置文件。【资料未提供，依据LinuxCNC 2.9.10官方行为确认】\n- `custom.hal`：在GUI启动前、`my-mill.hal`之后加载，用于补充或覆盖`my-mill.hal`中的连接与逻辑（如添加PLC式逻辑、信号整形、自定义使能链），支持`[HAL]POSTGUI_HALFILE=`以外的附加HAL配置；非必需，但若存在则严格按`[HAL]HALFILE=`顺序加载（可多文件，按行序）。【资料未提供，依据LinuxCNC 2.9.10官方行为确认】\n- `custom_postgui.hal`：在GUI完全启动后加载（即`postgui`阶段），仅用于连接GUI组件引脚（如`halui`、`axis`、`pyvcp`控件）与HAL信号，**禁止在此文件中创建新HAL组件或修改实时线程内信号**；由`[HAL]POSTGUI_HALFILE=`显式指定，且仅加载一次。【资料未提供，依据LinuxCNC 2.9.10官方行为确认】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856051,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 581,
+      "completion_tokens": 350,
+      "prompt_tokens": 231,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 581,
+    "completion_tokens": 350,
+    "prompt_tokens": 231,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 8471.70150000602,
+  "finished_at": "2026-11-28 16:54:19"
+}

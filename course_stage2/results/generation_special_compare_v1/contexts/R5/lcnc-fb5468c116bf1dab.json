@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-fb5468c116bf1dab",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 1512,
+      "text": "\nO<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub\n请注意子程序名称与文件名及宏名称完全一致，包括大小写。\n当您在 Touchy 的 MDI 选项卡上按下宏按钮调用宏时，可输入 xinc 和 yinc 的值。这些值分别作为 '#1' 和 '#2' 传递给\n宏。您留空的参数将以值 0 传递。\n若存在多个不同宏，可反复按压宏按钮以循环切换。",
+      "document_id": 154,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.873207538148034,
+      "source": "bm25",
+      "rerank_score": 3.0308241844177246
+    },
+    {
+      "chunk_id": 1509,
+      "text": "Macros \nTouchy 可通过 MDI 接口调用 O 字宏。要配置此功能，请在 INI 文件的 '[TOUCHY]' 小节中添加一行或多行 'MACRO'。\n每行格式如下：\n在此示例中，increment 是宏的名称，它接受两个参数，分别命名为 xinc 和 yinc。",
+      "document_id": 154,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.047727085940487,
+      "source": "bm25",
+      "rerank_score": -0.009582743048667908
+    },
+    {
+      "chunk_id": 1334,
+      "text": " 为此，您首先必须指定宏的搜索路径：\n配置五个将在 MDI 按钮列表中显示的宏\n[MACROS]\nMACRO = i_am_lost\nMACRO = hello_world\nMACRO = jog_around\nMACRO = increment xinc yinc\nMACRO = go_to_position X-pos Y-pos Z-pos\n然后，您必须提供相应的NGC文件，这些文件需遵循以下规则：\n• 文件名必须与宏行中提到的名称完全相同，仅需添加 \".ngc\" 扩展名（区分大小写）。\n• 文件必须包含一个子程序，例如 'O<i_am_lost> sub'，该子程序的名称必须与宏的名称完全匹配（区分大小写）。",
+      "document_id": 152,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.280202605449265,
+      "source": "bm25",
+      "rerank_score": -1.4568867683410645
+    },
+    {
+      "chunk_id": 1332,
+      "text": "Macro Buttons \n您可向GMOCCAPY添加宏，方式类似于Touchy。 宏本质上就是一个NGC文件。 您只需按下一个按钮，即可在MDI模\n式下执行完整的CNC程序。",
+      "document_id": 152,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.83831273915219,
+      "source": "bm25",
+      "rerank_score": -2.638307571411133
+    },
+    {
+      "chunk_id": 1499,
+      "text": "\n注意\nTouchy过去要求您在配置目录（即INI文件所在目录）中创建一个名为'touchy.hal'的文件。出于向后兼容考虑，此方式\n仍可继续使用，但推荐采用基于INI文件的postgui文件。\n有关HAL文件和net命令的更多信息，请参阅HAL Basics。",
+      "document_id": 154,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7166762351989746,
+      "source": "faiss",
+      "rerank_score": -2.9854722023010254
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 351,
+      "text": " 除非您已手动向该文件中添加了命令，否则允许覆盖是安全的。 位置和强制最大化选项可用于在系统\n支持的情况下将 AXIS 移动到第二台显示器。\nTouchy 的默认值是专属于 Touchy 的选项。 Touchy 的大多数选项可在 Touchy 运行时通过首选项页面进行更改。\nTouchy 使用 GTK 绘制其界面，而 GTK 支持主题。主题控制程序的基本外观和风格。",
+      "document_id": 140,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.073670156339812,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1478,
+      "text": "Videos on YouTube \n以下是展示 GMOCCAPY 实际运行效果的一系列视频。 遗憾的是，这些视频并未展示 GMOCCAPY 的最新版本，但其\n使用方式与当前版本仍完全一致。 我将尽快更新这些视频。",
+      "document_id": 152,
+      "chunk_index": 175,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 38.28565345295667,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1498,
+      "text": " 这些命令在界面构建完成之后执行，从而确保小部件的 HAL 引脚\n已就绪可用。 您可在 INI 文件中设置多行 'POSTGUI_HALFILE=<filename>'。 每一行将按其在 INI 文件中出现的顺序\n依次执行。\n注意\nTouchy过去要求您在配置目录（即INI文件所在目录）中创建一个名为'touchy.hal'的文件。",
+      "document_id": 154,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7274899482727051,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1646,
+      "text": " 它使得‘系统接线图’能够展示控制器的部分内部结构，\n而不仅是一个大黑盒。 最重要的是，它允许系统集成商使用与处理其余硬件相同的方法，来测试和修改控制器。\n电机、驱动器和编码器等术语对大多数机床集成商而言十分熟悉。 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？",
+      "document_id": 157,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.22801072694757,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1693,
+      "text": " 目前，各参数均保持其组件加载时赋予的默认值。 注意标有“Dir”的列。\n标记为“-W”的参数为可写参数，组件自身绝不会修改它们，而是供用户修改以控制组件。 我们将在后续介绍如何执\n行此操作。 标记为“R-”的参数为只读参数，仅可由组件自身修改。 最后，标记为“RW”的参数为读写参数，意味着\n它们既可由组件修改，也可由用户修改。",
+      "document_id": 158,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7215543985366821,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1647,
+      "text": " 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？”\nHAL 的使用同样需要此类思维方式，但具体的思维路径可能需要稍加适应才能理顺。 初看 HAL 术语或许略显陌生，但\n“从一个连接推进至下一个连接”的概念是相同的。\n将接线图扩展至控制器内部这一理念，正是 HAL 的核心所在。",
+      "document_id": 157,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.209664157730995,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 666,
+      "text": "更多信息请参见 \nComments 章节。\n示例文件'smartprobe.ngc'已随附（位于examples目录中），用于演示如何使用探针移动将工件坐标记录到文件中。 程\n序'smartprobe.ngc'经最小修改后即可与'ngcgui'配合使用。\n• 当前点与编程点相同。\n• 未使用任何坐标轴字地址。\n• 已启用刀具补偿。\n• 进给速率为零。\n• 探针已处于目标状态。",
+      "document_id": 144,
+      "chunk_index": 108,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7208784818649292,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1776,
+      "text": "电平可在屏幕顶部至底部范围内调节，并\n在滑块下方显示。位置指触发点在整个记录中的位置。当滑块完全拉至底部时，触发点位于记录末尾，halscope显示触\n发点之前发生的情况；当滑块完全拉至顶部时，触发点位于记录开头，显示触发之后发生的情况。触发点在屏幕上方的\n进度框中以一条垂直线显示。可通过点击触发电平显示正下方的按钮来改变触发极性，此时将变为“下降沿”。 注意：\n更改触发位置会使示波器停止运行；",
+      "document_id": 158,
+      "chunk_index": 104,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.03906095723668,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1499,
+      "text": "\n注意\nTouchy过去要求您在配置目录（即INI文件所在目录）中创建一个名为'touchy.hal'的文件。出于向后兼容考虑，此方式\n仍可继续使用，但推荐采用基于INI文件的postgui文件。\n有关HAL文件和net命令的更多信息，请参阅HAL Basics。",
+      "document_id": 154,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7166762351989746,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1512,
+      "text": "\nO<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub\n请注意子程序名称与文件名及宏名称完全一致，包括大小写。\n当您在 Touchy 的 MDI 选项卡上按下宏按钮调用宏时，可输入 xinc 和 yinc 的值。这些值分别作为 '#1' 和 '#2' 传递给\n宏。您留空的参数将以值 0 传递。\n若存在多个不同宏，可反复按压宏按钮以循环切换。",
+      "document_id": 154,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.873207538148034,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 343,
+      "text": "\nTkLinuxCNC\n• 高对比度亮蓝色屏幕\n• 独立的图形窗口\n• 不集成 VCP\nTouchy\n• Touchy 设计为配合触摸屏、若干基本物理开关以及手轮（MPG）使用。\n• 需要循环启动、中止和单步信号及按钮\n• 还需要选择共享轴的手轮（MPG）点动功能。\n• 基于 GTK，因此能自然集成 GladeVCP（虚拟控制面板）。",
+      "document_id": 140,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7166178226470947,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1509,
+      "text": "Macros \nTouchy 可通过 MDI 接口调用 O 字宏。要配置此功能，请在 INI 文件的 '[TOUCHY]' 小节中添加一行或多行 'MACRO'。\n每行格式如下：\n在此示例中，increment 是宏的名称，它接受两个参数，分别命名为 xinc 和 yinc。",
+      "document_id": 154,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.047727085940487,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1315,
+      "text": " 这使您能够通\n过常规 Debian 软件包接收更新。\n在链接：gmoccapy_release_notes.txt[发行说明]（即变更列表）中，您可以追踪最新的错误修复和功能更新。\n您将看到与以下类似的界面（具体设计可能因您的配置而异）：",
+      "document_id": 152,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7141607999801636,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1332,
+      "text": "Macro Buttons \n您可向GMOCCAPY添加宏，方式类似于Touchy。 宏本质上就是一个NGC文件。 您只需按下一个按钮，即可在MDI模\n式下执行完整的CNC程序。",
+      "document_id": 152,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.83831273915219,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1482,
+      "text": "Not ending macro \nGMOCCAPY 将无法识别宏的结束，因为解释器需要将其状态更改为 IDLE，但该宏甚至未将解释器设置为新状态。 为避\n免此问题，只需添加一行 G4 P0.1 即可获得所需信号。 正确的宏如下：",
+      "document_id": 152,
+      "chunk_index": 179,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7102094292640686,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1309,
+      "text": " 欢迎协助我引入更多语言，无论是在本地还是通过网络界面。 如需帮助，\n请随时通过 nieson@web.de 与我联系。",
+      "document_id": 152,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.351379857468906,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 433,
+      "text": "\n• “导入”——导入一个 Mach 配置文件，并尝试将其转换为 LinuxCNC 配置文件。\n导入完成后，您将依次浏览 StepConf 的各页面，以确认或修改各项条目。 原始的 Mach XML 文件不会被更改。\n接下来的这些选项将被记录到偏好设置文件中，供StepConf下次运行时使用。\n• “创建桌面快捷方式”——这将在您的桌面上放置一个指向这些文件的链接。",
+      "document_id": 141,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7096906900405884,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1334,
+      "text": " 为此，您首先必须指定宏的搜索路径：\n配置五个将在 MDI 按钮列表中显示的宏\n[MACROS]\nMACRO = i_am_lost\nMACRO = hello_world\nMACRO = jog_around\nMACRO = increment xinc yinc\nMACRO = go_to_position X-pos Y-pos Z-pos\n然后，您必须提供相应的NGC文件，这些文件需遵循以下规则：\n• 文件名必须与宏行中提到的名称完全相同，仅需添加 \".ngc\" 扩展名（区分大小写）。\n• 文件必须包含一个子程序，例如 'O<i_am_lost> sub'，该子程序的名称必须与宏的名称完全匹配（区分大小写）。",
+      "document_id": 152,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.280202605449265,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 363,
+      "text": "与Touchy配合使用时，它可置于中央。\n默认值与选项：\n• 要求回零后才能执行 MDI / 运行\n• 若希望在回零前即可移动机床，请取消勾选此复选框。",
+      "document_id": 140,
+      "chunk_index": 45,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7077081799507141,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1718,
+      "text": "Halmeter \n您可以完全不使用图形界面而构建非常复杂的 HAL 系统。然而，亲眼看到自己工作的成果总有一种令人满足的感觉。\nHAL 的第一个也是最简单的 GUI 工具是 halmeter。它是一个非常简单的程序，相当于 HAL 领域中便捷的万用表（或对\n老一辈人而言，就是模拟式电表）。\n它可通过显示这些实体的当前值来观察引脚、信号或参数。 这是一个在图形环境中非常易于使用的应用程序。",
+      "document_id": 158,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.097921233522023,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 3292.23959997762
+}

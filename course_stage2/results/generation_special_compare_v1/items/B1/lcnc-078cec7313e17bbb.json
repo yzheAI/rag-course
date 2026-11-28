@@ -1,0 +1,124 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-078cec7313e17bbb",
+  "question": "我安装的那个版本中，工具表格式的必填字段与以前完全一样吗？我没有记录当前或以前的版本号。",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请先提供当前版本与要比较的旧版本。本库只锁定2.9.10对应的一个commit，不能据此断言未知版本之间行为完全相同，也不能编造版本差异。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gui__axis_zh.pdf\n载' — 重新加载当前 G 代码文件。若您已编辑该文件，则必须重新加载才能使更改生效。若您已停止运行某文件并希望从头开始运行，则需重新加载该文件。 工具栏中的重新加载功能与菜单中功能相同。• '另存为 G 代码...' — 以新名称保存当前文件。• '属性' — 快速移动与进给移动的总和。未计入加速度、路径平滑或路径模式，因此报告的时间永远不会少于实际运行时间。• '编辑刀具表...' — 若您已\n\n【资料2】\n来源：hal__halshow_zh.pdf\n向/从实时线程添加/删除函数）• net（在两个或多个项目之间创建连接）• setp（将参数（或引脚）设置为某值）此简易编辑器会在您按下回车键或点击执行按钮时输入一条命令。 若这些命令格式不正确，halcmd 将显示错误消息。若您不确定如何正确构造命令，则需重新阅读 halcmd 及您正在使用的特定模块的相关文档。Settings2.9 中新增功能窗口几何尺寸及设置将在退出时保存至配置目录下的一个\n\n【资料3】\n来源：gui__gmoccapy_zh.pdf\n储设备安装。 这使您能够通过常规 Debian 软件包接收更新。在链接：gmoccapy_release_notes.txt[发行说明]（即变更列表）中，您可以追踪最新的错误修复和功能更新。您将看到与以下类似的界面（具体设计可能因您的配置而异）：Basic Configuration• '-user_mode'：如果设置该选项，则设置按钮将被禁用，从而防止普通机床操作员编辑机床设置。• '-log\n\n【资料4】\n来源：gui__gmoccapy_zh.pdf\n 在仿真模式下，此设置在 macros/change.ngc 中被注释掉，否则用户需点击探针按钮两次。如果勾选此项，每次刀具更换时，主轴中的刀具编号将保存至偏好设置文件中，从而可在启动时重新加载最后安装的刀具。 刀具将在所有坐标轴完成回零后加载，因为在此之前不允许执行 MDI 命令。如果您使用 NO_FORCE_HOMING，则无法使用此功能，因为所需的 all_homed_signal 信号永远\n\n【资料5】\n来源：gcode__machining-center_zh.pdf\n范围内即可。参数编号必须按升序排列；若未按升序排列，将报告错误。解释器所读取的文件中包含的任何参数，均会包含于解释器退出时所写入的文件中。当新文件被写入时，原始文件将被保存为备份文件。写入文件时，注释不会被保留。参数文件格式参数编号\n参数值\n注释5161\n0.0\nG28 X 轴回零5162\n0.0\nG28 Y 轴回零\n【用户问题】\n我安装的那个版本中，工具表格式的必填字段与以前完全一样吗？我没有记录当前或以前的版本号。\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 979,
+      "text": "载' — 重新加载当前 G 代码文件。若您已编辑该文件，则必须重新加载才能使更改生效。若您已停止运行某文件并希望从头开始运行，则需重新加载该文件。 工具栏中的重新加载功能与菜单中功能相同。• '另存为 G 代码...' — 以新名称保存当前文件。• '属性' — 快速移动与进给移动的总和。未计入加速度、路径平滑或路径模式，因此报告的时间永远不会少于实际运行时间。• '编辑刀具表...' — 若您已",
+      "document_id": 151,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7290947437286377,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1403,
+      "text": "向/从实时线程添加/删除函数）• net（在两个或多个项目之间创建连接）• setp（将参数（或引脚）设置为某值）此简易编辑器会在您按下回车键或点击执行按钮时输入一条命令。 若这些命令格式不正确，halcmd 将显示错误消息。若您不确定如何正确构造命令，则需重新阅读 halcmd 及您正在使用的特定模块的相关文档。Settings2.9 中新增功能窗口几何尺寸及设置将在退出时保存至配置目录下的一个",
+      "document_id": 156,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7288298010826111,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1160,
+      "text": "储设备安装。 这使您能够通过常规 Debian 软件包接收更新。在链接：gmoccapy_release_notes.txt[发行说明]（即变更列表）中，您可以追踪最新的错误修复和功能更新。您将看到与以下类似的界面（具体设计可能因您的配置而异）：Basic Configuration• '-user_mode'：如果设置该选项，则设置按钮将被禁用，从而防止普通机床操作员编辑机床设置。• '-log",
+      "document_id": 152,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7242019176483154,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1296,
+      "text": " 在仿真模式下，此设置在 macros/change.ngc 中被注释掉，否则用户需点击探针按钮两次。如果勾选此项，每次刀具更换时，主轴中的刀具编号将保存至偏好设置文件中，从而可在启动时重新加载最后安装的刀具。 刀具将在所有坐标轴完成回零后加载，因为在此之前不允许执行 MDI 命令。如果您使用 NO_FORCE_HOMING，则无法使用此功能，因为所需的 all_homed_signal 信号永远",
+      "document_id": 152,
+      "chunk_index": 146,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7197036147117615,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 692,
+      "text": "范围内即可。参数编号必须按升序排列；若未按升序排列，将报告错误。解释器所读取的文件中包含的任何参数，均会包含于解释器退出时所写入的文件中。当新文件被写入时，原始文件将被保存为备份文件。写入文件时，注释不会被保留。参数文件格式参数编号\n参数值\n注释5161\n0.0\nG28 X 轴回零5162\n0.0\nG28 Y 轴回零",
+      "document_id": 145,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.717778205871582,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 70.04940003389493,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。  \n问题中未提供“以前的版本”具体指哪个版本，也未说明当前安装的是否确为 LinuxCNC 2.9.10（仅称“我安装的那个版本”），且【参考资料】中无任何关于工具表（tool table）格式字段定义、必填性、版本间变更的描述。  \nLinuxCNC 工具表格式（如 .tbl 文件）由 interpreter 解析，其字段结构（如 T-number、X-offset、Y-offset、Z-offset、Diameter、Front-angle 等）及必填性受 gcode 解释器实现和配置（如 INI 中 [EMCIO] TOOL_TABLE 指向的文件格式）共同约束，但所给资料未覆盖该内容。  \n需明确对比的具体版本号及工具表实际格式（如 ASCII .tbl 还是 SQLite tool.db）方可判断。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-8b608c7c-9d46-9558-a5a4-e5fc3d6ee3d4",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。  \n问题中未提供“以前的版本”具体指哪个版本，也未说明当前安装的是否确为 LinuxCNC 2.9.10（仅称“我安装的那个版本”），且【参考资料】中无任何关于工具表（tool table）格式字段定义、必填性、版本间变更的描述。  \nLinuxCNC 工具表格式（如 .tbl 文件）由 interpreter 解析，其字段结构（如 T-number、X-offset、Y-offset、Z-offset、Diameter、Front-angle 等）及必填性受 gcode 解释器实现和配置（如 INI 中 [EMCIO] TOOL_TABLE 指向的文件格式）共同约束，但所给资料未覆盖该内容。  \n需明确对比的具体版本号及工具表实际格式（如 ASCII .tbl 还是 SQLite tool.db）方可判断。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853546,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1070,
+      "completion_tokens": 193,
+      "prompt_tokens": 877,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1070,
+    "completion_tokens": 193,
+    "prompt_tokens": 877,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 9282.7161999885,
+  "finished_at": "2026-11-28 16:12:31"
+}

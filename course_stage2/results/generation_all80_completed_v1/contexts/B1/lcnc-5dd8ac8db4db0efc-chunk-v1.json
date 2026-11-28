@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-5dd8ac8db4db0efc-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 1323,
+      "text": "新至刀具表文件。SaveFile 按钮会更新系统文件，但需执行单独操作才能更新正在运行的 LinuxCNC 实例所使用的刀具表数据。 在 AXIS 图形界面中，可使用 ReloadTable（重载刀具表）按钮同时更新文件及 LinuxCNC 当前使用的刀具表数据。 该按钮仅在机床处于开启且空闲（ON and IDLE）状态时才启用。Column Sorting刀具表显示可通过单击列标题，按任意列升",
+      "document_id": 153,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.682461678981781,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 699,
+      "text": "使程序从文件开头开始运行。警告使用 % 包裹 G 代码与执行“程序结束”并不等效。 有关使用 % 不具备的功能的更多信息，请参阅 File Requirements节。M60 Pallet Change Pause• 'M60' — 交换托盘穿梭车，然后暂时暂停正在运行的程序（无论可选停止开关的设置如何）。按下循环启动按钮 将从下一行重新启动程序。M3, M4, M5 Spindle Contro",
+      "document_id": 146,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6819540858268738,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1107,
+      "text": "ss）、释放（release）或两者同时绑定到该按钮\n# 这些绑定可作为点击命令的补充，也可替代点击命令\n# 若选择替代，则需从第一行中删除 '-command','mybutton_clicked',root_window.tk.call('bind','.pane.top.tabs.fmanual.mybutton','<Button-1>','mybutton_pressed')\nroot_",
+      "document_id": 151,
+      "chunk_index": 139,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.665686845779419,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1340,
+      "text": "• 'touchy.status-indicator' 在机床执行 G 代码时亮起，在机床执行中但处于暂停/进给保持状态时闪烁。Recommended for any setupSetupEnabling Touchy要使用 Touchy，请在 INI 文件的 '[DISPLAY]' 小节中，将显示选择器行更改为 'DISPLAY = touchy'。Preferences首次启动 Touchy ",
+      "document_id": 154,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6629514098167419,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1515,
+      "text": "行所有这些HAL命令。 为此，我们使用“-f _<file name>_”，它从文件中读取命令；并使用“-I”（大写字母i），它在执行完命令后显示halcmd提示符：请注意，saved.hal 中没有“start”命令。 必须再次发出该命令（或编辑文件 saved.hal 并在其中添加该命令）。Removing HAL from memory若HAL会话发生意外关机，则可能需要先卸载HAL，才能启",
+      "document_id": 158,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6592042446136475,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.881800013128668
+}

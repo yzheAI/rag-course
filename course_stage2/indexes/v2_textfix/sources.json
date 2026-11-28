@@ -1,0 +1,146 @@
+[
+  {
+    "document_id": 137,
+    "source": "config__ini-config_zh.pdf",
+    "pdf_sha256": "f09ee9da34205a8ba7e90df4c44aa76d8f6041199a2b8498320a91b233f58926",
+    "extracted_chars": 32437
+  },
+  {
+    "document_id": 138,
+    "source": "config__ini-homing_zh.pdf",
+    "pdf_sha256": "a5f028fc80b12e61a5510060248376f3473827455678418d76a19eb0971bfccc",
+    "extracted_chars": 7789
+  },
+  {
+    "document_id": 139,
+    "source": "config__lathe-config_zh.pdf",
+    "pdf_sha256": "ad03db7e6d756a959ec1612969daa9af5a0872464be679f6758c41acbce950f0",
+    "extracted_chars": 453
+  },
+  {
+    "document_id": 140,
+    "source": "config__pncconf_zh.pdf",
+    "pdf_sha256": "c4ed322defc3a92fc75833d7c308f9407c8b0b62b429f94238fc98f55b15e380",
+    "extracted_chars": 14522
+  },
+  {
+    "document_id": 141,
+    "source": "config__stepconf_zh.pdf",
+    "pdf_sha256": "81cdea6c501fb11142cec1b22b063ee3735e9bf7d852a2a6f4900fe82f9b1ca7",
+    "extracted_chars": 9046
+  },
+  {
+    "document_id": 142,
+    "source": "config__stepper-diagnostics_zh.pdf",
+    "pdf_sha256": "66dd4dbe724a5c5329c29e4e2c1ba459d4bc656ddb1d7d0dff2e2692b69b15a0",
+    "extracted_chars": 2181
+  },
+  {
+    "document_id": 143,
+    "source": "gcode__coordinates_zh.pdf",
+    "pdf_sha256": "ea0d357b349901247ef1723c405db05a53159181af14b98ad94c52a0298baa25",
+    "extracted_chars": 6316
+  },
+  {
+    "document_id": 144,
+    "source": "gcode__g-code_zh.pdf",
+    "pdf_sha256": "601e3615b9f044e52880ee7aa033d9240cfc29e289de02958d4137b54ea84ed7",
+    "extracted_chars": 32810
+  },
+  {
+    "document_id": 145,
+    "source": "gcode__machining-center_zh.pdf",
+    "pdf_sha256": "ccb43e87c83c4fe8e4aacdc7363a17cec92060d75db1fba0963f8587aa520a93",
+    "extracted_chars": 4639
+  },
+  {
+    "document_id": 146,
+    "source": "gcode__m-code_zh.pdf",
+    "pdf_sha256": "7ff98f46a8bfe187afc8dc80187b0646e254f8bc9c10049d3f600a662e3c560d",
+    "extracted_chars": 10478
+  },
+  {
+    "document_id": 147,
+    "source": "gcode__o-code_zh.pdf",
+    "pdf_sha256": "58a724a8ea99052edcdd5d6d9161da3a14bcd6c6029e6bb5ac91a5bea5293ab4",
+    "extracted_chars": 6824
+  },
+  {
+    "document_id": 148,
+    "source": "gcode__other-code_zh.pdf",
+    "pdf_sha256": "3a3027cdac0606faa3f8f7917eaed73d85b91fab22ad154d2825926aa9a759ca",
+    "extracted_chars": 1186
+  },
+  {
+    "document_id": 149,
+    "source": "gcode__overview_zh.pdf",
+    "pdf_sha256": "c2ab9bd23f9948763e2b39346605b4679ea01882fb89e0468e506adb581eba07",
+    "extracted_chars": 18929
+  },
+  {
+    "document_id": 150,
+    "source": "gcode__tool-compensation_zh.pdf",
+    "pdf_sha256": "7ffbd4aa9a7404e01b510f1db97301a375461426ad52a6c850794f6743e6d546",
+    "extracted_chars": 6236
+  },
+  {
+    "document_id": 151,
+    "source": "gui__axis_zh.pdf",
+    "pdf_sha256": "ebccaba46ac74d024f01d419b0f9b0fed90b02ee0fd244e17f05268b3ca69d77",
+    "extracted_chars": 28968
+  },
+  {
+    "document_id": 152,
+    "source": "gui__gmoccapy_zh.pdf",
+    "pdf_sha256": "fdb1e56bb56e049c248da53769eca60c6ec02e5ea86028c290d774e244c781f9",
+    "extracted_chars": 27516
+  },
+  {
+    "document_id": 153,
+    "source": "gui__tooledit_zh.pdf",
+    "pdf_sha256": "f8b908f4947eaad9856bdaf9e61b2ccd1335c34abee8a33c132dfe8b032f8b40",
+    "extracted_chars": 1452
+  },
+  {
+    "document_id": 154,
+    "source": "gui__touchy_zh.pdf",
+    "pdf_sha256": "bab9a6c037686db9542e7bce46c5d97d444feb21f3e8177db27e967158647a30",
+    "extracted_chars": 2155
+  },
+  {
+    "document_id": 155,
+    "source": "hal__basic-hal_zh.pdf",
+    "pdf_sha256": "66678289cf4a5d9bd62da52e51fdf53f40e7cfbc9c41c73fd5bf60ae0bb35fda",
+    "extracted_chars": 6175
+  },
+  {
+    "document_id": 156,
+    "source": "hal__halshow_zh.pdf",
+    "pdf_sha256": "87c526fd937f4dbd5c97118d0bd476f04e6e6718bb5b11c72b0491215e3411d6",
+    "extracted_chars": 5358
+  },
+  {
+    "document_id": 157,
+    "source": "hal__intro_zh.pdf",
+    "pdf_sha256": "357f10de7ba5407e48c9c19f227d98204afe6afaed6accca591a743707989d5e",
+    "extracted_chars": 8589
+  },
+  {
+    "document_id": 158,
+    "source": "hal__tutorial_zh.pdf",
+    "pdf_sha256": "ed3fd7af38ed9a4b3ec47e3b3acc115121910be7a433f20d5f61be60b42f9717",
+    "extracted_chars": 18651
+  },
+  {
+    "document_id": 159,
+    "source": "user__starting-linuxcnc_zh.pdf",
+    "pdf_sha256": "d627da6f1eb4b2c29a205c5d0d382b5653da230cd6609b5410da9f23990b5f11",
+    "extracted_chars": 991
+  },
+  {
+    "document_id": 160,
+    "source": "user__user-concepts_zh.pdf",
+    "pdf_sha256": "5c1e0c03d754cfbb6345436ae183b38a2f72b6595fbdbb40276a4eba2b5b967d",
+    "extracted_chars": 5181
+  }
+]

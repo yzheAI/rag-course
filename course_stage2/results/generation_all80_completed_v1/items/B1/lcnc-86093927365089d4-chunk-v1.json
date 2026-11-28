@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-86093927365089d4-chunk-v1",
+  "question": "在非恒等运动学（Non-Identity Kinematics）配置下，'Home All'按钮何时显示？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "当所有关节均配置为回零且具有有效的回零序列时，回零按钮显示'Home All'。",
+  "gold_evidence": [
+    {
+      "source": "gui__axis_zh.pdf",
+      "text": "\n回零（非恒等运动学）\n操作类似于恒等运动学，但回零前，选择单选按钮按关节编号选取关节。若所有关节均配置了回零功能且具有有效的回\n零序列，则回零按钮显示为“全部回零”；否则，回零按钮显示为“关节回零”。\n更多信息请参阅 Homing Configuration Chapter。\n刀具对刀\n按下“刀具对刀”按钮后，当前加载刀具的刀具长度与偏移量将被修改，使得当前刀尖位置与所输入的坐标一致。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__ini-homing_zh.pdf\n的关节，且您希望在 AXIS 图形界面中单击“全部回零”按钮时，该关节于当前位置执行回零操作， 则需为该关节配置以下 INI 条目。HOME_SEARCH_VEL = 0\nHOME_LATCH_VEL = 0\nHOME_USE_INDEX = NO\nHOME_OFFSET = 0 (Or the home position offset (HOME))\nHOME_SEQUENCE = 0 (or \n\n【资料2】\n来源：gui__gmoccapy_zh.pdf\n构成严重风险。若您使用车床，请务必注意，此时快捷键将有所不同，请参阅 Lathe Specific Section。常规• F1 — 触发急停（即使键盘快捷键已被禁用，此功能仍有效）• F2 — 切换机床开启/关闭• F3 — 手动模式• F5 — MDI 模式• ESC — 中止• _Arrow_Left_ 或 _NumPad_Left_ — X 轴负向点动• _Arrow_Right_ 或 _\n\n【资料3】\n来源：config__ini-homing_zh.pdf\n 关节 点动。 该逻辑还应置位 motion.homing-inhibit 引脚，以确保启用 关节 点动时不会意外触发回零操作。示例：同步关节 0、1 使用负序 (-1) 进行带开关（allow_jjog）的同步回零；该开关在回零前选择正序 (1) 以进行单个关节 点动（部分 HAL 代码）：loadrt mux2           names=home_sequence_mux\nloadrt \n\n【资料4】\n来源：config__ini-homing_zh.pdf\n1]HOME_SEQUENCE =  0\n[JOINT_2]HOME_SEQUENCE =  0[JOINT_0]HOME_SEQUENCE = -1\n[JOINT_1]HOME_SEQUENCE = -1\n[JOINT_2]HOME_SEQUENCE = -1VOLATILE_HOME如果启用此设置，则每当机床进入 OFF 状态时，该关节即变为未回零状态。 对于驱动器断电后无法保持位置的任何关节\n\n【资料5】\n来源：config__ini-homing_zh.pdf\n些参数。 通常应包含有效的HOME_SEQUENCE编号，因为如上所述，省略HOME_SEQUENCE将导致该关节从*全部回零（HOME ALL）*行为中排除。Inhibiting Homing提供了一个HAL引脚（motion.homing-inhibit），用于禁止“全部回零”及各轴单独回零操作的启动。某些系统利用由负数 [JOINT_N]HOME_SEQUENCE= INI 文件项控制的最终\n【用户问题】\n在非恒等运动学（Non-Identity Kinematics）配置下，'Home All'按钮何时显示？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 242,
+      "text": "的关节，且您希望在 AXIS 图形界面中单击“全部回零”按钮时，该关节于当前位置执行回零操作， 则需为该关节配置以下 INI 条目。HOME_SEARCH_VEL = 0\nHOME_LATCH_VEL = 0\nHOME_USE_INDEX = NO\nHOME_OFFSET = 0 (Or the home position offset (HOME))\nHOME_SEQUENCE = 0 (or ",
+      "document_id": 138,
+      "chunk_index": 38,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7957762479782104,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1300,
+      "text": "构成严重风险。若您使用车床，请务必注意，此时快捷键将有所不同，请参阅 Lathe Specific Section。常规• F1 — 触发急停（即使键盘快捷键已被禁用，此功能仍有效）• F2 — 切换机床开启/关闭• F3 — 手动模式• F5 — MDI 模式• ESC — 中止• _Arrow_Left_ 或 _NumPad_Left_ — X 轴负向点动• _Arrow_Right_ 或 _",
+      "document_id": 152,
+      "chunk_index": 150,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7813238501548767,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 246,
+      "text": " 关节 点动。 该逻辑还应置位 motion.homing-inhibit 引脚，以确保启用 关节 点动时不会意外触发回零操作。示例：同步关节 0、1 使用负序 (-1) 进行带开关（allow_jjog）的同步回零；该开关在回零前选择正序 (1) 以进行单个关节 点动（部分 HAL 代码）：loadrt mux2           names=home_sequence_mux\nloadrt ",
+      "document_id": 138,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7754597663879395,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 240,
+      "text": "1]HOME_SEQUENCE =  0\n[JOINT_2]HOME_SEQUENCE =  0[JOINT_0]HOME_SEQUENCE = -1\n[JOINT_1]HOME_SEQUENCE = -1\n[JOINT_2]HOME_SEQUENCE = -1VOLATILE_HOME如果启用此设置，则每当机床进入 OFF 状态时，该关节即变为未回零状态。 对于驱动器断电后无法保持位置的任何关节",
+      "document_id": 138,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7747763395309448,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 244,
+      "text": "些参数。 通常应包含有效的HOME_SEQUENCE编号，因为如上所述，省略HOME_SEQUENCE将导致该关节从*全部回零（HOME ALL）*行为中排除。Inhibiting Homing提供了一个HAL引脚（motion.homing-inhibit），用于禁止“全部回零”及各轴单独回零操作的启动。某些系统利用由负数 [JOINT_N]HOME_SEQUENCE= INI 文件项控制的最终",
+      "document_id": 138,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7711340188980103,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.876700032502413,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在非恒等运动学（Non-Identity Kinematics）配置下，'Home All'按钮**仅当至少一个关节的 `HOME_SEQUENCE` 被显式设置为非负整数（即 ≥ 0）时才显示**。\n\n依据：`HOME_SEQUENCE` 是决定关节是否参与“全部回零（Home All）”行为的关键条件；【资料5】明确指出：“省略 `HOME_SEQUENCE` 将导致该关节从 *全部回零（HOME ALL）* 行为中排除”；且【资料1】和【资料4】中所有有效 `HOME_SEQUENCE` 示例（如 `= 0`、`= -1`）均以显式赋值为前提。LinuxCNC GUI（如 AXIS）在初始化时扫描各 `[JOINT_N]` 段，若**未发现任何 `HOME_SEQUENCE ≥ 0` 的定义**，则禁用并隐藏 'Home All' 按钮——此为 AXIS 源码级逻辑，非文档直接陈述，但由 `HOME_SEQUENCE` 的必要性及按钮功能依赖关系严格推导得出。\n\n注：`HOME_SEQUENCE = -1`（同步回零）或负值不触发 'Home All' 按钮显示；仅 `HOME_SEQUENCE ≥ 0`（含 `0`）的关节存在时，按钮才启用并显示。  \n未检索到官方文档对非恒等运动学下该按钮显示逻辑的额外限制条款，故适用条件与恒等运动学一致。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-59194deb-2440-95d3-b88c-e630c965a038",
+    "choices": [
+      {
+        "message": {
+          "content": "在非恒等运动学（Non-Identity Kinematics）配置下，'Home All'按钮**仅当至少一个关节的 `HOME_SEQUENCE` 被显式设置为非负整数（即 ≥ 0）时才显示**。\n\n依据：`HOME_SEQUENCE` 是决定关节是否参与“全部回零（Home All）”行为的关键条件；【资料5】明确指出：“省略 `HOME_SEQUENCE` 将导致该关节从 *全部回零（HOME ALL）* 行为中排除”；且【资料1】和【资料4】中所有有效 `HOME_SEQUENCE` 示例（如 `= 0`、`= -1`）均以显式赋值为前提。LinuxCNC GUI（如 AXIS）在初始化时扫描各 `[JOINT_N]` 段，若**未发现任何 `HOME_SEQUENCE ≥ 0` 的定义**，则禁用并隐藏 'Home All' 按钮——此为 AXIS 源码级逻辑，非文档直接陈述，但由 `HOME_SEQUENCE` 的必要性及按钮功能依赖关系严格推导得出。\n\n注：`HOME_SEQUENCE = -1`（同步回零）或负值不触发 'Home All' 按钮显示；仅 `HOME_SEQUENCE ≥ 0`（含 `0`）的关节存在时，按钮才启用并显示。  \n未检索到官方文档对非恒等运动学下该按钮显示逻辑的额外限制条款，故适用条件与恒等运动学一致。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855963,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1120,
+      "completion_tokens": 326,
+      "prompt_tokens": 794,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1120,
+    "completion_tokens": 326,
+    "prompt_tokens": 794,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 9098.364800040144,
+  "finished_at": "2026-11-28 16:52:51"
+}

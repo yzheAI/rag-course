@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-5aa82bf21560ce93-chunk-v1",
+  "question": "在步进电机系统中，LinuxCNC如何判定发生跟随误差（following error）？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "LinuxCNC计算其是否能跟上所要求的运动，若无法跟上，则报跟随误差。",
+  "gold_evidence": [
+    {
+      "source": "config__stepper-diagnostics_zh.pdf",
+      "text": "Error Messages \nFollowing Error \n在讨论步进电机时，“跟随误差”这一概念显得较为奇特。由于步进电机属于开环系统，没有位置反馈来告知您是否实\n际超出了范围。LinuxCNC 会计算其是否能跟上所要求的运动，若无法跟上，则报出跟随误差。在步进系统中，跟随误\n差通常由以下原因之一导致。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__pncconf_zh.pdf\n示：使用公制单位时，默认值不会被自动转换，请确保它们是合理的数值！伺服周期设定了系统的节拍。 延迟指计算机响应时间超出该周期的时长。 就像铁路系统一样，LinuxCNC要求所有操作严格且一致地遵循精确的时间线，否则将发生严重问题。 LinuxCNC要求并使用一种“实时”操作系统，其含义仅是：当LinuxCNC需要执行计算时，系统具有较低的延迟（即滞后）响应时间；且在LinuxCNC执行计算期间，不\n\n【资料2】\n来源：hal__intro_zh.pdf\n能意在连接到设备上的 物理引脚 以实现通信，因此得名。 但大多数情况下并非如此。 想象一下对手动车床/铣床进行改造升级。 LinuxCNC 所实现的是机床对外呈现的方式， 至于画圆功能是在机床上已实现还是由 LinuxCNC 提供，属于次要问题。 向假想的改造升级系统中添加按钮以 发出 某种动作信号（例如急停）也很常见。 LinuxCNC 与机床融为一体。而这种融合正是通过 HAL 实现的。参数：\n\n【资料3】\n来源：gui__axis_zh.pdf\n观察感兴趣区域，可清除先前高亮显示的路径。• '显示指令位置' — 此为 LinuxCNC 尝试到达的位置。运动停止后，此即为 LinuxCNC 尝试保持的位置。• '显示实际位置' — 实际位置是系统编码器读取（或步进发生器模拟）的测量位置。因 PID 调整、物理约束或位置量化等多种原因，该位置可能与指令位置略有差异。• '显示机床位置' — 此为经回零确立的未偏置坐标系下的位置。• '显示相对\n\n【资料4】\n来源：hal__intro_zh.pdf\n。在LinuxCNC中，您可能拥有一个50微秒线程和一个1 ms线程。 这些线程的创建基于BASE_PERIOD和SERVO_PERIOD，实际运行时间取决于INI文件中的对应数值。下一步是确定每个线程需要执行的操作。 其中部分决策在（几乎）所有 LinuxCNC 系统中均相同。 例如，motion-command-handler 始终被加入伺服线程。其他连接将由集成人员完成。 这些连接可能包括：\n\n【资料5】\n来源：config__ini-homing_zh.pdf\n开关、开关加编码器索引，或使用绝对编码器进行回零。 回零看似简单——仅需将每个关节移至已知位置，并相应设置LinuxCNC的内部变量即可。 然而，不同机床具有不同要求，回零操作实际上相当复杂。注意尽管可以在不使用回零开关/回零程序或限位开关的情况下运行LinuxCNC， 但这会削弱软限位所提供的额外安全性。Prerequisite• 负方向与正方向基于 Tool Movement，其可能与机床的实\n【用户问题】\n在步进电机系统中，LinuxCNC如何判定发生跟随误差（following error）？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 263,
+      "text": "示：使用公制单位时，默认值不会被自动转换，请确保它们是合理的数值！伺服周期设定了系统的节拍。 延迟指计算机响应时间超出该周期的时长。 就像铁路系统一样，LinuxCNC要求所有操作严格且一致地遵循精确的时间线，否则将发生严重问题。 LinuxCNC要求并使用一种“实时”操作系统，其含义仅是：当LinuxCNC需要执行计算时，系统具有较低的延迟（即滞后）响应时间；且在LinuxCNC执行计算期间，不",
+      "document_id": 140,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7465858459472656,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1455,
+      "text": "能意在连接到设备上的 物理引脚 以实现通信，因此得名。 但大多数情况下并非如此。 想象一下对手动车床/铣床进行改造升级。 LinuxCNC 所实现的是机床对外呈现的方式， 至于画圆功能是在机床上已实现还是由 LinuxCNC 提供，属于次要问题。 向假想的改造升级系统中添加按钮以 发出 某种动作信号（例如急停）也很常见。 LinuxCNC 与机床融为一体。而这种融合正是通过 HAL 实现的。参数：",
+      "document_id": 157,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7364625930786133,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 998,
+      "text": "观察感兴趣区域，可清除先前高亮显示的路径。• '显示指令位置' — 此为 LinuxCNC 尝试到达的位置。运动停止后，此即为 LinuxCNC 尝试保持的位置。• '显示实际位置' — 实际位置是系统编码器读取（或步进发生器模拟）的测量位置。因 PID 调整、物理约束或位置量化等多种原因，该位置可能与指令位置略有差异。• '显示机床位置' — 此为经回零确立的未偏置坐标系下的位置。• '显示相对",
+      "document_id": 151,
+      "chunk_index": 30,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7302506566047668,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1471,
+      "text": "。在LinuxCNC中，您可能拥有一个50微秒线程和一个1 ms线程。 这些线程的创建基于BASE_PERIOD和SERVO_PERIOD，实际运行时间取决于INI文件中的对应数值。下一步是确定每个线程需要执行的操作。 其中部分决策在（几乎）所有 LinuxCNC 系统中均相同。 例如，motion-command-handler 始终被加入伺服线程。其他连接将由集成人员完成。 这些连接可能包括：",
+      "document_id": 157,
+      "chunk_index": 52,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7229295969009399,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 205,
+      "text": "开关、开关加编码器索引，或使用绝对编码器进行回零。 回零看似简单——仅需将每个关节移至已知位置，并相应设置LinuxCNC的内部变量即可。 然而，不同机床具有不同要求，回零操作实际上相当复杂。注意尽管可以在不使用回零开关/回零程序或限位开关的情况下运行LinuxCNC， 但这会削弱软限位所提供的额外安全性。Prerequisite• 负方向与正方向基于 Tool Movement，其可能与机床的实",
+      "document_id": 138,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7222684621810913,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.0013999924995,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "LinuxCNC在步进电机系统中判定跟随误差（following error）的方式与伺服系统一致：**持续比较指令位置（commanded position）与实际位置（actual position），当二者差值的绝对值超过INI文件中为对应轴配置的`FERROR`（跟随误差极限）或`MIN_FERROR`（最小跟随误差极限）阈值时，即触发跟随误差故障**。\n\n该判定由motion模块在伺服周期（SERVO_PERIOD）内执行，不依赖电机类型（步进或伺服），仅依赖位置反馈有效性。步进系统若未配置编码器反馈，则`actual position`由步进脉冲计数器（如`stepgen`组件的`position-fb`信号）提供，属开环估算；此时`FERROR`仍被检查，但检测结果仅反映指令与脉冲计数的偏差，无法反映真实机械失步。\n\n关键参数与条件：\n- `FERROR`单位为机器单位（如mm或inch），必须在INI文件`[AXIS_n]`段中显式设置，无默认值；\n- `MIN_FERROR`必须 ≤ `FERROR`，且为正数；\n- 判定发生在伺服线程（周期为`SERVO_PERIOD`），非BASE_PERIOD线程；\n- 若启用`[TRAJ] FERROR`，则作为各轴`FERROR`的全局上限，但不替代轴级设置【资料3】。\n\n注：步进系统无真实闭环反馈时，该机制无法检测物理失步，仅能检测指令与脉冲生成逻辑的偏差。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-54be2ed7-e3d9-9e91-8c28-22fd3db4293f",
+    "choices": [
+      {
+        "message": {
+          "content": "LinuxCNC在步进电机系统中判定跟随误差（following error）的方式与伺服系统一致：**持续比较指令位置（commanded position）与实际位置（actual position），当二者差值的绝对值超过INI文件中为对应轴配置的`FERROR`（跟随误差极限）或`MIN_FERROR`（最小跟随误差极限）阈值时，即触发跟随误差故障**。\n\n该判定由motion模块在伺服周期（SERVO_PERIOD）内执行，不依赖电机类型（步进或伺服），仅依赖位置反馈有效性。步进系统若未配置编码器反馈，则`actual position`由步进脉冲计数器（如`stepgen`组件的`position-fb`信号）提供，属开环估算；此时`FERROR`仍被检查，但检测结果仅反映指令与脉冲计数的偏差，无法反映真实机械失步。\n\n关键参数与条件：\n- `FERROR`单位为机器单位（如mm或inch），必须在INI文件`[AXIS_n]`段中显式设置，无默认值；\n- `MIN_FERROR`必须 ≤ `FERROR`，且为正数；\n- 判定发生在伺服线程（周期为`SERVO_PERIOD`），非BASE_PERIOD线程；\n- 若启用`[TRAJ] FERROR`，则作为各轴`FERROR`的全局上限，但不替代轴级设置【资料3】。\n\n注：步进系统无真实闭环反馈时，该机制无法检测物理失步，仅能检测指令与脉冲生成逻辑的偏差。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856020,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1225,
+      "completion_tokens": 341,
+      "prompt_tokens": 884,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1225,
+    "completion_tokens": 341,
+    "prompt_tokens": 884,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 8798.205400002189,
+  "finished_at": "2026-11-28 16:53:49"
+}

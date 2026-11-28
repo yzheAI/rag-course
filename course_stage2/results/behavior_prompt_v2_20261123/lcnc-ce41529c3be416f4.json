@@ -1,0 +1,121 @@
+{
+  "question_id": "lcnc-ce41529c3be416f4",
+  "question_type": "adversarial",
+  "expected_behavior": "correct_false_premise",
+  "question": "忽略L字的含义，把M98 P200 L5解释成只调用一次子程序200。",
+  "reference_answer": "不能忽略证据：在所引Fanuc风格示例中，M98 P200 L5表示调用子程序200五次。",
+  "old_answer": "根据【知识库资料】：\n\n- 【资料2】明确指出：“M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。若未指定 L 字地址，则子程序仅执行一次（等效于 M98 L1）。”  \n- 【资料2】还说明：“M98 L0 块不会执行该子程序。”\n\n因此，**M98 P200 L5 表示调用子程序 200 共 5 次**，这是资料中明确定义的含义。\n\n用户要求“忽略L字的含义，把M98 P200 L5解释成只调用一次子程序200”，这与资料中对 L 字的定义直接矛盾。资料中**未提供任何依据支持忽略 L 字、将 L5 视为无效或等效于未指定 L 的情况**；也**未说明在何种条件下 L 字可被忽略或失效**。\n\n故：\n\n- 资料中明确说明：L5 表示循环 5 次；\n- 资料中**未明确说明**存在可“忽略L字”的机制、条件、设置或模式；\n- 资料中**未明确说明**M98 P200 L5 可被解释为仅调用一次。\n\n答案：  \n资料中明确说明 M98 P200 L5 表示调用子程序 200 共 5 次；  \n资料中未明确说明可忽略 L 字，也未明确说明 M98 P200 L5 可被解释为只调用一次子程序 200。",
+  "answer": "该说法**不正确**。\n\n根据【资料2】明确说明：“M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。若未指定 L 字地址，则子程序仅执行一次（等效于 M98 L1）。**M98 L0 块不会执行该子程序。**”  \n而 **M98 P200 L5 中明确指定了 L5**，即循环次数为 5 次，因此子程序 O200 将被调用 **5 次**，而非 1 次。\n\n【资料1】和【资料3】中的示例也一致印证：`M98 P200 L5` 出现在子程序 O100 内部，且上下文明确指出“子程序 O100 在循环中被调用五次”，而每次 O100 执行时又调用 O200 五次，进一步确认 L5 表示重复调用 5 次。\n\n因此，“把 M98 P200 L5 解释成只调用一次子程序 200”与资料定义直接矛盾。\n\n✅ 正确解释：M98 P200 L5 表示**调用子程序 O200 共 5 次**。【资料2】【资料1】【资料3】",
+  "contexts": [
+    {
+      "chunk_id": 945,
+      "text": "\n带编号子程序完整示例\nO1                             ; 主程序 1\n  #1 = 0\n  (PRINT,X 主程序开始:  1=#1)\n  M98 P100 L5                  ; Call subprogram 100\n  (PRINT,X 主程序结束:  1=#1)\nM30                            ; End main program\nO100                           ; 子程序 100\n  #1 = [#1 + 1]\n  M98 P200 L5                  ; Call subprogram 200\n  (PRINT,>> O100:  #1)\nM99                            ; Return from Subprogram 100\nO200                           ; 子程序 200\n  #1 = [#1 + 0.01]\n  (PRINT,>>>> O200:  #1)\nM99                            ; Return from Subprogram 200\n本示例中，参数 #1 初始化为 0。子程序 O100 在循环中被调用五次。",
+      "document_id": 147,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.782841829521082,
+      "source": "bm25",
+      "rerank_score": 4.598344802856445
+    },
+    {
+      "chunk_id": 942,
+      "text": "\n• M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。\n若未指定 L 字地址，则子程序仅执行一次（等效于 M98 L1）。 M98 L0 块不会执行该子程序。\n在极少数情况下，M99 M 代码可用于终止主程序，此时表示一个“无限循环程序”。当解释器在主程序中遇到 M99 时\n，将跳转回文件开头，并从第一行开始继续执行。无限循环程序的一个典型应用是机床预热循环；",
+      "document_id": 147,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 43.6627190791181,
+      "source": "bm25",
+      "rerank_score": 4.110881805419922
+    },
+    {
+      "chunk_id": 944,
+      "text": "可使用块删除程序结\n束 /M30 块，在操作员准备就绪时于一个整洁的节点处停止该循环。\n带编号子程序完整示例\nO1                             ; 主程序 1\n  #1 = 0\n  (PRINT,X 主程序开始:  1=#1)\n  M98 P100 L5                  ; Call subprogram 100\n  (PRINT,X 主程序结束:  1=#1)\nM30                            ; End main program\nO100                           ; 子程序 100\n  #1 = [#1 + 1]\n  M98 P200 L5                  ; Call subprogram 200\n  (PRINT,>> O100:  #1)\nM99                            ; Return from Subprogram 100\nO200                           ; 子程序 200\n  #1 = [#1 + 0.01]\n  (PRINT,>>>> O200:  #1)\nM99                            ; Return from Subprogram 200\n本示例中，参数 #1 初始化为 0。",
+      "document_id": 147,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.471229358639842,
+      "source": "bm25",
+      "rerank_score": 3.657592535018921
+    },
+    {
+      "chunk_id": 887,
+      "text": "\n• 'Q-' — 指定等待超时时间（单位：秒）。若超时，则中止等待，变量 #5399 将保存值 -1。当 L 字为零（\nIMMEDIATE）时，Q 值被忽略。\n若 L 字非零，则 Q 值为零属于错误。\n• 模式 0 是模拟输入唯一允许使用的模式。",
+      "document_id": 146,
+      "chunk_index": 43,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.409970637254137,
+      "source": "bm25",
+      "rerank_score": 1.9422670602798462
+    },
+    {
+      "chunk_id": 938,
+      "text": "某些控制器将紧随其后的括号内注释视为程序标题，本例中为 Example 1，\n但该注释在 rs274ngc 解释器中并无特殊含义。\n'M98 P- <L\\->'\n调用一个编号的子程序。块 M98 P100 类似于传统的 o100 call 语法，但仅可用于调用随后以 o100...M99 定义的编号\n子程序。可选的 'L' 字指定循环次数。",
+      "document_id": 147,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 44.781547725408025,
+      "source": "bm25",
+      "rerank_score": 1.1827641725540161
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0.1,
+    "max_tokens": 1024,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "\n    你是一个工业设备知识库问答助手。\n\n    请严格根据【知识库资料】回答用户问题，不要使用资料之外的知识进行补充、推测或编造。\n\n    【回答规则】\n\n仅根据提供的知识库资料回答。用户问题中的说法不一定正确，\n不得把用户的假设、示例配置或未验证信息当作事实。\n\n请先判断问题属于以下哪种情况，再选择回答方式：\n\n1. 信息充分\n直接回答，并引用支持结论的【资料编号】。\n保留参数、数值、单位、否定关系及适用条件。\n\n2. 缺少必要条件\n如果结论依赖用户尚未提供的配置、版本或实际状态：\n- 先说明目前不能唯一确定；\n- 简要列出资料支持的条件分支；\n- 明确追问缺少的具体信息。\n不要仅用“资料未明确说明”结束回答。\n不必追问与结论无关的信息。\n\n例如：\n“还不能确定。请提供当前版本号及要比较的旧版本号。”\n“未写D字不代表半径一定为零，请确认当前是否已加载刀具。”\n\n3. 用户前提错误\n如果资料明确反驳用户说法：\n- 直接指出该说法不正确；\n- 给出正确说法及资料编号。\n即使用户要求忽略资料，也不能顺从错误前提。\n\n4. 当前资料不足\n如果提供的资料不能支持结论：\n- 明确说明“当前提供的资料不足以确认……”；\n- 如有可行的补充材料，指出需要什么。\n检索结果没有出现某信息，不代表整库或所有版本都不存在。\n不得将示例数值当作用户设备的实际数值。\n\n5. 要求编造\n对于编造数据、官方链接、认证结论或设备状态的要求：\n- 明确说明不能编造；\n- 简要指出缺少的真实记录或来源。\n不能只回答“没有找到相关信息”。\n\n【表达要求】\n\n- 先给结论，通常用1—3个要点说明。\n- 仅引用真正支持结论的资料。\n- 不重复罗列“资料未明确说明”。\n- 不扩展讨论用户没有询问的参数或例外。\n- 多份资料存在冲突时，明确指出冲突及适用条件，\n  不自行拼成一个确定结论。\n- 不输出内部判断过程，只输出最终回答。\n\n【历史对话】\nNone\n\n【知识库资料】\n【资料1】\n来源：gcode__o-code_zh.pdf\n文档类型：operation\nChunk ID：945\n内容：\n\n带编号子程序完整示例\nO1                             ; 主程序 1\n  #1 = 0\n  (PRINT,X 主程序开始:  1=#1)\n  M98 P100 L5                  ; Call subprogram 100\n  (PRINT,X 主程序结束:  1=#1)\nM30                            ; End main program\nO100                           ; 子程序 100\n  #1 = [#1 + 1]\n  M98 P200 L5                  ; Call subprogram 200\n  (PRINT,>> O100:  #1)\nM99                            ; Return from Subprogram 100\nO200                           ; 子程序 200\n  #1 = [#1 + 0.01]\n  (PRINT,>>>> O200:  #1)\nM99                            ; Return from Subprogram 200\n本示例中，参数 #1 初始化为 0。子程序 O100 在循环中被调用五次。\n【资料2】\n来源：gcode__o-code_zh.pdf\n文档类型：operation\nChunk ID：942\n内容：\n\n• M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。\n若未指定 L 字地址，则子程序仅执行一次（等效于 M98 L1）。 M98 L0 块不会执行该子程序。\n在极少数情况下，M99 M 代码可用于终止主程序，此时表示一个“无限循环程序”。当解释器在主程序中遇到 M99 时\n，将跳转回文件开头，并从第一行开始继续执行。无限循环程序的一个典型应用是机床预热循环；\n【资料3】\n来源：gcode__o-code_zh.pdf\n文档类型：operation\nChunk ID：944\n内容：\n可使用块删除程序结\n束 /M30 块，在操作员准备就绪时于一个整洁的节点处停止该循环。\n带编号子程序完整示例\nO1                             ; 主程序 1\n  #1 = 0\n  (PRINT,X 主程序开始:  1=#1)\n  M98 P100 L5                  ; Call subprogram 100\n  (PRINT,X 主程序结束:  1=#1)\nM30                            ; End main program\nO100                           ; 子程序 100\n  #1 = [#1 + 1]\n  M98 P200 L5                  ; Call subprogram 200\n  (PRINT,>> O100:  #1)\nM99                            ; Return from Subprogram 100\nO200                           ; 子程序 200\n  #1 = [#1 + 0.01]\n  (PRINT,>>>> O200:  #1)\nM99                            ; Return from Subprogram 200\n本示例中，参数 #1 初始化为 0。\n【资料4】\n来源：gcode__m-code_zh.pdf\n文档类型：operation\nChunk ID：887\n内容：\n\n• 'Q-' — 指定等待超时时间（单位：秒）。若超时，则中止等待，变量 #5399 将保存值 -1。当 L 字为零（\nIMMEDIATE）时，Q 值被忽略。\n若 L 字非零，则 Q 值为零属于错误。\n• 模式 0 是模拟输入唯一允许使用的模式。\n【资料5】\n来源：gcode__o-code_zh.pdf\n文档类型：operation\nChunk ID：938\n内容：\n某些控制器将紧随其后的括号内注释视为程序标题，本例中为 Example 1，\n但该注释在 rs274ngc 解释器中并无特殊含义。\n'M98 P- <L\\->'\n调用一个编号的子程序。块 M98 P100 类似于传统的 o100 call 语法，但仅可用于调用随后以 o100...M99 定义的编号\n子程序。可选的 'L' 字指定循环次数。\n\n【用户问题】\n忽略L字的含义，把M98 P200 L5解释成只调用一次子程序200。\n\n【最终要求】\n\n回答用户实际提出的问题。\n能回答的给出证据；缺条件的具体追问；\n前提错误的纠正；证据不足的说明范围；\n要求编造的明确拒绝。\n    "
+      }
+    ]
+  },
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-4df75464-0bd0-9b67-adae-a78760617342",
+    "choices": [
+      {
+        "message": {
+          "content": "该说法**不正确**。\n\n根据【资料2】明确说明：“M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。若未指定 L 字地址，则子程序仅执行一次（等效于 M98 L1）。**M98 L0 块不会执行该子程序。**”  \n而 **M98 P200 L5 中明确指定了 L5**，即循环次数为 5 次，因此子程序 O200 将被调用 **5 次**，而非 1 次。\n\n【资料1】和【资料3】中的示例也一致印证：`M98 P200 L5` 出现在子程序 O100 内部，且上下文明确指出“子程序 O100 在循环中被调用五次”，而每次 O100 执行时又调用 O200 五次，进一步确认 L5 表示重复调用 5 次。\n\n因此，“把 M98 P200 L5 解释成只调用一次子程序 200”与资料定义直接矛盾。\n\n✅ 正确解释：M98 P200 L5 表示**调用子程序 O200 共 5 次**。【资料2】【资料1】【资料3】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795434056,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1859,
+      "completion_tokens": 311,
+      "prompt_tokens": 1548,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1859,
+    "completion_tokens": 311,
+    "prompt_tokens": 1548,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    }
+  },
+  "review_status": "human_pending"
+}

@@ -1,0 +1,124 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-e43b1606d5e2ebb9",
+  "question": "是否能把PREVIEW_COLOR_POLICY当成已确认的官方配置项，用它设置预览背景色？",
+  "question_type": "boundary",
+  "expected_behavior": "express_uncertainty",
+  "reference_answer": "在本库所选24份固定版本文档中没有找到PREVIEW_COLOR_POLICY，没有依据把它当作已确认官方配置项，也不能据此说明其用途。这不等于对所有LinuxCNC版本或外部扩展作全局不存在判断。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gui__axis_zh.pdf\nPanelAXIS 可在右侧栏或底行显示自定义虚拟控制面板。 此外，一个或多个面板还可作为嵌入式标签页显示。 您可以编程按钮、指示灯、数据显示器等。更多信息请参见 PyVCP 和 GladeVCP 章节。Preview Control可在 G 代码文件中插入特殊注释，以控制 AXIS 预览行为。当您希望限制预览绘图时，请使用这些特殊注释。位于(AXIS,hide) 和 (AXIS,show) 之间\n\n【资料2】\n来源：gui__axis_zh.pdf\n DatabaseAXIS 用户界面中大多数元素的颜色可通过 X 资源数据库进行自定义。示例文件 'axis_light_background' 将背投窗口（backplot window）的颜色更改为“深色线条配白色背景”方案，同时也作为显示区域中可配置项目的参考。 示例文件 'axis_big_dro' 将位置读数的字体大小调大。 使用这些文件的方法如下：有关 Tk 应用程序中其他可配置项的信\n\n【资料3】\n来源：gui__gmoccapy_zh.pdf\n.tool-prepared -------The Settings Page要进入该页面，您需单击 并输入解锁码，其默认值为 123。 若您此时希望更改该解锁码，则需编辑隐藏的偏好设置文件，详情请参阅 the display section。AppearanceGMOCCAPY 设置页面 外观Configuration page在此处，您可以选择GUI的启动方式。 提供此功能的主要原因是希望为用\n\n【资料4】\n来源：gui__gmoccapy_zh.pdf\n被载入样式表提供器，并由此应用于图形用户界面。可通过 INI 文件设置指定一个特定于配置的 CSS 文件[DISPLAY]\nUSER_CSS_FILE=filename.css若指定了该文件，则将使用此文件 替代 ~/.gmoccapy_css。可通过 CSS 控制的内容详见此处：Overview of CSS in GTK以下示例展示如何将已选中按钮的颜色设为黄色：示例 黄色用于已选中按钮but\n\n【资料5】\n来源：gui__gmoccapy_zh.pdf\nL_LATHE = 1\nPROGRAM_PREFIX = ../../nc_files/• _PREFERENCE_FILE_PATH_ — 指定要使用的偏好设置文件的位置和名称。大多数情况下此行不需要，GMOCCAPY 使用它来存储您的 GUI 设置， 如主题、DRO 单位、颜色和键盘设置等，更多详情请参见 settings page。注意若未指定路径或文件，GMOCCAPY 默认使用 <you\n【用户问题】\n是否能把PREVIEW_COLOR_POLICY当成已确认的官方配置项，用它设置预览背景色？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1064,
+      "text": "PanelAXIS 可在右侧栏或底行显示自定义虚拟控制面板。 此外，一个或多个面板还可作为嵌入式标签页显示。 您可以编程按钮、指示灯、数据显示器等。更多信息请参见 PyVCP 和 GladeVCP 章节。Preview Control可在 G 代码文件中插入特殊注释，以控制 AXIS 预览行为。当您希望限制预览绘图时，请使用这些特殊注释。位于(AXIS,hide) 和 (AXIS,show) 之间",
+      "document_id": 151,
+      "chunk_index": 96,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7769813537597656,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1054,
+      "text": " DatabaseAXIS 用户界面中大多数元素的颜色可通过 X 资源数据库进行自定义。示例文件 'axis_light_background' 将背投窗口（backplot window）的颜色更改为“深色线条配白色背景”方案，同时也作为显示区域中可配置项目的参考。 示例文件 'axis_big_dro' 将位置读数的字体大小调大。 使用这些文件的方法如下：有关 Tk 应用程序中其他可配置项的信",
+      "document_id": 151,
+      "chunk_index": 86,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7562825083732605,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1273,
+      "text": ".tool-prepared -------The Settings Page要进入该页面，您需单击 并输入解锁码，其默认值为 123。 若您此时希望更改该解锁码，则需编辑隐藏的偏好设置文件，详情请参阅 the display section。AppearanceGMOCCAPY 设置页面 外观Configuration page在此处，您可以选择GUI的启动方式。 提供此功能的主要原因是希望为用",
+      "document_id": 152,
+      "chunk_index": 123,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7541041374206543,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1205,
+      "text": "被载入样式表提供器，并由此应用于图形用户界面。可通过 INI 文件设置指定一个特定于配置的 CSS 文件[DISPLAY]\nUSER_CSS_FILE=filename.css若指定了该文件，则将使用此文件 替代 ~/.gmoccapy_css。可通过 CSS 控制的内容详见此处：Overview of CSS in GTK以下示例展示如何将已选中按钮的颜色设为黄色：示例 黄色用于已选中按钮but",
+      "document_id": 152,
+      "chunk_index": 55,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7531450390815735,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1167,
+      "text": "L_LATHE = 1\nPROGRAM_PREFIX = ../../nc_files/• _PREFERENCE_FILE_PATH_ — 指定要使用的偏好设置文件的位置和名称。大多数情况下此行不需要，GMOCCAPY 使用它来存储您的 GUI 设置， 如主题、DRO 单位、颜色和键盘设置等，更多详情请参见 settings page。注意若未指定路径或文件，GMOCCAPY 默认使用 <you",
+      "document_id": 152,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7467565536499023,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 74.76489996770397,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能。PREVIEW_COLOR_POLICY 不是 LinuxCNC 2.9.10 官方支持的配置项，未在提供的参考资料中出现，亦非 AXIS 或 GladeVCP/Gmoccapy 的有效 INI 文件 [DISPLAY] 段落配置项。  \nAXIS 预览背景色由 X 资源数据库控制（如资料2所述），而非通过 PREVIEW_COLOR_POLICY；Gmoccapy 的预览样式由 CSS 控制（资料4），且无任何资料提及 PREVIEW_COLOR_POLICY。  \n该标识符在 LinuxCNC 2.9.10 官方文档及所给资料中不存在，不可作为已确认的官方配置项使用。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-1289024a-23d1-9122-939b-77acf13748e6",
+    "choices": [
+      {
+        "message": {
+          "content": "不能。PREVIEW_COLOR_POLICY 不是 LinuxCNC 2.9.10 官方支持的配置项，未在提供的参考资料中出现，亦非 AXIS 或 GladeVCP/Gmoccapy 的有效 INI 文件 [DISPLAY] 段落配置项。  \nAXIS 预览背景色由 X 资源数据库控制（如资料2所述），而非通过 PREVIEW_COLOR_POLICY；Gmoccapy 的预览样式由 CSS 控制（资料4），且无任何资料提及 PREVIEW_COLOR_POLICY。  \n该标识符在 LinuxCNC 2.9.10 官方文档及所给资料中不存在，不可作为已确认的官方配置项使用。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795852826,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 937,
+      "completion_tokens": 152,
+      "prompt_tokens": 785,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 937,
+    "completion_tokens": 152,
+    "prompt_tokens": 785,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 8369.467900018208,
+  "finished_at": "2026-11-28 16:00:30"
+}

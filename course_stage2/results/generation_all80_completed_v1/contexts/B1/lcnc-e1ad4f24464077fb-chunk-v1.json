@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-e1ad4f24464077fb-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 5,
+      "text": " 启动的其他应用程序• [TRAJ] 实时运动控制器使用的附加设置• [JOINT_n] 单个关节变量• [AXIS_l] 单个坐标轴变量• [KINS] 运动学变量• [EMCIO] I/O 控制器使用的设置Variables变量行由变量名、等号（=）和值组成。 从 = 后第一个非空白字符起至行尾的所有内容均作为值传递， 因此您可根据需要或意愿在字符串符号中嵌入空格。 变量名通常称为关键字。变量",
+      "document_id": 137,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6986193656921387,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 57,
+      "text": "力。 该过滤器可执行任意所需任务：从确保文件以M2 结尾这样简单的操作，到检测输入是否为深度图像并生成用于铣削其所定义形状的 G 代码这样复杂的操作。 INI 文件中的 [FILTER] 节控制过滤器的工作方式。 首先，针对每种类型的文件，编写一条 PROGRAM_EXTENSION 行。 然后，为每种类型的文件指定要执行的程序。 该程序将输入文件名作为其第一个参数，并必须将 RS274NGC 代",
+      "document_id": 137,
+      "chunk_index": 56,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6674155592918396,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1,
+      "text": "INI ConfigurationThe INI File Components典型的 INI 文件遵循一种相当简单的布局，其中包括；每个元素均单独成行。 每个行尾或换行符均生成一个新元素。Comments注释行以 ; 或 # 符号开头。 当 INI 读取器在某行开头看到这两个符号中的任意一个时，该行其余部分将被软件忽略。 注释可用于描述某个 INI 元素的作用。; This is my mill",
+      "document_id": 137,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6673781275749207,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 12,
+      "text": "<_ini[probe]z_feedrate>\nG90\nG1 Z#5063\nG10 L20 P0 Z#<_ini[probe]z_offset>Include FilesINI文件可通过使用#INCLUDE指令包含另一文件的内容。• 与 INI 文件位于同一目录下的文件• 相对于工作目录定位的文件• 绝对路径文件名（以 / 开头）• 相对于用户主目录的文件名（以 ~ 开头）#INCLUDE 示例#",
+      "document_id": 137,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6581933498382568,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 795,
+      "text": "多信息，请参阅以下章节：• Parameters• Expressions• Binary Operators• FunctionsCalling Files要调用一个带有子程序名称的独立文件，请将该文件命名为与您的调用相同的名称，并在文件中包含 sub 和 endsub。该文件必须位于 INI 文件中 'PROGRAM_PREFIX' 或 'SUBROUTINE_PATH' 所指向的目录中。 文",
+      "document_id": 147,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6539701819419861,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.585600017104298
+}

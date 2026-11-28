@@ -1,0 +1,10 @@
+{
+  "schema_compatible": true,
+  "exact_source_and_text_mapping": 80,
+  "exact_duplicate_questions": 0,
+  "metadata_binding": 80,
+  "retrieval_eligible": 80,
+  "human_reviewed": 0,
+  "semantic_gold_verified": false,
+  "formal_retrieval_experiment_run": false
+}

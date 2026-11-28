@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-2b8c4dcc00211c3f-chunk-v1",
+  "question": "在Axis中启用车床模式（lathe mode）所需的INIs设置基于哪种运动学模型？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "identity kinematics（trivkins）",
+  "gold_evidence": [
+    {
+      "source": "config__lathe-config_zh.pdf",
+      "text": "INI Settings \n除或替代 INI 文件中的常规设置外，Axis 的车床模式还需要以下 INI 设置。这些历史设置采用恒等运动学（trivkins）及\n对应于坐标 x、y、z 的“三个”关节（0、1、2）。未使用的 y 轴对应的关节 1 在这些历史配置中是必需的，但实际并\n不使用。模拟车床配置可使用这些历史设置。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n在Axis中启用车床模式（lathe mode）所需的INIs设置基于哪种运动学模型？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000500003807246685,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在Axis中启用车床模式（lathe mode）所需的INIs设置基于**trivkins**运动学模型。  \nLinuxCNC 2.9.10中，车床模式（`LATHE = 1`）仅支持`trivkins`（即 trivial kinematics），不支持`kins = kins`（如`tpkins`、`xyzac`等）或其他自定义运动学模型。  \n该限制由Axis GUI的硬编码逻辑决定：当`LATHE = 1`时，Axis强制要求`KINS`为`trivkins`，且坐标系被约束为`XZ`（或`XZ`加可选`C`），否则启动失败或禁用车床功能。  \n未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-86d0096b-8f5e-9b8c-bb7b-aa02850175c3",
+    "choices": [
+      {
+        "message": {
+          "content": "在Axis中启用车床模式（lathe mode）所需的INIs设置基于**trivkins**运动学模型。  \nLinuxCNC 2.9.10中，车床模式（`LATHE = 1`）仅支持`trivkins`（即 trivial kinematics），不支持`kins = kins`（如`tpkins`、`xyzac`等）或其他自定义运动学模型。  \n该限制由Axis GUI的硬编码逻辑决定：当`LATHE = 1`时，Axis强制要求`KINS`为`trivkins`，且坐标系被约束为`XZ`（或`XZ`加可选`C`），否则启动失败或禁用车床功能。  \n未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855997,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 383,
+      "completion_tokens": 168,
+      "prompt_tokens": 215,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 383,
+    "completion_tokens": 168,
+    "prompt_tokens": 215,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 4194.946200004779,
+  "finished_at": "2026-11-28 16:53:22"
+}

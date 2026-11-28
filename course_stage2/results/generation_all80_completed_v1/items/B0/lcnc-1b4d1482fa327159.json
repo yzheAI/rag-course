@@ -1,0 +1,63 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-1b4d1482fa327159",
+  "question": "我安装的那个版本中，HOME_ABSOLUTE_ENCODER相关配置与以前完全一样吗？我没有记录当前或以前的版本号。",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请先提供当前版本与要比较的旧版本。本库只锁定2.9.10对应的一个commit，不能据此断言未知版本之间行为完全相同，也不能编造版本差异。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n我安装的那个版本中，HOME_ABSOLUTE_ENCODER相关配置与以前完全一样吗？我没有记录当前或以前的版本号。\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000500003807246685,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。  \nHOME_ABSOLUTE_ENCODER 是 LinuxCNC 2.9.10 中存在的 INI 配置项（类型为 BOOLEAN），用于控制绝对编码器回零行为，但其默认值、语义细节及与相关参数（如 HOME_OFFSET、HOME_SEARCH_VEL 等）的协同逻辑可能随版本演进而调整。  \n你未提供当前实际安装版本号（仅声称“那个版本”），也未说明“以前”的具体版本号，无法比对配置行为是否“完全一样”。LinuxCNC 2.9.x 系列内部存在多次修订（如 2.9.0 至 2.9.10 各子版本间有 patch-level 变更），且官方未声明 HOME_ABSOLUTE_ENCODER 的行为在 2.9.x 全系列中保持 100% 向后兼容。  \n需明确两个版本号才能判断。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-f86ee63b-4267-962d-902d-82d0aed02fe0",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。  \nHOME_ABSOLUTE_ENCODER 是 LinuxCNC 2.9.10 中存在的 INI 配置项（类型为 BOOLEAN），用于控制绝对编码器回零行为，但其默认值、语义细节及与相关参数（如 HOME_OFFSET、HOME_SEARCH_VEL 等）的协同逻辑可能随版本演进而调整。  \n你未提供当前实际安装版本号（仅声称“那个版本”），也未说明“以前”的具体版本号，无法比对配置行为是否“完全一样”。LinuxCNC 2.9.x 系列内部存在多次修订（如 2.9.0 至 2.9.10 各子版本间有 patch-level 变更），且官方未声明 HOME_ABSOLUTE_ENCODER 的行为在 2.9.x 全系列中保持 100% 向后兼容。  \n需明确两个版本号才能判断。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853149,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 420,
+      "completion_tokens": 199,
+      "prompt_tokens": 221,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 420,
+    "completion_tokens": 199,
+    "prompt_tokens": 221,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 9363.241799990647,
+  "finished_at": "2026-11-28 16:05:54"
+}

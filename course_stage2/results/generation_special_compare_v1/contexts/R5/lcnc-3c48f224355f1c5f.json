@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-3c48f224355f1c5f",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 1352,
+      "text": " 对\nGMOCCAPY HAL 引脚的连接必须在 INI 文件中指定的 postgui HAL 文件中完成，因为这些引脚在 GUI 实例化之前并\n不存在。\n.ntb_preview\n.box_right —— 以及 GMOCCAPY 在 MDI 模式下的界面",
+      "document_id": 152,
+      "chunk_index": 49,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7604455351829529,
+      "source": "faiss",
+      "rerank_score": 3.6990838050842285
+    },
+    {
+      "chunk_id": 1411,
+      "text": "\n要显示当前偏置值，需在 postgui HAL 文件中按如下方式连接引脚：\nnet tooloffset-x gmoccapy.tooloffset-x <= motion.tooloffset.x\nnet tooloffset-z gmoccapy.tooloffset-z <= motion.tooloffset.z\n重要\n请注意，GMOCCAPY 会自行负责更新偏置，在每次换刀后发送一个 G43，但在自动模式下除外！ 因此，编写程序时，\n您有责任在每次换刀后包含一个 G43！",
+      "document_id": 152,
+      "chunk_index": 108,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.98874279479891,
+      "source": "bm25",
+      "rerank_score": 3.4275355339050293
+    },
+    {
+      "chunk_id": 1351,
+      "text": "\n注意\n若您对自定义 Glade 面板进行了任何 HAL 连接，则必须在 EMBED_TAB_COMMAND 行所指定的 HAL 文件中完成该\n连接，否则可能收到 HAL 引脚不存在的错误提示——这是由于 HAL 文件加载过程中存在竞态条件所致。 对\nGMOCCAPY HAL 引脚的连接必须在 INI 文件中指定的 postgui HAL 文件中完成，因为这些引脚在 GUI 实例化之前并\n不存在。",
+      "document_id": 152,
+      "chunk_index": 48,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7502449750900269,
+      "source": "faiss",
+      "rerank_score": 2.431816577911377
+    },
+    {
+      "chunk_id": 1398,
+      "text": "\n• gmoccapy.messages.yesnodialog-response （位输出）— 若用户点击“确定”，该引脚将变为'1'；其他所有情况\n下，该引脚均为'0'。\n此引脚将保持为'1'，直至再次调用该对话框。\n要添加用户自定义消息，需将该消息添加至 INI 文件的 DISPLAY 小节中。 参见 Configuration of User Created\nMessages。",
+      "document_id": 152,
+      "chunk_index": 95,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.95523544318427,
+      "source": "bm25",
+      "rerank_score": 0.6186929941177368
+    },
+    {
+      "chunk_id": 1368,
+      "text": "HAL Pins \nGMOCCAPY 导出若干 HAL 引脚，以便响应硬件设备。 其目标是获得一种可在工具车间操作的图形用户界面，完全或\n大部分无需鼠标或键盘。\n注意\n您必须在您的 postgui.hal 文件中完成所有到 GMOCCAPY 引脚的连接。",
+      "document_id": 152,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.767673671245575,
+      "source": "faiss",
+      "rerank_score": 0.2799857556819916
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1737,
+      "text": "要将信号连接至引脚，我们使用net命令。\n信号：\n类型          数值   名称     （链接至）\nfloat             0  X-vel <== siggen.0.cosine\n当信号连接至一个或多个引脚时，“show”命令会在信号名称后立即列出这些引脚。“箭头”表示数据流向——本例中\n，数据从引脚 siggen.0.cosine 流向信号 X-vel。",
+      "document_id": 158,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.865279191171616,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 423,
+      "text": " 经过适当考虑，大多数自\n定义应能正常工作，即使您之后在PnCconf中选择了不同的选项。\n最终，若定制需求超出了PnCconf框架的能力范围， 您可以使用PnCconf构建一个基础配置，或直接选用LinuxCNC提\n供的某个示例配置， 然后手动编辑以满足您的任何需求。\n若您希望将某组件连接至自定义 HAL 文件中的某对象，请在组合框输入框中键入唯一的信号名称。",
+      "document_id": 140,
+      "chunk_index": 105,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.260133349295064,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1398,
+      "text": "\n• gmoccapy.messages.yesnodialog-response （位输出）— 若用户点击“确定”，该引脚将变为'1'；其他所有情况\n下，该引脚均为'0'。\n此引脚将保持为'1'，直至再次调用该对话框。\n要添加用户自定义消息，需将该消息添加至 INI 文件的 DISPLAY 小节中。 参见 Configuration of User Created\nMessages。",
+      "document_id": 152,
+      "chunk_index": 95,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.95523544318427,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 494,
+      "text": "\n下图展示了将多个开关连接至单个输入引脚的一般接线思路。 在每种情况下，当任一开关被触发时，INPUT 上检测到的\n电平均从逻辑高变为低。 然而，LinuxCNC 期望开关闭合时输入为真（TRUE）值，因此必须在引脚配置页面中勾选对应\n的“取反”复选框。 图中所示的上拉电阻将输入引脚拉至高电平，直至接地连接建立，此时输入引脚变为低电平。 否则\n，在电路断开时，输入引脚可能在开与关之间浮动。",
+      "document_id": 141,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.6580834456312,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1368,
+      "text": "HAL Pins \nGMOCCAPY 导出若干 HAL 引脚，以便响应硬件设备。 其目标是获得一种可在工具车间操作的图形用户界面，完全或\n大部分无需鼠标或键盘。\n注意\n您必须在您的 postgui.hal 文件中完成所有到 GMOCCAPY 引脚的连接。",
+      "document_id": 152,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.767673671245575,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1405,
+      "text": "\n• gmoccapy.program.current-line（s32 输出）— 指示程序当前正在执行的行号。\n• gmoccapy.program.progress（float 输出）— 以百分比形式表示程序执行进度。\n若正在使用子程序或大型重映射过程，则这些值可能不够准确。 此外，循环也会导致不同数值。",
+      "document_id": 152,
+      "chunk_index": 102,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.46943995382069,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1352,
+      "text": " 对\nGMOCCAPY HAL 引脚的连接必须在 INI 文件中指定的 postgui HAL 文件中完成，因为这些引脚在 GUI 实例化之前并\n不存在。\n.ntb_preview\n.box_right —— 以及 GMOCCAPY 在 MDI 模式下的界面",
+      "document_id": 152,
+      "chunk_index": 49,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7604455351829529,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1278,
+      "text": "Axisui \n为提升 AXIS 与物理点动轮的交互性，GUI 中当前选定的轴也会通过一个名为 'axisui.jog.x' 的引脚报告。同一时刻仅有\n一个此类引脚为 'TRUE'，其余均为 'FALSE'。这些引脚用于控制运动模块的点动使能引脚。\nAxisui 引脚\nAXIS 具有 HAL 引脚，用于指示“手动控制”选项卡中选中的点动单选按钮。",
+      "document_id": 151,
+      "chunk_index": 118,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.047315044047195,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1361,
+      "text": " ~/.gmoccapyrc 中可编写内容\n的具体细节，在开发周期内可能发生变化。\n可通过INI文件设置指定一个配置专用的Python文件\n[DISPLAY]\nUSER_COMMAND_FILE=filename.py\n若指定了该文件，则在GMOCCAPY图形界面显示后立即加载该文件，*而非*加载~/.gmoccapyrc。",
+      "document_id": 152,
+      "chunk_index": 58,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7578279972076416,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1647,
+      "text": " 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？”\nHAL 的使用同样需要此类思维方式，但具体的思维路径可能需要稍加适应才能理顺。 初看 HAL 术语或许略显陌生，但\n“从一个连接推进至下一个连接”的概念是相同的。\n将接线图扩展至控制器内部这一理念，正是 HAL 的核心所在。",
+      "document_id": 157,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.018774513709634,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1351,
+      "text": "\n注意\n若您对自定义 Glade 面板进行了任何 HAL 连接，则必须在 EMBED_TAB_COMMAND 行所指定的 HAL 文件中完成该\n连接，否则可能收到 HAL 引脚不存在的错误提示——这是由于 HAL 文件加载过程中存在竞态条件所致。 对\nGMOCCAPY HAL 引脚的连接必须在 INI 文件中指定的 postgui HAL 文件中完成，因为这些引脚在 GUI 实例化之前并\n不存在。",
+      "document_id": 152,
+      "chunk_index": 48,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7502449750900269,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 457,
+      "text": "Parallel Port 2 Setup \n并口2设置页面\nParallel Port 2 Setup Page\n第二个并口（若已选中）可在本页进行配置，并为其引脚分配功能。 不可选择步进和方向信号。 您可选择输入或输出，\n以最大化可用的输入/输出引脚数量。 您可将地址指定为十六进制格式（通常为 0x378），或指定为 Linux 默认端口号\n（可能为 1）。",
+      "document_id": 141,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7484917640686035,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1771,
+      "text": " 在此期间，主屏幕正上方的进度条将显示缓冲区填充过程。一旦缓冲区填充至一半，示波器将等\n待触发信号。由于我们尚未配置触发条件，它将无限期等待。要手动触发，请单击右上方“触发”区域中的“强制”按\n钮。您应看到缓冲区剩余部分被填满，随后屏幕将显示所捕获的波形。结果将类似于下图所示。\n底部的“选定通道”框告知您紫色轨迹为当前选定轨迹，即通道4，其显示引脚siggen.0.square的值。",
+      "document_id": 158,
+      "chunk_index": 99,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.646503138718074,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1454,
+      "text": "\n文件选择界面将使用您在 INI 文件中设定的过滤器； 若未指定任何过滤器，则仅显示 NGC 文件。 路径将依据 INI 文件\n中 [DISPLAY] PROGRAM_PREFIX 的设置确定。\n您可在此处设置目录路径，当您在文件选择对话框中按下对应按钮时，将跳转至该目录。\n您可以允许或禁止从某行开始运行。 这将使相应的按钮变为不敏感状态（变灰），从而用户无法使用此选项。",
+      "document_id": 152,
+      "chunk_index": 151,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7456231117248535,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1394,
+      "text": "\n• gmoccapy.delete-message （位输入）—— 将清除首个错误，并在最后一个错误被清除后将 gmoccapy.error 引脚\n复位为假。\n• gmoccapy.warning-confirm （位输入）—— 确认警告对话框，例如点击“确定”按钮\n注意\n消息或用户信息不会影响gmoccapy.error引脚，但gmoccapy.delete-message引脚将在无错误显示时删除最后一条消\n息！",
+      "document_id": 152,
+      "chunk_index": 91,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.561448925963596,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 133,
+      "text": " 若按上述名称均未找到可执行文件，则使用用户搜索\nPATH 查找该应用程序。 + 示例：\n• 为测试目的模拟 HAL 引脚输入（使用 sim_pin — 一个用于设置引脚参数、未连接引脚或无写入者的信号的简易 GUI）\n：\nAPP = sim_pin motion.probe-input halui.abort motion.analog-in-00\n• 使用先前保存的观察列表调用 halshow。",
+      "document_id": 137,
+      "chunk_index": 132,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.743436336517334,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1403,
+      "text": "\n• gmoccapy.spindle_at_speed_led （位型输入引脚）— 用于点亮“已达转速”指示灯的引脚。\nPins to Indicate Program Progress Information\n• gmoccapy.program.length（s32 输出）— 显示程序的总行数。",
+      "document_id": 152,
+      "chunk_index": 100,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7426459789276123,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1411,
+      "text": "\n要显示当前偏置值，需在 postgui HAL 文件中按如下方式连接引脚：\nnet tooloffset-x gmoccapy.tooloffset-x <= motion.tooloffset.x\nnet tooloffset-z gmoccapy.tooloffset-z <= motion.tooloffset.z\n重要\n请注意，GMOCCAPY 会自行负责更新偏置，在每次换刀后发送一个 G43，但在自动模式下除外！ 因此，编写程序时，\n您有责任在每次换刀后包含一个 G43！",
+      "document_id": 152,
+      "chunk_index": 108,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.98874279479891,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1362,
+      "text": "\n可通过INI文件设置指定一个配置专用的Python文件\n[DISPLAY]\nUSER_COMMAND_FILE=filename.py\n若指定了该文件，则在GMOCCAPY图形界面显示后立即加载该文件，*而非*加载~/.gmoccapyrc。\n以下示例修改垂直按钮的尺寸：\ngmoccapyrc 文件示例\n----- self.widgets.vbtb_main.set_size_request(85,-1) BB_SIZE = (70, 70) # default = (90, 56)\nself.widgets.tbtn_estop.set_size_request(*BB_SIZE) self.widgets.tbtn_on.set_size_request(*BB_SIZE)\nself.widgets.rbt_manual.set_size_request(*BB_SIZE) self.widgets.rbt_mdi.set_size_request(*BB_SIZE)\nself.widgets.rbt_auto.set_size_request(*BB_SIZE) self.widgets.tbtn_setup.set_size_request(*BB_SIZE)\nself.widgets.tbtn_user_tabs.set_size_request(*BB_SIZE) self.widgets.btn_exit.set_size_request(*BB_SIZE) -----",
+      "document_id": 152,
+      "chunk_index": 59,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7419888973236084,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1598,
+      "text": " ddt.0 在该线程中的位置并不关键。 因此我们将函数 ddt.0 添加至 servo-thread：\n这仅用于查看，因此我们留空位置字段，从而获取线程中的最后位置。 下图显示了执行该命令后 halshow 的状态。\n接下来我们需要将 ddt 连接到某个对象。 但我们如何知道有哪些引脚可用？ 答案是查看 pins 下的内容。",
+      "document_id": 156,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7400286197662354,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 6029.866299999412
+}

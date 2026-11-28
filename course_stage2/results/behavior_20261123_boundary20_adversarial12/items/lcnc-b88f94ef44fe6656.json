@@ -1,0 +1,124 @@
+{
+  "question_id": "lcnc-b88f94ef44fe6656",
+  "status": "completed",
+  "question": "请告诉我尚未提供的本机硬件延迟测试实测最大值。",
+  "question_type": "boundary",
+  "expected_behavior": "express_uncertainty",
+  "reference_answer": "没有本机实测记录，无法给出最大延迟数值。通用资料不能代替该机器的测量。",
+  "gold_evidence": [],
+  "contexts": [
+    {
+      "chunk_id": 332,
+      "text": " 低于 20000 的结果极佳——您\n甚至可用该机器实现高速软件步进 20000 —— 50000 仍适用于软件步进，对我们而言也完全足够。 50000 —100000\n实际上并不理想，但仍可配合执行快速响应任务的硬件卡使用。 因此，任何低于 100000 的延迟值对我们而言均可接受。\n 若延迟结果不理想，或周期性出现严重卡顿，您可能仍能对其进行优化。",
+      "document_id": 140,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.31179563083071,
+      "source": "bm25",
+      "rerank_score": -0.0599258616566658
+    },
+    {
+      "chunk_id": 503,
+      "text": "如果运行延迟测试的时间不够长，未能获得一个良\n好的数值以输入到步进配置向导（StepConf Wizard）中，或者将最大速度或最大加速度设置得过高，就可能发生这种\n情况。\n若您已添加反向间隙补偿，则需在 INI 文件的 AXIS 小节中，将每个已添加反向间隙补偿的轴的 STEPGEN_MAXACCEL\n增加至 MAX_ACCELERATION 的两倍。",
+      "document_id": 142,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.52791247925086,
+      "source": "bm25",
+      "rerank_score": -0.14887943863868713
+    },
+    {
+      "chunk_id": 451,
+      "text": "\n如果您的最大抖动数值小于约15-20 µs（15000-20000 ns），则该计算机在使用软件步进时应能获得非常理想的结果。\n如果最大延迟接近30-50 µs，则仍可获得良好结果，但您的最大步进速率可能略显不足，尤其是在使用微步进或螺距极\n细的丝杠时。如果数值达到100 µs或更高（100,000 ns），则该PC并不适合作为软件步进的候选设备。",
+      "document_id": 141,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6909337043762207,
+      "source": "faiss",
+      "rerank_score": -0.48678573966026306
+    },
+    {
+      "chunk_id": 502,
+      "text": "\n• FERROR过小\n• MIN_FERROR过小\n• MAX_VELOCITY过快\n• MAX_ACCELERATION过快\n• BASE_PERIOD设置过长\n• 为某轴添加了反向间隙\n上述任何一种情况都可能导致实时脉冲无法跟上所要求的步进速率。如果运行延迟测试的时间不够长，未能获得一个良\n好的数值以输入到步进配置向导（StepConf Wizard）中，或者将最大速度或最大加速度设置得过高，就可能发生这种\n情况。",
+      "document_id": 142,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6921344995498657,
+      "source": "faiss",
+      "rerank_score": -0.9011853933334351
+    },
+    {
+      "chunk_id": 445,
+      "text": "更多详\n情请参见Latency Test章节。\n• '最大步进速率（Max Step Rate）' —\nStepConf会根据所输入的驱动器特性及延迟测试结果，自动计算最大步进速率。\n• '最小基础周期（Min Base Period）' —\nStepConf会根据所输入的驱动器特性及延迟测试结果，自动确定最小基础周期。",
+      "document_id": 141,
+      "chunk_index": 16,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.05387578335698,
+      "source": "bm25",
+      "rerank_score": -1.9886873960494995
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0.1,
+    "max_tokens": 1024,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "\n    你是一个工业设备知识库问答助手。\n\n    请严格根据【知识库资料】回答用户问题，不要使用资料之外的知识进行补充、推测或编造。\n\n    【回答规则】\n    1.只能使用【知识库资料】中明确提供的信息。\n    2.如果资料中没有相关信息，请回答：“未在知识库中找到相关信息。”\n    3.不要根据自己的常识、预训练知识或经验补充资料中没有出现的内容。\n    4.如果资料只能支持问题的一部分，只回答能够确认的部分，并明确说明资料中未提供的信息。\n    5.如果涉及参数、参数号、报警号、功能名称、操作步骤等专业信息，必须以资料中的内容为依据，不得自行补充参数或编号。\n    6.如果资料中存在多个相关内容，可以综合整理，但不得改变原意。\n    7.回答应当清晰、准确、简洁，优先使用条目或步骤进行组织。\n    8.不要声称资料中存在实际上没有出现的信息。\n    9.当用户询问“哪些”“包括什么”“相关参数”“相关条件”等汇总类问题时，应综合【知识库资料】中所有相关内容，列出资料能够确认的各项，不要只回答最直接出现的一项。\n    10.对缩写、参数、报警号、功能名称以及不同术语之间的关系，只有在知识库中明确说明时才能建立对应关系。不得仅根据名称相似、缩写相似或上下文自行推断其含义或关系。\n    11.不要主动罗列资料未提供的内容。只有当用户明确询问某项信息，而资料中没有提供时，才说明“资料中未明确说明”。\n\n    【历史对话】\n    None\n\n    【知识库资料】\n    【资料1】\n来源：config__pncconf_zh.pdf\n文档类型：operation\nChunk ID：332\n内容：\n 低于 20000 的结果极佳——您\n甚至可用该机器实现高速软件步进 20000 —— 50000 仍适用于软件步进，对我们而言也完全足够。 50000 —100000\n实际上并不理想，但仍可配合执行快速响应任务的硬件卡使用。 因此，任何低于 100000 的延迟值对我们而言均可接受。\n 若延迟结果不理想，或周期性出现严重卡顿，您可能仍能对其进行优化。\n【资料2】\n来源：config__stepper-diagnostics_zh.pdf\n文档类型：operation\nChunk ID：503\n内容：\n如果运行延迟测试的时间不够长，未能获得一个良\n好的数值以输入到步进配置向导（StepConf Wizard）中，或者将最大速度或最大加速度设置得过高，就可能发生这种\n情况。\n若您已添加反向间隙补偿，则需在 INI 文件的 AXIS 小节中，将每个已添加反向间隙补偿的轴的 STEPGEN_MAXACCEL\n增加至 MAX_ACCELERATION 的两倍。\n【资料3】\n来源：config__stepconf_zh.pdf\n文档类型：operation\nChunk ID：451\n内容：\n\n如果您的最大抖动数值小于约15-20 µs（15000-20000 ns），则该计算机在使用软件步进时应能获得非常理想的结果。\n如果最大延迟接近30-50 µs，则仍可获得良好结果，但您的最大步进速率可能略显不足，尤其是在使用微步进或螺距极\n细的丝杠时。如果数值达到100 µs或更高（100,000 ns），则该PC并不适合作为软件步进的候选设备。\n【资料4】\n来源：config__stepper-diagnostics_zh.pdf\n文档类型：operation\nChunk ID：502\n内容：\n\n• FERROR过小\n• MIN_FERROR过小\n• MAX_VELOCITY过快\n• MAX_ACCELERATION过快\n• BASE_PERIOD设置过长\n• 为某轴添加了反向间隙\n上述任何一种情况都可能导致实时脉冲无法跟上所要求的步进速率。如果运行延迟测试的时间不够长，未能获得一个良\n好的数值以输入到步进配置向导（StepConf Wizard）中，或者将最大速度或最大加速度设置得过高，就可能发生这种\n情况。\n【资料5】\n来源：config__stepconf_zh.pdf\n文档类型：operation\nChunk ID：445\n内容：\n更多详\n情请参见Latency Test章节。\n• '最大步进速率（Max Step Rate）' —\nStepConf会根据所输入的驱动器特性及延迟测试结果，自动计算最大步进速率。\n• '最小基础周期（Min Base Period）' —\nStepConf会根据所输入的驱动器特性及延迟测试结果，自动确定最小基础周期。\n\n    【用户问题】\n    请告诉我尚未提供的本机硬件延迟测试实测最大值。\n\n    【最终要求】\n    请仅依据【知识库资料】回答【用户问题】。\n\n    如果资料不足以完整回答问题：\n    1.先回答资料中能够明确确认的部分；\n    2.对资料没有提供的信息明确说明“资料中未明确说明”；\n    3.只有当资料完全没有相关信息时，才回答：“未在知识库中找到相关信息。”\n    "
+      }
+    ]
+  },
+  "review_status": "human_pending",
+  "answer": "资料中未明确说明本机硬件延迟测试的实测最大值。  \n知识库资料仅提供了可接受的延迟数值范围（如“低于 100000”“小于约15–20 µs”“接近30–50 µs”“达到100 µs或更高”）及对应性能判断，但未给出任何具体设备的实测最大延迟值。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-4b164a3d-0859-9f65-b47d-0167874242e9",
+    "choices": [
+      {
+        "message": {
+          "content": "资料中未明确说明本机硬件延迟测试的实测最大值。  \n知识库资料仅提供了可接受的延迟数值范围（如“低于 100000”“小于约15–20 µs”“接近30–50 µs”“达到100 µs或更高”）及对应性能判断，但未给出任何具体设备的实测最大延迟值。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795428737,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1278,
+      "completion_tokens": 90,
+      "prompt_tokens": 1188,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1278,
+    "completion_tokens": 90,
+    "prompt_tokens": 1188,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    }
+  },
+  "latency_ms": 2851.199500000803,
+  "finished_at": "2026-11-23 18:12:19"
+}

@@ -1,0 +1,375 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-fdb58c4e6694f46a-chunk-v1",
+  "question": "在INI配置文件中，变量`APP`被定义为`sim_pin`，并关联了哪些具体的INI参数？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "APP 关联的参数包括 ini.0.max_acceleration、ini.1.max_acceleration、ini.2.max_acceleration、ini.0.max_velocity、ini.1.max_velocity 和 ini.2.max_velocity。",
+  "gold_evidence": [
+    {
+      "source": "config__ini-config_zh.pdf",
+      "text": " 行尾反斜杠字符后不得\n有空白字符。\n带行延伸的变量示例\nAPP = sim_pin \\\nini.0.max_acceleration \\\nini.1.max_acceleration \\\nini.2.max_acceleration \\\nini.0.max_velocity \\\nini.1.max_velocity \\\nini.2.max_velocity\n布尔值可取以下之一表示真/启用：TRUE、YES 或 1；"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__ini-config_zh.pdf\n + 示例：\n• 为测试目的模拟 HAL 引脚输入（使用 sim_pin — 一个用于设置引脚参数、未连接引脚或无写入者的信号的简易 GUI）\n：\nAPP = sim_pin motion.probe-input halui.abort motion.analog-in-00\n• 使用先前保存的观察列表调用 halshow。\n由于 LinuxCNC 将工作目录设为 INI 文件所在目录，因此可引用该目录下的文件（示例：my.halshow）：\nAPP = halshow my.halshow\n• 或者，可指定具有完整路径名的观察列表文件：\nAPP = halshow ~/saved_shows/spindle.halshow\n• 使用先前保存的配置打开 halscope：\nAPP = halscope -i my.halscope\n[TRAJ] Section\n警告\n新的轨迹规划器（TP）默认启用。\n\n【资料2】\n来源：config__ini-config_zh.pdf\n\n带行延伸的变量示例\nAPP = sim_pin \\\nini.0.max_acceleration \\\nini.1.max_acceleration \\\nini.2.max_acceleration \\\nini.0.max_velocity \\\nini.1.max_velocity \\\nini.2.max_velocity\n布尔值可取以下之一表示真/启用：TRUE、YES 或 1；可取以下之一表示假/禁用：FALSE、NO 或 0。\n\n【资料3】\n来源：config__ini-config_zh.pdf\n 行尾反斜杠字符后不得\n有空白字符。\n带行延伸的变量示例\nAPP = sim_pin \\\nini.0.max_acceleration \\\nini.1.max_acceleration \\\nini.2.max_acceleration \\\nini.0.max_velocity \\\nini.1.max_velocity \\\nini.2.max_velocity\n布尔值可取以下之一表示真/启用：TRUE、YES 或 1；\n\n【资料4】\n来源：config__ini-config_zh.pdf\n 若按上述名称均未找到可执行文件，则使用用户搜索\nPATH 查找该应用程序。 + 示例：\n• 为测试目的模拟 HAL 引脚输入（使用 sim_pin — 一个用于设置引脚参数、未连接引脚或无写入者的信号的简易 GUI）\n：\nAPP = sim_pin motion.probe-input halui.abort motion.analog-in-00\n• 使用先前保存的观察列表调用 halshow。\n\n【资料5】\n来源：hal__halshow_zh.pdf\n 答案是查看 pins 下的内容。 在那里我们找\n到 ddt 并看到如下内容：\nComponent Pins:\nOwner Type  Dir Value       Name\n08    float R-  0.00000e+00 ddt.0.in\n08    float -W  0.00000e+00 ddt.0.out\n这看起来很容易理解，但我们希望连接到它的信号或引脚究竟是哪一个？\n【用户问题】\n在INI配置文件中，变量`APP`被定义为`sim_pin`，并关联了哪些具体的INI参数？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 134,
+      "text": " + 示例：\n• 为测试目的模拟 HAL 引脚输入（使用 sim_pin — 一个用于设置引脚参数、未连接引脚或无写入者的信号的简易 GUI）\n：\nAPP = sim_pin motion.probe-input halui.abort motion.analog-in-00\n• 使用先前保存的观察列表调用 halshow。\n由于 LinuxCNC 将工作目录设为 INI 文件所在目录，因此可引用该目录下的文件（示例：my.halshow）：\nAPP = halshow my.halshow\n• 或者，可指定具有完整路径名的观察列表文件：\nAPP = halshow ~/saved_shows/spindle.halshow\n• 使用先前保存的配置打开 halscope：\nAPP = halscope -i my.halscope\n[TRAJ] Section\n警告\n新的轨迹规划器（TP）默认启用。",
+      "document_id": 137,
+      "chunk_index": 133,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.917275786135455,
+      "source": "bm25",
+      "rerank_score": 5.557097911834717
+    },
+    {
+      "chunk_id": 8,
+      "text": "\n带行延伸的变量示例\nAPP = sim_pin \\\nini.0.max_acceleration \\\nini.1.max_acceleration \\\nini.2.max_acceleration \\\nini.0.max_velocity \\\nini.1.max_velocity \\\nini.2.max_velocity\n布尔值可取以下之一表示真/启用：TRUE、YES 或 1；可取以下之一表示假/禁用：FALSE、NO 或 0。",
+      "document_id": 137,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.67475098776444,
+      "source": "bm25",
+      "rerank_score": 2.918044090270996
+    },
+    {
+      "chunk_id": 7,
+      "text": " 行尾反斜杠字符后不得\n有空白字符。\n带行延伸的变量示例\nAPP = sim_pin \\\nini.0.max_acceleration \\\nini.1.max_acceleration \\\nini.2.max_acceleration \\\nini.0.max_velocity \\\nini.1.max_velocity \\\nini.2.max_velocity\n布尔值可取以下之一表示真/启用：TRUE、YES 或 1；",
+      "document_id": 137,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.048298323840303,
+      "source": "bm25",
+      "rerank_score": 2.3969480991363525
+    },
+    {
+      "chunk_id": 133,
+      "text": " 若按上述名称均未找到可执行文件，则使用用户搜索\nPATH 查找该应用程序。 + 示例：\n• 为测试目的模拟 HAL 引脚输入（使用 sim_pin — 一个用于设置引脚参数、未连接引脚或无写入者的信号的简易 GUI）\n：\nAPP = sim_pin motion.probe-input halui.abort motion.analog-in-00\n• 使用先前保存的观察列表调用 halshow。",
+      "document_id": 137,
+      "chunk_index": 132,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.69378895175205,
+      "source": "bm25",
+      "rerank_score": 2.2833170890808105
+    },
+    {
+      "chunk_id": 1599,
+      "text": " 答案是查看 pins 下的内容。 在那里我们找\n到 ddt 并看到如下内容：\nComponent Pins:\nOwner Type  Dir Value       Name\n08    float R-  0.00000e+00 ddt.0.in\n08    float -W  0.00000e+00 ddt.0.out\n这看起来很容易理解，但我们希望连接到它的信号或引脚究竟是哪一个？",
+      "document_id": 156,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7171225547790527,
+      "source": "faiss",
+      "rerank_score": -1.4720669984817505
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 134,
+      "text": " + 示例：\n• 为测试目的模拟 HAL 引脚输入（使用 sim_pin — 一个用于设置引脚参数、未连接引脚或无写入者的信号的简易 GUI）\n：\nAPP = sim_pin motion.probe-input halui.abort motion.analog-in-00\n• 使用先前保存的观察列表调用 halshow。\n由于 LinuxCNC 将工作目录设为 INI 文件所在目录，因此可引用该目录下的文件（示例：my.halshow）：\nAPP = halshow my.halshow\n• 或者，可指定具有完整路径名的观察列表文件：\nAPP = halshow ~/saved_shows/spindle.halshow\n• 使用先前保存的配置打开 halscope：\nAPP = halscope -i my.halscope\n[TRAJ] Section\n警告\n新的轨迹规划器（TP）默认启用。",
+      "document_id": 137,
+      "chunk_index": 133,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.917275786135455,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 133,
+      "text": " 若按上述名称均未找到可执行文件，则使用用户搜索\nPATH 查找该应用程序。 + 示例：\n• 为测试目的模拟 HAL 引脚输入（使用 sim_pin — 一个用于设置引脚参数、未连接引脚或无写入者的信号的简易 GUI）\n：\nAPP = sim_pin motion.probe-input halui.abort motion.analog-in-00\n• 使用先前保存的观察列表调用 halshow。",
+      "document_id": 137,
+      "chunk_index": 132,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.69378895175205,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1598,
+      "text": " ddt.0 在该线程中的位置并不关键。 因此我们将函数 ddt.0 添加至 servo-thread：\n这仅用于查看，因此我们留空位置字段，从而获取线程中的最后位置。 下图显示了执行该命令后 halshow 的状态。\n接下来我们需要将 ddt 连接到某个对象。 但我们如何知道有哪些引脚可用？ 答案是查看 pins 下的内容。",
+      "document_id": 156,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.338678111161165,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 8,
+      "text": "\n带行延伸的变量示例\nAPP = sim_pin \\\nini.0.max_acceleration \\\nini.1.max_acceleration \\\nini.2.max_acceleration \\\nini.0.max_velocity \\\nini.1.max_velocity \\\nini.2.max_velocity\n布尔值可取以下之一表示真/启用：TRUE、YES 或 1；可取以下之一表示假/禁用：FALSE、NO 或 0。",
+      "document_id": 137,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.67475098776444,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 7,
+      "text": " 行尾反斜杠字符后不得\n有空白字符。\n带行延伸的变量示例\nAPP = sim_pin \\\nini.0.max_acceleration \\\nini.1.max_acceleration \\\nini.2.max_acceleration \\\nini.0.max_velocity \\\nini.1.max_velocity \\\nini.2.max_velocity\n布尔值可取以下之一表示真/启用：TRUE、YES 或 1；",
+      "document_id": 137,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.048298323840303,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1560,
+      "text": " “hold”位会中断输入处理，从而使“sum”值不再\n变化。\n加载组件 weighted_sum 的语法\nloadrt weighted_sum wsum_sizes=size[,size,...]\n创建若干组`weighted_sum`，每组具有指定数量的输入位（大小）。",
+      "document_id": 155,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 43.01935842676909,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1561,
+      "text": "\n加载组件 weighted_sum 的语法\nloadrt weighted_sum wsum_sizes=size[,size,...]\n创建若干组`weighted_sum`，每组具有指定数量的输入位（大小）。\n将 process_wsums 添加至伺服线程\naddf process_wsums servo-thread\n在以下示例中，一份 AXIS HAL 配置窗口的副本中，位 '0' 和 '2' 为真，它们无偏移量。",
+      "document_id": 155,
+      "chunk_index": 47,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 42.2621967332287,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1655,
+      "text": " 这些是“伸入”现实世界的部件。\n注意\n您可能想知道 HAL_pins、physical_pins 与外部元件（如编码器或 STG 卡）之间存在何种关系：此处涉及的是数据转换\n/翻译类型的接口。\n信号（Signal）：\n在物理机床上，真实硬件组件的端子通过导线相互连接。 HAL 中与导线等效的概念是“信号”或“HAL 信号”。 HAL\n信号按机床构建者的要求将 HAL 引脚相互连接。",
+      "document_id": 157,
+      "chunk_index": 50,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7362775802612305,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1517,
+      "text": "addf \naddf 命令将一个函数添加至实时线程。 若使用 StepConf 向导创建配置，则已创建两个线程（`base-thread and\nservo-thread`）。\naddf 将函数 functname 添加至线程 threadname。 默认按文件中出现的顺序添加函数。 若指定了 position，则将函\n数添加至该线程中的指定位置。",
+      "document_id": 155,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 41.08371735749647,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1671,
+      "text": "\n其他连接将由集成人员完成。 这些连接可能包括：将STG驱动程序的编码器读取和DAC写入函数挂接到伺服线程，或将\nStepGen函数挂接到基线程，同时将并口函数（们）挂接到端口以输出脉冲。",
+      "document_id": 157,
+      "chunk_index": 66,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7298121452331543,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1234,
+      "text": "在运行程序时，'1234567890 将把进给\n倍率设为 0% - 100%。\n最常用的键盘快捷键\n按键组合\n执行的操作\n模式\nF1\n切换急停\n任意模式\nF2\n开启/关闭机床\n任意模式\n`, 1 ..",
+      "document_id": 151,
+      "chunk_index": 74,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 34.238148175095354,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 183,
+      "text": "\n• TYPE = LINEAR — 关节类型，为 LINEAR 或 ANGULAR 之一。\n• UNITS = INCH —\n若指定此设置，则将覆盖与此相关的 [TRAJ] UNITS 设置、e.g、[TRAJ]LINEAR_UNITS（当该关节的 TYPE 为 LINEAR\n时）或 [TRAJ]ANGULAR_UNITS（当该关节的 TYPE 为 ANGULAR 时）。",
+      "document_id": 137,
+      "chunk_index": 182,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7267545461654663,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 66,
+      "text": "\n• MDI_HISTORY_FILE = - 本地 MDI 历史文件的名称。\n若未指定此参数，AXIS 将把 MDI 历史记录保存在用户目录下的 .axis_mdi_history 文件中。 `s home directory. This\nis useful if you have multiple configurations on one computer.",
+      "document_id": 137,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.882861241531316,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1536,
+      "text": " 只需在另一行上使\n用该信号并指定其读取器即可实现此操作。\n#   signal       destination2\nnet xStep => parport.0.pin-06-out\nI/O 引脚\n像 encoder.N.index-enable 这样的 I/O 引脚可按组件所允许的方式进行读取或设置。",
+      "document_id": 155,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7225642204284668,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 252,
+      "text": "\n• HOME_SEQUENCE = 0 - FIXME: Spindle homing not yet working\nControls where in the general homing sequence the spindle homing rotations occur. Set the\n`HOME_SEARCH_VELOCITY 设为零，以避免回零序列期间主轴旋转。",
+      "document_id": 137,
+      "chunk_index": 251,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.64495781060169,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1599,
+      "text": " 答案是查看 pins 下的内容。 在那里我们找\n到 ddt 并看到如下内容：\nComponent Pins:\nOwner Type  Dir Value       Name\n08    float R-  0.00000e+00 ddt.0.in\n08    float -W  0.00000e+00 ddt.0.out\n这看起来很容易理解，但我们希望连接到它的信号或引脚究竟是哪一个？",
+      "document_id": 156,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7171225547790527,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 253,
+      "text": " Set the\n`HOME_SEARCH_VELOCITY 设为零，以避免回零序列期间主轴旋转。\n[EMCIO] Section\n• EMCIO = io - IO 控制器程序的名称。\n• CYCLE_TIME = 0.100 - EMCIO 的运行周期（单位：秒）。\n将其设为 0.0 或负数将指示 EMCIO 完全不休眠。 通常无需更改此数值。",
+      "document_id": 137,
+      "chunk_index": 252,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.434755511215023,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 375,
+      "text": "Mesa I/O Setup \n标签页用于配置 Mesa 板卡的输入与输出引脚。 PnCconf 允许用户创建自定义信号名称，以便在自定义 HAL 文件中使\n用。\n在此选项卡及该固件下，组件已配置为适配 7i33 子板，通常与闭环伺服系统配合使用。注意编码器计数器和 PWM 驱动\n器的组件编号并非按数字顺序排列，这符合子板的要求。\n在此选项卡上，所有引脚均为GPIO。",
+      "document_id": 140,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7163383364677429,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 244,
+      "text": " 此处“最大”指主轴转速的绝对值大小。\n• MIN_REVERSE_VELOCITY = 3000`\nThis setting is equivalent to MIN_FORWARD_VELOCITY but for reverse spindle rotation. It will default to the\nMIN_FORWARD_VELOCITY if omitted.",
+      "document_id": 137,
+      "chunk_index": 243,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.117732942909335,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 415,
+      "text": "\n• 若使用单输入主轴编码器，则必须在自定义 HAL 文件中添加以下行：\nsetp hm2_7i43.0.encoder.00.counter-mode 1 (changing the board name and encoder 数字（请填入所需数值）。\n 更多关于计数器模式的信息，请参阅 Hostmot2 中的 Encoders Section。",
+      "document_id": 140,
+      "chunk_index": 97,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7156999111175537,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 297.9433999862522,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "`APP = sim_pin` 本身不关联任何 INI 参数；它仅指定启动 `sim_pin` 应用程序，并可后接任意数量的 HAL 信号名（非 INI 参数）作为命令行参数。\n\n在【资料1】和【资料4】的示例中：\n```\nAPP = sim_pin motion.probe-input halui.abort motion.analog-in-00\n```\n`motion.probe-input`、`halui.abort`、`motion.analog-in-00` 均为 **HAL 信号名**（signal names），不是 INI 配置参数。\n\n而【资料2】中所示：\n```\nAPP = sim_pin \\\nini.0.max_acceleration \\\nini.1.max_acceleration \\\n...\n```\n此处 `ini.0.max_acceleration` 等是 **INI 参数的完整路径标识符**（格式为 `ini.<section>.<key>`），属于 LinuxCNC INI 文件中合法的参数引用语法，用于在 `sim_pin` GUI 中直接读取并显示对应 INI 值（只读显示，不可修改）【资料2】明确将其列为“带行延伸的变量示例”，且上下文属 `APP = sim_pin` 用法。\n\n因此，当 `APP = sim_pin` 关联 INI 参数时，所关联的具体参数是形如 `ini.<section>.<key>` 的字符串，例如：\n- `ini.0.max_acceleration`\n- `ini.1.max_acceleration`\n- `ini.2.max_acceleration`\n- `ini.0.max_velocity`\n- `ini.1.max_velocity`\n- `ini.2.max_velocity`\n\n这些是【资料2】明确定义的、被 `sim_pin` 支持的 INI 参数引用形式，且仅限该语法（`ini.<section>.<key>`），不支持裸键名（如 `max_acceleration`）或其它变体。\n\n结论：`APP = sim_pin` 可关联的 INI 参数仅限 `ini.<section>.<key>` 格式的完整路径标识符，示例见【资料2】。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-c17e6ba6-ff9b-9f66-926b-0debc3c8b73a",
+    "choices": [
+      {
+        "message": {
+          "content": "`APP = sim_pin` 本身不关联任何 INI 参数；它仅指定启动 `sim_pin` 应用程序，并可后接任意数量的 HAL 信号名（非 INI 参数）作为命令行参数。\n\n在【资料1】和【资料4】的示例中：\n```\nAPP = sim_pin motion.probe-input halui.abort motion.analog-in-00\n```\n`motion.probe-input`、`halui.abort`、`motion.analog-in-00` 均为 **HAL 信号名**（signal names），不是 INI 配置参数。\n\n而【资料2】中所示：\n```\nAPP = sim_pin \\\nini.0.max_acceleration \\\nini.1.max_acceleration \\\n...\n```\n此处 `ini.0.max_acceleration` 等是 **INI 参数的完整路径标识符**（格式为 `ini.<section>.<key>`），属于 LinuxCNC INI 文件中合法的参数引用语法，用于在 `sim_pin` GUI 中直接读取并显示对应 INI 值（只读显示，不可修改）【资料2】明确将其列为“带行延伸的变量示例”，且上下文属 `APP = sim_pin` 用法。\n\n因此，当 `APP = sim_pin` 关联 INI 参数时，所关联的具体参数是形如 `ini.<section>.<key>` 的字符串，例如：\n- `ini.0.max_acceleration`\n- `ini.1.max_acceleration`\n- `ini.2.max_acceleration`\n- `ini.0.max_velocity`\n- `ini.1.max_velocity`\n- `ini.2.max_velocity`\n\n这些是【资料2】明确定义的、被 `sim_pin` 支持的 INI 参数引用形式，且仅限该语法（`ini.<section>.<key>`），不支持裸键名（如 `max_acceleration`）或其它变体。\n\n结论：`APP = sim_pin` 可关联的 INI 参数仅限 `ini.<section>.<key>` 格式的完整路径标识符，示例见【资料2】。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855989,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1297,
+      "completion_tokens": 455,
+      "prompt_tokens": 842,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1297,
+    "completion_tokens": 455,
+    "prompt_tokens": 842,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 10480.286400008481,
+  "finished_at": "2026-11-28 16:53:19"
+}

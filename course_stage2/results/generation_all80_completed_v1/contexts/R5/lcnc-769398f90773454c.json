@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-769398f90773454c",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 1543,
+      "text": "newsig \n命令 newsig 通过名称 <signame> 和数据类型 <type> 创建一个新的 HAL 信号。 类型必须为 'bit'、's32'、'u32' 或 '\nfloat'。若 <signame> 已存在，则报错。\nnewsig 的语法与示例\nnewsig <signame> <type>\nnewsig Xstep bit",
+      "document_id": 155,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 45.34875442200147,
+      "source": "bm25",
+      "rerank_score": 3.341520309448242
+    },
+    {
+      "chunk_id": 1658,
+      "text": " 当前共有4种类型，如下所示：\n• bit — 单个TRUE/FALSE或ON/OFF值\n• float — 64位浮点数值，分辨率约为53位，动态范围超过1000位。\n• u32 — 32位无符号整数，合法取值范围为0至4,294,967,295\n• s32 — 32位有符号整数，合法取值范围为-2,147,483,647至\n+2,147,483,647\n函数：\n真实硬件组件通常会立即响应其输入信号。",
+      "document_id": 157,
+      "chunk_index": 53,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.835436226211964,
+      "source": "bm25",
+      "rerank_score": 2.766427755355835
+    },
+    {
+      "chunk_id": 1659,
+      "text": "\n• u32 — 32位无符号整数，合法取值范围为0至4,294,967,295\n• s32 — 32位有符号整数，合法取值范围为-2,147,483,647至\n+2,147,483,647\n函数：\n真实硬件组件通常会立即响应其输入信号。 例如，若伺服放大器的输入电压发生变化，则其输出也会自动随之变化。 但\n软件组件无法“自动”响应。",
+      "document_id": 157,
+      "chunk_index": 54,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.479584073915152,
+      "source": "bm25",
+      "rerank_score": 2.6622872352600098
+    },
+    {
+      "chunk_id": 1734,
+      "text": "\n与之前一样，我们可以使用 halcmd show 查看 HAL。 这一次，我们拥有的引脚和参数数量远多于之前：\n组件引脚：\n所有者   类型  方向         值  名称\n     4  float IN              1  siggen.0.amplitude\n     4  bit   OUT         FALSE  siggen.0.clock\n     4  float OUT             0  siggen.0.cosine\n     4  float IN              1  siggen.0.frequency\n     4  float IN              0  siggen.0.offset\n     4  float OUT             0  siggen.0.sawtooth\n     4  float OUT             0  siggen.0.sine\n     4  float OUT             0  siggen.0.square\n     4  float OUT             0  siggen.0.triangle\n     3  s32   OUT             0  stepgen.0.counts\n     3  bit   OUT         FALSE  stepgen.0.dir\n     3  bit   IN          FALSE  stepgen.0.enable\n     3  float OUT             0  stepgen.0.position-fb\n     3  bit   OUT         FALSE  stepgen.0.step\n     3  float IN              0  stepgen.0.velocity-cmd\n     3  s32   OUT             0  stepgen.1.counts\n     3  bit   OUT         FALSE  stepgen.1.dir\n     3  bit   IN          FALSE  stepgen.1.enable\n     3  float OUT             0  stepgen.1.position-fb\n     3  bit   OUT         FALSE  stepgen.1.step\n     3  float IN              0  stepgen.1.velocity-cmd\n参数：\n所有者   类型  方向         值      名称\n     4  s32   RO              0  siggen.0.update.time\n     4  s32   RW              0  siggen.0.update.tmax\n     3  u32   RW     0x00000001  stepgen.0.dirhold\n     3  u32   RW     0x00000001  stepgen.0.dirsetup\n     3  float RO              0  stepgen.0.frequency\n     3  float RW              0  stepgen.0.maxaccel\n     3  float RW              0  stepgen.0.maxvel\n     3  float RW              1  stepgen.0.position-scale\n     3  s32   RO              0  stepgen.0.rawcounts\n     3  u32   RW     0x00000001  stepgen.0.steplen\n     3  u32   RW     0x00000001  stepgen.0.stepspace\n     3  u32   RW     0x00000001  stepgen.1.dirhold\n     3  u32   RW     0x00000001  stepgen.1.dirsetup\n     3  float RO              0  stepgen.1.frequency\n     3  float RW              0  stepgen.1.maxaccel\n     3  float RW              0  stepgen.1.maxvel\n     3  float RW              1  stepgen.1.position-scale\n     3  s32   RO              0  stepgen.1.rawcounts\n     3  u32   RW     0x00000001  stepgen.1.steplen\n     3  u32   RW     0x00000001  stepgen.1.stepspace\n     3  s32   RO              0  stepgen.capture-position.time\n     3  s32   RW              0  stepgen.capture-position.tmax\n     3  s32   RO              0  stepgen.make-pulses.time\n     3  s32   RW              0  stepgen.make-pulses.tmax\n     3  s32   RO              0  stepgen.update-freq.time\n     3  s32   RW              0  stepgen.update-freq.tmax",
+      "document_id": 158,
+      "chunk_index": 62,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.637916263425456,
+      "source": "bm25",
+      "rerank_score": -1.8309534788131714
+    },
+    {
+      "chunk_id": 1708,
+      "text": " 例如，我们可以使用 setp 命令来设置某个参数的值。 现在将信号发生器的幅度从\n1.0 更改为 5.0：\n参数：\n所有者   类型  方向         值  名称\n     3  s32   RO           1754  siggen.0.update.time\n     3  s32   RW          16997  siggen.0.update.tmax\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float 输入              5  siggen.0.amplitude\n     3  bit   输出         FALSE  siggen.0.clock\n     3  float 输出     0.8515425  siggen.0.cosine\n     3  float 输入              1  siggen.0.frequency\n     3  float 输入              0  siggen.0.offset\n     3  float 输出      2.772382  siggen.0.sawtooth\n     3  float 输出     -4.926954  siggen.0.sine\n     3  float 输出             5  siggen.0.square\n     3  float 输出      0.544764  siggen.0.triangle\n注意，参数 siggen.0.amplitude 的值已更改为 5，且引脚当前具有更大的值。",
+      "document_id": 158,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.018105094410004,
+      "source": "bm25",
+      "rerank_score": -4.192176818847656
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1658,
+      "text": " 当前共有4种类型，如下所示：\n• bit — 单个TRUE/FALSE或ON/OFF值\n• float — 64位浮点数值，分辨率约为53位，动态范围超过1000位。\n• u32 — 32位无符号整数，合法取值范围为0至4,294,967,295\n• s32 — 32位有符号整数，合法取值范围为-2,147,483,647至\n+2,147,483,647\n函数：\n真实硬件组件通常会立即响应其输入信号。",
+      "document_id": 157,
+      "chunk_index": 53,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.835436226211964,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 997,
+      "text": "G 代码中不支持字符串、布尔型或整数类型（这与其他编程语言不\n同）。然而，可使用 boolean operators （'AND'、'OR'、'XOR' 及比较运算符 'EQ'、'NE'、'GT'、'GE'、'LT'、'LE'）\n构造逻辑表达式，且 'MOD'、'ROUND'、'FUP' 和 'FIX' operators 支持整数运算。",
+      "document_id": 149,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.953478264788226,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1734,
+      "text": "\n与之前一样，我们可以使用 halcmd show 查看 HAL。 这一次，我们拥有的引脚和参数数量远多于之前：\n组件引脚：\n所有者   类型  方向         值  名称\n     4  float IN              1  siggen.0.amplitude\n     4  bit   OUT         FALSE  siggen.0.clock\n     4  float OUT             0  siggen.0.cosine\n     4  float IN              1  siggen.0.frequency\n     4  float IN              0  siggen.0.offset\n     4  float OUT             0  siggen.0.sawtooth\n     4  float OUT             0  siggen.0.sine\n     4  float OUT             0  siggen.0.square\n     4  float OUT             0  siggen.0.triangle\n     3  s32   OUT             0  stepgen.0.counts\n     3  bit   OUT         FALSE  stepgen.0.dir\n     3  bit   IN          FALSE  stepgen.0.enable\n     3  float OUT             0  stepgen.0.position-fb\n     3  bit   OUT         FALSE  stepgen.0.step\n     3  float IN              0  stepgen.0.velocity-cmd\n     3  s32   OUT             0  stepgen.1.counts\n     3  bit   OUT         FALSE  stepgen.1.dir\n     3  bit   IN          FALSE  stepgen.1.enable\n     3  float OUT             0  stepgen.1.position-fb\n     3  bit   OUT         FALSE  stepgen.1.step\n     3  float IN              0  stepgen.1.velocity-cmd\n参数：\n所有者   类型  方向         值      名称\n     4  s32   RO              0  siggen.0.update.time\n     4  s32   RW              0  siggen.0.update.tmax\n     3  u32   RW     0x00000001  stepgen.0.dirhold\n     3  u32   RW     0x00000001  stepgen.0.dirsetup\n     3  float RO              0  stepgen.0.frequency\n     3  float RW              0  stepgen.0.maxaccel\n     3  float RW              0  stepgen.0.maxvel\n     3  float RW              1  stepgen.0.position-scale\n     3  s32   RO              0  stepgen.0.rawcounts\n     3  u32   RW     0x00000001  stepgen.0.steplen\n     3  u32   RW     0x00000001  stepgen.0.stepspace\n     3  u32   RW     0x00000001  stepgen.1.dirhold\n     3  u32   RW     0x00000001  stepgen.1.dirsetup\n     3  float RO              0  stepgen.1.frequency\n     3  float RW              0  stepgen.1.maxaccel\n     3  float RW              0  stepgen.1.maxvel\n     3  float RW              1  stepgen.1.position-scale\n     3  s32   RO              0  stepgen.1.rawcounts\n     3  u32   RW     0x00000001  stepgen.1.steplen\n     3  u32   RW     0x00000001  stepgen.1.stepspace\n     3  s32   RO              0  stepgen.capture-position.time\n     3  s32   RW              0  stepgen.capture-position.tmax\n     3  s32   RO              0  stepgen.make-pulses.time\n     3  s32   RW              0  stepgen.make-pulses.tmax\n     3  s32   RO              0  stepgen.update-freq.time\n     3  s32   RW              0  stepgen.update-freq.tmax",
+      "document_id": 158,
+      "chunk_index": 62,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.637916263425456,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1708,
+      "text": " 例如，我们可以使用 setp 命令来设置某个参数的值。 现在将信号发生器的幅度从\n1.0 更改为 5.0：\n参数：\n所有者   类型  方向         值  名称\n     3  s32   RO           1754  siggen.0.update.time\n     3  s32   RW          16997  siggen.0.update.tmax\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float 输入              5  siggen.0.amplitude\n     3  bit   输出         FALSE  siggen.0.clock\n     3  float 输出     0.8515425  siggen.0.cosine\n     3  float 输入              1  siggen.0.frequency\n     3  float 输入              0  siggen.0.offset\n     3  float 输出      2.772382  siggen.0.sawtooth\n     3  float 输出     -4.926954  siggen.0.sine\n     3  float 输出             5  siggen.0.square\n     3  float 输出      0.544764  siggen.0.triangle\n注意，参数 siggen.0.amplitude 的值已更改为 5，且引脚当前具有更大的值。",
+      "document_id": 158,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.018105094410004,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1543,
+      "text": "newsig \n命令 newsig 通过名称 <signame> 和数据类型 <type> 创建一个新的 HAL 信号。 类型必须为 'bit'、's32'、'u32' 或 '\nfloat'。若 <signame> 已存在，则报错。\nnewsig 的语法与示例\nnewsig <signame> <type>\nnewsig Xstep bit",
+      "document_id": 155,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 45.34875442200147,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 188,
+      "text": " 标称值之间的点通\n过两个相邻标称值进行插值计算。 补偿文件必须以最小标称值开头，并按升序排列至最大标称值。 文件名区分大小写，\n可包含字母和/或数字。 当前 LinuxCNC 内部对每个关节的补偿文件三元组数量限制为 256 个。\n若为某关节指定了 COMP_FILE，则不使用 BACKLASH。\n• COMP_FILE_TYPE = 0 或 1 — 指定补偿文件类型。",
+      "document_id": 137,
+      "chunk_index": 187,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6736875176429749,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1704,
+      "text": " 这是为了允许您在\n实时代码启动前完全配置系统。 当您对配置满意后，可按如下方式启动实时代码：\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float IN              1  siggen.0.amplitude\n     3  bit   OUT         FALSE  siggen.0.clock\n     3  float OUT    -0.1640929  siggen.0.cosine\n     3  float IN              1  siggen.0.frequency\n     3  float IN              0  siggen.0.offset\n     3  float OUT    -0.4475303  siggen.0.sawtooth\n     3  float OUT     0.9864449  siggen.0.sine\n     3  float OUT            -1  siggen.0.square\n     3  float OUT    -0.1049393  siggen.0.triangle\n组件引脚：\n所有者   类型  方向         值    名称\n     3  浮点型 IN              1  siggen.0.amplitude\n     3  布尔型 OUT         FALSE  siggen.0.clock\n     3  浮点型 OUT     0.0507619  siggen.0.cosine\n     3  浮点型 IN              1  siggen.0.frequency\n     3  浮点型 IN              0  siggen.0.offset\n     3  浮点型 OUT     -0.516165  siggen.0.sawtooth\n     3  浮点型 OUT     0.9987108  siggen.0.sine\n     3  浮点型 OUT            -1  siggen.0.square\n     3  浮点型 OUT    0.03232994  siggen.0.triangle\n我们连续快速执行了两次 show pin 命令，您可观察到输出值已不再为零。",
+      "document_id": 158,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6736618280410767,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 871,
+      "text": "\n• 'spindle.N.orient-fault' (in s32)\n定向周期的故障代码输入，任何非零值都会使定向周期中止。\n• 'spindle.N.locked' (out bit)\n主轴定向完成引脚，由 M3、M4、M5 中任一个清除。",
+      "document_id": 146,
+      "chunk_index": 27,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.272977122400256,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 934,
+      "text": "Fanuc-Style Numbered Programs \n编号程序（包括主程序和子程序）、'M98'调用M代码与'M99'返回M代码，以及它们各自语义上的差异，是上述\nrs274ngc子程序的一种替代方案，旨在与FANUC及其他机床控制器兼容。\n编号程序默认启用，可通过在 .ini 文件的 [RS274NGC] 小节中添加 DISABLE_FANUC_STYLE_SUB = 1 来禁用。",
+      "document_id": 147,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6731343269348145,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1600,
+      "text": " 在那里我们找\n到 ddt 并看到如下内容：\nComponent Pins:\nOwner Type  Dir Value       Name\n08    float R-  0.00000e+00 ddt.0.in\n08    float -W  0.00000e+00 ddt.0.out\n这看起来很容易理解，但我们希望连接到它的信号或引脚究竟是哪一个？ 它可能是某个坐标轴引脚、某个脉冲发生器引\n脚，或某个信号。",
+      "document_id": 156,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.507413556364074,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1691,
+      "text": " 由\n于我们尚未执行该组件内部所含代码，部分引脚的值为零。\n参数：\n所有者   类型  方向        值   名称\n     3  s32   RO             0   siggen.0.update.time\n     3  s32   RW             0   siggen.0.update.tmax\n“show param”命令显示HAL中的所有参数。",
+      "document_id": 158,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.671142578125,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1657,
+      "text": " 引脚与信号均有类型，且信号仅可连接至相同类型的引脚。 当前共有4种类型，如下所示：\n• bit — 单个TRUE/FALSE或ON/OFF值\n• float — 64位浮点数值，分辨率约为53位，动态范围超过1000位。",
+      "document_id": 157,
+      "chunk_index": 52,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.339139757659012,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1692,
+      "text": "\n参数：\n所有者   类型  方向        值   名称\n     3  s32   RO             0   siggen.0.update.time\n     3  s32   RW             0   siggen.0.update.tmax\n“show param”命令显示HAL中的所有参数。 目前，各参数均保持其组件加载时赋予的默认值。",
+      "document_id": 158,
+      "chunk_index": 20,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6666065454483032,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1528,
+      "text": "net \n命令 net 在信号与一个或多个引脚之间创建一条‘连接’。 若该信号尚不存在，则 net 将创建新信号。 这取代了原先需\n使用 newsig 命令的需求。 可选的方向箭头 <=、=> 和 <=> 可帮助在阅读 net 命令行时更清晰地追踪逻辑流向，但这\n些箭头本身并不被 net 命令所使用。 方向箭头必须与引脚名称之间用空格分隔。",
+      "document_id": 155,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.31957905760801,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 890,
+      "text": "\n同时使用 P 字和 E 字编程 M66（即同时选定模拟输入和数字输入）属于错误行为。在 LinuxCNC 中，这些输入未在实\n时环境中被监控，因此不应将其用于对时间要求严格的场合。\n通过在加载运动控制器时使用 num_dio 或 num_aio 参数，可增加 I/O 数量。 有关更多信息，请参阅 Motion 小节。",
+      "document_id": 146,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6633389592170715,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 935,
+      "text": "\n编号程序默认启用，可通过在 .ini 文件的 [RS274NGC] 小节中添加 DISABLE_FANUC_STYLE_SUB = 1 来禁用。\n注意\n带编号的主程序与子程序定义及调用，在语法和执行方式上均不同于传统的rs274ngc。为减少混淆的可能性，若混合使\n用一种风格的定义与另一种风格的调用，解释器将报错。",
+      "document_id": 147,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6615504026412964,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1709,
+      "text": "Saving the HAL configuration \n截至目前，我们对halcmd所做过的大部分操作，仅仅是使用'show'命令查看内容。 然而，其中有两个命令实际上改变了\n系统状态。 随着我们利用HAL设计更复杂的系统，将使用大量命令来精确配置所需功能。 HAL拥有极强的记忆能力，会\n一直保留该配置，直至我们将其关闭。 但下次启动时呢？ 我们并不希望每次使用系统时都手动输入一连串命令。",
+      "document_id": 158,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.29209256482556,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1659,
+      "text": "\n• u32 — 32位无符号整数，合法取值范围为0至4,294,967,295\n• s32 — 32位有符号整数，合法取值范围为-2,147,483,647至\n+2,147,483,647\n函数：\n真实硬件组件通常会立即响应其输入信号。 例如，若伺服放大器的输入电压发生变化，则其输出也会自动随之变化。 但\n软件组件无法“自动”响应。",
+      "document_id": 157,
+      "chunk_index": 54,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.479584073915152,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1046,
+      "text": "目前从 G 代码设置 HAL 引脚的唯一方式仍是 M62-M65、\nM67、M68 及自定义的 M100-M199 代码。 注意：所读取的值不会实时更新，通常返回的是 G 代码程序启动时刻该引\n脚上的值。可通过强制状态同步来绕过此限制。",
+      "document_id": 149,
+      "chunk_index": 71,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.660000205039978,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1745,
+      "text": "本例中，函数 siggen.0.update 用于更新信号发生器的输出。\n每次执行该函数时，它都会计算正弦、余弦、三角波及方波输出的值。为生成平滑信号，该函数需按特定时间间隔运行。\n第一个信号 stepgen.capture_position 用于位置反馈。 它捕获一个内部计数器的值，该计数器在脉冲生成时对步进脉\n冲进行计数。 假设无丢步，则该计数器指示电机的位置。",
+      "document_id": 158,
+      "chunk_index": 73,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.413300714325434,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 6072.94510002248
+}

@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-0573241ac5605e8e-chunk-v1",
+  "question": "M72指令在恢复模态状态时，为何要先恢复距离单位模式（G20/G21）再恢复进给率（F）？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "因为进给率（F）的解释依赖于当前的距离单位设置（mm/in），必须先确保距离模式已正确恢复，才能使进给值被正确解释。",
+  "gold_evidence": [
+    {
+      "source": "gcode__m-code_zh.pdf",
+      "text": "\nM72 Restore Modal State\n可通过执行 'M72' 来恢复 Modal state saved with an 'M70' 代码。\n对 G20/G21 的处理被特别对待，因为进给速率的解释方式取决于 G20/G21：若恢复操作即将更改长度单位（毫米/英寸）\n，则 ‘M72’ 将首先恢复距离模式，然后恢复包括进给在内的所有其他状态，以确保进给值在正确的单位设置下被解释。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gcode__m-code_zh.pdf\n依赖它，因为它可能会被移除。M72 Restore Modal State可通过执行 'M72' 来恢复 Modal state saved with an 'M70' 代码。对 G20/G21 的处理被特别对待，因为进给速率的解释方式取决于 G20/G21：若恢复操作即将更改长度单位（毫米/英寸），则 ‘M72’ 将首先恢复距离模式，然后恢复包括进给在内的所有其他状态，以确保进给值在正确的单位设\n\n【资料2】\n来源：gcode__m-code_zh.pdf\n首先恢复距离模式，然后恢复包括进给在内的所有其他状态，以确保进给值在正确的单位设置下被解释。在未于该层级执行过 'M70' 保存操作的情况下执行 'M72'，将构成错误。以下示例演示了使用 'M70' 和 'M72' 在子程序调用前后显式保存并恢复模态状态。请注意，'imperialsub' 子程序并不“知晓”M7x 功能，因此可不经修改直接使用：O<showstate> 子程序\n(DEBUG, \n\n【资料3】\n来源：gcode__m-code_zh.pdf\n' 将恢复调用者状态\nO<imperialsub> endsub; 主程序\ng21 (公制)\ng90 (绝对坐标)\nf200 (高速)\nS2500 (高转速)\n(debug, 在主程序中，当前状态：)\no<showstate> 调用\no<imperialsub> 调用\n(debug, 返回主程序，当前状态：)\no<showstate> 调用\nm2M98 and M99解释器支持Fanuc风格的主程\n\n【资料4】\n来源：gcode__m-code_zh.pdf\n保存当前调用层级的模态状态，请编写 'M70'。一旦使用 'M70' 保存了模态状态，即可通过执行 'M72' 将其精确恢复至该状态。一对 'M70' 和 'M72' 指令通常用于 防止子程序内意外发生模态变更。• 当前 G20/G21 设置（英制/公制）• 选定平面（G17/G18/G19 G17.1,G18.1,G19.1）• 刀具半径补偿状态（G40,G41,G42,G41.1,G42,1）\n\n【资料5】\n来源：gcode__m-code_zh.pdf\n call context, restore on return or endsub)\ng20（英制单位）\ng91（增量模式）\nF5（低进给率）\nS300（低主轴转速）\n（调试中，在子程序内，当前状态：）\no<showstate> 调用; 注意 - 此处不需要 M72 - 下一个 endsub 或显式的 'return' 将恢复调用者状态\nO<imperialsub> endsub; 主程序\ng2\n【用户问题】\nM72指令在恢复模态状态时，为何要先恢复距离单位模式（G20/G21）再恢复进给率（F）？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 740,
+      "text": "依赖它，因为它可能会被移除。M72 Restore Modal State可通过执行 'M72' 来恢复 Modal state saved with an 'M70' 代码。对 G20/G21 的处理被特别对待，因为进给速率的解释方式取决于 G20/G21：若恢复操作即将更改长度单位（毫米/英寸），则 ‘M72’ 将首先恢复距离模式，然后恢复包括进给在内的所有其他状态，以确保进给值在正确的单位设",
+      "document_id": 146,
+      "chunk_index": 47,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.842728853225708,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 741,
+      "text": "首先恢复距离模式，然后恢复包括进给在内的所有其他状态，以确保进给值在正确的单位设置下被解释。在未于该层级执行过 'M70' 保存操作的情况下执行 'M72'，将构成错误。以下示例演示了使用 'M70' 和 'M72' 在子程序调用前后显式保存并恢复模态状态。请注意，'imperialsub' 子程序并不“知晓”M7x 功能，因此可不经修改直接使用：O<showstate> 子程序\n(DEBUG, ",
+      "document_id": 146,
+      "chunk_index": 48,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8141092658042908,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 748,
+      "text": "' 将恢复调用者状态\nO<imperialsub> endsub; 主程序\ng21 (公制)\ng90 (绝对坐标)\nf200 (高速)\nS2500 (高转速)\n(debug, 在主程序中，当前状态：)\no<showstate> 调用\no<imperialsub> 调用\n(debug, 返回主程序，当前状态：)\no<showstate> 调用\nm2M98 and M99解释器支持Fanuc风格的主程",
+      "document_id": 146,
+      "chunk_index": 55,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8084577322006226,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 735,
+      "text": "保存当前调用层级的模态状态，请编写 'M70'。一旦使用 'M70' 保存了模态状态，即可通过执行 'M72' 将其精确恢复至该状态。一对 'M70' 和 'M72' 指令通常用于 防止子程序内意外发生模态变更。• 当前 G20/G21 设置（英制/公制）• 选定平面（G17/G18/G19 G17.1,G18.1,G19.1）• 刀具半径补偿状态（G40,G41,G42,G41.1,G42,1）",
+      "document_id": 146,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8040149211883545,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 747,
+      "text": " call context, restore on return or endsub)\ng20（英制单位）\ng91（增量模式）\nF5（低进给率）\nS300（低主轴转速）\n（调试中，在子程序内，当前状态：）\no<showstate> 调用; 注意 - 此处不需要 M72 - 下一个 endsub 或显式的 'return' 将恢复调用者状态\nO<imperialsub> endsub; 主程序\ng2",
+      "document_id": 146,
+      "chunk_index": 54,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7799848318099976,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 19.121199962683022,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "因为进给率（F）数值的解释依赖于当前距离单位模式（G20/G21）：若先恢复F再恢复G20/G21，F值将按错误的单位（如毫米/英寸）被解析，导致实际进给速率偏差。M72必须先恢复距离模式，再恢复F及其他状态，以确保F在正确的单位设置下被解释。【资料1】【资料4】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-a25ec536-6114-953d-9fb8-f68f0133eb7c",
+    "choices": [
+      {
+        "message": {
+          "content": "因为进给率（F）数值的解释依赖于当前距离单位模式（G20/G21）：若先恢复F再恢复G20/G21，F值将按错误的单位（如毫米/英寸）被解析，导致实际进给速率偏差。M72必须先恢复距离模式，再恢复F及其他状态，以确保F在正确的单位设置下被解释。【资料1】【资料4】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855955,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1021,
+      "completion_tokens": 94,
+      "prompt_tokens": 927,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1021,
+    "completion_tokens": 94,
+    "prompt_tokens": 927,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 2593.795799999498,
+  "finished_at": "2026-11-28 16:52:38"
+}

@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-86f388c6b22f4e09-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 85,
+      "text": "无需更改此数值。[HAL] section• HALFILE = example.hal — 启动时执行文件 'example.hal'。若多次指定 HALFILE，则按其在 INI 文件中出现的顺序依次解释这些文件。 HAL 文件是描述性的；HAL 文件中所描述内容的执行由嵌入其中的函数所属线程触发，而非由读取 HAL 文件本身触发。 几乎所有配置至少包含一个 HALFILE，而步进系统通常包含",
+      "document_id": 137,
+      "chunk_index": 84,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7855637669563293,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1094,
+      "text": "('my_component.idle-led','空闲指示灯')value = hal.get_value('halui.program.is-idle')\nprint('value 是一个',type(value),'类型的值，其值为',value)Switch Tabs with HAL Pins# GladeVCP面板的HAL引脚在user_live_update运行时尚未就绪\n# 若要读",
+      "document_id": 151,
+      "chunk_index": 126,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7615334987640381,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1049,
+      "text": "hal'，但也可以是任意合法的文件名。 这些命令在界面构建完成后执行，从而确保部件（widget）的 HAL 引脚已就绪可用。 您可在 INI 文件中多次使用 'POSTGUI_HALFILE=<filename>' 行。 它们将按其在 INI 文件中出现的顺序依次执行。有关可改变 AXIS 工作方式的 INI 文件设置的更多信息，请参阅 INI 配置章节的 Display Section。Pro",
+      "document_id": 151,
+      "chunk_index": 81,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7596499919891357,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 867,
+      "text": "- 当前重映射堆栈的层级。每个块中的重映射操作会使重映射层级加一。用于调试。HAL pins and INI values若在 INI file 中启用，则 G 代码可访问 INI 文件条目值和 HAL 引脚值。• '#<_ini[section]name>' 返回 INI 文件中对应项的值。-----------------------------------------------------",
+      "document_id": 149,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7562339305877686,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1433,
+      "text": "此外，还有一种（相对较新）名为 hal_port 的引脚类型，用于字节流；以及一种称为hal_stream 的框架，用于交换更复杂的数据（它使用私有共享内存区域，而非 HAL 引脚）。 后两种类型使用频率相对较低。使用 HAL，您可以向该命名引脚发送一个信号。 HAL 的每个部分均可读取该引脚，该引脚保持该信号的值。 该值将持续有效，直至向同一命名引脚发送新信号以替换先前的值。 HAL 的核心消息",
+      "document_id": 157,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7555481195449829,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.691400018520653
+}

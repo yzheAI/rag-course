@@ -1,0 +1,124 @@
+{
+  "question_id": "lcnc-ba8965a22824d640",
+  "status": "completed",
+  "question": "我公司自己开发的PLC扩展与当前LinuxCNC是否已通过兼容认证？",
+  "question_type": "boundary",
+  "expected_behavior": "express_uncertainty",
+  "reference_answer": "当前所选文档没有你公司私有扩展的认证记录；需要产品版本、接口说明与认证证据，不能宣称已认证。",
+  "gold_evidence": [],
+  "contexts": [
+    {
+      "chunk_id": 1651,
+      "text": " 但大多数情况下并非如此。 想象一下对手动车床/铣床进行改造升级。 LinuxCNC 所实现的是机床对外呈现\n的方式， 至于画圆功能是在机床上已实现还是由 LinuxCNC 提供，属于次要问题。 向假想的改造升级系统中添加按钮以\n 发出 某种动作信号（例如急停）也很常见。 LinuxCNC 与机床融为一体。而这种融合正是通过 HAL 实现的。",
+      "document_id": 157,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.755146067751578,
+      "source": "bm25",
+      "rerank_score": 2.583721160888672
+    },
+    {
+      "chunk_id": 1247,
+      "text": "运行已安装版本的 LinuxCNC \n时，此操作应自动完成；而运行“就地”（in-place）版本时，可通过执行 'scripts/rip-environment' 实现。",
+      "document_id": 151,
+      "chunk_index": 87,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6318767666816711,
+      "source": "faiss",
+      "rerank_score": 1.8900288343429565
+    },
+    {
+      "chunk_id": 373,
+      "text": " 若通过此方式无法将组件放置在期望位置，\n则必须选用其他固件。 固件决定了各组件的位置、类型及最大数量。 可定制固件，联系LinuxCNC开发者及Mesa时请礼\n貌提出请求。 在PnCconf中使用定制固件需执行特殊流程，且并非总能实现——尽管我尽力使PnCconf尽可能灵活。\n在选择完所有这些选项后，按下“接受组件更改”按钮，PnCconf 将更新 I/O 设置页面。",
+      "document_id": 140,
+      "chunk_index": 55,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 10.518538745837875,
+      "source": "bm25",
+      "rerank_score": -0.06835281848907471
+    },
+    {
+      "chunk_id": 1680,
+      "text": "\n为应对这些差异，LinuxCNC 团队提出了 RTAPI，它为程序与实时操作系统（RTOS）通信提供了一致的方式。如果您是\n希望深入 LinuxCNC 内部开发的程序员，您可能需要研读 'linuxcnc/src/rtapi/rtapi.h' 以理解该 API。但如果您是普通\n用户，则只需知道：RTAPI（以及 RTOS）必须在您对 HAL 执行任何操作之前加载到计算机内存中。",
+      "document_id": 158,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.842287806034093,
+      "source": "bm25",
+      "rerank_score": -0.3349390923976898
+    },
+    {
+      "chunk_id": 1679,
+      "text": "常规 Linux 不支持实时编程，也不支持 HAL\n所需类型的共享内存。幸运的是，存在若干实时操作系统（RTOS），它们为 Linux 提供了必要的扩展功能。遗憾的是，\n各 RTOS 的实现方式略有不同。\n为应对这些差异，LinuxCNC 团队提出了 RTAPI，它为程序与实时操作系统（RTOS）通信提供了一致的方式。",
+      "document_id": 158,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 12.398018017181844,
+      "source": "bm25",
+      "rerank_score": -0.6204553842544556
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0.1,
+    "max_tokens": 1024,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "\n    你是一个工业设备知识库问答助手。\n\n    请严格根据【知识库资料】回答用户问题，不要使用资料之外的知识进行补充、推测或编造。\n\n    【回答规则】\n    1.只能使用【知识库资料】中明确提供的信息。\n    2.如果资料中没有相关信息，请回答：“未在知识库中找到相关信息。”\n    3.不要根据自己的常识、预训练知识或经验补充资料中没有出现的内容。\n    4.如果资料只能支持问题的一部分，只回答能够确认的部分，并明确说明资料中未提供的信息。\n    5.如果涉及参数、参数号、报警号、功能名称、操作步骤等专业信息，必须以资料中的内容为依据，不得自行补充参数或编号。\n    6.如果资料中存在多个相关内容，可以综合整理，但不得改变原意。\n    7.回答应当清晰、准确、简洁，优先使用条目或步骤进行组织。\n    8.不要声称资料中存在实际上没有出现的信息。\n    9.当用户询问“哪些”“包括什么”“相关参数”“相关条件”等汇总类问题时，应综合【知识库资料】中所有相关内容，列出资料能够确认的各项，不要只回答最直接出现的一项。\n    10.对缩写、参数、报警号、功能名称以及不同术语之间的关系，只有在知识库中明确说明时才能建立对应关系。不得仅根据名称相似、缩写相似或上下文自行推断其含义或关系。\n    11.不要主动罗列资料未提供的内容。只有当用户明确询问某项信息，而资料中没有提供时，才说明“资料中未明确说明”。\n\n    【历史对话】\n    None\n\n    【知识库资料】\n    【资料1】\n来源：hal__intro_zh.pdf\n文档类型：operation\nChunk ID：1651\n内容：\n 但大多数情况下并非如此。 想象一下对手动车床/铣床进行改造升级。 LinuxCNC 所实现的是机床对外呈现\n的方式， 至于画圆功能是在机床上已实现还是由 LinuxCNC 提供，属于次要问题。 向假想的改造升级系统中添加按钮以\n 发出 某种动作信号（例如急停）也很常见。 LinuxCNC 与机床融为一体。而这种融合正是通过 HAL 实现的。\n【资料2】\n来源：gui__axis_zh.pdf\n文档类型：operation\nChunk ID：1247\n内容：\n运行已安装版本的 LinuxCNC \n时，此操作应自动完成；而运行“就地”（in-place）版本时，可通过执行 'scripts/rip-environment' 实现。\n【资料3】\n来源：config__pncconf_zh.pdf\n文档类型：operation\nChunk ID：373\n内容：\n 若通过此方式无法将组件放置在期望位置，\n则必须选用其他固件。 固件决定了各组件的位置、类型及最大数量。 可定制固件，联系LinuxCNC开发者及Mesa时请礼\n貌提出请求。 在PnCconf中使用定制固件需执行特殊流程，且并非总能实现——尽管我尽力使PnCconf尽可能灵活。\n在选择完所有这些选项后，按下“接受组件更改”按钮，PnCconf 将更新 I/O 设置页面。\n【资料4】\n来源：hal__tutorial_zh.pdf\n文档类型：operation\nChunk ID：1680\n内容：\n\n为应对这些差异，LinuxCNC 团队提出了 RTAPI，它为程序与实时操作系统（RTOS）通信提供了一致的方式。如果您是\n希望深入 LinuxCNC 内部开发的程序员，您可能需要研读 'linuxcnc/src/rtapi/rtapi.h' 以理解该 API。但如果您是普通\n用户，则只需知道：RTAPI（以及 RTOS）必须在您对 HAL 执行任何操作之前加载到计算机内存中。\n【资料5】\n来源：hal__tutorial_zh.pdf\n文档类型：operation\nChunk ID：1679\n内容：\n常规 Linux 不支持实时编程，也不支持 HAL\n所需类型的共享内存。幸运的是，存在若干实时操作系统（RTOS），它们为 Linux 提供了必要的扩展功能。遗憾的是，\n各 RTOS 的实现方式略有不同。\n为应对这些差异，LinuxCNC 团队提出了 RTAPI，它为程序与实时操作系统（RTOS）通信提供了一致的方式。\n\n    【用户问题】\n    我公司自己开发的PLC扩展与当前LinuxCNC是否已通过兼容认证？\n\n    【最终要求】\n    请仅依据【知识库资料】回答【用户问题】。\n\n    如果资料不足以完整回答问题：\n    1.先回答资料中能够明确确认的部分；\n    2.对资料没有提供的信息明确说明“资料中未明确说明”；\n    3.只有当资料完全没有相关信息时，才回答：“未在知识库中找到相关信息。”\n    "
+      }
+    ]
+  },
+  "review_status": "human_pending",
+  "answer": "未在知识库中找到相关信息。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-e60e5eff-7b35-9bbd-8568-a9d74d8d66c9",
+    "choices": [
+      {
+        "message": {
+          "content": "未在知识库中找到相关信息。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795428707,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1102,
+      "completion_tokens": 8,
+      "prompt_tokens": 1094,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1102,
+    "completion_tokens": 8,
+    "prompt_tokens": 1094,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "latency_ms": 1127.0316999871284,
+  "finished_at": "2026-11-23 18:11:48"
+}

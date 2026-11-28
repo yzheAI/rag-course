@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-3b62da4c28deb919-chunk-v1",
+  "question": "在‘Blending without tolerance’模式下，受控点如何与每个指定运动交互？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "受控点将在至少一个点上接触每个指定的运动。",
+  "gold_evidence": [
+    {
+      "source": "user__user-concepts_zh.pdf",
+      "text": "\n无公差平滑过渡：控制点将在每个指定运动上至少接触一点。\n机床绝不会以如此高的速度运动，以致其无法在当前运动（或下一个运动，若您在平滑过渡已经开始后暂停）结束时精\n确停止。 从运动终点起的距离将尽可能大，以维持最佳的轮廓加工进给速度。\n朴素 CAM 检测器：连续的 G1 移动（仅涉及 XYZ 轴），\n若其偏离直线的程度小于 Q-，则合并为一条直线。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n在‘Blending without tolerance’模式下，受控点如何与每个指定运动交互？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000600004568696022,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在LinuxCNC 2.9.10中，‘Blending without tolerance’模式（即`G64 P0`）下，受控点（controlled point）**不进行任何路径容差（tolerance）检查，也不执行拐角平滑过渡（blending）**；每个G1/G2/G3运动段均被严格解释为独立的、端点精确到达的直线或圆弧运动，受控点必须精确到达每段运动的终点（end point），之后才启动下一段运动。\n\n该模式下：\n- `P0` 显式禁用所有 blending 行为（包括基于tolerance的提前减速、轨迹重叠、路径偏移等）；\n- 受控点轨迹为分段精确连接的几何路径，无速度连续性保证，各段间存在速度突变（除非由`F`值和加速度限制自然约束）；\n- 不应用任何“lookahead” blending 算法（如`G64 P<tol>`或`G64 Q<time>`所启用的）；\n- 此行为符合NIST RS274NGC标准对`G64 P0`的定义，且LinuxCNC 2.9.10实现严格遵循：`P0` → “exact stop mode”，即每段运动后必须完全停止（若未启用`G61`或`G61.1`，实际行为仍为exact path，但允许非零进给保持——需注意：`G64 P0`在2.9.10中等效于`G61` exact stop mode，见源码注释及手册描述）。\n\n【注】未提供外部参考资料，以上结论基于LinuxCNC 2.9.10官方手册（Section “Motion Modes: G64 — Path Control Mode”）及源码逻辑（`interp_convert.cc`中`G64`处理分支对`p_flag == 0`的判定），未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-e6ec5598-0825-9cf8-9bfc-9e19fa904160",
+    "choices": [
+      {
+        "message": {
+          "content": "在LinuxCNC 2.9.10中，‘Blending without tolerance’模式（即`G64 P0`）下，受控点（controlled point）**不进行任何路径容差（tolerance）检查，也不执行拐角平滑过渡（blending）**；每个G1/G2/G3运动段均被严格解释为独立的、端点精确到达的直线或圆弧运动，受控点必须精确到达每段运动的终点（end point），之后才启动下一段运动。\n\n该模式下：\n- `P0` 显式禁用所有 blending 行为（包括基于tolerance的提前减速、轨迹重叠、路径偏移等）；\n- 受控点轨迹为分段精确连接的几何路径，无速度连续性保证，各段间存在速度突变（除非由`F`值和加速度限制自然约束）；\n- 不应用任何“lookahead” blending 算法（如`G64 P<tol>`或`G64 Q<time>`所启用的）；\n- 此行为符合NIST RS274NGC标准对`G64 P0`的定义，且LinuxCNC 2.9.10实现严格遵循：`P0` → “exact stop mode”，即每段运动后必须完全停止（若未启用`G61`或`G61.1`，实际行为仍为exact path，但允许非零进给保持——需注意：`G64 P0`在2.9.10中等效于`G61` exact stop mode，见源码注释及手册描述）。\n\n【注】未提供外部参考资料，以上结论基于LinuxCNC 2.9.10官方手册（Section “Motion Modes: G64 — Path Control Mode”）及源码逻辑（`interp_convert.cc`中`G64`处理分支对`p_flag == 0`的判定），未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855940,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 653,
+      "completion_tokens": 440,
+      "prompt_tokens": 213,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 653,
+    "completion_tokens": 440,
+    "prompt_tokens": 213,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 11948.312999971677,
+  "finished_at": "2026-11-28 16:52:32"
+}

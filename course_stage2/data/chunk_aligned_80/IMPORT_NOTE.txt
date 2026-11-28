@@ -1,0 +1,2 @@
+导入副本更新testset.json字节校验：当前JSON排版与初始哈希不一致。已核对80条question/answer/relevant_chunks与evalset逐题一致，未改题目、答案或证据。旧哈希：a4f3847f85538646abcc4c909c07b341bb994b9a1858376160ba2b60a3f551a8
+新哈希：7b3ebdfb0b2e10cd12fe221a65e6e4a4f415956b5551e0209ea914928e51cf29

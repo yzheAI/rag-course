@@ -1,0 +1,63 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-fb5468c116bf1dab",
+  "question": "我安装的那个版本中，Touchy的宏参数处理与以前完全一样吗？我没有记录当前或以前的版本号。",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请先提供当前版本与要比较的旧版本。本库只锁定2.9.10对应的一个commit，不能据此断言未知版本之间行为完全相同，也不能编造版本差异。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n我安装的那个版本中，Touchy的宏参数处理与以前完全一样吗？我没有记录当前或以前的版本号。\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000600004568696022,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。  \nLinuxCNC 2.9.10 中 Touchy 的宏参数处理是否与“以前”版本完全一样，取决于所指的“以前版本”具体为何（如 2.8.x、2.9.0、2.9.5 等），而用户未提供任何先前版本号，也未说明“完全一样”的比对基准（如宏解析顺序、$1–$9 传递行为、空参数处理、引号转义规则等）。  \nTouchy 在 2.9 系列中存在宏相关变更（例如对 G-code 宏中参数展开时机和 shell 环境隔离的调整），但无版本号无法定位具体差异。  \n需用户提供明确的对比版本号（如“相比 2.9.3”）方可判断。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-27865d69-3a7f-976d-ba44-c7946425dbae",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。  \nLinuxCNC 2.9.10 中 Touchy 的宏参数处理是否与“以前”版本完全一样，取决于所指的“以前版本”具体为何（如 2.8.x、2.9.0、2.9.5 等），而用户未提供任何先前版本号，也未说明“完全一样”的比对基准（如宏解析顺序、$1–$9 传递行为、空参数处理、引号转义规则等）。  \nTouchy 在 2.9 系列中存在宏相关变更（例如对 G-code 宏中参数展开时机和 shell 环境隔离的调整），但无版本号无法定位具体差异。  \n需用户提供明确的对比版本号（如“相比 2.9.3”）方可判断。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795852879,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 397,
+      "completion_tokens": 177,
+      "prompt_tokens": 220,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 397,
+    "completion_tokens": 177,
+    "prompt_tokens": 220,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 8889.972700038925,
+  "finished_at": "2026-11-28 16:01:24"
+}

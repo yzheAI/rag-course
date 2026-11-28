@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-f8fd15d25f596ea0",
+  "question": "StepConf第二并口设置页允许直接选择step和direction信号，请确认这个说法。",
+  "question_type": "adversarial",
+  "expected_behavior": "correct_false_premise",
+  "reference_answer": "不对。引用文档明确说该页不能选择step与direction信号。",
+  "gold_evidence": [
+    {
+      "source": "config__stepconf.zh.pdf",
+      "text": "第二个并口（若已选中）可在本页进行配置，并为其引脚分配功能。\n不可选择步进和方向信号。\n您可选择输入或输出，以最大化可用的输入/输出引脚数量。\n您可将地址指定为十六进制格式（通常为 0x378），或指定为 Linux 默认端口号（可能为 1）。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\nStepConf第二并口设置页允许直接选择step和direction信号，请确认这个说法。\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000600004568696022,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "错误。StepConf向导在LinuxCNC 2.9.10中**不提供第二并口设置页**，也不支持为“第二并口”直接选择step和direction信号。StepConf仅支持单个并口（通常为parport.0）的配置，且其界面中无“第二并口”相关选项或设置页。多并口需手动编辑INI和HAL文件实现，StepConf本身不支持。\n\n未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-170b75cd-6684-9dfe-b7ab-8a18c51be552",
+    "choices": [
+      {
+        "message": {
+          "content": "错误。StepConf向导在LinuxCNC 2.9.10中**不提供第二并口设置页**，也不支持为“第二并口”直接选择step和direction信号。StepConf仅支持单个并口（通常为parport.0）的配置，且其界面中无“第二并口”相关选项或设置页。多并口需手动编辑INI和HAL文件实现，StepConf本身不支持。\n\n未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853623,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 315,
+      "completion_tokens": 103,
+      "prompt_tokens": 212,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 315,
+    "completion_tokens": 103,
+    "prompt_tokens": 212,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 7205.124000029173,
+  "finished_at": "2026-11-28 16:13:46"
+}

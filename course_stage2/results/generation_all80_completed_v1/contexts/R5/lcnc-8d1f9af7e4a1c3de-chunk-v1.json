@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-8d1f9af7e4a1c3de-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 1789,
+      "text": "INI 文件的 [HAL] 小节指定\nHAL 文件的加载顺序（当使用多个 HAL 文件时）。HAL=xxx.hal 文件加载完毕后，随即加载图形用户界面（GUI），随\n后加载 POSTGUI=.xxx.hal 文件。若您创建了带 HAL 引脚的 PyVCP 或 GladeVCP 对象，则必须使用 postgui HAL 文\n件来连接这些引脚。",
+      "document_id": 159,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 45.811046582749114,
+      "source": "bm25",
+      "rerank_score": 6.832919597625732
+    },
+    {
+      "chunk_id": 1548,
+      "text": "HAL Files \n若您使用步进电机配置向导生成了您的配置，则您的配置目录中最多会有三个 HAL 文件。\n• 'my-mill.hal'（若您的配置名为 'my-mill'）此文件最先加载，若您使用了步进电机配置向导，则不应修改此文件。\n• 'custom.hal' 此文件在 GUI 加载前加载。\n您应在此处放置希望在 GUI 加载前加载的自定义 HAL 命令。",
+      "document_id": 155,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 80.86922543918215,
+      "source": "bm25",
+      "rerank_score": 6.826802730560303
+    },
+    {
+      "chunk_id": 1370,
+      "text": " 当 GMOCCAPY 启动时，它会为图形用户界\n面创建 HAL 引脚，然后执行 INI 文件中指定的名为 post-GUI HAL 的文件：\n[HAL]\nPOSTGUI_HALFILE=<filename>\n通常 <filename> 是配置的基本名称加上 _postgui.hal、e.g、lathe_postgui.hal，但也可以是任何合法的文件名。 这\n些命令在界面构建完成后执行，从而确保小部件的 HAL 引脚已可用。",
+      "document_id": 152,
+      "chunk_index": 67,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 45.662838471615835,
+      "source": "bm25",
+      "rerank_score": 5.203319072723389
+    },
+    {
+      "chunk_id": 1254,
+      "text": " 通常 '<filename>' 为配置文件的基本名称加上 '_postgui' 再加上 '.hal'， \n例如 'lathe_postgui.hal'，但也可以是任意合法的文件名。 这些命令在界面构建完成后执行，从而确保部件（widget）\n的 HAL 引脚已就绪可用。 您可在 INI 文件中多次使用 'POSTGUI_HALFILE=<filename>' 行。",
+      "document_id": 151,
+      "chunk_index": 94,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 49.69058216444454,
+      "source": "bm25",
+      "rerank_score": 4.648151397705078
+    },
+    {
+      "chunk_id": 1179,
+      "text": "\n• '校准' - 启动校准助手（emccalib.tcl）。\n校准读取HAL文件，并对每个使用INI文件中[AXIS_L]、[JOINT_N]、[SPINDLE_S]或[TUNE]节内变量的'setp'指令，创建\n一个可编辑和测试的条目。\n• '显示HAL配置' - 打开HAL配置窗口，您可在其中监控HAL组件、引脚、参数、信号、函数和线程。",
+      "document_id": 151,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7497397661209106,
+      "source": "faiss",
+      "rerank_score": 4.44476842880249
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1548,
+      "text": "HAL Files \n若您使用步进电机配置向导生成了您的配置，则您的配置目录中最多会有三个 HAL 文件。\n• 'my-mill.hal'（若您的配置名为 'my-mill'）此文件最先加载，若您使用了步进电机配置向导，则不应修改此文件。\n• 'custom.hal' 此文件在 GUI 加载前加载。\n您应在此处放置希望在 GUI 加载前加载的自定义 HAL 命令。",
+      "document_id": 155,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 80.86922543918215,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1253,
+      "text": "Advanced Configuration \n当 AXIS 启动时，它首先为 GUI 创建 HAL 引脚，然后执行 INI 文件中指定的 HAL 文件：'\n[HAL]POSTGUI_HALFILE=<filename>'。 通常 '<filename>' 为配置文件的基本名称加上 '_postgui' 再加上 '.hal'， \n例如 'lathe_postgui.hal'，但也可以是任意合法的文件名。",
+      "document_id": 151,
+      "chunk_index": 93,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 51.323202544225396,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1789,
+      "text": "INI 文件的 [HAL] 小节指定\nHAL 文件的加载顺序（当使用多个 HAL 文件时）。HAL=xxx.hal 文件加载完毕后，随即加载图形用户界面（GUI），随\n后加载 POSTGUI=.xxx.hal 文件。若您创建了带 HAL 引脚的 PyVCP 或 GladeVCP 对象，则必须使用 postgui HAL 文\n件来连接这些引脚。",
+      "document_id": 159,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 45.811046582749114,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1254,
+      "text": " 通常 '<filename>' 为配置文件的基本名称加上 '_postgui' 再加上 '.hal'， \n例如 'lathe_postgui.hal'，但也可以是任意合法的文件名。 这些命令在界面构建完成后执行，从而确保部件（widget）\n的 HAL 引脚已就绪可用。 您可在 INI 文件中多次使用 'POSTGUI_HALFILE=<filename>' 行。",
+      "document_id": 151,
+      "chunk_index": 94,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 49.69058216444454,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1370,
+      "text": " 当 GMOCCAPY 启动时，它会为图形用户界\n面创建 HAL 引脚，然后执行 INI 文件中指定的名为 post-GUI HAL 的文件：\n[HAL]\nPOSTGUI_HALFILE=<filename>\n通常 <filename> 是配置的基本名称加上 _postgui.hal、e.g、lathe_postgui.hal，但也可以是任何合法的文件名。 这\n些命令在界面构建完成后执行，从而确保小部件的 HAL 引脚已可用。",
+      "document_id": 152,
+      "chunk_index": 67,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 45.662838471615835,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1369,
+      "text": "\n注意\n您必须在您的 postgui.hal 文件中完成所有到 GMOCCAPY 引脚的连接。 当 GMOCCAPY 启动时，它会为图形用户界\n面创建 HAL 引脚，然后执行 INI 文件中指定的名为 post-GUI HAL 的文件：\n[HAL]\nPOSTGUI_HALFILE=<filename>\n通常 <filename> 是配置的基本名称加上 _postgui.hal、e.g、lathe_postgui.hal，但也可以是任何合法的文件名。",
+      "document_id": 152,
+      "chunk_index": 66,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 49.72751583389451,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1270,
+      "text": "user_hal_pins() \nAXIS 图形界面包含一个无操作（占位符）函数，名为 'user_hal_pins()'。 该函数在 .axisrc 文件被调用之后、任何 \nGladeVCP 面板 / 嵌入式标签初始化之前立即执行。",
+      "document_id": 151,
+      "chunk_index": 110,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 37.28762608561525,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1725,
+      "text": " 现在可以启动halmeter了。\nHalmeter 选择窗口\nHalmeter Select Window\n该对话框包含三个标签页。第一个标签页显示系统中的所有HAL引脚。 第二个标签页显示所有信号，第三个标签页显示\n所有参数。 我们希望首先查看引脚siggen.0.cosine，因此请单击它，然后单击“关闭”按钮。 探针选择对话框将关闭，\n此时仪表显示效果类似于下图。",
+      "document_id": 158,
+      "chunk_index": 53,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8186801671981812,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 428,
+      "text": "它在配置命名的 HAL 文件之后运行。\n• custom_postgui.hal 用于必须在 AXIS 加载后或独立运行的 PyVCP 显示界面加载后运行的命令。\n• custom_gvcp.hal 用于必须在 GladeVCP 加载后运行的命令。\n• shutdown.hal 用于 LinuxCNC 以受控方式关机时运行的命令。",
+      "document_id": 140,
+      "chunk_index": 110,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 62.64684265913986,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1354,
+      "text": "User Created Messages \n以下三行用于定义用户弹出消息对话框：\nMESSAGE_TEXT    = The text to be displayed, may be pango markup formatted\nMESSAGE_TYPE    = \"status\" , \"okdialog\" , \"yesnodialog\"\nMESSAGE_PINNAME = is the name of the HAL pin group to be created\n消息支持 Pango 标记语言。有关该标记语言的详细信息，请参见 Pango 标记\n(https://developer.gnome.org/pango/stable/PangoMarkupFormat.html)。",
+      "document_id": 152,
+      "chunk_index": 51,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7756281495094299,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1291,
+      "text": "Creating new HAL Component and Pins \nmycomp = hal.component('my_component')\nmycomp.newpin('idle-led',hal.HAL_BIT,hal.HAL_IN)\nmycomp.newpin('pause-led',hal.HAL_BIT,hal.HAL_IN)\nmycomp.ready()\nhal.new_sig('空闲指示灯',hal.HAL_BIT)\nhal.connect('halui.program.is-idle','空闲指示灯')\nhal.connect('my_component.idle-led','空闲指示灯')\nvalue = hal.get_value('halui.program.is-idle')\nprint('value 是一个',type(value),'类型的值，其值为',value)",
+      "document_id": 151,
+      "chunk_index": 131,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 55.811674299649574,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1353,
+      "text": "User Created Messages \n以下三行用于定义用户弹出消息对话框：\nMESSAGE_TEXT    = The text to be displayed, may be pango markup formatted\nMESSAGE_TYPE    = \"status\" , \"okdialog\" , \"yesnodialog\"\nMESSAGE_PINNAME = is the name of the HAL pin group to be created\n消息支持 Pango 标记语言。",
+      "document_id": 152,
+      "chunk_index": 50,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7750926613807678,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 432,
+      "text": " 如果您对主 HAL 文件或 INI 文件进行了任何修改\n，这些修改将会丢失。 对 custom.hal 和 custom_postgui.hal 所做的修改不会被 StepConf 向导更改。 StepConf 将\n高亮显示最近一次构建的 lastconf。\n• “导入”——导入一个 Mach 配置文件，并尝试将其转换为 LinuxCNC 配置文件。",
+      "document_id": 141,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 54.619628255998876,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1549,
+      "text": "\n您应在此处放置希望在 GUI 加载前加载的自定义 HAL 命令。\n• 'custom_postgui.hal' 此文件在 GUI 加载后加载。\n您应在此处放置希望在 GUI 加载后加载的自定义 HAL 命令。 任何使用 PyVCP 小部件的 HAL 命令都必须放在此处。",
+      "document_id": 155,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 54.0897743428891,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1343,
+      "text": "\nEMBED_TAB_NAME = DRO\nEMBED_TAB_LOCATION = ntb_user_tabs\nEMBED_TAB_COMMAND = gladevcp -x {XID} dro.glade\nEMBED_TAB_NAME = Second user tab\nEMBED_TAB_LOCATION = ntb_preview\nEMBED_TAB_COMMAND = gladevcp -x {XID} vcp_box.glade\n您只需确保为每个选项卡或侧边面板包含所提及的这三行：\n• EMBED_TAB_NAME = 表示选项卡或侧边面板的名称，您可自行指定该名称，但此项必须存在！\n• EMBED_TAB_LOCATION = 您的程序在 GUI 中的放置位置，参见图 Embedded tab locations。",
+      "document_id": 152,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7559957504272461,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1290,
+      "text": "Creating new AXISUI HAL Pins \ndef user_hal_pins():\n    comp.newpin('my-new-in-pin', hal.HAL_BIT, hal.HAL_IN)\n    comp.ready()",
+      "document_id": 151,
+      "chunk_index": 130,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 46.997771894239406,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1179,
+      "text": "\n• '校准' - 启动校准助手（emccalib.tcl）。\n校准读取HAL文件，并对每个使用INI文件中[AXIS_L]、[JOINT_N]、[SPINDLE_S]或[TUNE]节内变量的'setp'指令，创建\n一个可编辑和测试的条目。\n• '显示HAL配置' - 打开HAL配置窗口，您可在其中监控HAL组件、引脚、参数、信号、函数和线程。",
+      "document_id": 151,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7497397661209106,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1400,
+      "text": "\n用户消息示例（INI文件）\nMESSAGE_TEXT = LUBE FAULT\nMESSAGE_TYPE = okdialog\nMESSAGE_PINNAME = lube-fault\nMESSAGE_TEXT = X SHEAR PIN BROKEN\nMESSAGE_TYPE = status\nMESSAGE_PINNAME = pin\n要连接这些新引脚，您需在 postgui HAL 文件中执行此操作。 以下是一些示例连接，用于将消息信号连接到 HAL 文件\n中的其他位置。",
+      "document_id": 152,
+      "chunk_index": 97,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.745985209941864,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 113,
+      "text": "HAL 文件中所描述\n内容的执行由嵌入其中的函数所属线程触发，而非由读取 HAL 文件本身触发。 几乎所有配置至少包含一个 HALFILE，\n而步进系统通常包含两个此类文件：i.e，其中一个指定通用步进配置（'core_stepper.hal'），另一个指定机床引脚连接\n（'xxx_pinout.hal'）。\n在 HALFILES 变量中指定的 HAL 文件通过搜索方式查找。",
+      "document_id": 137,
+      "chunk_index": 112,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 45.70655872208085,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1685,
+      "text": " 该命令显示有关 HAL 当前状态的信息。 要显示所有已安装的组件：\n已加载的 HAL 组件：\n    ID     类型  名称                                PID   状态\n    3      RT    siggen                                    ready\n    2      User  halcmd2177                          2177  ready\n由于 halcmd 本身也是一个 HAL 组件，因此它始终会出现在列表中。",
+      "document_id": 158,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7431435585021973,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 295.3626000089571
+}

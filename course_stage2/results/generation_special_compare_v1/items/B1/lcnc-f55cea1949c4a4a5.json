@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-f55cea1949c4a4a5",
+  "question": "只知道机器正在回零，能否断定锁存发生在上升沿还是下降沿？",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请先补充HOME_USE_INDEX；若未用索引脉冲，还需HOME_SEARCH_VEL与HOME_LATCH_VEL的符号。文档区分索引脉冲与回零开关的边沿条件，当前信息不足以唯一确定。",
+  "gold_evidence": [
+    {
+      "source": "config__ini-homing.zh.pdf",
+      "text": "(((HOME USE INDEX)))\n指定是否存在索引脉冲。\n若该标志为真（HOME_USE_INDEX = YES），LinuxCNC 将在索引脉冲的上升沿锁存。\n若为假，LinuxCNC 将在回零开关的上升沿或下降沿锁存（具体取决于 HOME_SEARCH_VEL 和 HOME_LATCH_VEL 的符号）。\n默认值为 NO。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__ini-homing_zh.pdf\nOFF 状态时，该关节即变为未回零状态。 对于驱动器断电后无法保持位置的任何关节，此设置均适用。 某些步进驱动器（尤其是微步驱动器）可能需要此设置。LOCKING_INDEXER若该关节为锁定式旋转分度器，则将在回零前解锁，并在回零后锁定。Immediate Homing若某关节无回零开关，或为旋转关节等无逻辑回零位置的关节，且您希望在 AXIS 图形界面中单击“全部回零”按钮时，该关节于当前位置\n\n【资料2】\n来源：config__stepconf_zh.pdf\nFinding MaximumAcceleration 设置加速度。• “回零位置” —该轴完成回零操作后机床所移动至的位置。对于无回零开关的机床，此即操作员在按下“回零”按钮前手动将机床移至的位置。若回零开关与限位开关共用，则必须从开关上移开至回零位置，否则将触发关节限位错误。• “工作台行程” —基于机床原点，该轴的行程范围。 回零位置必须位于“工作台行程”范围内，且不得等于“工作台行程”的任\n\n【资料3】\n来源：config__stepconf_zh.pdf\n下运行。 如果机床装有限位开关但没有回零开关， 则最好将限位开关用作回零开关 （e.g，在引脚分配中选择“最小限位 + X 回零”）。 如果机床完全没有开关，或因其他原因无法将限位 开关用作回零开关，则必须通过目测或使用对齐标记进行回零。目测回零的重复性不如使用开关回零，但仍可使软限位功能有效。Home and Limit Switch wiring options外部开关的理想接线方式为每个开关\n\n【资料4】\n来源：config__stepconf_zh.pdf\n硬件在触达限位开关时未使电机放大器失能，则任一限位开关皆可用作回零开关。‘零位’是轴上在机床坐标系中为 0 的位置。 通常，‘零位’位于‘软限位’范围内。 在车床上，恒定表面速度模式要求：当未启用刀具偏置时，机床的 ‘X=0’ 对应主轴旋转中心。‘回零位置’是轴在回零序列结束时将移动到的行程内位置。 该值必须位于‘软限位’范围内。 特别地，‘回零位置’绝不可恰好等于任一‘软限位’。Operatin\n\n【资料5】\n来源：config__ini-homing_zh.pdf\n由负数 [JOINT_N]HOME_SEQUENCE= INI 文件项控制的最终关节回零运动同步机制。 默认情况下，同步机制禁止在回零完成前进行 关节 点动，以防止可能造成机床失准（例如龙门架扭曲）的 关节 点动。系统集成商可通过 HAL 逻辑切换 [JOINT_N]HOME_SEQUENCE 项，从而允许在回零前进行 关节 点动。 该逻辑还应置位 motion.homing-inhibit 引脚\n【用户问题】\n只知道机器正在回零，能否断定锁存发生在上升沿还是下降沿？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 241,
+      "text": "OFF 状态时，该关节即变为未回零状态。 对于驱动器断电后无法保持位置的任何关节，此设置均适用。 某些步进驱动器（尤其是微步驱动器）可能需要此设置。LOCKING_INDEXER若该关节为锁定式旋转分度器，则将在回零前解锁，并在回零后锁定。Immediate Homing若某关节无回零开关，或为旋转关节等无逻辑回零位置的关节，且您希望在 AXIS 图形界面中单击“全部回零”按钮时，该关节于当前位置",
+      "document_id": 138,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8158184885978699,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 373,
+      "text": "Finding MaximumAcceleration 设置加速度。• “回零位置” —该轴完成回零操作后机床所移动至的位置。对于无回零开关的机床，此即操作员在按下“回零”按钮前手动将机床移至的位置。若回零开关与限位开关共用，则必须从开关上移开至回零位置，否则将触发关节限位错误。• “工作台行程” —基于机床原点，该轴的行程范围。 回零位置必须位于“工作台行程”范围内，且不得等于“工作台行程”的任",
+      "document_id": 141,
+      "chunk_index": 26,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8136325478553772,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 399,
+      "text": "下运行。 如果机床装有限位开关但没有回零开关， 则最好将限位开关用作回零开关 （e.g，在引脚分配中选择“最小限位 + X 回零”）。 如果机床完全没有开关，或因其他原因无法将限位 开关用作回零开关，则必须通过目测或使用对齐标记进行回零。目测回零的重复性不如使用开关回零，但仍可使软限位功能有效。Home and Limit Switch wiring options外部开关的理想接线方式为每个开关",
+      "document_id": 141,
+      "chunk_index": 52,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.807930052280426,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 397,
+      "text": "硬件在触达限位开关时未使电机放大器失能，则任一限位开关皆可用作回零开关。‘零位’是轴上在机床坐标系中为 0 的位置。 通常，‘零位’位于‘软限位’范围内。 在车床上，恒定表面速度模式要求：当未启用刀具偏置时，机床的 ‘X=0’ 对应主轴旋转中心。‘回零位置’是轴在回零序列结束时将移动到的行程内位置。 该值必须位于‘软限位’范围内。 特别地，‘回零位置’绝不可恰好等于任一‘软限位’。Operatin",
+      "document_id": 141,
+      "chunk_index": 50,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8039137125015259,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 245,
+      "text": "由负数 [JOINT_N]HOME_SEQUENCE= INI 文件项控制的最终关节回零运动同步机制。 默认情况下，同步机制禁止在回零完成前进行 关节 点动，以防止可能造成机床失准（例如龙门架扭曲）的 关节 点动。系统集成商可通过 HAL 逻辑切换 [JOINT_N]HOME_SEQUENCE 项，从而允许在回零前进行 关节 点动。 该逻辑还应置位 motion.homing-inhibit 引脚",
+      "document_id": 138,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8026644587516785,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 72.65029998961836,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能断定。  \nLinuxCNC 2.9.10 中回零开关的锁存边沿（上升沿或下降沿）由硬件接线方式、开关类型（常开/常闭）及 HAL 配置共同决定，INI 文件中无统一默认边沿定义；【资料3】仅说明“外部开关的理想接线方式为每个开关”，但未规定锁存边沿；【资料1】【资料2】【资料4】【资料5】均未提及锁存边沿判定依据。  \n该信息未在所提供参考资料中出现，且 LinuxCNC 2.9.10 官方文档未将锁存边沿设为固定值，需查阅具体 HAL 配置（如 `hal_input` 的 `pin` 类型、`not` 组件使用、`debounce` 模块设置等）或硬件原理图确认。  \n缺少必要条件：开关电气特性、HAL 引脚连接逻辑、是否启用去抖动模块及其极性配置。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-90c7f67c-eb0b-9a07-a91f-3597e08db3b2",
+    "choices": [
+      {
+        "message": {
+          "content": "不能断定。  \nLinuxCNC 2.9.10 中回零开关的锁存边沿（上升沿或下降沿）由硬件接线方式、开关类型（常开/常闭）及 HAL 配置共同决定，INI 文件中无统一默认边沿定义；【资料3】仅说明“外部开关的理想接线方式为每个开关”，但未规定锁存边沿；【资料1】【资料2】【资料4】【资料5】均未提及锁存边沿判定依据。  \n该信息未在所提供参考资料中出现，且 LinuxCNC 2.9.10 官方文档未将锁存边沿设为固定值，需查阅具体 HAL 配置（如 `hal_input` 的 `pin` 类型、`not` 组件使用、`debounce` 模块设置等）或硬件原理图确认。  \n缺少必要条件：开关电气特性、HAL 引脚连接逻辑、是否启用去抖动模块及其极性配置。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853058,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1136,
+      "completion_tokens": 218,
+      "prompt_tokens": 918,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1136,
+    "completion_tokens": 218,
+    "prompt_tokens": 918,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 9821.046800003387,
+  "finished_at": "2026-11-28 16:04:24"
+}

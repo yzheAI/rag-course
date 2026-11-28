@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-7f5b0d2baa07b036-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 409,
+      "text": "额外加速度”来消除反向间隙。若未启用反向间隙补偿，步进发生器的加速度仅需略高于运动规划器的加速度几个百分点。RTAPI Error此错误由 rtapi 根据 RTAI 提供的超期指示生成。 通常表明 ini 文件 [EMCMOT] 小节中的 'BASE_PERIOD' 设置过低。 您应长时间运行延迟测试，以检查是否存在可能导致此问题的延迟。 若您使用了 StepConf 向导，请再次运行该向导，并",
+      "document_id": 142,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7703197002410889,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 866,
+      "text": "task，则为 1.0；否则为 0.0。有时需特殊处理此情形以维持正确的预览效果，例如在通过检查 #5070 来测试探针（G38.n）是否成功时，该检查在预览解释器（e.g. Axis）中总会失败。• '#<_call_level>' - 当前 O 字词过程的嵌套层级。用于调试。• '#<_remap_level>' - 当前重映射堆栈的层级。每个块中的重映射操作会使重映射层级加一。用于调试。HA",
+      "document_id": 149,
+      "chunk_index": 56,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.758070707321167,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 76,
+      "text": "ORD_WARNONLY = 0（默认值：0）+在 O 字词子程序发生错误时发出警告而非报错。• DISABLE_G92_PERSISTENCE = 0（默认值：0）允许在配置启动时自动清除 G92 偏置。• DISABLE_FANUC_STYLE_SUB = 0（默认值：0）若需禁用 Fanuc 子程序，请将其设为 1。注意上述六种选项在 LinuxCNC 2.8 版本之前由 FEATURES ",
+      "document_id": 137,
+      "chunk_index": 75,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7420141696929932,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 104,
+      "text": "halscope -i my.halscope[TRAJ] Section警告新的轨迹规划器（TP）默认启用。 若您的 [TRAJ] 小节中未设置 TP 参数 — LinuxCNC 默认采用：ARC_BLEND_ENABLE = 1 ARC_BLEND_FALLBACK_ENABLE = 0 ARC_BLEND_OPTIMIZATION_DEPTH = 50ARC_BLEND_GAP_CYCLES",
+      "document_id": 137,
+      "chunk_index": 103,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7291355133056641,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 411,
+      "text": "或者您的实时线程设置过快，您将收到此错误。注意此错误每会话仅显示一次。若您的 BASE_PERIOD 设置过低，且每次显示多条错误信息，则每秒可能产生数十万条错误消息。TestingStep Timing若您观察到某轴在多次移动后最终停在错误位置，则很可能您的步进驱动器方向保持时间或脉冲时序设置不正确。每次方向改变时均可能丢失一个或多个脉冲。若电机发生堵转，则也可能是该轴的MAX_ACCELERA",
+      "document_id": 142,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7275519967079163,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.81520001916215
+}

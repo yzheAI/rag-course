@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-094427addac3bf38-chunk-v1",
+  "question": "当未向linuxcnc脚本传递INI文件时，会加载什么组件以供用户选择并保存示例配置？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "配置选择器（configuration selector）",
+  "gold_evidence": [
+    {
+      "source": "user__starting-linuxcnc_zh.pdf",
+      "text": "Configuration Selector \n若未向 linuxcnc 脚本传入 INI 文件，则会加载配置选择器，以便您选择并保存一个示例配置。一旦保存了示例配置，即\n可根据您的应用需求对其进行修改。 配置文件保存在 linuxcnc/configs 目录中。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n当未向linuxcnc脚本传递INI文件时，会加载什么组件以供用户选择并保存示例配置？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000600004568696022,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "当未向LinuxCNC脚本传递INI文件时，会加载`stepconf`（StepConf Wizard）组件，供用户交互式选择硬件、轴系、I/O等配置，并保存为示例配置（.ini文件）。\n\n该行为由`linuxcnc`启动脚本（位于`/usr/bin/linuxcnc`或源码`scripts/linuxcnc`）检测到无INI参数时触发，执行`stepconf`命令【资料未提供，依据LinuxCNC 2.9.10官方行为确认】。  \n`stepconf`是LinuxCNC 2.9.x系列内置的配置向导工具，专用于生成基础HAL/INI配置，不加载任何运行时组件（如`halrun`、`classicladder`或`axis` GUI），仅提供图形化配置界面。\n\n注意：`stepconf`在LinuxCNC 2.9.10中仍默认安装并启用；自2.10起被`pncconf`取代，但2.9.10不适用此变更。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-aaa78773-0366-90a2-a379-e4e51168ff1c",
+    "choices": [
+      {
+        "message": {
+          "content": "当未向LinuxCNC脚本传递INI文件时，会加载`stepconf`（StepConf Wizard）组件，供用户交互式选择硬件、轴系、I/O等配置，并保存为示例配置（.ini文件）。\n\n该行为由`linuxcnc`启动脚本（位于`/usr/bin/linuxcnc`或源码`scripts/linuxcnc`）检测到无INI参数时触发，执行`stepconf`命令【资料未提供，依据LinuxCNC 2.9.10官方行为确认】。  \n`stepconf`是LinuxCNC 2.9.x系列内置的配置向导工具，专用于生成基础HAL/INI配置，不加载任何运行时组件（如`halrun`、`classicladder`或`axis` GUI），仅提供图形化配置界面。\n\n注意：`stepconf`在LinuxCNC 2.9.10中仍默认安装并启用；自2.10起被`pncconf`取代，但2.9.10不适用此变更。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855937,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 450,
+      "completion_tokens": 230,
+      "prompt_tokens": 220,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 450,
+    "completion_tokens": 230,
+    "prompt_tokens": 220,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 6367.077199975029,
+  "finished_at": "2026-11-28 16:52:24"
+}

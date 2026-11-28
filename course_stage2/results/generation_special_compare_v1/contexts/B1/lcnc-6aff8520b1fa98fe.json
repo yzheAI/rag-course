@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-6aff8520b1fa98fe",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 821,
+      "text": "参见下方的 Parameters Section。Subroutine Codes也称为 'o 代码'，它们提供程序流程控制（例如 if-else 逻辑和可调用子程序），相关内容在 o-Codes 页面及下方的 Subroutine Codes and Parameters 中有完整说明。Comments注释可使用圆括号()嵌入一行中，或使用分号表示该行剩余部分为注释。此外还有诸如MSG、DEBU",
+      "document_id": 149,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7303628325462341,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 815,
+      "text": "定及注释。• 一个行结束标记（回车符、换行符，或二者兼有）。任何未明确允许的输入均为非法输入，将导致解释器报错。空格和制表符可在代码行的任意位置使用，且不会改变该行的含义（注释内部除外）。这使得某些外观奇特的输入合法。例如，行 'G0X +0. 12 34Y 7' 等价于 'G0 x+0.1234 Y7'。输入不区分大小写，注释、i.e 除外；注释之外的任意字母，无论大写或小写，均不改变某一行的含",
+      "document_id": 149,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7202894687652588,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 903,
+      "text": "ments注释纯属信息性内容，对机床行为无任何影响。可在G代码行中添加注释，以帮助阐明程序员的意图。注释可通过圆括号（）嵌入到某一行内，或通过分号（;）添加至该行剩余部分。当分号位于圆括号内时，不被视为注释起始符。注释可出现在单词之间，但不可出现在单词与其对应参数之间。因此，'S100(设置转速)F200(进给)' 是合法的，而 'S(转速)100F(进给)' 则不合法。G0 (Rapid to ",
+      "document_id": 149,
+      "chunk_index": 93,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7148668169975281,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 906,
+      "text": "引入的注释按定义即为该行的最后一个注释，且始终按活动注释语法进行解释。注意：O 字代码不应使用行内注释，请参阅 O 代码 comments 小节以获取更多信息。Messages• '(MSG,)' — 若左括号后、其他可打印字符前出现 'MSG'，则显示该消息。'MSG' 的变体（含空白字符及小写字母）亦被允许。右括号前其余字符均视为消息内容。若用户界面提供了消息显示设备，则消息应显示于该设备上。",
+      "document_id": 149,
+      "chunk_index": 96,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7059584856033325,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 810,
+      "text": "G-code OverviewOverviewLinuxCNC G 代码语言基于 RS274/NGC 语言。 G 代码语言基于若干行代码。 每一行（也称为一个“块”）可包含执行若干不同操作的指令。 多行代码可汇集于一个文件中以构成一个程序。典型代码行由开头可选的行号及一个或多个“字（word）”组成。一个字由一个字母后跟一个数字（或可求值为数字的表达式）构成。字既可表示命令，也可为命令提供参数。例",
+      "document_id": 149,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6934695243835449,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 71.0951000219211
+}

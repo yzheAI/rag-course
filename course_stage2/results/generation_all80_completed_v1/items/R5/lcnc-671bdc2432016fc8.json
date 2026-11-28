@@ -1,0 +1,370 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-671bdc2432016fc8",
+  "question": "我安装的那个版本中，PnCconf可选择的界面类型与以前完全一样吗？我没有记录当前或以前的版本号。",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请先提供当前版本与要比较的旧版本。本库只锁定2.9.10对应的一个commit，不能据此断言未知版本之间行为完全相同，也不能编造版本差异。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__pncconf_zh.pdf\nCreate or Edit \n这允许您选择一个先前保存的配置，或创建一个新配置。 如果您选择“修改一个配置”，然后按“下一步”，将显示一\n个文件选择框。 PnCconf 会预先选中您上次保存的文件。 请选择您希望编辑的配置。 如果您对主 HAL 或 INI 文件进行\n了任何更改，PnCconf 将覆盖 这些文件，且这些更改将会丢失。 某些文件不会被覆盖，PnCconf 会在这些文件中添加\n注释。\n\n【资料2】\n来源：config__pncconf_zh.pdf\n HAL引脚由用户在其自定义HAL文件内连接使用。\nGladeVCP还支持更复杂（也更繁琐）的编程交互方式，而PnCconf当前尚未利用该功能（参见手册中的GladeVCP章节）\n。\nPnCconf 提供了若干示例面板，用户可直接使用或在其基础上进行开发。 借助 GladeVCP，PnCconf 将允许您在示例\n显示界面上选择不同的选项。\n在“示例选项”下选择您希望启用的选项。\n\n【资料3】\n来源：config__pncconf_zh.pdf\n 经过适当考虑，大多数自\n定义应能正常工作，即使您之后在PnCconf中选择了不同的选项。\n最终，若定制需求超出了PnCconf框架的能力范围， 您可以使用PnCconf构建一个基础配置，或直接选用LinuxCNC提\n供的某个示例配置， 然后手动编辑以满足您的任何需求。\n若您希望将某组件连接至自定义 HAL 文件中的某对象，请在组合框输入框中键入唯一的信号名称。\n\n【资料4】\n来源：config__pncconf_zh.pdf\n 若通过此方式无法将组件放置在期望位置，\n则必须选用其他固件。 固件决定了各组件的位置、类型及最大数量。 可定制固件，联系LinuxCNC开发者及Mesa时请礼\n貌提出请求。 在PnCconf中使用定制固件需执行特殊流程，且并非总能实现——尽管我尽力使PnCconf尽可能灵活。\n在选择完所有这些选项后，按下“接受组件更改”按钮，PnCconf 将更新 I/O 设置页面。\n\n【资料5】\n来源：config__pncconf_zh.pdf\n 提供了一个示例主轴显示面板，用户可直接使用或在其基础上进行\n扩展开发。 您可以选择一个空白文件，稍后在其中添加您的控制‘部件’；或者选择一个主轴显示示例，该示例将显示\n主轴转速，并指示主轴是否已达到所要求的转速。\nPnCconf 将自动为您连接正确的主轴显示 HAL 引脚。 若您使用 AXIS，则面板将集成于右侧。 若未使用 AXIS，则面板\n将作为独立的“单机”面板，与前端界面分离。\n【用户问题】\n我安装的那个版本中，PnCconf可选择的界面类型与以前完全一样吗？我没有记录当前或以前的版本号。\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 323,
+      "text": "Create or Edit \n这允许您选择一个先前保存的配置，或创建一个新配置。 如果您选择“修改一个配置”，然后按“下一步”，将显示一\n个文件选择框。 PnCconf 会预先选中您上次保存的文件。 请选择您希望编辑的配置。 如果您对主 HAL 或 INI 文件进行\n了任何更改，PnCconf 将覆盖 这些文件，且这些更改将会丢失。 某些文件不会被覆盖，PnCconf 会在这些文件中添加\n注释。",
+      "document_id": 140,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.416838058486096,
+      "source": "bm25",
+      "rerank_score": -0.0678066611289978
+    },
+    {
+      "chunk_id": 358,
+      "text": " HAL引脚由用户在其自定义HAL文件内连接使用。\nGladeVCP还支持更复杂（也更繁琐）的编程交互方式，而PnCconf当前尚未利用该功能（参见手册中的GladeVCP章节）\n。\nPnCconf 提供了若干示例面板，用户可直接使用或在其基础上进行开发。 借助 GladeVCP，PnCconf 将允许您在示例\n显示界面上选择不同的选项。\n在“示例选项”下选择您希望启用的选项。",
+      "document_id": 140,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.79521505570575,
+      "source": "bm25",
+      "rerank_score": -0.10663965344429016
+    },
+    {
+      "chunk_id": 423,
+      "text": " 经过适当考虑，大多数自\n定义应能正常工作，即使您之后在PnCconf中选择了不同的选项。\n最终，若定制需求超出了PnCconf框架的能力范围， 您可以使用PnCconf构建一个基础配置，或直接选用LinuxCNC提\n供的某个示例配置， 然后手动编辑以满足您的任何需求。\n若您希望将某组件连接至自定义 HAL 文件中的某对象，请在组合框输入框中键入唯一的信号名称。",
+      "document_id": 140,
+      "chunk_index": 105,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.259909696409004,
+      "source": "bm25",
+      "rerank_score": -0.5617992877960205
+    },
+    {
+      "chunk_id": 373,
+      "text": " 若通过此方式无法将组件放置在期望位置，\n则必须选用其他固件。 固件决定了各组件的位置、类型及最大数量。 可定制固件，联系LinuxCNC开发者及Mesa时请礼\n貌提出请求。 在PnCconf中使用定制固件需执行特殊流程，且并非总能实现——尽管我尽力使PnCconf尽可能灵活。\n在选择完所有这些选项后，按下“接受组件更改”按钮，PnCconf 将更新 I/O 设置页面。",
+      "document_id": 140,
+      "chunk_index": 55,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.582507159277114,
+      "source": "bm25",
+      "rerank_score": -1.5825666189193726
+    },
+    {
+      "chunk_id": 355,
+      "text": " 提供了一个示例主轴显示面板，用户可直接使用或在其基础上进行\n扩展开发。 您可以选择一个空白文件，稍后在其中添加您的控制‘部件’；或者选择一个主轴显示示例，该示例将显示\n主轴转速，并指示主轴是否已达到所要求的转速。\nPnCconf 将自动为您连接正确的主轴显示 HAL 引脚。 若您使用 AXIS，则面板将集成于右侧。 若未使用 AXIS，则面板\n将作为独立的“单机”面板，与前端界面分离。",
+      "document_id": 140,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.35083417517771,
+      "source": "bm25",
+      "rerank_score": -1.973979115486145
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 323,
+      "text": "Create or Edit \n这允许您选择一个先前保存的配置，或创建一个新配置。 如果您选择“修改一个配置”，然后按“下一步”，将显示一\n个文件选择框。 PnCconf 会预先选中您上次保存的文件。 请选择您希望编辑的配置。 如果您对主 HAL 或 INI 文件进行\n了任何更改，PnCconf 将覆盖 这些文件，且这些更改将会丢失。 某些文件不会被覆盖，PnCconf 会在这些文件中添加\n注释。",
+      "document_id": 140,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.416838058486096,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 355,
+      "text": " 提供了一个示例主轴显示面板，用户可直接使用或在其基础上进行\n扩展开发。 您可以选择一个空白文件，稍后在其中添加您的控制‘部件’；或者选择一个主轴显示示例，该示例将显示\n主轴转速，并指示主轴是否已达到所要求的转速。\nPnCconf 将自动为您连接正确的主轴显示 HAL 引脚。 若您使用 AXIS，则面板将集成于右侧。 若未使用 AXIS，则面板\n将作为独立的“单机”面板，与前端界面分离。",
+      "document_id": 140,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.35083417517771,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 373,
+      "text": " 若通过此方式无法将组件放置在期望位置，\n则必须选用其他固件。 固件决定了各组件的位置、类型及最大数量。 可定制固件，联系LinuxCNC开发者及Mesa时请礼\n貌提出请求。 在PnCconf中使用定制固件需执行特殊流程，且并非总能实现——尽管我尽力使PnCconf尽可能灵活。\n在选择完所有这些选项后，按下“接受组件更改”按钮，PnCconf 将更新 I/O 设置页面。",
+      "document_id": 140,
+      "chunk_index": 55,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.582507159277114,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 352,
+      "text": "主题控制程序的基本外观和风格。 您可以从网络下载主题，或自行\n编辑主题。 计算机上当前可用的主题列表可供您从中选择。 为使部分文本更醒目，PnCconf 允许您覆盖主题的默认设置。\n 位置和力最大值选项可用于在系统支持的情况下将 Touchy 移动到第二台显示器。\nQtPlasmaC选项专用于QtPlasmac；任何非必需的通用选项将被禁用。",
+      "document_id": 140,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.92721705761734,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 319,
+      "text": " 请将发现的缺陷及改进建议提交至 LinuxCNC\n论坛页面或邮件列表。\n一种方法是始终使用 PnCconf 来配置您的系统——如果您决定更改选项，请重新加载 PnCconf，并允许它配置新选项。\n如果您的机床相当标准，并且您可使用自定义文件添加非标准功能，则此方法将运行良好。 PnCconf 在这方面力求与您\n协同工作。",
+      "document_id": 140,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.64958653890833,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 320,
+      "text": " PnCconf 在这方面力求与您\n协同工作。\n另一种方法是使用 PnCconf 构建一个接近您需求的配置，然后手动编辑全部内容以按需定制。 若您需要超出 PnCconf\n能力范围的大量修改，或仅希望自行调试/学习 LinuxCNC，则应选择此方法。\n您可通过向导页面上的前进、后退和取消按钮来导航；此外还有一个帮助按钮，可提供有关各页面、图示及输出页面的\n帮助信息。",
+      "document_id": 140,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.362154030898704,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 423,
+      "text": " 经过适当考虑，大多数自\n定义应能正常工作，即使您之后在PnCconf中选择了不同的选项。\n最终，若定制需求超出了PnCconf框架的能力范围， 您可以使用PnCconf构建一个基础配置，或直接选用LinuxCNC提\n供的某个示例配置， 然后手动编辑以满足您的任何需求。\n若您希望将某组件连接至自定义 HAL 文件中的某对象，请在组合框输入框中键入唯一的信号名称。",
+      "document_id": 140,
+      "chunk_index": 105,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.259909696409004,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 350,
+      "text": "GUI Configuration \n在此处可设置显示屏幕的默认值、添加虚拟控制面板（VCP），以及设定部分 LinuxCNC 选项。\n默认选项允许为任意显示界面屏幕选择通用默认值。\nAXIS 默认值是专属于 AXIS 的选项。 若您选择了尺寸、位置或强制最大化选项，则 PnCconf 将询问是否允许覆盖偏好\n文件（.axisrc）。 除非您已手动向该文件中添加了命令，否则允许覆盖是安全的。",
+      "document_id": 140,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.407379378011186,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 425,
+      "text": "\nPnCconf在系统中搜索固件，然后查找可转换为其可识别格式的XML文件。这些XML文件仅由LinuxCNC团队为其正式\n发布的固件提供。若要使用自定义固件，必须将其转换为PnCconf可识别的数组格式，并将其文件路径添加至PnCconf\n的首选项文件中。默认情况下，该路径在桌面搜索名为custom_firmware的文件夹及名为firmware.py的文件。",
+      "document_id": 140,
+      "chunk_index": 107,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.575925582118753,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1478,
+      "text": "Videos on YouTube \n以下是展示 GMOCCAPY 实际运行效果的一系列视频。 遗憾的是，这些视频并未展示 GMOCCAPY 的最新版本，但其\n使用方式与当前版本仍完全一致。 我将尽快更新这些视频。",
+      "document_id": 152,
+      "chunk_index": 175,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 38.28565345295667,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1646,
+      "text": " 它使得‘系统接线图’能够展示控制器的部分内部结构，\n而不仅是一个大黑盒。 最重要的是，它允许系统集成商使用与处理其余硬件相同的方法，来测试和修改控制器。\n电机、驱动器和编码器等术语对大多数机床集成商而言十分熟悉。 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？",
+      "document_id": 157,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 34.591067574017316,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 374,
+      "text": "\n在选择完所有这些选项后，按下“接受组件更改”按钮，PnCconf 将更新 I/O 设置页面。 仅针对可用连接器显示 I/O 选\n项卡，具体取决于 Mesa 板。",
+      "document_id": 140,
+      "chunk_index": 56,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7624653577804565,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1647,
+      "text": " 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？”\nHAL 的使用同样需要此类思维方式，但具体的思维路径可能需要稍加适应才能理顺。 初看 HAL 术语或许略显陌生，但\n“从一个连接推进至下一个连接”的概念是相同的。\n将接线图扩展至控制器内部这一理念，正是 HAL 的核心所在。",
+      "document_id": 157,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.14901070430693,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 324,
+      "text": " 某些文件不会被覆盖，PnCconf 会在这些文件中添加\n注释。 它还允许您选择桌面快捷方式/启动器选项。 桌面快捷方式将在桌面上放置一个指向您的新配置文件的文件夹图\n标。 否则，您必须在您的主目录下的 linuxcnc/configs 中查找。\n桌面启动器将在桌面上添加一个图标，用于直接启动您的配置。",
+      "document_id": 140,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7610121965408325,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 358,
+      "text": " HAL引脚由用户在其自定义HAL文件内连接使用。\nGladeVCP还支持更复杂（也更繁琐）的编程交互方式，而PnCconf当前尚未利用该功能（参见手册中的GladeVCP章节）\n。\nPnCconf 提供了若干示例面板，用户可直接使用或在其基础上进行开发。 借助 GladeVCP，PnCconf 将允许您在示例\n显示界面上选择不同的选项。\n在“示例选项”下选择您希望启用的选项。",
+      "document_id": 140,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.79521505570575,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 427,
+      "text": " 首次加载 PnCconf 时即可查看该文件内容——\n点击帮助按钮，并查看输出页面。\n请在 LinuxCNC 邮件列表或论坛中咨询有关自定义固件转换的信息。 并非所有固件均可与 PnCconf 配合使用。\n• custom.hal 用于无需在 GUI 前端加载后运行的 HAL 命令；它在配置命名的 HAL 文件之后运行。",
+      "document_id": 140,
+      "chunk_index": 109,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7578052282333374,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1309,
+      "text": " 欢迎协助我引入更多语言，无论是在本地还是通过网络界面。 如需帮助，\n请随时通过 nieson@web.de 与我联系。",
+      "document_id": 152,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.73214670700029,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1308,
+      "text": " 重新构建后，GUI 即将以您偏好的语言显示。 为便于共享翻译成果，GMOCCAPY 已提供\nhttps://hosted.weblate.org/projects/linuxcnc/gmocappy/[Weblate 网络界面。 GMOCCAPY 当前支持英语、德语、\n西班牙语、波兰语、塞尔维亚语和匈牙利语。 欢迎协助我引入更多语言，无论是在本地还是通过网络界面。",
+      "document_id": 152,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.584833039618182,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1776,
+      "text": "电平可在屏幕顶部至底部范围内调节，并\n在滑块下方显示。位置指触发点在整个记录中的位置。当滑块完全拉至底部时，触发点位于记录末尾，halscope显示触\n发点之前发生的情况；当滑块完全拉至顶部时，触发点位于记录开头，显示触发之后发生的情况。触发点在屏幕上方的\n进度框中以一条垂直线显示。可通过点击触发电平显示正下方的按钮来改变触发极性，此时将变为“下降沿”。 注意：\n更改触发位置会使示波器停止运行；",
+      "document_id": 158,
+      "chunk_index": 104,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.142759628821512,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 492,
+      "text": "Operating without Home Switches \n机床可在不使用回零开关的情况下运行。 如果机床装有限位开关但没有回零开关， 则最好将限位开关用作回零开关 （\ne.g，在引脚分配中选择“最小限位 + X 回零”）。 如果机床完全没有开关，或因其他原因无法将限位 开关用作回零开\n关，则必须通过目测或使用对齐标记进行回零。目测回零的重复性不如使用开关回零，但仍可使软限位功能有效。",
+      "document_id": 141,
+      "chunk_index": 63,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.122579861214753,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 2919.14029995678,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。  \n问题中未提供“以前”的具体版本号，也未说明当前安装的是否为LinuxCNC 2.9.10（仅称“我安装的那个版本”），而PnCconf界面选项随版本演进有变更（如新增/移除示例面板、HAL连接方式、固件支持等）。【资料2】【资料5】仅描述2.9.10中存在“示例选项”和“主轴显示示例”，但未提供跨版本对比依据；无资料支持“与以前完全一样”或“不完全一样”的结论。  \n需明确“以前”的具体版本号（如2.8.x、2.9.3等）方可比对。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-e28454e8-0486-942e-9285-0fbc760cd05e",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。  \n问题中未提供“以前”的具体版本号，也未说明当前安装的是否为LinuxCNC 2.9.10（仅称“我安装的那个版本”），而PnCconf界面选项随版本演进有变更（如新增/移除示例面板、HAL连接方式、固件支持等）。【资料2】【资料5】仅描述2.9.10中存在“示例选项”和“主轴显示示例”，但未提供跨版本对比依据；无资料支持“与以前完全一样”或“不完全一样”的结论。  \n需明确“以前”的具体版本号（如2.8.x、2.9.3等）方可比对。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853040,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1041,
+      "completion_tokens": 157,
+      "prompt_tokens": 884,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1041,
+    "completion_tokens": 157,
+    "prompt_tokens": 884,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 8487.99140000483,
+  "finished_at": "2026-11-28 16:04:04"
+}

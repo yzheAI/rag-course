@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-769398f90773454c",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 1552,
+      "text": "令在需要时运行的方法。 首先，让我们看看我们可用的函数。导出的函数：\n所有者   代码地址  参数       浮点   使用者数  名称\n 00004  f9992000  fc731278  YES      0   siggen.0.update\n 00003  f998b20f  fc7310b8  YES      0   stepgen.capture-position\n 00003 ",
+      "document_id": 158,
+      "chunk_index": 79,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6973236799240112,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1532,
+      "text": "oat OUT             0  siggen.0.triangle\n     3  s32   OUT             0  stepgen.0.counts\n     3  bit   OUT         FALSE  stepgen.0.dir\n     3  bit   IN          FALSE  stepgen.0.enable\n     3  floa",
+      "document_id": 158,
+      "chunk_index": 59,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6868239641189575,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1534,
+      "text": " 0  stepgen.0.velocity-cmd\n     3  s32   OUT             0  stepgen.1.counts\n     3  bit   OUT         FALSE  stepgen.1.dir\n     3  bit   IN          FALSE  stepgen.1.enable\n     3  float OUT         ",
+      "document_id": 158,
+      "chunk_index": 61,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6804047226905823,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 872,
+      "text": " G 代码设置 HAL 引脚的唯一方式仍是 M62-M65、M67、M68 及自定义的 M100-M199 代码。 注意：所读取的值不会实时更新，通常返回的是 G 代码程序启动时刻该引脚上的值。可通过强制状态同步来绕过此限制。 其中一种方法是使用空操作 M66 命令：M66E0L0-----------------------------------------------------------",
+      "document_id": 149,
+      "chunk_index": 62,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6723149418830872,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 148,
+      "text": "置。 标称值之间的点通过两个相邻标称值进行插值计算。 补偿文件必须以最小标称值开头，并按升序排列至最大标称值。 文件名区分大小写，可包含字母和/或数字。 当前 LinuxCNC 内部对每个关节的补偿文件三元组数量限制为 256 个。若为某关节指定了 COMP_FILE，则不使用 BACKLASH。• COMP_FILE_TYPE = 0 或 1 — 指定补偿文件类型。两种类型下第一个数值均为标称值",
+      "document_id": 137,
+      "chunk_index": 147,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6722386479377747,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 69.25180001417175
+}

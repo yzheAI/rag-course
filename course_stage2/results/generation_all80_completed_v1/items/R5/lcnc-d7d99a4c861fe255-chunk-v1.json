@@ -1,0 +1,375 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-d7d99a4c861fe255-chunk-v1",
+  "question": "LinuxCNC命令行选项`-k`的作用是什么？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "`-k`选项用于在HAL文件存在错误时继续运行。",
+  "gold_evidence": [
+    {
+      "source": "user__starting-linuxcnc_zh.pdf",
+      "text": "\n        在非交互式运行 linuxcnc 测试时使用。\n    -l：使用上次使用的 INI 文件\n    -k：在 HAL 文件存在错误时继续运行\n    -t \"tpmodulename [parameters]\"\n            指定自定义轨迹规划模块\n            覆盖可选的 INI 设置 [TRAJ]TPMOD\n    -m \"homemodulename [parameters]\"\n            指定自定义回零模块\n            覆盖可选的 INI 设置 [EMCMOT]HOMEMOD\n    -H \"dirname\"：在搜索 INI 目录和系统库（/home/git/linuxcnc-dev/lib/hallib）前，先在 dirname 目录中搜索 HAL 文件\n注意：\n    -H \"dirname\" 选项可多次指定\n若 linuxcnc 脚本接收一个 INI 文件作为参数，则它将读取该 INI 文件并启动 LinuxCNC。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__pncconf_zh.pdf\n\n桌面启动器将在桌面上添加一个图标，用于直接启动您的配置。 您也可通过主菜单中的配置选择器“LinuxCNC”（位\n于 CNC 菜单中）启动它，并选择您的配置名称。\n\n【资料2】\n来源：user__user-concepts_zh.pdf\nG-code \nDefaults \nLinuxCNC首次启动时，默认加载许多G代码和M代码。 当前激活的G代码和M代码可在AXIS界面的MDI选项卡中“激活\n的G代码：”窗口内查看。 这些G代码和M代码定义了LinuxCNC的行为， 在运行LinuxCNC之前，您必须理解每个代码\n的作用。 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。\n\n【资料3】\n来源：gui__axis_zh.pdf\nShow LinuxCNC Status (linuxcnctop) \nAXIS 包含一个名为 'linuxcnctop' 的程序，用于显示 LinuxCNC 状态的部分细节。您可通过执行“机器 > 显示 \nLinuxCNC 状态”来运行该程序。\nLinuxCNC 状态窗口\nLinuxCNC Status Window\n每项的名称显示在左列。当前值显示在右列。若该值最近发生更改，则以红色背景显示。\n\n【资料4】\n来源：user__starting-linuxcnc_zh.pdf\nStarting LinuxCNC \nRunning LinuxCNC \n$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件\n选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_debug.txt 的行为。\n\n【资料5】\n来源：user__starting-linuxcnc_zh.pdf\nStarting LinuxCNC \nRunning LinuxCNC \n$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件\n选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_debug.txt 的行为。\n        在非交互式运行 linuxcnc 测试时使用。\n【用户问题】\nLinuxCNC命令行选项`-k`的作用是什么？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 325,
+      "text": "\n桌面启动器将在桌面上添加一个图标，用于直接启动您的配置。 您也可通过主菜单中的配置选择器“LinuxCNC”（位\n于 CNC 菜单中）启动它，并选择您的配置名称。",
+      "document_id": 140,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6583776473999023,
+      "source": "faiss",
+      "rerank_score": 2.68572735786438
+    },
+    {
+      "chunk_id": 1820,
+      "text": "G-code \nDefaults \nLinuxCNC首次启动时，默认加载许多G代码和M代码。 当前激活的G代码和M代码可在AXIS界面的MDI选项卡中“激活\n的G代码：”窗口内查看。 这些G代码和M代码定义了LinuxCNC的行为， 在运行LinuxCNC之前，您必须理解每个代码\n的作用。 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。",
+      "document_id": 160,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 12.107361727260855,
+      "source": "bm25",
+      "rerank_score": 2.632004737854004
+    },
+    {
+      "chunk_id": 1236,
+      "text": "Show LinuxCNC Status (linuxcnctop) \nAXIS 包含一个名为 'linuxcnctop' 的程序，用于显示 LinuxCNC 状态的部分细节。您可通过执行“机器 > 显示 \nLinuxCNC 状态”来运行该程序。\nLinuxCNC 状态窗口\nLinuxCNC Status Window\n每项的名称显示在左列。当前值显示在右列。若该值最近发生更改，则以红色背景显示。",
+      "document_id": 151,
+      "chunk_index": 76,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6719157099723816,
+      "source": "faiss",
+      "rerank_score": 2.601149320602417
+    },
+    {
+      "chunk_id": 1785,
+      "text": "Starting LinuxCNC \nRunning LinuxCNC \n$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件\n选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_debug.txt 的行为。",
+      "document_id": 159,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6732885241508484,
+      "source": "faiss",
+      "rerank_score": 1.8199384212493896
+    },
+    {
+      "chunk_id": 1786,
+      "text": "Starting LinuxCNC \nRunning LinuxCNC \n$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件\n选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_debug.txt 的行为。\n        在非交互式运行 linuxcnc 测试时使用。",
+      "document_id": 159,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6749206185340881,
+      "source": "faiss",
+      "rerank_score": 1.6100510358810425
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1820,
+      "text": "G-code \nDefaults \nLinuxCNC首次启动时，默认加载许多G代码和M代码。 当前激活的G代码和M代码可在AXIS界面的MDI选项卡中“激活\n的G代码：”窗口内查看。 这些G代码和M代码定义了LinuxCNC的行为， 在运行LinuxCNC之前，您必须理解每个代码\n的作用。 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。",
+      "document_id": 160,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 12.107361727260855,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 109,
+      "text": " 此设置可通过命令行 -m 选项覆盖（$ linuxcnc -h）。\n[TASK] Section\n• TASK = milltask -\n指定“task”可执行程序的名称。 “task”可执行程序执行多种任务，例如：\n• 通过 NML 与用户界面通信，\n• 通过非 HAL 共享内存与实时运动规划器通信，以及\n• 解释 G 代码。",
+      "document_id": 137,
+      "chunk_index": 108,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.162587865665351,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 426,
+      "text": "默认情况下，该路径在桌面搜索名为custom_firmware的文件夹及名为firmware.py的文件。\n隐藏的偏好设置文件位于用户主目录下，文件名为 .pncconf-preferences；需在文件管理器中启用“显示隐藏文件”选\n项才能查看和编辑该文件；或在命令行中使用带 '-a' 选项的 'ls' 命令。 首次加载 PnCconf 时即可查看该文件内容——\n点击帮助按钮，并查看输出页面。",
+      "document_id": 140,
+      "chunk_index": 108,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.6743259257556,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1786,
+      "text": "Starting LinuxCNC \nRunning LinuxCNC \n$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件\n选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_debug.txt 的行为。\n        在非交互式运行 linuxcnc 测试时使用。",
+      "document_id": 159,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6749206185340881,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1560,
+      "text": " “hold”位会中断输入处理，从而使“sum”值不再\n变化。\n加载组件 weighted_sum 的语法\nloadrt weighted_sum wsum_sizes=size[,size,...]\n创建若干组`weighted_sum`，每组具有指定数量的输入位（大小）。",
+      "document_id": 155,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.373972784302712,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1785,
+      "text": "Starting LinuxCNC \nRunning LinuxCNC \n$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件\n选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_debug.txt 的行为。",
+      "document_id": 159,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6732885241508484,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1517,
+      "text": "addf \naddf 命令将一个函数添加至实时线程。 若使用 StepConf 向导创建配置，则已创建两个线程（`base-thread and\nservo-thread`）。\naddf 将函数 functname 添加至线程 threadname。 默认按文件中出现的顺序添加函数。 若指定了 position，则将函\n数添加至该线程中的指定位置。",
+      "document_id": 155,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.070361814675724,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1561,
+      "text": "\n加载组件 weighted_sum 的语法\nloadrt weighted_sum wsum_sizes=size[,size,...]\n创建若干组`weighted_sum`，每组具有指定数量的输入位（大小）。\n将 process_wsums 添加至伺服线程\naddf process_wsums servo-thread\n在以下示例中，一份 AXIS HAL 配置窗口的副本中，位 '0' 和 '2' 为真，它们无偏移量。",
+      "document_id": 155,
+      "chunk_index": 47,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.152345465669754,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1236,
+      "text": "Show LinuxCNC Status (linuxcnctop) \nAXIS 包含一个名为 'linuxcnctop' 的程序，用于显示 LinuxCNC 状态的部分细节。您可通过执行“机器 > 显示 \nLinuxCNC 状态”来运行该程序。\nLinuxCNC 状态窗口\nLinuxCNC Status Window\n每项的名称显示在左列。当前值显示在右列。若该值最近发生更改，则以红色背景显示。",
+      "document_id": 151,
+      "chunk_index": 76,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6719157099723816,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1234,
+      "text": "在运行程序时，'1234567890 将把进给\n倍率设为 0% - 100%。\n最常用的键盘快捷键\n按键组合\n执行的操作\n模式\nF1\n切换急停\n任意模式\nF2\n开启/关闭机床\n任意模式\n`, 1 ..",
+      "document_id": 151,
+      "chunk_index": 74,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.102888635031213,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 325,
+      "text": "\n桌面启动器将在桌面上添加一个图标，用于直接启动您的配置。 您也可通过主菜单中的配置选择器“LinuxCNC”（位\n于 CNC 菜单中）启动它，并选择您的配置名称。",
+      "document_id": 140,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6583776473999023,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1110,
+      "text": "Common Error Messages \n• “G代码超出范围”——使用了大于G99的G代码，LinuxCNC中G代码的有效范围为0至99。并非0与99之间的每个数\n字都是有效的G代码。\n• “使用了未知G代码”——使用了不属于LinuxCNC G代码语言的G代码。\n• “i,j,k字无对应Gx代码使用”——i、j和k字必须与G代码在同一行使用。",
+      "document_id": 149,
+      "chunk_index": 135,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.26243509627235,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 129,
+      "text": "+\n更多信息请参见 HAL User Interface 章节。\n[HALUI] section\n• MDI_COMMAND = G53 G0 X0 Y0 Z0 -\n可通过使用 halui.mdi-command-00 执行 MDI 命令。对 [HALUI] 节中列出的每条命令，递增其编号。\n[APPLICATIONS] Section\nLinuxCNC 可在指定 GUI 启动前启动其他应用程序。",
+      "document_id": 137,
+      "chunk_index": 128,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6565127968788147,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 66,
+      "text": "\n• MDI_HISTORY_FILE = - 本地 MDI 历史文件的名称。\n若未指定此参数，AXIS 将把 MDI 历史记录保存在用户目录下的 .axis_mdi_history 文件中。 `s home directory. This\nis useful if you have multiple configurations on one computer.",
+      "document_id": 137,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.70394687657308,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1267,
+      "text": "USER_COMMAND_FILE \n可通过 INI 文件设置 '[DISPLAY]USER_COMMAND_FILE=filename.py' 指定一个配置专用的 Python 文件。与 \n~/.axisrc 文件类似，该文件在 AXIS 图形界面显示前即被载入。此文件专属于某个 INI 文件配置，而非用户主目录。",
+      "document_id": 151,
+      "chunk_index": 107,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6534061431884766,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 253,
+      "text": " Set the\n`HOME_SEARCH_VELOCITY 设为零，以避免回零序列期间主轴旋转。\n[EMCIO] Section\n• EMCIO = io - IO 控制器程序的名称。\n• CYCLE_TIME = 0.100 - EMCIO 的运行周期（单位：秒）。\n将其设为 0.0 或负数将指示 EMCIO 完全不休眠。 通常无需更改此数值。",
+      "document_id": 137,
+      "chunk_index": 252,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.187105744254932,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1327,
+      "text": "\n提示\n另请参阅 Lathe Specific Section。\n• _PROGRAM_PREFIX = ../../nc_files/_ — 此条目用于告知LinuxCNC/GMOCCAPY在何处查找NGC文件。\n注意\n若未指定，GMOCCAPY将按以下顺序查找NGC文件： 首先查找linuxcnc/nc_files，然后查找用户主目录。",
+      "document_id": 152,
+      "chunk_index": 24,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6443586349487305,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1673,
+      "text": "Halcmd \nhalcmd 是一个用于操作 HAL 的命令行工具。halcmd 有一份更完整的手册页，随 LinuxCNC 一同安装（无论是从源码\n编译还是通过软件包安装）。若 LinuxCNC 编译为 就地运行（run-in-place）模式，则手册页不会被安装，但可在\nLinuxCNC 主目录中通过以下命令访问：",
+      "document_id": 158,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.028031140672772,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 21,
+      "text": "\n您可在此处输入任意内容，只要保证其为单行即可。\n• DEBUG = 0 — 调试级别 0 表示当 LinuxCNC 从 terminal 运行时，不打印任何消息。\n调试标志通常仅对开发者有用。其他设置请参见 src/emc/nml_intf/debugflags.h。\n[DISPLAY] Section\n不同用户界面程序使用不同的选项，并非所有选项均被每个用户界面支持。",
+      "document_id": 137,
+      "chunk_index": 20,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6442035436630249,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 244,
+      "text": " 此处“最大”指主轴转速的绝对值大小。\n• MIN_REVERSE_VELOCITY = 3000`\nThis setting is equivalent to MIN_FORWARD_VELOCITY but for reverse spindle rotation. It will default to the\nMIN_FORWARD_VELOCITY if omitted.",
+      "document_id": 137,
+      "chunk_index": 243,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.994109892058443,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 175.06209999555722,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "LinuxCNC命令行选项`-k`在LinuxCNC 2.9.10中**未定义、不支持**。  \n【资料4】和【资料5】所列官方支持的选项仅包含`-d`、`-v`、`-r`，未提及`-k`；其他提供的参考资料中亦无`-k`选项的定义或说明。  \n因此，该选项不属于LinuxCNC 2.9.10的合法命令行选项。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-9cbdedfc-26f1-91a3-89c3-2fcd693c3899",
+    "choices": [
+      {
+        "message": {
+          "content": "LinuxCNC命令行选项`-k`在LinuxCNC 2.9.10中**未定义、不支持**。  \n【资料4】和【资料5】所列官方支持的选项仅包含`-d`、`-v`、`-r`，未提及`-k`；其他提供的参考资料中亦无`-k`选项的定义或说明。  \n因此，该选项不属于LinuxCNC 2.9.10的合法命令行选项。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855974,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 858,
+      "completion_tokens": 108,
+      "prompt_tokens": 750,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 858,
+    "completion_tokens": 108,
+    "prompt_tokens": 750,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 2813.78779996885,
+  "finished_at": "2026-11-28 16:52:57"
+}

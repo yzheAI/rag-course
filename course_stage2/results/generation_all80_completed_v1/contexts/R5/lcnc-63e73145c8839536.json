@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-63e73145c8839536",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 1247,
+      "text": "运行已安装版本的 LinuxCNC \n时，此操作应自动完成；而运行“就地”（in-place）版本时，可通过执行 'scripts/rip-environment' 实现。",
+      "document_id": 151,
+      "chunk_index": 87,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6951618194580078,
+      "source": "faiss",
+      "rerank_score": -0.32195931673049927
+    },
+    {
+      "chunk_id": 1485,
+      "text": "SaveFile 按钮会更新系统文\n件，但需执行单独操作才能更新正在运行的 LinuxCNC 实例所使用的刀具表数据。 在 AXIS 图形界面中，可使用 \nReloadTable（重载刀具表）按钮同时更新文件及 LinuxCNC 当前使用的刀具表数据。 该按钮仅在机床处于开启且空闲\n（ON and IDLE）状态时才启用。",
+      "document_id": 153,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.435152667431122,
+      "source": "bm25",
+      "rerank_score": -2.052743673324585
+    },
+    {
+      "chunk_id": 126,
+      "text": "\n• SHUTDOWN = shutdown.hal - 当 LinuxCNC 退出时执行文件 'shutdown.hal'。\n根据所用硬件驱动程序的不同，这可能允许在 LinuxCNC 正常退出时将输出设置为确定的值。 然而，由于无法保证该文\n件一定会被执行（例如，在计算机崩溃的情况下）， 因此它不能替代恰当的物理急停链路或其他针对软件故障的防护措\n施。",
+      "document_id": 137,
+      "chunk_index": 125,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7331270575523376,
+      "source": "faiss",
+      "rerank_score": -2.128021240234375
+    },
+    {
+      "chunk_id": 1492,
+      "text": " 列_n] 文件名\n为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的\n[EMCIO]TOOL_TABLE文件名相同。\n当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。",
+      "document_id": 153,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.237164089528264,
+      "source": "bm25",
+      "rerank_score": -2.3415961265563965
+    },
+    {
+      "chunk_id": 1236,
+      "text": "Show LinuxCNC Status (linuxcnctop) \nAXIS 包含一个名为 'linuxcnctop' 的程序，用于显示 LinuxCNC 状态的部分细节。您可通过执行“机器 > 显示 \nLinuxCNC 状态”来运行该程序。\nLinuxCNC 状态窗口\nLinuxCNC Status Window\n每项的名称显示在左列。当前值显示在右列。若该值最近发生更改，则以红色背景显示。",
+      "document_id": 151,
+      "chunk_index": 76,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.54594517547647,
+      "source": "bm25",
+      "rerank_score": -2.6362040042877197
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1236,
+      "text": "Show LinuxCNC Status (linuxcnctop) \nAXIS 包含一个名为 'linuxcnctop' 的程序，用于显示 LinuxCNC 状态的部分细节。您可通过执行“机器 > 显示 \nLinuxCNC 状态”来运行该程序。\nLinuxCNC 状态窗口\nLinuxCNC Status Window\n每项的名称显示在左列。当前值显示在右列。若该值最近发生更改，则以红色背景显示。",
+      "document_id": 151,
+      "chunk_index": 76,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.54594517547647,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1492,
+      "text": " 列_n] 文件名\n为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的\n[EMCIO]TOOL_TABLE文件名相同。\n当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。",
+      "document_id": 153,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.237164089528264,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1820,
+      "text": "G-code \nDefaults \nLinuxCNC首次启动时，默认加载许多G代码和M代码。 当前激活的G代码和M代码可在AXIS界面的MDI选项卡中“激活\n的G代码：”窗口内查看。 这些G代码和M代码定义了LinuxCNC的行为， 在运行LinuxCNC之前，您必须理解每个代码\n的作用。 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。",
+      "document_id": 160,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.676908394015854,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1764,
+      "text": "\n在终端中运行 LinuxCNC 时，可使用以下命令启动 halscope。\n若 LinuxCNC 未运行，或 autosave.halscope 文件与当前运行的 LinuxCNC 所提供的引脚不匹配， 示波器 GUI 窗口将\n打开，随即弹出一个“实时函数未链接”的对话框，其外观如以下图示。 要更改采样率，请在样本数框上单击鼠标左键。\n此对话框用于设置示波器的采样率。",
+      "document_id": 158,
+      "chunk_index": 92,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.793804094895236,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1586,
+      "text": "Command Entry \n下半部分是一个用于测试 HAL 命令的输入框。 在此处输入的命令及其对正在运行的 HAL 所产生的影响不会被保存。 只\n要 LinuxCNC 处于运行状态，这些命令就将持续有效；一旦 LinuxCNC 退出，它们即被清除。\n新增于 2.9\n命令输入框具有类似 BASH 的历史记录（在会话期间），因此您可以使用向上箭头键恢复已输入的命令。",
+      "document_id": 156,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.536835696925653,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 922,
+      "text": "创建两个分别命\n名为 M101 和 M102 的文件。在运行 LinuxCNC 前，需将其设为可执行文件（通常为右键单击/属性/权限）。请确保并\n口引脚在 HAL 文件中未连接至任何对象。\nM101 示例文件",
+      "document_id": 146,
+      "chunk_index": 78,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.833406907461697,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 126,
+      "text": "\n• SHUTDOWN = shutdown.hal - 当 LinuxCNC 退出时执行文件 'shutdown.hal'。\n根据所用硬件驱动程序的不同，这可能允许在 LinuxCNC 正常退出时将输出设置为确定的值。 然而，由于无法保证该文\n件一定会被执行（例如，在计算机崩溃的情况下）， 因此它不能替代恰当的物理急停链路或其他针对软件故障的防护措\n施。",
+      "document_id": 137,
+      "chunk_index": 125,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7331270575523376,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 129,
+      "text": "+\n更多信息请参见 HAL User Interface 章节。\n[HALUI] section\n• MDI_COMMAND = G53 G0 X0 Y0 Z0 -\n可通过使用 halui.mdi-command-00 执行 MDI 命令。对 [HALUI] 节中列出的每条命令，递增其编号。\n[APPLICATIONS] Section\nLinuxCNC 可在指定 GUI 启动前启动其他应用程序。",
+      "document_id": 137,
+      "chunk_index": 128,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7269781827926636,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1569,
+      "text": "\n       独立运行时，LinuxCNC必须处于运行状态。\n限制浮点数小数位数的示例，并在当前目录中使用名为 my.halshow 的文件：\n有关格式的更多信息，请参阅 https://www.tcl.tk/man/tcl/TclCmd/format.html[the Tcl 格式手册页。\n如上图所示，其显示界面左侧为树状视图，类似于您在文件浏览器中所见。",
+      "document_id": 156,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7254770398139954,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1237,
+      "text": "MDI interface \nAXIS 包含一个名为 mdi 的程序，该程序允许以文本模式向正在运行的 LinuxCNC 会话输入 MDI 命令。您可通过打开终\n端并键入以下命令来运行此程序：\n一旦运行，它将显示提示符 'MDI>'。当输入空行时，将显示机床当前的位置。 当输入一条命令时，该命令将被发送至 \nLinuxCNC 执行。",
+      "document_id": 151,
+      "chunk_index": 77,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.308886302817458,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1670,
+      "text": "\n在LinuxCNC中，您可能拥有一个50微秒线程和一个1 ms线程。 这些线程的创建基于BASE_PERIOD和SERVO_PERIOD\n，实际运行时间取决于INI文件中的对应数值。\n下一步是确定每个线程需要执行的操作。 其中部分决策在（几乎）所有 LinuxCNC 系统中均相同。 例如，\nmotion-command-handler 始终被加入伺服线程。\n其他连接将由集成人员完成。",
+      "document_id": 157,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7215933799743652,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 77,
+      "text": " 此输出即为将在文本区域中显示、在显示区域中预览，并于“运行”时由 LinuxCNC 执行的内容。\n如果您的后处理器输出的文件名全为大写字母，则可能需要添加以下行：\n以下各行添加对 LinuxCNC 所附带图像转 G 代码转换器的支持。",
+      "document_id": 137,
+      "chunk_index": 76,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7201827764511108,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1485,
+      "text": "SaveFile 按钮会更新系统文\n件，但需执行单独操作才能更新正在运行的 LinuxCNC 实例所使用的刀具表数据。 在 AXIS 图形界面中，可使用 \nReloadTable（重载刀具表）按钮同时更新文件及 LinuxCNC 当前使用的刀具表数据。 该按钮仅在机床处于开启且空闲\n（ON and IDLE）状态时才启用。",
+      "document_id": 153,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.435152667431122,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 76,
+      "text": " 首先，针对每种类型的文件，编写一条 PROGRAM_EXTENSION 行。 然后\n，为每种类型的文件指定要执行的程序。 该程序将输入文件名作为其第一个参数，并必须将 RS274NGC 代码写入标准\n输出。 此输出即为将在文本区域中显示、在显示区域中预览，并于“运行”时由 LinuxCNC 执行的内容。",
+      "document_id": 137,
+      "chunk_index": 75,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7088687419891357,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1626,
+      "text": " HAL组件准备此类输入和输出引脚，\n从而自动触发执行。\nHAL组件\nLinuxCNC众多“专家级”软件部分通常实现为HAL的_组件_，概念上也称为_模块_。 这些计算机实现的专家持续从HAL\n读取机器应达到的状态，并将该期望状态与机器当前实际状态进行比较。 当期望状态与当前状态存在差异时，则执行某\n些操作以减小该差异， 同时持续将当前状态的更新写回HAL数据空间。",
+      "document_id": 157,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.095687759589953,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1239,
+      "text": "axis-remote \nAXIS 包含一个名为 'axis-remote' 的程序，可向正在运行的 AXIS 发送某些命令。可用命令可通过运行 'axis-remote \n--help' 查看，包括检查 AXIS 是否正在运行（'--ping'）、按名称加载文件、重新加载当前已加载的文件（'--reload'）\n，以及使 AXIS 退出（'--quit'）。",
+      "document_id": 151,
+      "chunk_index": 79,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.963736672456816,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1247,
+      "text": "运行已安装版本的 LinuxCNC \n时，此操作应自动完成；而运行“就地”（in-place）版本时，可通过执行 'scripts/rip-environment' 实现。",
+      "document_id": 151,
+      "chunk_index": 87,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6951618194580078,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 845,
+      "text": "M0, M1 Program Pause \n• 'M0' — 暂时暂停正在运行的程序。LinuxCNC 保持在自动模式（Auto Mode），因此 MDI 和其他手动操作不可用。\n按下恢复按钮后，程序将从下一行重新开始执行。\n• 'M1' — 若可选停止开关已启用，则暂时暂停正在运行的程序。LinuxCNC 保持在自动模式，因此 MDI 和其他手动操\n作不可用。",
+      "document_id": 146,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.689747981934122,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1194,
+      "text": "\n在加载新 G 代码程序，或检查需多少工件偏置才能使 G 代码程序处于机床行程限位范围内时，此功能十分有用。 若无\n需此功能，可将其关闭。\n• '显示速度' — 有时显示速度有助于了解机床运行速度与其设计速度的接近程度。可依需禁用。\n• '显示剩余距离' — 运行未知 G 代码程序首次运行时，'剩余距离' 是一项非常实用的信息。\n结合快速倍率和进给率倍率控制，可避免意外的刀具及机床损坏。",
+      "document_id": 151,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.067913575283928,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1288,
+      "text": "Read LinuxCNC Status \n# LinuxCNC status can be read from s.\nprint(s.actual_position)\nprint(s.paused)",
+      "document_id": 151,
+      "chunk_index": 128,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6827943325042725,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 1913.999899988994
+}

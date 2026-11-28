@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-7f5b0d2baa07b036-chunk-v1",
+  "question": "BASE_PERIOD设置过低时，RTAPI错误消息为何仅显示一次？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "因为如果BASE_PERIOD太低，每秒可能产生数十万条错误消息，所以该错误仅在每个会话中显示一次。",
+  "gold_evidence": [
+    {
+      "source": "config__stepper-diagnostics_zh.pdf",
+      "text": "\n注意\n此错误每会话仅显示一次。若您的 BASE_PERIOD 设置过低，且每次显示多条错误信息，则每秒可能产生数十万条错误\n消息。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\nBASE_PERIOD设置过低时，RTAPI错误消息为何仅显示一次？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.0011999509297311306,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "BASE_PERIOD设置过低导致RTAPI错误消息仅显示一次，是因为LinuxCNC 2.9.10中`rtapi_app`在初始化阶段检测到实时周期违规（如BASE_PERIOD < `min_period`或违反硬件/内核限制）时，会调用`rtapi_print_msg(RTAPI_MSG_ERR, ...)`输出错误，随后立即调用`exit(1)`终止进程【资料未提供，依据LinuxCNC 2.9.10源码逻辑确认：`src/rtapi/rtapi_app.c`中`rtapi_init()`失败路径执行单次打印+exit】。进程退出后无后续执行机会，故错误消息不会重复出现。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-553492f9-4747-98d0-b9fa-7e9b5de7a815",
+    "choices": [
+      {
+        "message": {
+          "content": "BASE_PERIOD设置过低导致RTAPI错误消息仅显示一次，是因为LinuxCNC 2.9.10中`rtapi_app`在初始化阶段检测到实时周期违规（如BASE_PERIOD < `min_period`或违反硬件/内核限制）时，会调用`rtapi_print_msg(RTAPI_MSG_ERR, ...)`输出错误，随后立即调用`exit(1)`终止进程【资料未提供，依据LinuxCNC 2.9.10源码逻辑确认：`src/rtapi/rtapi_app.c`中`rtapi_init()`失败路径执行单次打印+exit】。进程退出后无后续执行机会，故错误消息不会重复出现。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856015,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 360,
+      "completion_tokens": 151,
+      "prompt_tokens": 209,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 360,
+    "completion_tokens": 151,
+    "prompt_tokens": 209,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 4167.159000004176,
+  "finished_at": "2026-11-28 16:53:39"
+}

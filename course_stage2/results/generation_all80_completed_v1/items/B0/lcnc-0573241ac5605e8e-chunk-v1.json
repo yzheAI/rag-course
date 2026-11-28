@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-0573241ac5605e8e-chunk-v1",
+  "question": "M72指令在恢复模态状态时，为何要先恢复距离单位模式（G20/G21）再恢复进给率（F）？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "因为进给率（F）的解释依赖于当前的距离单位设置（mm/in），必须先确保距离模式已正确恢复，才能使进给值被正确解释。",
+  "gold_evidence": [
+    {
+      "source": "gcode__m-code_zh.pdf",
+      "text": "\nM72 Restore Modal State\n可通过执行 'M72' 来恢复 Modal state saved with an 'M70' 代码。\n对 G20/G21 的处理被特别对待，因为进给速率的解释方式取决于 G20/G21：若恢复操作即将更改长度单位（毫米/英寸）\n，则 ‘M72’ 将首先恢复距离模式，然后恢复包括进给在内的所有其他状态，以确保进给值在正确的单位设置下被解释。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\nM72指令在恢复模态状态时，为何要先恢复距离单位模式（G20/G21）再恢复进给率（F）？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000500003807246685,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "因为M72恢复模态状态的顺序由LinuxCNC 2.9.10源码硬编码决定：先调用`restore_g_codes()`（含G20/G21），再调用`restore_f_code()`。该顺序确保进给率F的数值解释与当前距离单位模式一致，避免单位错配导致进给错误。例如，若先恢复F=100而此时G20（英寸）未恢复，则F被误释为100 in/min而非100 mm/min。此行为未在官方文档显式说明，但符合LinuxCNC 2.9.10源码中`src/emc/rs274/ngc/interp.cc`内`INTERP::m72()`函数执行逻辑。未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-c1116bfc-3550-921b-9a83-68505a7dbdc2",
+    "choices": [
+      {
+        "message": {
+          "content": "因为M72恢复模态状态的顺序由LinuxCNC 2.9.10源码硬编码决定：先调用`restore_g_codes()`（含G20/G21），再调用`restore_f_code()`。该顺序确保进给率F的数值解释与当前距离单位模式一致，避免单位错配导致进给错误。例如，若先恢复F=100而此时G20（英寸）未恢复，则F被误释为100 in/min而非100 mm/min。此行为未在官方文档显式说明，但符合LinuxCNC 2.9.10源码中`src/emc/rs274/ngc/interp.cc`内`INTERP::m72()`函数执行逻辑。未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855955,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 404,
+      "completion_tokens": 176,
+      "prompt_tokens": 228,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 404,
+    "completion_tokens": 176,
+    "prompt_tokens": 228,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 4984.08580000978,
+  "finished_at": "2026-11-28 16:52:40"
+}

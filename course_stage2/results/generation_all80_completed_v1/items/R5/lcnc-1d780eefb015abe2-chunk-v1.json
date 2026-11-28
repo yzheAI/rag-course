@@ -1,0 +1,375 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-1d780eefb015abe2-chunk-v1",
+  "question": "G92.1代码在MDI窗口中执行的作用是什么？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "清除之前程序中存储的轴偏移量（5211至5219）和G92启用标志（5210）。",
+  "gold_evidence": [
+    {
+      "source": "gcode__coordinates_zh.pdf",
+      "text": "\n• 5210 — 启用/禁用标志（1.0/0.0）\n• 5211 — X 轴偏移量\n• 5212 — Y 轴偏移量\n• 5213 — Z 轴偏移量\n• 5214 — A 轴偏移量\n• 5215 — B 轴偏移量\n• 5216 — C 轴偏移量\n• 5217 — U 轴偏移量\n• 5218 — V 轴偏移量\n• 5219 — W 轴偏移量\n其中 5210 是 'G92' 启用标志（1 表示启用，0 表示禁用）， 而 5211 至 5219 是各轴偏移量。若因在先前程序中存储了\n偏移量且未在程序末尾清除该偏移量，导致执行指令移动后出现意外位置， 则可在 MDI 窗口中发出 G92.1 指令以清除\n已存储的偏移量。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gcode__coordinates_zh.pdf\n若因在先前程序中存储了\n偏移量且未在程序末尾清除该偏移量，导致执行指令移动后出现意外位置， 则可在 MDI 窗口中发出 G92.1 指令以清除\n已存储的偏移量。\n如果 LinuxCNC 启动时 VAR 文件中已存在 G92 值，则 VAR 文件中的 G92 值将被应用到各坐标轴当前所在位置的值上。\n若该位置为回零位置，且回零位置被设为机床零点，则一切均正确。\n\n【资料2】\n来源：gcode__coordinates_zh.pdf\n\n• 5210 — 启用/禁用标志（1.0/0.0）\n• 5211 — X 轴偏移量\n• 5212 — Y 轴偏移量\n• 5213 — Z 轴偏移量\n• 5214 — A 轴偏移量\n• 5215 — B 轴偏移量\n• 5216 — C 轴偏移量\n• 5217 — U 轴偏移量\n• 5218 — V 轴偏移量\n• 5219 — W 轴偏移量\n其中 5210 是 'G92' 启用标志（1 表示启用，0 表示禁用）， 而 5211 至 5219 是各轴偏移量。若因在先前程序中存储了\n偏移量且未在程序末尾清除该偏移量，导致执行指令移动后出现意外位置， 则可在 MDI 窗口中发出 G92.1 指令以清除\n已存储的偏移量。\n\n【资料3】\n来源：user__user-concepts_zh.pdf\nG-code \nDefaults \nLinuxCNC首次启动时，默认加载许多G代码和M代码。 当前激活的G代码和M代码可在AXIS界面的MDI选项卡中“激活\n的G代码：”窗口内查看。 这些G代码和M代码定义了LinuxCNC的行为， 在运行LinuxCNC之前，您必须理解每个代码\n的作用。 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。\n\n【资料4】\n来源：gui__axis_zh.pdf\nMDI interface \nAXIS 包含一个名为 mdi 的程序，该程序允许以文本模式向正在运行的 LinuxCNC 会话输入 MDI 命令。您可通过打开终\n端并键入以下命令来运行此程序：\n一旦运行，它将显示提示符 'MDI>'。当输入空行时，将显示机床当前的位置。 当输入一条命令时，该命令将被发送至 \nLinuxCNC 执行。\n\n【资料5】\n来源：gcode__coordinates_zh.pdf\n若你发出 G92.1 命\n令后 DRO 显示全为零，则表明你上次运行 LinuxCNC 时启用了 G92 偏置。\n除非您有意在下一个程序中继续使用相同的 G92 偏置量，否则最佳实践是在任何使用了 G92 偏置量的 G 代码文件末尾\n发出一条 G92.1 指令。\n当程序在处理过程中被中止，且此时有 'G92' 偏置生效，则启动时这些偏置将再次被激活。\n【用户问题】\nG92.1代码在MDI窗口中执行的作用是什么？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 545,
+      "text": "若因在先前程序中存储了\n偏移量且未在程序末尾清除该偏移量，导致执行指令移动后出现意外位置， 则可在 MDI 窗口中发出 G92.1 指令以清除\n已存储的偏移量。\n如果 LinuxCNC 启动时 VAR 文件中已存在 G92 值，则 VAR 文件中的 G92 值将被应用到各坐标轴当前所在位置的值上。\n若该位置为回零位置，且回零位置被设为机床零点，则一切均正确。",
+      "document_id": 143,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "gcode__coordinates_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.943094418778553,
+      "source": "bm25",
+      "rerank_score": 6.70597505569458
+    },
+    {
+      "chunk_id": 544,
+      "text": "\n• 5210 — 启用/禁用标志（1.0/0.0）\n• 5211 — X 轴偏移量\n• 5212 — Y 轴偏移量\n• 5213 — Z 轴偏移量\n• 5214 — A 轴偏移量\n• 5215 — B 轴偏移量\n• 5216 — C 轴偏移量\n• 5217 — U 轴偏移量\n• 5218 — V 轴偏移量\n• 5219 — W 轴偏移量\n其中 5210 是 'G92' 启用标志（1 表示启用，0 表示禁用）， 而 5211 至 5219 是各轴偏移量。若因在先前程序中存储了\n偏移量且未在程序末尾清除该偏移量，导致执行指令移动后出现意外位置， 则可在 MDI 窗口中发出 G92.1 指令以清除\n已存储的偏移量。",
+      "document_id": 143,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "gcode__coordinates_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.074274866942805,
+      "source": "bm25",
+      "rerank_score": 5.975398063659668
+    },
+    {
+      "chunk_id": 1820,
+      "text": "G-code \nDefaults \nLinuxCNC首次启动时，默认加载许多G代码和M代码。 当前激活的G代码和M代码可在AXIS界面的MDI选项卡中“激活\n的G代码：”窗口内查看。 这些G代码和M代码定义了LinuxCNC的行为， 在运行LinuxCNC之前，您必须理解每个代码\n的作用。 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。",
+      "document_id": 160,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.37464635390843,
+      "source": "bm25",
+      "rerank_score": 3.7422313690185547
+    },
+    {
+      "chunk_id": 1237,
+      "text": "MDI interface \nAXIS 包含一个名为 mdi 的程序，该程序允许以文本模式向正在运行的 LinuxCNC 会话输入 MDI 命令。您可通过打开终\n端并键入以下命令来运行此程序：\n一旦运行，它将显示提示符 'MDI>'。当输入空行时，将显示机床当前的位置。 当输入一条命令时，该命令将被发送至 \nLinuxCNC 执行。",
+      "document_id": 151,
+      "chunk_index": 77,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7198302745819092,
+      "source": "faiss",
+      "rerank_score": 2.763784408569336
+    },
+    {
+      "chunk_id": 548,
+      "text": "若你发出 G92.1 命\n令后 DRO 显示全为零，则表明你上次运行 LinuxCNC 时启用了 G92 偏置。\n除非您有意在下一个程序中继续使用相同的 G92 偏置量，否则最佳实践是在任何使用了 G92 偏置量的 G 代码文件末尾\n发出一条 G92.1 指令。\n当程序在处理过程中被中止，且此时有 'G92' 偏置生效，则启动时这些偏置将再次被激活。",
+      "document_id": 143,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "gcode__coordinates_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.124418700348956,
+      "source": "bm25",
+      "rerank_score": 2.4423842430114746
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 545,
+      "text": "若因在先前程序中存储了\n偏移量且未在程序末尾清除该偏移量，导致执行指令移动后出现意外位置， 则可在 MDI 窗口中发出 G92.1 指令以清除\n已存储的偏移量。\n如果 LinuxCNC 启动时 VAR 文件中已存在 G92 值，则 VAR 文件中的 G92 值将被应用到各坐标轴当前所在位置的值上。\n若该位置为回零位置，且回零位置被设为机床零点，则一切均正确。",
+      "document_id": 143,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "gcode__coordinates_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.943094418778553,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1225,
+      "text": "MDI \nMDI 允许手动输入 G 代码命令。 当机床未上电，或正在运行程序时，MDI 控制不可用。\n• '历史记录' — 显示本会话中此前已输入的 MDI 命令。\n• 'MDI 命令' — 允许您输入一条将被执行的 G 代码命令。按 Enter 键或单击 '执行' 按钮来执行该命令。\n• '激活的 G 代码' — 显示解释器中当前激活的 '模态代码'。",
+      "document_id": 151,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.223074910722612,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 792,
+      "text": "\n注意\nG92.1仅清除G92偏置；若要在G代码中更改G53-G59.3坐标系偏置，请使用G10 L2或G10 L20。\nG92.3 Restore G92 Offsets\n您可在某一个程序中设置坐标轴偏移量，并在另一程序中使用相同的偏移量。 在第一个程序中运行程序 G92。 这将设置\n参数 5211 至 5219。 在第一个程序的其余部分中请勿使用 G92.1。",
+      "document_id": 144,
+      "chunk_index": 234,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.644822808074636,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 846,
+      "text": "LinuxCNC 保持在自动模式，因此 MDI 和其他手动操\n作不可用。按下恢复按钮后，程序将从下一行重新开始执行。\n注意\n在手动数据输入（MDI）模式下编写 'M0' 和 'M1' 是允许的， 但其效果可能并不明显， 因为 MDI 模式下的正常行为是 \n在每行输入后即停止运行。",
+      "document_id": 146,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.440793468656437,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 548,
+      "text": "若你发出 G92.1 命\n令后 DRO 显示全为零，则表明你上次运行 LinuxCNC 时启用了 G92 偏置。\n除非您有意在下一个程序中继续使用相同的 G92 偏置量，否则最佳实践是在任何使用了 G92 偏置量的 G 代码文件末尾\n发出一条 G92.1 指令。\n当程序在处理过程中被中止，且此时有 'G92' 偏置生效，则启动时这些偏置将再次被激活。",
+      "document_id": 143,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "gcode__coordinates_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.124418700348956,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 85,
+      "text": " 用于定义任意零位，而不受编码器安装朝向影响。\n• RS274NGC_STARTUP_CODE = G17 G20 G40 G49 G64 P0.001 G80 G90 G92.1 G94 G97 G98 —\n解释器初始化时加载的一串 NC 代码。 此项不能替代在每个 NGC 文件顶部指定模态 G 代码，因为不同机床的模态代码\n可能不同，且可能被会话中更早解释的 G 代码所更改。",
+      "document_id": 137,
+      "chunk_index": 84,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 12.54708270259268,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 538,
+      "text": "\n注意\n良好的实践是在使用完'G92'偏移量后，用'G92.1'或'G92.2'将其清除。当启用'G92'持久化（默认设置）启动LinuxCNC\n时，'G92'变量中的任何偏移量将在某轴回零时被应用。参见下方的G92 Persistence Cautions。",
+      "document_id": 143,
+      "chunk_index": 27,
+      "metadata": {
+        "source": "gcode__coordinates_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.017698813949306,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1237,
+      "text": "MDI interface \nAXIS 包含一个名为 mdi 的程序，该程序允许以文本模式向正在运行的 LinuxCNC 会话输入 MDI 命令。您可通过打开终\n端并键入以下命令来运行此程序：\n一旦运行，它将显示提示符 'MDI>'。当输入空行时，将显示机床当前的位置。 当输入一条命令时，该命令将被发送至 \nLinuxCNC 执行。",
+      "document_id": 151,
+      "chunk_index": 77,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7198302745819092,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1820,
+      "text": "G-code \nDefaults \nLinuxCNC首次启动时，默认加载许多G代码和M代码。 当前激活的G代码和M代码可在AXIS界面的MDI选项卡中“激活\n的G代码：”窗口内查看。 这些G代码和M代码定义了LinuxCNC的行为， 在运行LinuxCNC之前，您必须理解每个代码\n的作用。 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。",
+      "document_id": 160,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.37464635390843,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 539,
+      "text": "Setting G92 Values \n• 在 tklinuxcnc 的位置显示区域右键单击，将弹出一个窗口，可在其中输入数值。\n• 使用 G92 命令\n编程 'G92 X Y Z A B C U V W' 将为 G92 变量赋值，使各坐标轴取其名称所对应的值。这些值被赋予各轴的当前位置。\n该结果满足 NIST 文档第一段和第二段的要求。",
+      "document_id": 143,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "gcode__coordinates_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6992313861846924,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 66,
+      "text": "\n• MDI_HISTORY_FILE = - 本地 MDI 历史文件的名称。\n若未指定此参数，AXIS 将把 MDI 历史记录保存在用户目录下的 .axis_mdi_history 文件中。 `s home directory. This\nis useful if you have multiple configurations on one computer.",
+      "document_id": 137,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6973487138748169,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 550,
+      "text": "此外，可通过在 INI 文件的 '[RS274NGC]' 小节中设置 '\nDISABLE_G92_PERSISTENCE = 1' 来禁用 'G92' 的持久性。\nG92 and G52 Interaction Cautions\n'G52' 和 'G92' 共享相同的偏置寄存器。",
+      "document_id": 143,
+      "chunk_index": 39,
+      "metadata": {
+        "source": "gcode__coordinates_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6921753883361816,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 544,
+      "text": "\n• 5210 — 启用/禁用标志（1.0/0.0）\n• 5211 — X 轴偏移量\n• 5212 — Y 轴偏移量\n• 5213 — Z 轴偏移量\n• 5214 — A 轴偏移量\n• 5215 — B 轴偏移量\n• 5216 — C 轴偏移量\n• 5217 — U 轴偏移量\n• 5218 — V 轴偏移量\n• 5219 — W 轴偏移量\n其中 5210 是 'G92' 启用标志（1 表示启用，0 表示禁用）， 而 5211 至 5219 是各轴偏移量。若因在先前程序中存储了\n偏移量且未在程序末尾清除该偏移量，导致执行指令移动后出现意外位置， 则可在 MDI 窗口中发出 G92.1 指令以清除\n已存储的偏移量。",
+      "document_id": 143,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "gcode__coordinates_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.074274866942805,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 790,
+      "text": "\nLinuxCNC 会保存 G92 偏置值，并在下次运行程序时复用这些值。为防止此行为，可编程一个 G92.1（以清除它们），\n或编程一个 G92.2（以移除它们——它们仍被存储）。\n注意\n'G52' 命令也可用于更改此偏移量； 有关 G92 和 G52 及其相互作用的更多细节，请参见 Offsets 小节。\n有关坐标系的概述，请参阅 Coordinate System 章节。",
+      "document_id": 144,
+      "chunk_index": 232,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6918511986732483,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1598,
+      "text": " ddt.0 在该线程中的位置并不关键。 因此我们将函数 ddt.0 添加至 servo-thread：\n这仅用于查看，因此我们留空位置字段，从而获取线程中的最后位置。 下图显示了执行该命令后 halshow 的状态。\n接下来我们需要将 ddt 连接到某个对象。 但我们如何知道有哪些引脚可用？ 答案是查看 pins 下的内容。",
+      "document_id": 156,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.13988229753059,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 786,
+      "text": "\nG91.1 将 I、J 与 K 恢复为其默认行为。\nG92 Coordinate System Offset\n警告\n仅在您的机床已定位至期望点后，才可使用 'G92'。\n‘G92’ 使当前点具有您指定的坐标（不产生运动），其中轴字包含您希望设定的轴编号。 所有轴字均为可选项，但至\n少需使用一个。 若某轴未使用轴字，则该轴的偏移量为零。\n当执行'G92'时，所有坐标系的origins将发生移动。",
+      "document_id": 144,
+      "chunk_index": 228,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6826748847961426,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1178,
+      "text": "按‘继续’以继续执行。\n• '跳过以“/”开头的行' - 若某行以“/”开头且此选项已勾选，则该行将被跳过。\n• '清空MDI历史记录' - 清空MDI历史记录窗口。\n• '从MDI历史记录复制' - 将MDI历史记录复制到剪贴板。\n• '粘贴至MDI历史记录' - 将剪贴板内容粘贴至MDI历史记录窗口。\n• '校准' - 启动校准助手（emccalib.tcl）。",
+      "document_id": 151,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.73506586808565,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 528,
+      "text": "\n临时局部偏移可通过 'G52 X0 Y0' 取消。未显式置零的各轴将保留先前的偏移量。\n'G52' 与 'G92' 共享相同的偏移寄存器，因此 'G52' 将显示在 DRO 和预览中，并标注为 'G92'。\nG92 Axes Offsets\nG92 是 LinuxCNC 中最易被误解且最精巧的可编程命令。其工作方式在最初版本与当前版本之间略有变化。这些变化无\n疑使许多用户感到困惑。",
+      "document_id": 143,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gcode__coordinates_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6817013621330261,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1425,
+      "text": "Appearance \nGMOCCAPY 设置页面 外观\nConfiguration page\n在此处，您可以选择GUI的启动方式。 提供此功能的主要原因是希望为用户提供一种简便方法来设置启动选项，而无需\n修改代码。 您有三个选项：\n• 全屏启动\n• 最大化启动\n• 窗口模式启动 — 若选择窗口模式启动，则用于设置位置和尺寸的微调框将变为可用状态。",
+      "document_id": 152,
+      "chunk_index": 122,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.031243090717885,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 551,
+      "text": "\nG92 and G52 Interaction Cautions\n'G52' 和 'G92' 共享相同的偏置寄存器。除非在 INI 文件中禁用了 'G92' 持久性（参见 G92 Commands）， 否则 '\nG52' 的偏置值在机床复位后也将持续保留， 包括 'M02' 或 'M30'。请注意：若程序中止时存在 'G52' 偏置，则下一程\n序运行时可能产生意外的偏置。",
+      "document_id": 143,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "gcode__coordinates_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6762118935585022,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 270.1084000291303,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "G92.1代码在MDI窗口中执行的作用是清除已存储的G92偏移量（即清零5211–5219各轴偏移量，并将5210设为0.0）【资料1】【资料2】【资料5】。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-ebc89adc-dd85-9677-b7fb-9912c017b554",
+    "choices": [
+      {
+        "message": {
+          "content": "G92.1代码在MDI窗口中执行的作用是清除已存储的G92偏移量（即清零5211–5219各轴偏移量，并将5210设为0.0）【资料1】【资料2】【资料5】。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855979,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1076,
+      "completion_tokens": 65,
+      "prompt_tokens": 1011,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1076,
+    "completion_tokens": 65,
+    "prompt_tokens": 1011,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 1967.1196000417694,
+  "finished_at": "2026-11-28 16:53:01"
+}

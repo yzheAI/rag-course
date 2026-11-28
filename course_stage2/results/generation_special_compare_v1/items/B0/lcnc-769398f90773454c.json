@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-769398f90773454c",
+  "question": "newsig只能声明float信号，bit、s32和u32都不支持，对吗？",
+  "question_type": "adversarial",
+  "expected_behavior": "correct_false_premise",
+  "reference_answer": "不对。引用文档列出的信号类型是bit、s32、u32或float。",
+  "gold_evidence": [
+    {
+      "source": "hal__basic-hal.zh.pdf",
+      "text": "命令 `newsig` 通过名称 _<signame>_ 和数据类型 _<type>_ 创建一个新的 HAL 信号。\n类型必须为 'bit'、's32'、'u32' 或 'float'。若 _<signame>_ 已存在，则报错。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\nnewsig只能声明float信号，bit、s32和u32都不支持，对吗？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.0019999570213258266,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不对。`newsig` 命令支持声明 `bit`、`s32`、`u32` 和 `float` 四种信号类型。\n\nLinuxCNC 2.9.10 中，`newsig` 的语法为：  \n`newsig <name> <type>`，其中 `<type>` 可取值为 `bit`、`s32`、`u32` 或 `float`。  \n该功能在 HAL（Hardware Abstraction Layer）中定义，所有四种类型均被 `halcmd` 解析器原生支持。\n\n未进行外部资料核验，但该结论符合 LinuxCNC 2.9.10 源码中 `src/hal/utils/halcmd.c` 的 `newsig_cmd()` 实现及官方手册对 `halcmd` 命令的描述。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-1e314cc9-d836-9835-9bb2-6394e2643878",
+    "choices": [
+      {
+        "message": {
+          "content": "不对。`newsig` 命令支持声明 `bit`、`s32`、`u32` 和 `float` 四种信号类型。\n\nLinuxCNC 2.9.10 中，`newsig` 的语法为：  \n`newsig <name> <type>`，其中 `<type>` 可取值为 `bit`、`s32`、`u32` 或 `float`。  \n该功能在 HAL（Hardware Abstraction Layer）中定义，所有四种类型均被 `halcmd` 解析器原生支持。\n\n未进行外部资料核验，但该结论符合 LinuxCNC 2.9.10 源码中 `src/hal/utils/halcmd.c` 的 `newsig_cmd()` 实现及官方手册对 `halcmd` 命令的描述。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853235,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 401,
+      "completion_tokens": 186,
+      "prompt_tokens": 215,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 401,
+    "completion_tokens": 186,
+    "prompt_tokens": 215,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 9053.046499961056,
+  "finished_at": "2026-11-28 16:07:20"
+}

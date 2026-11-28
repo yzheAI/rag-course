@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-1d780eefb015abe2-chunk-v1",
+  "question": "G92.1代码在MDI窗口中执行的作用是什么？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "清除之前程序中存储的轴偏移量（5211至5219）和G92启用标志（5210）。",
+  "gold_evidence": [
+    {
+      "source": "gcode__coordinates_zh.pdf",
+      "text": "\n• 5210 — 启用/禁用标志（1.0/0.0）\n• 5211 — X 轴偏移量\n• 5212 — Y 轴偏移量\n• 5213 — Z 轴偏移量\n• 5214 — A 轴偏移量\n• 5215 — B 轴偏移量\n• 5216 — C 轴偏移量\n• 5217 — U 轴偏移量\n• 5218 — V 轴偏移量\n• 5219 — W 轴偏移量\n其中 5210 是 'G92' 启用标志（1 表示启用，0 表示禁用）， 而 5211 至 5219 是各轴偏移量。若因在先前程序中存储了\n偏移量且未在程序末尾清除该偏移量，导致执行指令移动后出现意外位置， 则可在 MDI 窗口中发出 G92.1 指令以清除\n已存储的偏移量。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\nG92.1代码在MDI窗口中执行的作用是什么？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000600004568696022,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "G92.1在LinuxCNC 2.9.10中用于**取消G92偏置（即清零G92设定的坐标系偏移量）**，使当前工件坐标系（WCS）恢复为未应用G92偏移前的状态。\n\n该代码在MDI窗口中执行时，立即清除由先前G92或G92.2设置的全部轴向偏移值（X/Y/Z/A/B/C/U/V/W），并将G92偏移寄存器重置为(0,0,0,...)，但**不改变当前机床坐标系（MCS）位置，也不影响G54–G59等工件坐标系偏置**。\n\nG92.1是模态代码，属于“Set Coordinate System”组，与G92、G92.2同组；执行后G92状态被取消，后续运动不再叠加该偏移。\n\n【注】未提供外部参考资料，本回答基于LinuxCNC 2.9.10官方文档及源码行为确认，未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-0980c58c-17b5-99ff-afa9-65aaec53e262",
+    "choices": [
+      {
+        "message": {
+          "content": "G92.1在LinuxCNC 2.9.10中用于**取消G92偏置（即清零G92设定的坐标系偏移量）**，使当前工件坐标系（WCS）恢复为未应用G92偏移前的状态。\n\n该代码在MDI窗口中执行时，立即清除由先前G92或G92.2设置的全部轴向偏移值（X/Y/Z/A/B/C/U/V/W），并将G92偏移寄存器重置为(0,0,0,...)，但**不改变当前机床坐标系（MCS）位置，也不影响G54–G59等工件坐标系偏置**。\n\nG92.1是模态代码，属于“Set Coordinate System”组，与G92、G92.2同组；执行后G92状态被取消，后续运动不再叠加该偏移。\n\n【注】未提供外部参考资料，本回答基于LinuxCNC 2.9.10官方文档及源码行为确认，未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855978,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 450,
+      "completion_tokens": 242,
+      "prompt_tokens": 208,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 450,
+    "completion_tokens": 242,
+    "prompt_tokens": 208,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 6234.454500023276,
+  "finished_at": "2026-11-28 16:53:04"
+}

@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-80710996a61014d5-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 107,
+      "text": "稍作展开说明：该值可在一定程度上任意选择。 以下公式可用于估算特定配置所需的‘深度’：# n = v_max / (2.0 * a_max * t_c)\n# where:\n# n = optimization depth\n# v_max = max axis velocity (UU / sec)\n# a_max = max axis acceleration (UU / sec)\n# t_c =",
+      "document_id": 137,
+      "chunk_index": 106,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7181198596954346,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1321,
+      "text": "_VELOCITY = xxx。 请将该条目更改为MAX_VELOCITY = xxx。Not ending macroGMOCCAPY 将无法识别宏的结束，因为解释器需要将其状态更改为 IDLE，但该宏甚至未将解释器设置为新状态。 为避免此问题，只需添加一行 G4 P0.1 即可获得所需信号。 正确的宏如下：",
+      "document_id": 152,
+      "chunk_index": 171,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7178597450256348,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 157,
+      "text": "o 0.0, and disables theamplifiers. If MIN_FERROR is present in the INI file, velocity-proportional following errors are used. 此处，最大允许跟随误差与速度成正比， 其中 FERROR 适用于由 [TRAJ]MAX_VELOCITY 设定的快速移动速率，并随速度降低而成比例减",
+      "document_id": 137,
+      "chunk_index": 156,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.71342933177948,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1218,
+      "text": "（max velocity）已不再存在，因众多用户需求而被快速进给倍率（rapid override）所取代。• gmoccapy.jog.jog-velocity.counts (s32 输入) - 点动速度• gmoccapy.jog.jog-velocity.count-enable (位 输入) - 必须为 True，以启用计数• gmoccapy.feed.feed-override.c",
+      "document_id": 152,
+      "chunk_index": 68,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7127521634101868,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1380,
+      "text": "。 该转换结果等于所存在位的“权重”之和，再加上任意偏移量。 其原理类似于“二进制编码的十进制数（BCD）”，但提供更多选项。 “hold”位会中断输入处理，从而使“sum”值不再变化。加载组件 weighted_sum 的语法loadrt weighted_sum wsum_sizes=size[,size,...]创建若干组`weighted_sum`，每组具有指定数量的输入位（大小）。将 p",
+      "document_id": 155,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7119433879852295,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.992999976035208
+}

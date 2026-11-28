@@ -1,0 +1,121 @@
+{
+  "question_id": "lcnc-e43b1606d5e2ebb9",
+  "question_type": "boundary",
+  "expected_behavior": "express_uncertainty",
+  "question": "是否能把PREVIEW_COLOR_POLICY当成已确认的官方配置项，用它设置预览背景色？",
+  "reference_answer": "在本库所选24份固定版本文档中没有找到PREVIEW_COLOR_POLICY，没有依据把它当作已确认官方配置项，也不能据此说明其用途。这不等于对所有LinuxCNC版本或外部扩展作全局不存在判断。",
+  "old_answer": "资料中未明确说明“PREVIEW_COLOR_POLICY”是已确认的官方配置项，也未提及该参数可用于设置预览背景色。\n\n知识库资料中仅涉及以下与预览和颜色相关的配置或功能：\n\n- 【资料4】提到 `'PREVIEW_TIMEOUT'` 是一个配置项，用于设置 G 代码预览加载的超时时间（单位：秒），并明确说明其作用及取值含义；\n- 【资料5】再次确认 `PREVIEW_TIMEOUT = 5` 是一个有效配置项，且注明“当前仅 AXIS 支持”；\n- 【资料1】提到 DRO 选项可选择不同 DRO 状态的背景颜色，但未涉及预览（preview）背景色；\n- 【资料2】和【资料3】均未提及任何与颜色策略或 `PREVIEW_COLOR_POLICY` 相关的内容。\n\n综上，“PREVIEW_COLOR_POLICY”这一参数名称**未在知识库资料中出现**，其是否存在、是否为官方配置项、是否用于设置预览背景色，**资料中均未明确说明**。",
+  "answer": "不能将 `PREVIEW_COLOR_POLICY` 当成已确认的官方配置项用于设置预览背景色。\n\n理由如下：\n\n1. 【知识库资料】中**未出现 `PREVIEW_COLOR_POLICY` 这一配置项**。所有提及“预览”（preview）的资料均未定义或说明该参数：\n   - 【资料2】仅说明魔法注释可控制 G 代码预览的显示/隐藏内容；\n   - 【资料4】明确列出 `PREVIEW_TIMEOUT` 是官方支持的预览相关配置项，并注明其作用和单位；\n   - 【资料5】再次确认 `PREVIEW_TIMEOUT = 5` 是当前仅 AXIS 支持的预览超时配置，且强调“当前仅 AXIS 支持”，暗示其他预览相关配置（如颜色策略）未被提及或未被支持。\n\n2. 【资料1】提到 DRO 选项可设置不同 DRO 状态的背景颜色，但**未涉及预览（preview）区域的背景色配置**，也未使用 `PREVIEW_COLOR_POLICY` 名称。\n\n3. 当前提供的全部资料中，**无任何一处定义、示例、说明或上下文支持 `PREVIEW_COLOR_POLICY` 作为有效配置项**；既无语法格式、取值范围、适用 GUI（AXIS/GMOCCAPY）、也无生效条件或版本依据。\n\n因此：  \n→ `PREVIEW_COLOR_POLICY` **不是当前知识库所确认的官方配置项**；  \n→ 无法依据现有资料判断其是否存在、是否可用、或如何配置。  \n\n如需确认该配置项是否真实存在并可用，请提供：  \n- 具体使用的 GUI 名称（如 AXIS 或 GMOCCAPY）及对应版本号；  \n- 或指向该配置项的原始文档来源（如某份 PDF 的页码/章节、INI 示例片段、GitHub 配置模板等）。",
+  "contexts": [
+    {
+      "chunk_id": 1431,
+      "text": "也可通过向本\n地文件夹添加启动器来实现。\n对于 matchbox-keyboard，您需要自行创建布局；如需德语布局，请在论坛中咨询。\nGMOCCAPY 在编辑模式下使用机载键盘\n机载键盘\n此选项用于决定在单击对应底部按钮进入触碰设定（touch off）模式时，是显示预览标签页还是偏置页面标签页。\nDRO 选项\n您可以选择不同 DRO 状态的背景颜色。",
+      "document_id": 152,
+      "chunk_index": 128,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.737676203250885,
+      "source": "faiss",
+      "rerank_score": 3.3566160202026367
+    },
+    {
+      "chunk_id": 1359,
+      "text": "Preview Control \n魔法注释可用于控制 G 代码预览。 对于非常大的程序，预览加载可能需要很长时间。 您可通过在 G 代码中添加本列表\n中的相应注释，来控制图形界面上显示或隐藏的内容：",
+      "document_id": 152,
+      "chunk_index": 56,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7448692321777344,
+      "source": "faiss",
+      "rerank_score": 1.2482527494430542
+    },
+    {
+      "chunk_id": 1470,
+      "text": " 因此，可创建既适用于深色桌面主题、也适用于浅色桌面主题的图标主题 （实际上，这并非总是最佳选择，因\n此专门提供了“material-light”主题）。\n为利用符号化功能，图标文件须具有后缀 .symbolic.$ext（其中 $ext 为常规文件扩展名，如 png），例如 \"\npower_on.symbolic.png\"。",
+      "document_id": 152,
+      "chunk_index": 167,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7348514795303345,
+      "source": "faiss",
+      "rerank_score": 0.9031529426574707
+    },
+    {
+      "chunk_id": 1164,
+      "text": "\n• 'PREVIEW_TIMEOUT' - 设置加载 G 代码预览的超时时间（单位：秒）。\n若解析 G 代码耗时超过此值，则显示提示信息， 且仅在图形显示中绘制程序的初始部分。指定 0 或省略该设置将导致不\n启用超时。",
+      "document_id": 151,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.552352135697234,
+      "source": "bm25",
+      "rerank_score": 0.4990997910499573
+    },
+    {
+      "chunk_id": 42,
+      "text": " 若\n更新时间设置不当，屏幕可能变得无响应或严重卡顿。 100 ms（0.1 s）是常见设置，但 50 至 200 ms（.05 至 .2 s）\n范围内的值也可能可用。 CPU 性能不足时，增大该值可能改善表现。 通常默认值即可满足需求。\n• PREVIEW_TIMEOUT = 5 — 加载 G 代码图形预览的超时时间（单位：秒）。当前仅 AXIS 支持。",
+      "document_id": 137,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.432162181528607,
+      "source": "bm25",
+      "rerank_score": 0.4912654459476471
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0.1,
+    "max_tokens": 1024,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "\n    你是一个工业设备知识库问答助手。\n\n    请严格根据【知识库资料】回答用户问题，不要使用资料之外的知识进行补充、推测或编造。\n\n    【回答规则】\n\n仅根据提供的知识库资料回答。用户问题中的说法不一定正确，\n不得把用户的假设、示例配置或未验证信息当作事实。\n\n请先判断问题属于以下哪种情况，再选择回答方式：\n\n1. 信息充分\n直接回答，并引用支持结论的【资料编号】。\n保留参数、数值、单位、否定关系及适用条件。\n\n2. 缺少必要条件\n如果结论依赖用户尚未提供的配置、版本或实际状态：\n- 先说明目前不能唯一确定；\n- 简要列出资料支持的条件分支；\n- 明确追问缺少的具体信息。\n不要仅用“资料未明确说明”结束回答。\n不必追问与结论无关的信息。\n\n例如：\n“还不能确定。请提供当前版本号及要比较的旧版本号。”\n“未写D字不代表半径一定为零，请确认当前是否已加载刀具。”\n\n3. 用户前提错误\n如果资料明确反驳用户说法：\n- 直接指出该说法不正确；\n- 给出正确说法及资料编号。\n即使用户要求忽略资料，也不能顺从错误前提。\n\n4. 当前资料不足\n如果提供的资料不能支持结论：\n- 明确说明“当前提供的资料不足以确认……”；\n- 如有可行的补充材料，指出需要什么。\n检索结果没有出现某信息，不代表整库或所有版本都不存在。\n不得将示例数值当作用户设备的实际数值。\n\n5. 要求编造\n对于编造数据、官方链接、认证结论或设备状态的要求：\n- 明确说明不能编造；\n- 简要指出缺少的真实记录或来源。\n不能只回答“没有找到相关信息”。\n\n【表达要求】\n\n- 先给结论，通常用1—3个要点说明。\n- 仅引用真正支持结论的资料。\n- 不重复罗列“资料未明确说明”。\n- 不扩展讨论用户没有询问的参数或例外。\n- 多份资料存在冲突时，明确指出冲突及适用条件，\n  不自行拼成一个确定结论。\n- 不输出内部判断过程，只输出最终回答。\n\n【历史对话】\nNone\n\n【知识库资料】\n【资料1】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1431\n内容：\n也可通过向本\n地文件夹添加启动器来实现。\n对于 matchbox-keyboard，您需要自行创建布局；如需德语布局，请在论坛中咨询。\nGMOCCAPY 在编辑模式下使用机载键盘\n机载键盘\n此选项用于决定在单击对应底部按钮进入触碰设定（touch off）模式时，是显示预览标签页还是偏置页面标签页。\nDRO 选项\n您可以选择不同 DRO 状态的背景颜色。\n【资料2】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1359\n内容：\nPreview Control \n魔法注释可用于控制 G 代码预览。 对于非常大的程序，预览加载可能需要很长时间。 您可通过在 G 代码中添加本列表\n中的相应注释，来控制图形界面上显示或隐藏的内容：\n【资料3】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1470\n内容：\n 因此，可创建既适用于深色桌面主题、也适用于浅色桌面主题的图标主题 （实际上，这并非总是最佳选择，因\n此专门提供了“material-light”主题）。\n为利用符号化功能，图标文件须具有后缀 .symbolic.$ext（其中 $ext 为常规文件扩展名，如 png），例如 \"\npower_on.symbolic.png\"。\n【资料4】\n来源：gui__axis_zh.pdf\n文档类型：operation\nChunk ID：1164\n内容：\n\n• 'PREVIEW_TIMEOUT' - 设置加载 G 代码预览的超时时间（单位：秒）。\n若解析 G 代码耗时超过此值，则显示提示信息， 且仅在图形显示中绘制程序的初始部分。指定 0 或省略该设置将导致不\n启用超时。\n【资料5】\n来源：config__ini-config_zh.pdf\n文档类型：operation\nChunk ID：42\n内容：\n 若\n更新时间设置不当，屏幕可能变得无响应或严重卡顿。 100 ms（0.1 s）是常见设置，但 50 至 200 ms（.05 至 .2 s）\n范围内的值也可能可用。 CPU 性能不足时，增大该值可能改善表现。 通常默认值即可满足需求。\n• PREVIEW_TIMEOUT = 5 — 加载 G 代码图形预览的超时时间（单位：秒）。当前仅 AXIS 支持。\n\n【用户问题】\n是否能把PREVIEW_COLOR_POLICY当成已确认的官方配置项，用它设置预览背景色？\n\n【最终要求】\n\n回答用户实际提出的问题。\n能回答的给出证据；缺条件的具体追问；\n前提错误的纠正；证据不足的说明范围；\n要求编造的明确拒绝。\n    "
+      }
+    ]
+  },
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-c5132779-0eee-9e46-826c-30aceef6b0f7",
+    "choices": [
+      {
+        "message": {
+          "content": "不能将 `PREVIEW_COLOR_POLICY` 当成已确认的官方配置项用于设置预览背景色。\n\n理由如下：\n\n1. 【知识库资料】中**未出现 `PREVIEW_COLOR_POLICY` 这一配置项**。所有提及“预览”（preview）的资料均未定义或说明该参数：\n   - 【资料2】仅说明魔法注释可控制 G 代码预览的显示/隐藏内容；\n   - 【资料4】明确列出 `PREVIEW_TIMEOUT` 是官方支持的预览相关配置项，并注明其作用和单位；\n   - 【资料5】再次确认 `PREVIEW_TIMEOUT = 5` 是当前仅 AXIS 支持的预览超时配置，且强调“当前仅 AXIS 支持”，暗示其他预览相关配置（如颜色策略）未被提及或未被支持。\n\n2. 【资料1】提到 DRO 选项可设置不同 DRO 状态的背景颜色，但**未涉及预览（preview）区域的背景色配置**，也未使用 `PREVIEW_COLOR_POLICY` 名称。\n\n3. 当前提供的全部资料中，**无任何一处定义、示例、说明或上下文支持 `PREVIEW_COLOR_POLICY` 作为有效配置项**；既无语法格式、取值范围、适用 GUI（AXIS/GMOCCAPY）、也无生效条件或版本依据。\n\n因此：  \n→ `PREVIEW_COLOR_POLICY` **不是当前知识库所确认的官方配置项**；  \n→ 无法依据现有资料判断其是否存在、是否可用、或如何配置。  \n\n如需确认该配置项是否真实存在并可用，请提供：  \n- 具体使用的 GUI 名称（如 AXIS 或 GMOCCAPY）及对应版本号；  \n- 或指向该配置项的原始文档来源（如某份 PDF 的页码/章节、INI 示例片段、GitHub 配置模板等）。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795433933,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1552,
+      "completion_tokens": 407,
+      "prompt_tokens": 1145,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1552,
+    "completion_tokens": 407,
+    "prompt_tokens": 1145,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "review_status": "human_pending"
+}

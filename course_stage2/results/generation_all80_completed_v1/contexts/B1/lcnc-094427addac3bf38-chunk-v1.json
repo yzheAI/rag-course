@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-094427addac3bf38-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 58,
+      "text": "执行的程序。 该程序将输入文件名作为其第一个参数，并必须将 RS274NGC 代码写入标准输出。 此输出即为将在文本区域中显示、在显示区域中预览，并于“运行”时由 LinuxCNC 执行的内容。如果您的后处理器输出的文件名全为大写字母，则可能需要添加以下行：以下各行添加对 LinuxCNC 所附带图像转 G 代码转换器的支持。PROGRAM_EXTENSION = .png,.gif,.jpg #",
+      "document_id": 137,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.806108295917511,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1590,
+      "text": "Starting LinuxCNCRunning LinuxCNC$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_d",
+      "document_id": 159,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7936699390411377,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1571,
+      "text": "号，一个非实时部分用于提供图形用户界面及显示。不过您无需担心此细节，因为非实时部分会在需要时自动加载实时部分。在终端中运行 LinuxCNC 时，可使用以下命令启动 halscope。若 LinuxCNC 未运行，或 autosave.halscope 文件与当前运行的 LinuxCNC 所提供的引脚不匹配， 示波器 GUI 窗口将打开，随即弹出一个“实时函数未链接”的对话框，其外观如以下图示。 ",
+      "document_id": 158,
+      "chunk_index": 98,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7737674713134766,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1471,
+      "text": "。在LinuxCNC中，您可能拥有一个50微秒线程和一个1 ms线程。 这些线程的创建基于BASE_PERIOD和SERVO_PERIOD，实际运行时间取决于INI文件中的对应数值。下一步是确定每个线程需要执行的操作。 其中部分决策在（几乎）所有 LinuxCNC 系统中均相同。 例如，motion-command-handler 始终被加入伺服线程。其他连接将由集成人员完成。 这些连接可能包括：",
+      "document_id": 157,
+      "chunk_index": 52,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7717447280883789,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1593,
+      "text": "]HOMEMOD\n    -H \"dirname\"：在搜索 INI 目录和系统库（/home/git/linuxcnc-dev/lib/hallib）前，先在 dirname 目录中搜索 HAL 文件\n注意：\n    -H \"dirname\" 选项可多次指定若 linuxcnc 脚本接收一个 INI 文件作为参数，则它将读取该 INI 文件并启动 LinuxCNC。INI 文件的 [HAL] 小节",
+      "document_id": 159,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7699256539344788,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 20.366600016131997
+}

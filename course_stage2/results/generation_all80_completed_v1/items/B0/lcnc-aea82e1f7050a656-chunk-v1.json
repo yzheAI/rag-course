@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-aea82e1f7050a656-chunk-v1",
+  "question": "当所有关节均配置了回零且具有有效回零序列时，'Home All'按钮的功能是什么？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "按下'Home All'按钮（或Ctrl-HOME键）将使用各关节定义的回零序列对所有关节执行回零操作。",
+  "gold_evidence": [
+    {
+      "source": "gui__axis_zh.pdf",
+      "text": "每个关节可配置为带限位开关回零，或配置为“立即”回零。关\n节还可指定一个回零顺序，用以组织各组关节的回零次序。\n若 所有 关节均配置了回零操作且具有有效的 回零序列，则回零按钮将显示为“全部回零”。按下 “全部回零”按钮（\n或 Ctrl+HOME 键）将使用各关节定义的回零序列启动所有关节的回零操作。按下 HOME 键将在当前选定轴所对应的关\n节上执行回零操作，即使该关节未定义回零序列。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n当所有关节均配置了回零且具有有效回零序列时，'Home All'按钮的功能是什么？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000400003045797348,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在LinuxCNC 2.9.10中，当所有关节均配置了回零（即每个joint.N.home_sequence ≠ -1，且home_sequence值构成有效序列）时，'Home All'按钮触发**同步执行全部已配置关节的回零操作**，遵循home_sequence定义的顺序和依赖关系（例如home_sequence = 0表示并行，正整数表示严格序号顺序，负数表示不参与自动回零）。\n\n该功能由halui.halui.home-all信号驱动，调用motion.home-all命令，motion模块依据joint.N.home_sequence对关节分组/排序后依次执行单轴回零流程（含找索引、偏移应用、设置HOME状态等），最终使所有关节进入已回零（HOME）状态。\n\n未提供外部参考资料，以上结论基于LinuxCNC 2.9.10源码逻辑与官方手册行为描述，未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-f6bb08ff-2e36-9e06-8fc3-a8bc329df530",
+    "choices": [
+      {
+        "message": {
+          "content": "在LinuxCNC 2.9.10中，当所有关节均配置了回零（即每个joint.N.home_sequence ≠ -1，且home_sequence值构成有效序列）时，'Home All'按钮触发**同步执行全部已配置关节的回零操作**，遵循home_sequence定义的顺序和依赖关系（例如home_sequence = 0表示并行，正整数表示严格序号顺序，负数表示不参与自动回零）。\n\n该功能由halui.halui.home-all信号驱动，调用motion.home-all命令，motion模块依据joint.N.home_sequence对关节分组/排序后依次执行单轴回零流程（含找索引、偏移应用、设置HOME状态等），最终使所有关节进入已回零（HOME）状态。\n\n未提供外部参考资料，以上结论基于LinuxCNC 2.9.10源码逻辑与官方手册行为描述，未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855976,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 420,
+      "completion_tokens": 203,
+      "prompt_tokens": 217,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 420,
+    "completion_tokens": 203,
+    "prompt_tokens": 217,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 5637.395599973388,
+  "finished_at": "2026-11-28 16:53:02"
+}

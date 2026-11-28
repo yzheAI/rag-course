@@ -1,0 +1,375 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-f8fd15d25f596ea0",
+  "question": "StepConf第二并口设置页允许直接选择step和direction信号，请确认这个说法。",
+  "question_type": "adversarial",
+  "expected_behavior": "correct_false_premise",
+  "reference_answer": "不对。引用文档明确说该页不能选择step与direction信号。",
+  "gold_evidence": [
+    {
+      "source": "config__stepconf.zh.pdf",
+      "text": "第二个并口（若已选中）可在本页进行配置，并为其引脚分配功能。\n不可选择步进和方向信号。\n您可选择输入或输出，以最大化可用的输入/输出引脚数量。\n您可将地址指定为十六进制格式（通常为 0x378），或指定为 Linux 默认端口号（可能为 1）。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__stepconf_zh.pdf\nParallel Port 2 Setup \n并口2设置页面\nParallel Port 2 Setup Page\n第二个并口（若已选中）可在本页进行配置，并为其引脚分配功能。 不可选择步进和方向信号。 您可选择输入或输出，\n以最大化可用的输入/输出引脚数量。 您可将地址指定为十六进制格式（通常为 0x378），或指定为 Linux 默认端口号\n（可能为 1）。\n\n【资料2】\n来源：config__stepconf_zh.pdf\n\nStepConf 是一个为特定类型 CNC 机床生成 LinuxCNC 配置文件的程序： 此类机床通过“标准并口”进行控制，且由\n“脉冲+方向”类型的信号控制。\nStepConf会在linuxcnc/config目录下放置一个文件， 用于存储您创建的每个配置的选择项。 当您修改配置时，需要选\n取与您的配置名称相匹配的文件。 该文件扩展名为.stepconf。\n\n【资料3】\n来源：hal__basic-hal_zh.pdf\n 只需在另一行上使\n用该信号并指定其读取器即可实现此操作。\n#   signal       destination2\nnet xStep => parport.0.pin-06-out\nI/O 引脚\n像 encoder.N.index-enable 这样的 I/O 引脚可按组件所允许的方式进行读取或设置。\n\n【资料4】\n来源：config__stepconf_zh.pdf\nStart Page \nStepConf输入页面\nStepConf Entry Page\n• “新建”——创建一个全新的配置。\n• “修改”——修改一个已存在的配置。\n选择此项后将弹出文件选择器，以便您选择要修改的 .stepconf 文件。 如果您对主 HAL 文件或 INI 文件进行了任何修改\n，这些修改将会丢失。\n\n【资料5】\n来源：config__pncconf_zh.pdf\n\nMesa\n您必须至少选择一块Mesa板卡，因为PnCconf不会将并口配置为计数编码器或输出脉冲（step）或PWM信号。 选择框\n中可用的Mesa卡取决于PnCconf在系统中检测到的固件。 提供有选项，可通过偏好设置文件添加自定义固件和/或‘黑\n名单’（忽略）某些固件或板卡。 若未检测到任何固件，PnCconf将显示警告并使用内部示例固件——此时无法进行测\n试。\n【用户问题】\nStepConf第二并口设置页允许直接选择step和direction信号，请确认这个说法。\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 457,
+      "text": "Parallel Port 2 Setup \n并口2设置页面\nParallel Port 2 Setup Page\n第二个并口（若已选中）可在本页进行配置，并为其引脚分配功能。 不可选择步进和方向信号。 您可选择输入或输出，\n以最大化可用的输入/输出引脚数量。 您可将地址指定为十六进制格式（通常为 0x378），或指定为 Linux 默认端口号\n（可能为 1）。",
+      "document_id": 141,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.863935099926405,
+      "source": "bm25",
+      "rerank_score": 2.103553295135498
+    },
+    {
+      "chunk_id": 430,
+      "text": "\nStepConf 是一个为特定类型 CNC 机床生成 LinuxCNC 配置文件的程序： 此类机床通过“标准并口”进行控制，且由\n“脉冲+方向”类型的信号控制。\nStepConf会在linuxcnc/config目录下放置一个文件， 用于存储您创建的每个配置的选择项。 当您修改配置时，需要选\n取与您的配置名称相匹配的文件。 该文件扩展名为.stepconf。",
+      "document_id": 141,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.956340547339803,
+      "source": "bm25",
+      "rerank_score": 0.8501392602920532
+    },
+    {
+      "chunk_id": 1536,
+      "text": " 只需在另一行上使\n用该信号并指定其读取器即可实现此操作。\n#   signal       destination2\nnet xStep => parport.0.pin-06-out\nI/O 引脚\n像 encoder.N.index-enable 这样的 I/O 引脚可按组件所允许的方式进行读取或设置。",
+      "document_id": 155,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7507634162902832,
+      "source": "faiss",
+      "rerank_score": -1.383937954902649
+    },
+    {
+      "chunk_id": 431,
+      "text": "Start Page \nStepConf输入页面\nStepConf Entry Page\n• “新建”——创建一个全新的配置。\n• “修改”——修改一个已存在的配置。\n选择此项后将弹出文件选择器，以便您选择要修改的 .stepconf 文件。 如果您对主 HAL 文件或 INI 文件进行了任何修改\n，这些修改将会丢失。",
+      "document_id": 141,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.04206192501239,
+      "source": "bm25",
+      "rerank_score": -2.977640151977539
+    },
+    {
+      "chunk_id": 337,
+      "text": "\nMesa\n您必须至少选择一块Mesa板卡，因为PnCconf不会将并口配置为计数编码器或输出脉冲（step）或PWM信号。 选择框\n中可用的Mesa卡取决于PnCconf在系统中检测到的固件。 提供有选项，可通过偏好设置文件添加自定义固件和/或‘黑\n名单’（忽略）某些固件或板卡。 若未检测到任何固件，PnCconf将显示警告并使用内部示例固件——此时无法进行测\n试。",
+      "document_id": 140,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.50641098390456,
+      "source": "bm25",
+      "rerank_score": -3.9064228534698486
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 433,
+      "text": "\n• “导入”——导入一个 Mach 配置文件，并尝试将其转换为 LinuxCNC 配置文件。\n导入完成后，您将依次浏览 StepConf 的各页面，以确认或修改各项条目。 原始的 Mach XML 文件不会被更改。\n接下来的这些选项将被记录到偏好设置文件中，供StepConf下次运行时使用。\n• “创建桌面快捷方式”——这将在您的桌面上放置一个指向这些文件的链接。",
+      "document_id": 141,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.482519648396252,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 430,
+      "text": "\nStepConf 是一个为特定类型 CNC 机床生成 LinuxCNC 配置文件的程序： 此类机床通过“标准并口”进行控制，且由\n“脉冲+方向”类型的信号控制。\nStepConf会在linuxcnc/config目录下放置一个文件， 用于存储您创建的每个配置的选择项。 当您修改配置时，需要选\n取与您的配置名称相匹配的文件。 该文件扩展名为.stepconf。",
+      "document_id": 141,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.956340547339803,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 457,
+      "text": "Parallel Port 2 Setup \n并口2设置页面\nParallel Port 2 Setup Page\n第二个并口（若已选中）可在本页进行配置，并为其引脚分配功能。 不可选择步进和方向信号。 您可选择输入或输出，\n以最大化可用的输入/输出引脚数量。 您可将地址指定为十六进制格式（通常为 0x378），或指定为 Linux 默认端口号\n（可能为 1）。",
+      "document_id": 141,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.863935099926405,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1729,
+      "text": "Installing the components \n现在我们将加载脉冲发生器（step pulse generator）组件。有关该组件的详细说明，请参阅《集成手册》（\nIntegrator Manual）中的 stepgen 章节。在本示例中，我们将使用 StepGen 的 ‘速度’（velocity）控制类型。目前\n，我们可以跳过细节，直接运行以下命令。",
+      "document_id": 158,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.872912102328463,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1781,
+      "text": " 尽管通道已被关闭，它们仍会记住自身所连接的对\n象；事实上，我们将继续使用通道3作为触发源。 要添加新通道，请选择通道5并选择引脚stepgen.0.dir，然后选择通道\n6并选择stepgen.0.step。 随后单击运行模式“Normal”以启动示波器，并将水平缩放调整为每格5 ms。 您应能观察\n到：随着速度指令（通道1）趋近于零，步进脉冲逐渐变慢；随后方向引脚状态改变，步进脉冲再次加快。",
+      "document_id": 158,
+      "chunk_index": 109,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.16736927182923,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 338,
+      "text": " 若未检测到任何固件，PnCconf将显示警告并使用内部示例固件——此时无法进行测\n试。 需注意一点：若您选择了两块PCI Mesa卡，则目前无法预判哪块卡为0、哪块为1——您必须通过测试确定——移\n动卡的位置可能改变其顺序。 若您配置了两块卡，则测试运行时两块卡均须安装。\n并口\n最多可使用 3 个并口（称为 parports）作为简单 I/O。 您必须设置并口地址。",
+      "document_id": 140,
+      "chunk_index": 20,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.520356209531123,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1431,
+      "text": "也可通过向本\n地文件夹添加启动器来实现。\n对于 matchbox-keyboard，您需要自行创建布局；如需德语布局，请在论坛中咨询。\nGMOCCAPY 在编辑模式下使用机载键盘\n机载键盘\n此选项用于决定在单击对应底部按钮进入触碰设定（touch off）模式时，是显示预览标签页还是偏置页面标签页。\nDRO 选项\n您可以选择不同 DRO 状态的背景颜色。",
+      "document_id": 152,
+      "chunk_index": 128,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.300507256524977,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 431,
+      "text": "Start Page \nStepConf输入页面\nStepConf Entry Page\n• “新建”——创建一个全新的配置。\n• “修改”——修改一个已存在的配置。\n选择此项后将弹出文件选择器，以便您选择要修改的 .stepconf 文件。 如果您对主 HAL 文件或 INI 文件进行了任何修改\n，这些修改将会丢失。",
+      "document_id": 141,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.04206192501239,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1591,
+      "text": "Settings \n2.9 中新增功能\n窗口几何尺寸及设置将在退出时保存至配置目录下的一个文件中。 若无法确定该路径，则保存至主目录中。 该路径将在\n设置页面中显示。 可通过在命令行中调用 halshow 并附加参数 --no-prefs 来跳过使用偏好设置文件。+ 其余设置应能\n自解释。",
+      "document_id": 156,
+      "chunk_index": 27,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7701518535614014,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 336,
+      "text": "请谨\n记：若您已对闭环伺服系统完成整定，而后又更改了伺服周期，则很可能需要重新进行整定。\nI/O控制端口/板卡： PnCconf能够配置最多包含两块Mesa板卡和三个并口的机床。 并口仅可用于简单低速（伺服速率）\nI/O。\nMesa\n您必须至少选择一块Mesa板卡，因为PnCconf不会将并口配置为计数编码器或输出脉冲（step）或PWM信号。",
+      "document_id": 140,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.7685571991879,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 392,
+      "text": " 蜗杆转动比则相反，需输入传动比。 若对所设比例满意，请按“应用”；否则请按“取消”，\n然后直接输入比例。\n另请参阅图示标签页中关于回零开关和限位开关的两个示例。 这些仅为众多不同回零与限位设置方式中的两种。\n重要\n务必首先确保坐标轴朝正确方向运动，否则将极难正确设置回零！\n请记住，正向和负向方向是相对于刀具而非工作台定义的，符合《机械师手册》的规定。",
+      "document_id": 140,
+      "chunk_index": 74,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.977602328573198,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1579,
+      "text": "\n若搜索某一个引脚，可能会得到两个结果，例如：\nComponent Pins:\nOwner  Type  Dir  Value  Name\n06     bit    -W   TRUE  parport.0.pin-10-in\n06     bit    -W  FALSE  parport.0.pin-10-in-not\n2.9中的新增功能\n可在“显示”选项卡内通过右键单击或CTRL-C复制所选文本。+ “显示”区域允许通过右键菜单从所选文本中添加引脚。",
+      "document_id": 156,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7582476139068604,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 374,
+      "text": "\n在选择完所有这些选项后，按下“接受组件更改”按钮，PnCconf 将更新 I/O 设置页面。 仅针对可用连接器显示 I/O 选\n项卡，具体取决于 Mesa 板。",
+      "document_id": 140,
+      "chunk_index": 56,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7527340650558472,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1725,
+      "text": " 现在可以启动halmeter了。\nHalmeter 选择窗口\nHalmeter Select Window\n该对话框包含三个标签页。第一个标签页显示系统中的所有HAL引脚。 第二个标签页显示所有信号，第三个标签页显示\n所有参数。 我们希望首先查看引脚siggen.0.cosine，因此请单击它，然后单击“关闭”按钮。 探针选择对话框将关闭，\n此时仪表显示效果类似于下图。",
+      "document_id": 158,
+      "chunk_index": 53,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.11873813383215,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1536,
+      "text": " 只需在另一行上使\n用该信号并指定其读取器即可实现此操作。\n#   signal       destination2\nnet xStep => parport.0.pin-06-out\nI/O 引脚\n像 encoder.N.index-enable 这样的 I/O 引脚可按组件所允许的方式进行读取或设置。",
+      "document_id": 155,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7507634162902832,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 411,
+      "text": "Spindle Configuration \n若选择主轴信号，则此页面可用于配置主轴控制。\n提示：本页上的许多选项，只有在前几页中选择了相应选项后才会显示！\n主轴电机/编码器配置\nSpindle Configuration\n• 除非选择了步进电机驱动的主轴，否则无加速度或速度限制。\n• 不支持换挡或档位范围。\n• 若选择了 VCP 主轴显示选项，则可能显示主轴到达设定转速比例尺与滤波器设置。",
+      "document_id": 140,
+      "chunk_index": 93,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7484855651855469,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 366,
+      "text": "Mesa Configuration \nMesa 配置页面允许用户使用不同的固件。 在基础页面中，您在此处选择 Mesa 卡，并从中挑选可用的固件，然后选择\n并设定可用的组件类型及其数量。\nMesa 板卡配置\nMesa Board Configuration\n并口地址仅用于 Mesa 并口卡 7i43。 板载并口通常使用 0x278 或 0x378，但您应能从 BIOS 页面查到该地址。",
+      "document_id": 140,
+      "chunk_index": 48,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.54646638453631,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1578,
+      "text": " 这是 halcmd 自身搜索例程特性的缘故。\n若搜索某一个引脚，可能会得到两个结果，例如：\nComponent Pins:\nOwner  Type  Dir  Value  Name\n06     bit    -W   TRUE  parport.0.pin-10-in\n06     bit    -W  FALSE  parport.0.pin-10-in-not\n2.9中的新增功能\n可在“显示”选项卡内通过右键单击或CTRL-C复制所选文本。",
+      "document_id": 156,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7474678754806519,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 337,
+      "text": "\nMesa\n您必须至少选择一块Mesa板卡，因为PnCconf不会将并口配置为计数编码器或输出脉冲（step）或PWM信号。 选择框\n中可用的Mesa卡取决于PnCconf在系统中检测到的固件。 提供有选项，可通过偏好设置文件添加自定义固件和/或‘黑\n名单’（忽略）某些固件或板卡。 若未检测到任何固件，PnCconf将显示警告并使用内部示例固件——此时无法进行测\n试。",
+      "document_id": 140,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.50641098390456,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1398,
+      "text": "\n• gmoccapy.messages.yesnodialog-response （位输出）— 若用户点击“确定”，该引脚将变为'1'；其他所有情况\n下，该引脚均为'0'。\n此引脚将保持为'1'，直至再次调用该对话框。\n要添加用户自定义消息，需将该消息添加至 INI 文件的 DISPLAY 小节中。 参见 Configuration of User Created\nMessages。",
+      "document_id": 152,
+      "chunk_index": 95,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7440054416656494,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 2392.4459000118077,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "错误。StepConf第二并口设置页**不可选择步进和方向信号**。\n\n【资料1】明确指出：“不可选择步进和方向信号。您可选择输入或输出，以最大化可用的输入/输出引脚数量。”",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-2ee05cb8-96c5-9902-a964-800e16a067ad",
+    "choices": [
+      {
+        "message": {
+          "content": "错误。StepConf第二并口设置页**不可选择步进和方向信号**。\n\n【资料1】明确指出：“不可选择步进和方向信号。您可选择输入或输出，以最大化可用的输入/输出引脚数量。”",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853639,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 813,
+      "completion_tokens": 52,
+      "prompt_tokens": 761,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 813,
+    "completion_tokens": 52,
+    "prompt_tokens": 761,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 6158.173900039401,
+  "finished_at": "2026-11-28 16:14:01"
+}

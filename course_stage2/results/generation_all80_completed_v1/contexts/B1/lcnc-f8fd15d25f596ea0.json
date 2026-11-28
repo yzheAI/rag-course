@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-f8fd15d25f596ea0",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 349,
+      "text": "一个已存在的配置。选择此项后将弹出文件选择器，以便您选择要修改的 .stepconf 文件。 如果您对主 HAL 文件或 INI 文件进行了任何修改，这些修改将会丢失。 对 custom.hal 和 custom_postgui.hal 所做的修改不会被 StepConf 向导更改。 StepConf 将高亮显示最近一次构建的 lastconf。• “导入”——导入一个 Mach 配置文件，并尝试",
+      "document_id": 141,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7581348419189453,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 350,
+      "text": "次构建的 lastconf。• “导入”——导入一个 Mach 配置文件，并尝试将其转换为 LinuxCNC 配置文件。导入完成后，您将依次浏览 StepConf 的各页面，以确认或修改各项条目。 原始的 Mach XML 文件不会被更改。接下来的这些选项将被记录到偏好设置文件中，供StepConf下次运行时使用。• “创建桌面快捷方式”——这将在您的桌面上放置一个指向这些文件的链接。• “创建桌",
+      "document_id": 141,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7564582228660583,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 369,
+      "text": "在设置过程中启用 THCAD 页面，以便输入该卡的参数。Parallel Port 2 Setup并口2设置页面Parallel Port 2 Setup Page第二个并口（若已选中）可在本页进行配置，并为其引脚分配功能。 不可选择步进和方向信号。 您可选择输入或输出，以最大化可用的输入/输出引脚数量。 您可将地址指定为十六进制格式（通常为 0x378），或指定为 Linux 默认端口号（可能为",
+      "document_id": 141,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7545868158340454,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1160,
+      "text": "储设备安装。 这使您能够通过常规 Debian 软件包接收更新。在链接：gmoccapy_release_notes.txt[发行说明]（即变更列表）中，您可以追踪最新的错误修复和功能更新。您将看到与以下类似的界面（具体设计可能因您的配置而异）：Basic Configuration• '-user_mode'：如果设置该选项，则设置按钮将被禁用，从而防止普通机床操作员编辑机床设置。• '-log",
+      "document_id": 152,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7513764500617981,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1396,
+      "text": "arport.0.pin-10-in\n06     bit    -W  FALSE  parport.0.pin-10-in-not2.9中的新增功能可在“显示”选项卡内通过右键单击或CTRL-C复制所选文本。+ “显示”区域允许通过右键菜单从所选文本中添加引脚。 所有位于所选范围内的有效引脚均会被添加至“监视”选项卡。Watch Tab Area单击“监视”选项卡将显示一个空白画布。 您可向该",
+      "document_id": 156,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7498146891593933,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 67.4703000113368
+}

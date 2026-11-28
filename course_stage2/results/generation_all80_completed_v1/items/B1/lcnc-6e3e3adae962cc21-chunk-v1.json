@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-6e3e3adae962cc21-chunk-v1",
+  "question": "当G84攻丝循环激活且启用了速度和进给电位器时，实际主轴转速可能与编程值不同的原因是什么？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "因为此时会采用速度和进给电位器中较低的设定值，且转速与进给率保持同步，因此即使速度校正电位器设为100%，实际速度也可能不同于编程值。",
+  "gold_evidence": [
+    {
+      "source": "gcode__other-code_zh.pdf",
+      "text": "无论主轴是否正在旋转，编程 S 字指令均无妨。若\n启用了转速倍率开关且其设定值不为 100%，则实际转速将与编程值不同。\n如第 Right-hand Tapping Cycle with Dwell 节所述， 若启用 'G84'（攻丝）钻孔循环，且启用了转速与进给电位器，\n则将采用二者中设定值较低者。 主轴转速与进给速率将保持同步。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gcode__other-code_zh.pdf\n为 100%，则实际转速将与编程值不同。如第 Right-hand Tapping Cycle with Dwell 节所述， 若启用 'G84'（攻丝）钻孔循环，且启用了转速与进给电位器，则将采用二者中设定值较低者。 主轴转速与进给速率将保持同步。此时，即使将转速校正电位器设为 100%，实际转速仍可能与编程设定值不同。T: Select Tool刀具直至编程了 'M6' 后才更换（参见第 M6\n\n【资料2】\n来源：gcode__g-code_zh.pdf\n' 描述的驱动线运动。例如在切削锥螺纹时，若使用 X 或 Y 终点，则 K 不平行于 Z 轴。HAL 连接必须将引脚 'spindle.N.at-speed' 设置为真或驱动为真，运动才能启动。 此外，主轴每旋转一圈，spindle.N.revs 必须增加 1； 且 spindle.N.index-enable 引脚必须连接至一个编码器（或旋转变压器）计数器，该计数器在每转一圈时重置一次索引使能。\n\n【资料3】\n来源：config__pncconf_zh.pdf\n• 若选择了 VCP 主轴显示选项，则可能显示主轴到达设定转速比例尺与滤波器设置。• 主轴到达设定转速功能允许 LinuxCNC 在轴开始移动前等待主轴达到所请求的转速。此功能在具有恒定表面进给且直径变化较大的车床上尤为实用。它需要编码器反馈或一个典型的连接至变频驱动器（VFD）的数字主轴到达设定转速信号。• 若使用编码器反馈，可选择主轴到达设定转速比例尺设置，该设置指定实际转速与所请求转速之间的\n\n【资料4】\n来源：config__stepper-diagnostics_zh.pdf\n可能丢失一个或多个脉冲。若电机发生堵转，则也可能是该轴的MAX_ACCELERATION或MAX_VELOCITY设置过高所致。以下程序将测试Z轴配置是否设置正确。将该程序复制到您的~/emc2/nc_files目录中，并将其命名为TestZ.ngc或类似名称。将机床归零，使Z = 0.000位于工作台表面。加载并运行该程序。它将在0.5至1之间来回移动200次。如果您存在配置问题，则最终位置将不\n\n【资料5】\n来源：gcode__g-code_zh.pdf\n0 与 G0 与 M2 章节以获取更多信息。• 所有轴字均被省略。• 执行该命令时主轴未旋转。• 因主轴转速原因，所请求的直线运动超出机床速度限制。G33.1 Rigid Tapping• 'K' — 每转距离• 'I' — 可选的主轴转速倍率，用于加快返回运动• '$' — 可选的主轴选择器警告仅对 Z 轴攻丝时，在调用 G33.1 前需预先定位 XY 坐标， 且仅在 G33.1 中使用 Z 字\n【用户问题】\n当G84攻丝循环激活且启用了速度和进给电位器时，实际主轴转速可能与编程值不同的原因是什么？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 804,
+      "text": "为 100%，则实际转速将与编程值不同。如第 Right-hand Tapping Cycle with Dwell 节所述， 若启用 'G84'（攻丝）钻孔循环，且启用了转速与进给电位器，则将采用二者中设定值较低者。 主轴转速与进给速率将保持同步。此时，即使将转速校正电位器设为 100%，实际转速仍可能与编程设定值不同。T: Select Tool刀具直至编程了 'M6' 后才更换（参见第 M6",
+      "document_id": 148,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "gcode__other-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8598301410675049,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 530,
+      "text": "' 描述的驱动线运动。例如在切削锥螺纹时，若使用 X 或 Y 终点，则 K 不平行于 Z 轴。HAL 连接必须将引脚 'spindle.N.at-speed' 设置为真或驱动为真，运动才能启动。 此外，主轴每旋转一圈，spindle.N.revs 必须增加 1； 且 spindle.N.index-enable 引脚必须连接至一个编码器（或旋转变压器）计数器，该计数器在每转一圈时重置一次索引使能。",
+      "document_id": 144,
+      "chunk_index": 72,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8512148857116699,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 333,
+      "text": "• 若选择了 VCP 主轴显示选项，则可能显示主轴到达设定转速比例尺与滤波器设置。• 主轴到达设定转速功能允许 LinuxCNC 在轴开始移动前等待主轴达到所请求的转速。此功能在具有恒定表面进给且直径变化较大的车床上尤为实用。它需要编码器反馈或一个典型的连接至变频驱动器（VFD）的数字主轴到达设定转速信号。• 若使用编码器反馈，可选择主轴到达设定转速比例尺设置，该设置指定实际转速与所请求转速之间的",
+      "document_id": 140,
+      "chunk_index": 77,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8327004313468933,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 412,
+      "text": "可能丢失一个或多个脉冲。若电机发生堵转，则也可能是该轴的MAX_ACCELERATION或MAX_VELOCITY设置过高所致。以下程序将测试Z轴配置是否设置正确。将该程序复制到您的~/emc2/nc_files目录中，并将其命名为TestZ.ngc或类似名称。将机床归零，使Z = 0.000位于工作台表面。加载并运行该程序。它将在0.5至1之间来回移动200次。如果您存在配置问题，则最终位置将不",
+      "document_id": 142,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8292562365531921,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 533,
+      "text": "0 与 G0 与 M2 章节以获取更多信息。• 所有轴字均被省略。• 执行该命令时主轴未旋转。• 因主轴转速原因，所请求的直线运动超出机床速度限制。G33.1 Rigid Tapping• 'K' — 每转距离• 'I' — 可选的主轴转速倍率，用于加快返回运动• '$' — 可选的主轴选择器警告仅对 Z 轴攻丝时，在调用 G33.1 前需预先定位 XY 坐标， 且仅在 G33.1 中使用 Z 字",
+      "document_id": 144,
+      "chunk_index": 75,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8262408971786499,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 19.180500006768852,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "因为G84攻丝循环激活且启用了转速与进给电位器时，系统将采用二者中设定值较低者，导致主轴转速与进给速率同步，即使转速校正电位器设为100%，实际转速仍可能偏离编程值。【资料1】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-44f96ae0-3138-9710-9d67-d3fbb31c38fd",
+    "choices": [
+      {
+        "message": {
+          "content": "因为G84攻丝循环激活且启用了转速与进给电位器时，系统将采用二者中设定值较低者，导致主轴转速与进给速率同步，即使转速校正电位器设为100%，实际转速仍可能偏离编程值。【资料1】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856045,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1032,
+      "completion_tokens": 69,
+      "prompt_tokens": 963,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1032,
+    "completion_tokens": 69,
+    "prompt_tokens": 963,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 1991.455200011842,
+  "finished_at": "2026-11-28 16:54:07"
+}

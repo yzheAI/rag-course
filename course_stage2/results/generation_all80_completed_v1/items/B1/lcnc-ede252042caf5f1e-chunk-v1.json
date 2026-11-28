@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-ede252042caf5f1e-chunk-v1",
+  "question": "当 `HOME_USE_INDEX = YES` 时，LinuxCNC 在什么信号边沿进行锁存？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "LinuxCNC 将在索引脉冲的上升沿（rising edge）进行锁存。",
+  "gold_evidence": [
+    {
+      "source": "config__ini-homing_zh.pdf",
+      "text": "HOME_USE_INDEX \n指定是否存在索引脉冲。 若该标志为真（HOME_USE_INDEX = YES），LinuxCNC 将在索引脉冲的上升沿锁存。 若为\n假，LinuxCNC 将在回零开关的上升沿或下降沿锁存（具体取决于 HOME_SEARCH_VEL 和 HOME_LATCH_VEL 的符号）\n。 默认值为 NO。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__ini-homing_zh.pdf\nUSE_INDEX指定是否存在索引脉冲。 若该标志为真（HOME_USE_INDEX = YES），LinuxCNC 将在索引脉冲的上升沿锁存。 若为假，LinuxCNC 将在回零开关的上升沿或下降沿锁存（具体取决于 HOME_SEARCH_VEL 和 HOME_LATCH_VEL 的符号）。 默认值为 NO。注意HOME_USE_INDEX 需要在您的 HAL 文件中连接至 joint.n.in\n\n【资料2】\n来源：config__ini-homing_zh.pdf\nME_USE_INDEX 需要在您的 HAL 文件中连接至 joint.n.index-enable，其来源为 encoder.n.index-enable。HOME_INDEX_NO_ENCODER_RESET默认值为NO。 若用于该关节的编码器在关节index_enable HAL引脚置位后检测到索引脉冲时并不重置其计数器，则应使用YES。 仅适用于HOME_USE_INDEX = YES。H\n\n【资料3】\n来源：config__ini-homing_zh.pdf\nME_OFFSET 移动至 HOME 位置时所用的速度。若 INI 文件中缺失 HOME_FINAL_VEL， 则该移动将采用关节最大速度。 该值必须为正数。HOME_IGNORE_LIMITS可取值为 YES / NO。此参数的默认值为 NO。 该标志决定LinuxCNC在回零过程中是否忽略该关节的限位开关输入。 此设置不会忽略其他关节的限位输入。 若您未设置独立的回零开关，请将其设为 YES，\n\n【资料4】\n来源：user__starting-linuxcnc_zh.pdf\nStarting LinuxCNCRunning LinuxCNC$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_d\n\n【资料5】\n来源：config__ini-config_zh.pdf\n执行的程序。 该程序将输入文件名作为其第一个参数，并必须将 RS274NGC 代码写入标准输出。 此输出即为将在文本区域中显示、在显示区域中预览，并于“运行”时由 LinuxCNC 执行的内容。如果您的后处理器输出的文件名全为大写字母，则可能需要添加以下行：以下各行添加对 LinuxCNC 所附带图像转 G 代码转换器的支持。PROGRAM_EXTENSION = .png,.gif,.jpg #\n【用户问题】\n当 `HOME_USE_INDEX = YES` 时，LinuxCNC 在什么信号边沿进行锁存？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 225,
+      "text": "USE_INDEX指定是否存在索引脉冲。 若该标志为真（HOME_USE_INDEX = YES），LinuxCNC 将在索引脉冲的上升沿锁存。 若为假，LinuxCNC 将在回零开关的上升沿或下降沿锁存（具体取决于 HOME_SEARCH_VEL 和 HOME_LATCH_VEL 的符号）。 默认值为 NO。注意HOME_USE_INDEX 需要在您的 HAL 文件中连接至 joint.n.in",
+      "document_id": 138,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8085190653800964,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 226,
+      "text": "ME_USE_INDEX 需要在您的 HAL 文件中连接至 joint.n.index-enable，其来源为 encoder.n.index-enable。HOME_INDEX_NO_ENCODER_RESET默认值为NO。 若用于该关节的编码器在关节index_enable HAL引脚置位后检测到索引脉冲时并不重置其计数器，则应使用YES。 仅适用于HOME_USE_INDEX = YES。H",
+      "document_id": 138,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7705334424972534,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 223,
+      "text": "ME_OFFSET 移动至 HOME 位置时所用的速度。若 INI 文件中缺失 HOME_FINAL_VEL， 则该移动将采用关节最大速度。 该值必须为正数。HOME_IGNORE_LIMITS可取值为 YES / NO。此参数的默认值为 NO。 该标志决定LinuxCNC在回零过程中是否忽略该关节的限位开关输入。 此设置不会忽略其他关节的限位输入。 若您未设置独立的回零开关，请将其设为 YES，",
+      "document_id": 138,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7683104276657104,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1590,
+      "text": "Starting LinuxCNCRunning LinuxCNC$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_d",
+      "document_id": 159,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7614246010780334,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 58,
+      "text": "执行的程序。 该程序将输入文件名作为其第一个参数，并必须将 RS274NGC 代码写入标准输出。 此输出即为将在文本区域中显示、在显示区域中预览，并于“运行”时由 LinuxCNC 执行的内容。如果您的后处理器输出的文件名全为大写字母，则可能需要添加以下行：以下各行添加对 LinuxCNC 所附带图像转 G 代码转换器的支持。PROGRAM_EXTENSION = .png,.gif,.jpg #",
+      "document_id": 137,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7529296875,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.829100019298494,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在索引脉冲的上升沿锁存。【资料1】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-c3236a14-9c31-98ce-8bce-1ba309850b70",
+    "choices": [
+      {
+        "message": {
+          "content": "在索引脉冲的上升沿锁存。【资料1】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855935,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 804,
+      "completion_tokens": 15,
+      "prompt_tokens": 789,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 804,
+    "completion_tokens": 15,
+    "prompt_tokens": 789,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 764.9649000377394,
+  "finished_at": "2026-11-28 16:52:16"
+}

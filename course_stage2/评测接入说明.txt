@@ -1,0 +1,9 @@
+默认入口：app/course_evaluation/stage2/run_retrieval.py。
+当前课程主数据：course_stage2/data/v1/testset.json及同目录evalset.json。
+共80题：48常规(60%)、20边界(25%)、12对抗(15%)，均为候选数据，仍需双人独立审核。
+纯检索入口仅对48条常规可回答题计算Hit@K和MRR，32条边界/对抗写入excluded_questions.json，不意味着总数据集只有48题。
+边界/对抗需要后续单独评价追问、拒答、纠错等预期行为，当前未完成其回答质量实测。
+run_aligned_eval.py是80条全常规结构Chunk对齐诊断入口，不是课程主数据集。
+主三类集历史48题R5 Hit@5=75%(36/48)；全常规诊断集R5 Hit@5=88.75%(71/80)。不得混用结果。
+默认使用历史v2_textfix索引，30/30→RRF20→重排取5，不代表新上传知识库，纯检索不调用Qwen。
+IDE若保留--data参数会覆盖默认选择；运行前看终端打印的数据路径与题型数量。

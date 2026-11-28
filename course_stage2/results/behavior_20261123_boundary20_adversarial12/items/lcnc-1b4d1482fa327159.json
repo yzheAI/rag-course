@@ -1,0 +1,124 @@
+{
+  "question_id": "lcnc-1b4d1482fa327159",
+  "status": "completed",
+  "question": "我安装的那个版本中，HOME_ABSOLUTE_ENCODER相关配置与以前完全一样吗？我没有记录当前或以前的版本号。",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请先提供当前版本与要比较的旧版本。本库只锁定2.9.10对应的一个commit，不能据此断言未知版本之间行为完全相同，也不能编造版本差异。",
+  "gold_evidence": [],
+  "contexts": [
+    {
+      "chunk_id": 1478,
+      "text": "Videos on YouTube \n以下是展示 GMOCCAPY 实际运行效果的一系列视频。 遗憾的是，这些视频并未展示 GMOCCAPY 的最新版本，但其\n使用方式与当前版本仍完全一致。 我将尽快更新这些视频。",
+      "document_id": 152,
+      "chunk_index": 175,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.40522880477842,
+      "source": "bm25",
+      "rerank_score": 1.6646919250488281
+    },
+    {
+      "chunk_id": 210,
+      "text": "\n• HOME_ABSOLUTE_ENCODER = 0 | 1 | 2 — 用于指示该关节使用绝对式编码器。\n发出归零请求时，当前关节值被设为 HOME_OFFSET 值。 若 HOME_ABSOLUTE_ENCODER 设置为 1，机床将照常执\n行最终运动至 HOME 值。 若 HOME_ABSOLUTE_ENCODER 设置为 2，则不执行最终运动。",
+      "document_id": 137,
+      "chunk_index": 209,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 36.58350988736765,
+      "source": "bm25",
+      "rerank_score": 0.7172703742980957
+    },
+    {
+      "chunk_id": 294,
+      "text": "当发出归零（homing）该坐标轴的请求时，当前坐标轴位置将被设为'[JOINT_n]HOME_OFFSET'\n的值。\n最终移至 '[JOINT_n]HOME' 位置的操作是可选的，具体取决于 'HOME_ABSOLUTE_ENCODER' 设置：\nHOME_ABSOLUTE_ENCODER = 0 (Default) joint does not use an absolute encoder\nHOME_ABSOLUTE_ENCODER = 1 Absolute encoder, final move to [JOINT_n]HOME\nHOME_ABSOLUTE_ENCODER = 2 Absolute encoder, NO final move to [JOINT_n]HOME",
+      "document_id": 138,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 39.25912217812018,
+      "source": "bm25",
+      "rerank_score": 0.669796347618103
+    },
+    {
+      "chunk_id": 285,
+      "text": " 默认值为 NO。\n注意\nHOME_USE_INDEX 需要在您的 HAL 文件中连接至 joint.n.index-enable，其来源为 encoder.n.index-enable。",
+      "document_id": 138,
+      "chunk_index": 26,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7421126365661621,
+      "source": "faiss",
+      "rerank_score": 0.44104573130607605
+    },
+    {
+      "chunk_id": 293,
+      "text": "HOME_ABSOLUTE_ENCODER \n用于绝对式编码器。当发出归零（homing）该坐标轴的请求时，当前坐标轴位置将被设为'[JOINT_n]HOME_OFFSET'\n的值。",
+      "document_id": 138,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 37.4279130885133,
+      "source": "bm25",
+      "rerank_score": -0.0214519202709198
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0.1,
+    "max_tokens": 1024,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "\n    你是一个工业设备知识库问答助手。\n\n    请严格根据【知识库资料】回答用户问题，不要使用资料之外的知识进行补充、推测或编造。\n\n    【回答规则】\n    1.只能使用【知识库资料】中明确提供的信息。\n    2.如果资料中没有相关信息，请回答：“未在知识库中找到相关信息。”\n    3.不要根据自己的常识、预训练知识或经验补充资料中没有出现的内容。\n    4.如果资料只能支持问题的一部分，只回答能够确认的部分，并明确说明资料中未提供的信息。\n    5.如果涉及参数、参数号、报警号、功能名称、操作步骤等专业信息，必须以资料中的内容为依据，不得自行补充参数或编号。\n    6.如果资料中存在多个相关内容，可以综合整理，但不得改变原意。\n    7.回答应当清晰、准确、简洁，优先使用条目或步骤进行组织。\n    8.不要声称资料中存在实际上没有出现的信息。\n    9.当用户询问“哪些”“包括什么”“相关参数”“相关条件”等汇总类问题时，应综合【知识库资料】中所有相关内容，列出资料能够确认的各项，不要只回答最直接出现的一项。\n    10.对缩写、参数、报警号、功能名称以及不同术语之间的关系，只有在知识库中明确说明时才能建立对应关系。不得仅根据名称相似、缩写相似或上下文自行推断其含义或关系。\n    11.不要主动罗列资料未提供的内容。只有当用户明确询问某项信息，而资料中没有提供时，才说明“资料中未明确说明”。\n\n    【历史对话】\n    None\n\n    【知识库资料】\n    【资料1】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1478\n内容：\nVideos on YouTube \n以下是展示 GMOCCAPY 实际运行效果的一系列视频。 遗憾的是，这些视频并未展示 GMOCCAPY 的最新版本，但其\n使用方式与当前版本仍完全一致。 我将尽快更新这些视频。\n【资料2】\n来源：config__ini-config_zh.pdf\n文档类型：operation\nChunk ID：210\n内容：\n\n• HOME_ABSOLUTE_ENCODER = 0 | 1 | 2 — 用于指示该关节使用绝对式编码器。\n发出归零请求时，当前关节值被设为 HOME_OFFSET 值。 若 HOME_ABSOLUTE_ENCODER 设置为 1，机床将照常执\n行最终运动至 HOME 值。 若 HOME_ABSOLUTE_ENCODER 设置为 2，则不执行最终运动。\n【资料3】\n来源：config__ini-homing_zh.pdf\n文档类型：operation\nChunk ID：294\n内容：\n当发出归零（homing）该坐标轴的请求时，当前坐标轴位置将被设为'[JOINT_n]HOME_OFFSET'\n的值。\n最终移至 '[JOINT_n]HOME' 位置的操作是可选的，具体取决于 'HOME_ABSOLUTE_ENCODER' 设置：\nHOME_ABSOLUTE_ENCODER = 0 (Default) joint does not use an absolute encoder\nHOME_ABSOLUTE_ENCODER = 1 Absolute encoder, final move to [JOINT_n]HOME\nHOME_ABSOLUTE_ENCODER = 2 Absolute encoder, NO final move to [JOINT_n]HOME\n【资料4】\n来源：config__ini-homing_zh.pdf\n文档类型：operation\nChunk ID：285\n内容：\n 默认值为 NO。\n注意\nHOME_USE_INDEX 需要在您的 HAL 文件中连接至 joint.n.index-enable，其来源为 encoder.n.index-enable。\n【资料5】\n来源：config__ini-homing_zh.pdf\n文档类型：operation\nChunk ID：293\n内容：\nHOME_ABSOLUTE_ENCODER \n用于绝对式编码器。当发出归零（homing）该坐标轴的请求时，当前坐标轴位置将被设为'[JOINT_n]HOME_OFFSET'\n的值。\n\n    【用户问题】\n    我安装的那个版本中，HOME_ABSOLUTE_ENCODER相关配置与以前完全一样吗？我没有记录当前或以前的版本号。\n\n    【最终要求】\n    请仅依据【知识库资料】回答【用户问题】。\n\n    如果资料不足以完整回答问题：\n    1.先回答资料中能够明确确认的部分；\n    2.对资料没有提供的信息明确说明“资料中未明确说明”；\n    3.只有当资料完全没有相关信息时，才回答：“未在知识库中找到相关信息。”\n    "
+      }
+    ]
+  },
+  "review_status": "human_pending",
+  "answer": "根据【知识库资料】：\n\n- 资料2、资料3和资料5均明确指出：`HOME_ABSOLUTE_ENCODER` 是一个配置参数，取值为 `0 | 1 | 2`，用于指示关节是否使用绝对式编码器，并决定归零（homing）时是否执行最终运动至 `[JOINT_n]HOME` 位置。\n\n- 资料3进一步说明其行为定义：\n  - `HOME_ABSOLUTE_ENCODER = 0`（默认）：关节不使用绝对编码器；\n  - `= 1`：使用绝对编码器，执行最终运动至 `[JOINT_n]HOME`；\n  - `= 2`：使用绝对编码器，**不执行**最终运动。\n\n- 所有资料中均未提及该参数的定义、取值或行为随版本变化而发生变更；也未提供任何关于“不同版本间 `HOME_ABSOLUTE_ENCODER` 配置是否一致”的比较性描述。\n\n因此：\n\n- 资料中**确认**了 `HOME_ABSOLUTE_ENCODER` 的当前配置含义与作用；\n- 但资料中**未明确说明**该参数在不同版本间的兼容性或是否“与以前完全一样”。\n\n回答：  \n`HOME_ABSOLUTE_ENCODER` 参数的定义、取值（0/1/2）及对应行为在知识库资料中有明确说明；  \n但资料中未明确说明该参数在您安装的版本中是否与“以前的版本”完全一样。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-f47b91e7-acc8-9648-bd4e-ac1ea63f2aac",
+    "choices": [
+      {
+        "message": {
+          "content": "根据【知识库资料】：\n\n- 资料2、资料3和资料5均明确指出：`HOME_ABSOLUTE_ENCODER` 是一个配置参数，取值为 `0 | 1 | 2`，用于指示关节是否使用绝对式编码器，并决定归零（homing）时是否执行最终运动至 `[JOINT_n]HOME` 位置。\n\n- 资料3进一步说明其行为定义：\n  - `HOME_ABSOLUTE_ENCODER = 0`（默认）：关节不使用绝对编码器；\n  - `= 1`：使用绝对编码器，执行最终运动至 `[JOINT_n]HOME`；\n  - `= 2`：使用绝对编码器，**不执行**最终运动。\n\n- 所有资料中均未提及该参数的定义、取值或行为随版本变化而发生变更；也未提供任何关于“不同版本间 `HOME_ABSOLUTE_ENCODER` 配置是否一致”的比较性描述。\n\n因此：\n\n- 资料中**确认**了 `HOME_ABSOLUTE_ENCODER` 的当前配置含义与作用；\n- 但资料中**未明确说明**该参数在不同版本间的兼容性或是否“与以前完全一样”。\n\n回答：  \n`HOME_ABSOLUTE_ENCODER` 参数的定义、取值（0/1/2）及对应行为在知识库资料中有明确说明；  \n但资料中未明确说明该参数在您安装的版本中是否与“以前的版本”完全一样。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795428751,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1335,
+      "completion_tokens": 323,
+      "prompt_tokens": 1012,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1335,
+    "completion_tokens": 323,
+    "prompt_tokens": 1012,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    }
+  },
+  "latency_ms": 9166.631900006905,
+  "finished_at": "2026-11-23 18:12:39"
+}

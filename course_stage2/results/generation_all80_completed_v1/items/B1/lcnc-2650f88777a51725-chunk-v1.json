@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-2650f88777a51725-chunk-v1",
+  "question": "Touchy中的宏功能适用于哪些典型任务？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "适用于边缘/孔探测和其他装夹任务，以及可能通过面板完成的简单操作（如孔铣削），而无需专门编写的G代码程序。",
+  "gold_evidence": [
+    {
+      "source": "gui__touchy_zh.pdf",
+      "text": "\n若存在多个不同宏，可反复按压宏按钮以循环切换。\n在此简单示例中，若您为xinc输入-1并按下循环启动，将触发一次快速'G0'移动，向左移动一个单位。\n此宏功能适用于边缘/孔探测及其他装夹任务，也可能适用于孔铣削或其他简单操作——这些操作可直接通过操作面板执\n行，无需专门编写G代码程序。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gui__touchy_zh.pdf\n”中。若屏幕底部被截断，请降低 DPI 设置。MacrosTouchy 可通过 MDI 接口调用 O 字宏。要配置此功能，请在 INI 文件的 '[TOUCHY]' 小节中添加一行或多行 'MACRO'。每行格式如下：在此示例中，increment 是宏的名称，它接受两个参数，分别命名为 xinc 和 yinc。现在，将宏放入一个名为 'increment.ngc' 的文件中，存放在 'PROGR\n\n【资料2】\n来源：gui__gmoccapy_zh.pdf\ns您可向GMOCCAPY添加宏，方式类似于Touchy。 宏本质上就是一个NGC文件。 您只需按下一个按钮，即可在MDI模式下执行完整的CNC程序。 为此，您首先必须指定宏的搜索路径：配置五个将在 MDI 按钮列表中显示的宏[MACROS]\nMACRO = i_am_lost\nMACRO = hello_world\nMACRO = jog_around\nMACRO = increment xinc\n\n【资料3】\n来源：gui__gmoccapy_zh.pdf\n一个名为 'go_to_position.ngc' 的文件，其内容如下：; 测试文件 \"移动至指定位置\"\n; 将使机床以点动方式移动至给定位置单击“执行宏按钮”后， 系统将提示您输入“X-pos Y-pos Z-pos”的值；仅当所有值均已提供时，宏才会运行。注意若您希望使用不涉及任何运动的宏，请另参阅 known problems 中的说明。使用“移动到位置”宏的宏示例Embedded Tabs\n\n【资料4】\n来源：config__pncconf_zh.pdf\nhy 使用 GTK 绘制其界面，而 GTK 支持主题。主题控制程序的基本外观和风格。 您可以从网络下载主题，或自行编辑主题。 计算机上当前可用的主题列表可供您从中选择。 为使部分文本更醒目，PnCconf 允许您覆盖主题的默认设置。 位置和力最大值选项可用于在系统支持的情况下将 Touchy 移动到第二台显示器。QtPlasmaC选项专用于QtPlasmac；任何非必需的通用选项将被禁用。 若已选\n\n【资料5】\n来源：gui__touchy_zh.pdf\n将宏放入一个名为 'increment.ngc' 的文件中，存放在 'PROGRAM_PREFIX' 目录下，或 'SUBROUTINE_PATH' 中的任意目录内。O<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub请注意子程序名称与文件名及宏名称完全一致，包括大小写。当您在 Touchy 的 MDI 选项卡上按下宏按钮调用宏时，可输入 \n【用户问题】\nTouchy中的宏功能适用于哪些典型任务？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1342,
+      "text": "”中。若屏幕底部被截断，请降低 DPI 设置。MacrosTouchy 可通过 MDI 接口调用 O 字宏。要配置此功能，请在 INI 文件的 '[TOUCHY]' 小节中添加一行或多行 'MACRO'。每行格式如下：在此示例中，increment 是宏的名称，它接受两个参数，分别命名为 xinc 和 yinc。现在，将宏放入一个名为 'increment.ngc' 的文件中，存放在 'PROGR",
+      "document_id": 154,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6697931885719299,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1175,
+      "text": "s您可向GMOCCAPY添加宏，方式类似于Touchy。 宏本质上就是一个NGC文件。 您只需按下一个按钮，即可在MDI模式下执行完整的CNC程序。 为此，您首先必须指定宏的搜索路径：配置五个将在 MDI 按钮列表中显示的宏[MACROS]\nMACRO = i_am_lost\nMACRO = hello_world\nMACRO = jog_around\nMACRO = increment xinc",
+      "document_id": 152,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6524426341056824,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1180,
+      "text": "一个名为 'go_to_position.ngc' 的文件，其内容如下：; 测试文件 \"移动至指定位置\"\n; 将使机床以点动方式移动至给定位置单击“执行宏按钮”后， 系统将提示您输入“X-pos Y-pos Z-pos”的值；仅当所有值均已提供时，宏才会运行。注意若您希望使用不涉及任何运动的宏，请另参阅 known problems 中的说明。使用“移动到位置”宏的宏示例Embedded Tabs",
+      "document_id": 152,
+      "chunk_index": 30,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6421317458152771,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 284,
+      "text": "hy 使用 GTK 绘制其界面，而 GTK 支持主题。主题控制程序的基本外观和风格。 您可以从网络下载主题，或自行编辑主题。 计算机上当前可用的主题列表可供您从中选择。 为使部分文本更醒目，PnCconf 允许您覆盖主题的默认设置。 位置和力最大值选项可用于在系统支持的情况下将 Touchy 移动到第二台显示器。QtPlasmaC选项专用于QtPlasmac；任何非必需的通用选项将被禁用。 若已选",
+      "document_id": 140,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6398202180862427,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1343,
+      "text": "将宏放入一个名为 'increment.ngc' 的文件中，存放在 'PROGRAM_PREFIX' 目录下，或 'SUBROUTINE_PATH' 中的任意目录内。O<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub请注意子程序名称与文件名及宏名称完全一致，包括大小写。当您在 Touchy 的 MDI 选项卡上按下宏按钮调用宏时，可输入 ",
+      "document_id": 154,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6331404447555542,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.82690000254661,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "Touchy中的宏功能适用于以下典型任务：  \n- 通过MDI接口调用O字宏（即子程序），执行预定义的NGC代码逻辑；  \n- 实现参数化点动增量移动（如`increment.ngc`中使用`G91 G0 X#1 Y#2`完成X/Y方向指定增量的快速定位）【资料1】【资料5】；  \n- 执行需用户交互输入参数的运动操作（如输入X/Y/Z坐标后执行定位动作）【资料3】；  \n- 调用不涉及运动的辅助功能宏（但需注意已知问题中提及此类宏需特殊处理）【资料3】。  \n\n不适用于非NGC子程序格式、未按`O<name> sub ... O<name> endsub`结构编写、或未存放于`PROGRAM_PREFIX`或`SUBROUTINE_PATH`目录内的文件【资料1】【资料5】。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-c2c6b114-1a78-92ab-a1de-a39add729daa",
+    "choices": [
+      {
+        "message": {
+          "content": "Touchy中的宏功能适用于以下典型任务：  \n- 通过MDI接口调用O字宏（即子程序），执行预定义的NGC代码逻辑；  \n- 实现参数化点动增量移动（如`increment.ngc`中使用`G91 G0 X#1 Y#2`完成X/Y方向指定增量的快速定位）【资料1】【资料5】；  \n- 执行需用户交互输入参数的运动操作（如输入X/Y/Z坐标后执行定位动作）【资料3】；  \n- 调用不涉及运动的辅助功能宏（但需注意已知问题中提及此类宏需特殊处理）【资料3】。  \n\n不适用于非NGC子程序格式、未按`O<name> sub ... O<name> endsub`结构编写、或未存放于`PROGRAM_PREFIX`或`SUBROUTINE_PATH`目录内的文件【资料1】【资料5】。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856066,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1031,
+      "completion_tokens": 203,
+      "prompt_tokens": 828,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1031,
+    "completion_tokens": 203,
+    "prompt_tokens": 828,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 4950.0208999961615,
+  "finished_at": "2026-11-28 16:54:31"
+}

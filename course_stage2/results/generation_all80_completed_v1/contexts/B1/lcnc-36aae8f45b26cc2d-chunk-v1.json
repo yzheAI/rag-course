@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-36aae8f45b26cc2d-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 491,
+      "text": "es 或 195 到 345 degrees）是 OK。在半径格式中，需指定所选平面内圆弧终点的坐标以及圆弧的半径。 程序‘G2’的‘axes’指令使用‘R-’（或用‘G3’代替‘G2’）。R表示半径。各轴字均为可选项，但所选平面内的两个轴字中至少须使用一个。R数值即为半径。正值半径表示圆弧转过的角度小于180 degrees，而负值半径则表示转过的角度大于180 degrees。若圆弧为螺旋形，",
+      "document_id": 144,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8193691968917847,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 479,
+      "text": "偿，则运动轨迹将不同于上文；请参阅Cutter Compensation章节。圆弧中心为绝对坐标或相对坐标，具体取决于G90.1 or G91.1的设置。Center Format Arcs圆心格式圆弧比半径格式圆弧更精确，且为推荐使用的格式。圆弧终点位置以及当前点至圆弧中心的偏移量，共同用于编程小于整圆的圆弧。允许圆弧终点与当前点位置相同。使用当前坐标位置到圆弧中心的偏移量，以及可选的旋转圈数，",
+      "document_id": 144,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7914577722549438,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 492,
+      "text": "rees，而负值半径则表示转过的角度大于180 degrees。若圆弧为螺旋形，则还需指定圆弧终点在平行于螺旋轴的坐标轴上的值。• 所选平面的两个轴字均被省略• 圆弧终点与当前点相同。G2 示例行G17 G2 X10 Y15 R20 Z5 (radius format with arc)上述示例生成一个顺时针（从正 Z 轴方向观察）的圆弧或螺旋弧，其轴线平行于 Z 轴，终点位于 X=10、Y=15",
+      "document_id": 144,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7466884255409241,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 922,
+      "text": "G 代码在单词前至少有一个空格时最易读。 虽然允许在数字中间插入空白字符，但并无必要这样做。使用圆心格式圆弧 圆心格式圆弧（使用 'I- J- K-' 而非 'R-'）的行为比 R 格式圆弧更一致，尤其在包含角接近 180 或 360 degrees 时。使用序言（Preamble）设置模态组当您的程序正确执行依赖于模态设置时，请务必在零件程序开头设置这些模态。模态设置可能从先前的程序或MDI命令",
+      "document_id": 149,
+      "chunk_index": 112,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7465350031852722,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 489,
+      "text": "从当前位置绘制一个完整的360 degree圆，需编程一个从当前位置出发的单个I、J或K偏移量，其值为G2/G3。• K 偏移量在 XY 平面工作时使用• J 偏移量在 XZ 平面工作时使用• I 偏移量在 YZ 平面工作时使用Radius Format Arcs以半径格式编程接近整圆或接近半圆的圆弧并非良好实践，因为端点位置的微小变动会导致圆心位置（进而导致圆弧中点位置）发生大得多的变化。这种放",
+      "document_id": 144,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7460327744483948,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 19.020000007003546
+}

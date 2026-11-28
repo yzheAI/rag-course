@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-ec162a00cc4a3ae3-chunk-v1",
+  "question": "使用 G76 螺纹切削循环时，若螺纹起始点不在材料末端且未使用入口锥度，则必须提供什么结构？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "必须提供一个退刀槽（relief groove）。",
+  "gold_evidence": [
+    {
+      "source": "gcode__g-code_zh.pdf",
+      "text": "X 位置为‘驱动线’，Z 位置为螺纹起始点。\n刀具将在每次螺纹切削前短暂暂停以进行同步，因此入口处需设置退刀槽，除非螺纹起始点位于材料末端之外，或采用\n了入口锥度。\n除非使用退刀锥度，否则退刀移动不与主轴转速同步，将为 rapid move。在主轴转速较低时，退刀移动可能仅占不到一\n转的小部分。若在完成若干次切削后提高主轴转速，则后续退刀移动将需要更大比例的一转，导致退刀移动期间切削量\n极大。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gcode__g-code_zh.pdf\nate 进入锥度起始位置。无入口锥度时，刀具将快速到达切削深度，再同步并开始切削。在发出 G76 前，刀具被移动至初始 X 和 Z 位置。X 位置为‘驱动线’，Z 位置为螺纹起始点。刀具将在每次螺纹切削前短暂暂停以进行同步，因此入口处需设置退刀槽，除非螺纹起始点位于材料末端之外，或采用了入口锥度。除非使用退刀锥度，否则退刀移动不与主轴转速同步，将为 rapid move。在主轴转速较低时，退刀移动\n\n【资料2】\n来源：user__user-concepts_zh.pdf\nd Rate进给率的应用方式取决于参与运动的轴是否为旋转轴。 若您使用旋转轴或车床，请阅读并理解 Feed Rate 章节。Tool Radius Offset刀具半径补偿（G41/42）要求刀具必须能在每段编程轨迹上某处接触工件，且不得切入相邻两段轨迹。 若当前刀具直径无法满足此条件，则将报错。 较小直径的刀具可能在同一路径上运行而不报错。 这意味着您可以编程让一把比路径更宽的刀具沿窄于其直径的\n\n【资料3】\n来源：gcode__g-code_zh.pdf\n。典型值为 29、29.5 或 30。• 'H-' — “弹簧行程”（spring passes）的数量。弹簧行程是在全螺纹深度下进行的额外切削行程。 若不需额外行程，请编程 'H0'。• 'E-' — 指定用于锥度的驱动线长度。锥度角度将确保最后一刀沿 E 指定的距离锥削至螺纹牙顶。 'E0.2' 将在螺纹首尾 0.2 长度单位范围内形成锥度。 对于 45 degree 锥度，程序中 E 应与 \n\n【资料4】\n来源：gui__axis_zh.pdf\n要使程序位于机床行程范围内，可向左点动，并再次对 X 轴执行“触碰设零”。软限位Soft Limits刀具锥体当未加载刀具时，刀具尖端的位置由“刀具锥体”标示。 “刀具锥体”不提供关于刀具形状、长度或半径的任何指导。当加载一把刀具时（例如，使用 MDI 指令 'T1 M6'）， 锥形图标将变为圆柱体，其直径显示为刀具表文件中所定义的该刀具直径。回溯轨迹当机床运动时，会留下一条称为回溯轨迹的轨迹。 \n\n【资料5】\n来源：gcode__tool-compensation_zh.pdf\n便几乎毫无意义。在典型的铣床上，您可能需要为 Z 轴（刀具长度补偿）设置一项。 在典型的车床上，您可能需要为 X 轴（X 向刀具偏置）和 Z 轴（Z 向刀具偏置）各设置一项。 在典型使用刀具直径补偿（cutter comp）的铣床上，您可能还需要添加一项 D（刀具直径）。 在典型使用刀尖圆弧半径补偿（tool comp）的车床上，您可能还需要添加一项 D（刀尖圆弧半径）。车床还需要一些附加信息来描\n【用户问题】\n使用 G76 螺纹切削循环时，若螺纹起始点不在材料末端且未使用入口锥度，则必须提供什么结构？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 596,
+      "text": "ate 进入锥度起始位置。无入口锥度时，刀具将快速到达切削深度，再同步并开始切削。在发出 G76 前，刀具被移动至初始 X 和 Z 位置。X 位置为‘驱动线’，Z 位置为螺纹起始点。刀具将在每次螺纹切削前短暂暂停以进行同步，因此入口处需设置退刀槽，除非螺纹起始点位于材料末端之外，或采用了入口锥度。除非使用退刀锥度，否则退刀移动不与主轴转速同步，将为 rapid move。在主轴转速较低时，退刀移动",
+      "document_id": 144,
+      "chunk_index": 138,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.819667398929596,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1619,
+      "text": "d Rate进给率的应用方式取决于参与运动的轴是否为旋转轴。 若您使用旋转轴或车床，请阅读并理解 Feed Rate 章节。Tool Radius Offset刀具半径补偿（G41/42）要求刀具必须能在每段编程轨迹上某处接触工件，且不得切入相邻两段轨迹。 若当前刀具直径无法满足此条件，则将报错。 较小直径的刀具可能在同一路径上运行而不报错。 这意味着您可以编程让一把比路径更宽的刀具沿窄于其直径的",
+      "document_id": 160,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7923339009284973,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 594,
+      "text": "。典型值为 29、29.5 或 30。• 'H-' — “弹簧行程”（spring passes）的数量。弹簧行程是在全螺纹深度下进行的额外切削行程。 若不需额外行程，请编程 'H0'。• 'E-' — 指定用于锥度的驱动线长度。锥度角度将确保最后一刀沿 E 指定的距离锥削至螺纹牙顶。 'E0.2' 将在螺纹首尾 0.2 长度单位范围内形成锥度。 对于 45 degree 锥度，程序中 E 应与 ",
+      "document_id": 144,
+      "chunk_index": 136,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7869012355804443,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1009,
+      "text": "要使程序位于机床行程范围内，可向左点动，并再次对 X 轴执行“触碰设零”。软限位Soft Limits刀具锥体当未加载刀具时，刀具尖端的位置由“刀具锥体”标示。 “刀具锥体”不提供关于刀具形状、长度或半径的任何指导。当加载一把刀具时（例如，使用 MDI 指令 'T1 M6'）， 锥形图标将变为圆柱体，其直径显示为刀具表文件中所定义的该刀具直径。回溯轨迹当机床运动时，会留下一条称为回溯轨迹的轨迹。 ",
+      "document_id": 151,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7630094289779663,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 940,
+      "text": "便几乎毫无意义。在典型的铣床上，您可能需要为 Z 轴（刀具长度补偿）设置一项。 在典型的车床上，您可能需要为 X 轴（X 向刀具偏置）和 Z 轴（Z 向刀具偏置）各设置一项。 在典型使用刀具直径补偿（cutter comp）的铣床上，您可能还需要添加一项 D（刀具直径）。 在典型使用刀尖圆弧半径补偿（tool comp）的车床上，您可能还需要添加一项 D（刀尖圆弧半径）。车床还需要一些附加信息来描",
+      "document_id": 150,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.750733494758606,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.299799994565547,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "必须提供退刀槽。【资料1】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-5e160907-9334-9ca4-bdc2-97391904dadd",
+    "choices": [
+      {
+        "message": {
+          "content": "必须提供退刀槽。【资料1】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856001,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1016,
+      "completion_tokens": 10,
+      "prompt_tokens": 1006,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1016,
+    "completion_tokens": 10,
+    "prompt_tokens": 1006,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 711.2043999950401,
+  "finished_at": "2026-11-28 16:53:22"
+}

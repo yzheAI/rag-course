@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-6aff8520b1fa98fe",
+  "question": "G代码一行中的注释用方括号包起来，对吗？",
+  "question_type": "adversarial",
+  "expected_behavior": "correct_false_premise",
+  "reference_answer": "不对。所引文档用圆括号表示注释，不能把方括号当作该规则中的注释定界符。",
+  "gold_evidence": [
+    {
+      "source": "gcode__overview.zh.pdf",
+      "text": "可在G代码行中添加注释，以帮助阐明程序员的意图。注释可通过圆括号（）嵌入到某一行内，或通过分号（;）添加至该行剩余部分。当分号位于圆括号内时，不被视为注释起始符。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gcode__overview_zh.pdf\n参见下方的 Parameters Section。Subroutine Codes也称为 'o 代码'，它们提供程序流程控制（例如 if-else 逻辑和可调用子程序），相关内容在 o-Codes 页面及下方的 Subroutine Codes and Parameters 中有完整说明。Comments注释可使用圆括号()嵌入一行中，或使用分号表示该行剩余部分为注释。此外还有诸如MSG、DEBU\n\n【资料2】\n来源：gcode__overview_zh.pdf\n定及注释。• 一个行结束标记（回车符、换行符，或二者兼有）。任何未明确允许的输入均为非法输入，将导致解释器报错。空格和制表符可在代码行的任意位置使用，且不会改变该行的含义（注释内部除外）。这使得某些外观奇特的输入合法。例如，行 'G0X +0. 12 34Y 7' 等价于 'G0 x+0.1234 Y7'。输入不区分大小写，注释、i.e 除外；注释之外的任意字母，无论大写或小写，均不改变某一行的含\n\n【资料3】\n来源：gcode__overview_zh.pdf\nments注释纯属信息性内容，对机床行为无任何影响。可在G代码行中添加注释，以帮助阐明程序员的意图。注释可通过圆括号（）嵌入到某一行内，或通过分号（;）添加至该行剩余部分。当分号位于圆括号内时，不被视为注释起始符。注释可出现在单词之间，但不可出现在单词与其对应参数之间。因此，'S100(设置转速)F200(进给)' 是合法的，而 'S(转速)100F(进给)' 则不合法。G0 (Rapid to \n\n【资料4】\n来源：gcode__overview_zh.pdf\n引入的注释按定义即为该行的最后一个注释，且始终按活动注释语法进行解释。注意：O 字代码不应使用行内注释，请参阅 O 代码 comments 小节以获取更多信息。Messages• '(MSG,)' — 若左括号后、其他可打印字符前出现 'MSG'，则显示该消息。'MSG' 的变体（含空白字符及小写字母）亦被允许。右括号前其余字符均视为消息内容。若用户界面提供了消息显示设备，则消息应显示于该设备上。\n\n【资料5】\n来源：gcode__overview_zh.pdf\nG-code OverviewOverviewLinuxCNC G 代码语言基于 RS274/NGC 语言。 G 代码语言基于若干行代码。 每一行（也称为一个“块”）可包含执行若干不同操作的指令。 多行代码可汇集于一个文件中以构成一个程序。典型代码行由开头可选的行号及一个或多个“字（word）”组成。一个字由一个字母后跟一个数字（或可求值为数字的表达式）构成。字既可表示命令，也可为命令提供参数。例\n【用户问题】\nG代码一行中的注释用方括号包起来，对吗？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 821,
+      "text": "参见下方的 Parameters Section。Subroutine Codes也称为 'o 代码'，它们提供程序流程控制（例如 if-else 逻辑和可调用子程序），相关内容在 o-Codes 页面及下方的 Subroutine Codes and Parameters 中有完整说明。Comments注释可使用圆括号()嵌入一行中，或使用分号表示该行剩余部分为注释。此外还有诸如MSG、DEBU",
+      "document_id": 149,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7303628325462341,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 815,
+      "text": "定及注释。• 一个行结束标记（回车符、换行符，或二者兼有）。任何未明确允许的输入均为非法输入，将导致解释器报错。空格和制表符可在代码行的任意位置使用，且不会改变该行的含义（注释内部除外）。这使得某些外观奇特的输入合法。例如，行 'G0X +0. 12 34Y 7' 等价于 'G0 x+0.1234 Y7'。输入不区分大小写，注释、i.e 除外；注释之外的任意字母，无论大写或小写，均不改变某一行的含",
+      "document_id": 149,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7202894687652588,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 903,
+      "text": "ments注释纯属信息性内容，对机床行为无任何影响。可在G代码行中添加注释，以帮助阐明程序员的意图。注释可通过圆括号（）嵌入到某一行内，或通过分号（;）添加至该行剩余部分。当分号位于圆括号内时，不被视为注释起始符。注释可出现在单词之间，但不可出现在单词与其对应参数之间。因此，'S100(设置转速)F200(进给)' 是合法的，而 'S(转速)100F(进给)' 则不合法。G0 (Rapid to ",
+      "document_id": 149,
+      "chunk_index": 93,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7148668169975281,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 906,
+      "text": "引入的注释按定义即为该行的最后一个注释，且始终按活动注释语法进行解释。注意：O 字代码不应使用行内注释，请参阅 O 代码 comments 小节以获取更多信息。Messages• '(MSG,)' — 若左括号后、其他可打印字符前出现 'MSG'，则显示该消息。'MSG' 的变体（含空白字符及小写字母）亦被允许。右括号前其余字符均视为消息内容。若用户界面提供了消息显示设备，则消息应显示于该设备上。",
+      "document_id": 149,
+      "chunk_index": 96,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7059584856033325,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 810,
+      "text": "G-code OverviewOverviewLinuxCNC G 代码语言基于 RS274/NGC 语言。 G 代码语言基于若干行代码。 每一行（也称为一个“块”）可包含执行若干不同操作的指令。 多行代码可汇集于一个文件中以构成一个程序。典型代码行由开头可选的行号及一个或多个“字（word）”组成。一个字由一个字母后跟一个数字（或可求值为数字的表达式）构成。字既可表示命令，也可为命令提供参数。例",
+      "document_id": 149,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6934695243835449,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 71.0951000219211,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不对。G代码一行中的注释**不可用方括号`[ ]`包起来**。\n\nLinuxCNC 2.9.10 中，合法的注释语法仅有两种：  \n- 圆括号 `(...)` —— 可嵌入行内；  \n- 分号 `;` —— 表示该行剩余部分为注释【资料3】。\n\n方括号 `[ ]` 在 LinuxCNC G 代码中**不具有注释功能**，而是用于参数表达式（如 `[2+3]`）或数组索引等上下文，属于表达式语法范畴，与注释无关。使用 `[...]` 包裹文本不会被解释为注释，若出现在非表达式位置（如 `G1 X10 [comment]`），将导致解释器报错。\n\n【资料3】明确：“注释可通过圆括号（）嵌入到某一行内，或通过分号（;）添加至该行剩余部分。”  \n未提及方括号作为注释定界符，且【资料2】【资料4】亦无支持。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-98ba4008-8787-9210-becd-9564fee6d859",
+    "choices": [
+      {
+        "message": {
+          "content": "不对。G代码一行中的注释**不可用方括号`[ ]`包起来**。\n\nLinuxCNC 2.9.10 中，合法的注释语法仅有两种：  \n- 圆括号 `(...)` —— 可嵌入行内；  \n- 分号 `;` —— 表示该行剩余部分为注释【资料3】。\n\n方括号 `[ ]` 在 LinuxCNC G 代码中**不具有注释功能**，而是用于参数表达式（如 `[2+3]`）或数组索引等上下文，属于表达式语法范畴，与注释无关。使用 `[...]` 包裹文本不会被解释为注释，若出现在非表达式位置（如 `G1 X10 [comment]`），将导致解释器报错。\n\n【资料3】明确：“注释可通过圆括号（）嵌入到某一行内，或通过分号（;）添加至该行剩余部分。”  \n未提及方括号作为注释定界符，且【资料2】【资料4】亦无支持。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795852859,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1159,
+      "completion_tokens": 240,
+      "prompt_tokens": 919,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1159,
+    "completion_tokens": 240,
+    "prompt_tokens": 919,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 10270.631099992897,
+  "finished_at": "2026-11-28 16:01:05"
+}

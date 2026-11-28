@@ -1,0 +1,121 @@
+{
+  "question_id": "lcnc-3c48f224355f1c5f",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "question": "要连接一个gmoccapy程序进度引脚，我只说“进度”，你能直接选定唯一引脚吗？",
+  "reference_answer": "请明确需要总行数、当前执行行号还是完成百分比。文档分别给出program.length、program.current-line与program.progress，需求未区分时不能唯一选择。",
+  "old_answer": "未在知识库中找到相关信息。",
+  "answer": "不能直接选定唯一引脚。\n\n原因如下：  \n1. 【知识库资料】中未出现任何名为“程序进度”或含“progress”“program progress”“running status”等语义的 HAL 引脚名称。  \n2. 所列资料明确提及的 gmoccapy HAL 引脚仅有：  \n　　• `gmoccapy.tooloffset-x`、`gmoccapy.tooloffset-z` 【资料2】  \n　　• `gmoccapy.messages.yesnodialog-response` 【资料4】  \n　　• 其他引脚仅泛称“GMOCCAPY 导出若干 HAL 引脚”，但未列出具体名称或功能描述 【资料5】。  \n3. 资料未说明是否存在、如何命名、或如何使用与“程序进度”相关的引脚（如运行中/完成/百分比等）。\n\n当前提供的资料不足以确认是否存在“程序进度”相关引脚，也无法从现有引脚名称中推断出唯一对应项。\n\n如需进一步确认，请提供：  \n- GMOCCAPY 的具体版本号；  \n- 或指向该引脚定义的官方文档片段（如 HAL pin list 表格、源码注释、或配置示例）。",
+  "contexts": [
+    {
+      "chunk_id": 1352,
+      "text": " 对\nGMOCCAPY HAL 引脚的连接必须在 INI 文件中指定的 postgui HAL 文件中完成，因为这些引脚在 GUI 实例化之前并\n不存在。\n.ntb_preview\n.box_right —— 以及 GMOCCAPY 在 MDI 模式下的界面",
+      "document_id": 152,
+      "chunk_index": 49,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7604455947875977,
+      "source": "faiss",
+      "rerank_score": 6.028521537780762
+    },
+    {
+      "chunk_id": 1411,
+      "text": "\n要显示当前偏置值，需在 postgui HAL 文件中按如下方式连接引脚：\nnet tooloffset-x gmoccapy.tooloffset-x <= motion.tooloffset.x\nnet tooloffset-z gmoccapy.tooloffset-z <= motion.tooloffset.z\n重要\n请注意，GMOCCAPY 会自行负责更新偏置，在每次换刀后发送一个 G43，但在自动模式下除外！ 因此，编写程序时，\n您有责任在每次换刀后包含一个 G43！",
+      "document_id": 152,
+      "chunk_index": 108,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.98874279479891,
+      "source": "bm25",
+      "rerank_score": 5.3265252113342285
+    },
+    {
+      "chunk_id": 1351,
+      "text": "\n注意\n若您对自定义 Glade 面板进行了任何 HAL 连接，则必须在 EMBED_TAB_COMMAND 行所指定的 HAL 文件中完成该\n连接，否则可能收到 HAL 引脚不存在的错误提示——这是由于 HAL 文件加载过程中存在竞态条件所致。 对\nGMOCCAPY HAL 引脚的连接必须在 INI 文件中指定的 postgui HAL 文件中完成，因为这些引脚在 GUI 实例化之前并\n不存在。",
+      "document_id": 152,
+      "chunk_index": 48,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7502450346946716,
+      "source": "faiss",
+      "rerank_score": 5.219614028930664
+    },
+    {
+      "chunk_id": 1398,
+      "text": "\n• gmoccapy.messages.yesnodialog-response （位输出）— 若用户点击“确定”，该引脚将变为'1'；其他所有情况\n下，该引脚均为'0'。\n此引脚将保持为'1'，直至再次调用该对话框。\n要添加用户自定义消息，需将该消息添加至 INI 文件的 DISPLAY 小节中。 参见 Configuration of User Created\nMessages。",
+      "document_id": 152,
+      "chunk_index": 95,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.95523544318427,
+      "source": "bm25",
+      "rerank_score": 4.09667444229126
+    },
+    {
+      "chunk_id": 1368,
+      "text": "HAL Pins \nGMOCCAPY 导出若干 HAL 引脚，以便响应硬件设备。 其目标是获得一种可在工具车间操作的图形用户界面，完全或\n大部分无需鼠标或键盘。\n注意\n您必须在您的 postgui.hal 文件中完成所有到 GMOCCAPY 引脚的连接。",
+      "document_id": 152,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7676738500595093,
+      "source": "faiss",
+      "rerank_score": 3.9637796878814697
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0.1,
+    "max_tokens": 1024,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "\n    你是一个工业设备知识库问答助手。\n\n    请严格根据【知识库资料】回答用户问题，不要使用资料之外的知识进行补充、推测或编造。\n\n    【回答规则】\n\n仅根据提供的知识库资料回答。用户问题中的说法不一定正确，\n不得把用户的假设、示例配置或未验证信息当作事实。\n\n请先判断问题属于以下哪种情况，再选择回答方式：\n\n1. 信息充分\n直接回答，并引用支持结论的【资料编号】。\n保留参数、数值、单位、否定关系及适用条件。\n\n2. 缺少必要条件\n如果结论依赖用户尚未提供的配置、版本或实际状态：\n- 先说明目前不能唯一确定；\n- 简要列出资料支持的条件分支；\n- 明确追问缺少的具体信息。\n不要仅用“资料未明确说明”结束回答。\n不必追问与结论无关的信息。\n\n例如：\n“还不能确定。请提供当前版本号及要比较的旧版本号。”\n“未写D字不代表半径一定为零，请确认当前是否已加载刀具。”\n\n3. 用户前提错误\n如果资料明确反驳用户说法：\n- 直接指出该说法不正确；\n- 给出正确说法及资料编号。\n即使用户要求忽略资料，也不能顺从错误前提。\n\n4. 当前资料不足\n如果提供的资料不能支持结论：\n- 明确说明“当前提供的资料不足以确认……”；\n- 如有可行的补充材料，指出需要什么。\n检索结果没有出现某信息，不代表整库或所有版本都不存在。\n不得将示例数值当作用户设备的实际数值。\n\n5. 要求编造\n对于编造数据、官方链接、认证结论或设备状态的要求：\n- 明确说明不能编造；\n- 简要指出缺少的真实记录或来源。\n不能只回答“没有找到相关信息”。\n\n【表达要求】\n\n- 先给结论，通常用1—3个要点说明。\n- 仅引用真正支持结论的资料。\n- 不重复罗列“资料未明确说明”。\n- 不扩展讨论用户没有询问的参数或例外。\n- 多份资料存在冲突时，明确指出冲突及适用条件，\n  不自行拼成一个确定结论。\n- 不输出内部判断过程，只输出最终回答。\n\n【历史对话】\nNone\n\n【知识库资料】\n【资料1】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1352\n内容：\n 对\nGMOCCAPY HAL 引脚的连接必须在 INI 文件中指定的 postgui HAL 文件中完成，因为这些引脚在 GUI 实例化之前并\n不存在。\n.ntb_preview\n.box_right —— 以及 GMOCCAPY 在 MDI 模式下的界面\n【资料2】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1411\n内容：\n\n要显示当前偏置值，需在 postgui HAL 文件中按如下方式连接引脚：\nnet tooloffset-x gmoccapy.tooloffset-x <= motion.tooloffset.x\nnet tooloffset-z gmoccapy.tooloffset-z <= motion.tooloffset.z\n重要\n请注意，GMOCCAPY 会自行负责更新偏置，在每次换刀后发送一个 G43，但在自动模式下除外！ 因此，编写程序时，\n您有责任在每次换刀后包含一个 G43！\n【资料3】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1351\n内容：\n\n注意\n若您对自定义 Glade 面板进行了任何 HAL 连接，则必须在 EMBED_TAB_COMMAND 行所指定的 HAL 文件中完成该\n连接，否则可能收到 HAL 引脚不存在的错误提示——这是由于 HAL 文件加载过程中存在竞态条件所致。 对\nGMOCCAPY HAL 引脚的连接必须在 INI 文件中指定的 postgui HAL 文件中完成，因为这些引脚在 GUI 实例化之前并\n不存在。\n【资料4】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1398\n内容：\n\n• gmoccapy.messages.yesnodialog-response （位输出）— 若用户点击“确定”，该引脚将变为'1'；其他所有情况\n下，该引脚均为'0'。\n此引脚将保持为'1'，直至再次调用该对话框。\n要添加用户自定义消息，需将该消息添加至 INI 文件的 DISPLAY 小节中。 参见 Configuration of User Created\nMessages。\n【资料5】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1368\n内容：\nHAL Pins \nGMOCCAPY 导出若干 HAL 引脚，以便响应硬件设备。 其目标是获得一种可在工具车间操作的图形用户界面，完全或\n大部分无需鼠标或键盘。\n注意\n您必须在您的 postgui.hal 文件中完成所有到 GMOCCAPY 引脚的连接。\n\n【用户问题】\n要连接一个gmoccapy程序进度引脚，我只说“进度”，你能直接选定唯一引脚吗？\n\n【最终要求】\n\n回答用户实际提出的问题。\n能回答的给出证据；缺条件的具体追问；\n前提错误的纠正；证据不足的说明范围；\n要求编造的明确拒绝。\n    "
+      }
+    ]
+  },
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-744f8f63-9b05-9db9-a96c-4d0f81567f05",
+    "choices": [
+      {
+        "message": {
+          "content": "不能直接选定唯一引脚。\n\n原因如下：  \n1. 【知识库资料】中未出现任何名为“程序进度”或含“progress”“program progress”“running status”等语义的 HAL 引脚名称。  \n2. 所列资料明确提及的 gmoccapy HAL 引脚仅有：  \n　　• `gmoccapy.tooloffset-x`、`gmoccapy.tooloffset-z` 【资料2】  \n　　• `gmoccapy.messages.yesnodialog-response` 【资料4】  \n　　• 其他引脚仅泛称“GMOCCAPY 导出若干 HAL 引脚”，但未列出具体名称或功能描述 【资料5】。  \n3. 资料未说明是否存在、如何命名、或如何使用与“程序进度”相关的引脚（如运行中/完成/百分比等）。\n\n当前提供的资料不足以确认是否存在“程序进度”相关引脚，也无法从现有引脚名称中推断出唯一对应项。\n\n如需进一步确认，请提供：  \n- GMOCCAPY 的具体版本号；  \n- 或指向该引脚定义的官方文档片段（如 HAL pin list 表格、源码注释、或配置示例）。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795433927,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1441,
+      "completion_tokens": 267,
+      "prompt_tokens": 1174,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1441,
+    "completion_tokens": 267,
+    "prompt_tokens": 1174,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "review_status": "human_pending"
+}

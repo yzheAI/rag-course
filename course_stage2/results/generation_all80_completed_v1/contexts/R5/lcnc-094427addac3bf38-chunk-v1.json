@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-094427addac3bf38-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 1791,
+      "text": "Configuration Selector \n若未向 linuxcnc 脚本传入 INI 文件，则会加载配置选择器，以便您选择并保存一个示例配置。一旦保存了示例配置，即\n可根据您的应用需求对其进行修改。 配置文件保存在 linuxcnc/configs 目录中。",
+      "document_id": 159,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 47.01122287491746,
+      "source": "bm25",
+      "rerank_score": 9.324888229370117
+    },
+    {
+      "chunk_id": 1723,
+      "text": "若您刚完成前一示例，则可使用已保存的文件加载 siggen。否则，我们\n可以像之前一样加载它：\nhalrun\nhalcmd: loadrt siggen\nhalcmd: loadrt threads name1=test-thread period1=1000000\nhalcmd: addf siggen.0.update test-thread\nhalcmd: start\nhalcmd: setp siggen.0.amplitude 5\n此时，siggen组件已加载并正在运行。",
+      "document_id": 158,
+      "chunk_index": 51,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.518515275395657,
+      "source": "bm25",
+      "rerank_score": 4.038965225219727
+    },
+    {
+      "chunk_id": 1785,
+      "text": "Starting LinuxCNC \nRunning LinuxCNC \n$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件\n选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_debug.txt 的行为。",
+      "document_id": 159,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7824340462684631,
+      "source": "faiss",
+      "rerank_score": 3.97340726852417
+    },
+    {
+      "chunk_id": 1786,
+      "text": "Starting LinuxCNC \nRunning LinuxCNC \n$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件\n选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_debug.txt 的行为。\n        在非交互式运行 linuxcnc 测试时使用。",
+      "document_id": 159,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7803919315338135,
+      "source": "faiss",
+      "rerank_score": 3.361933708190918
+    },
+    {
+      "chunk_id": 323,
+      "text": "Create or Edit \n这允许您选择一个先前保存的配置，或创建一个新配置。 如果您选择“修改一个配置”，然后按“下一步”，将显示一\n个文件选择框。 PnCconf 会预先选中您上次保存的文件。 请选择您希望编辑的配置。 如果您对主 HAL 或 INI 文件进行\n了任何更改，PnCconf 将覆盖 这些文件，且这些更改将会丢失。 某些文件不会被覆盖，PnCconf 会在这些文件中添加\n注释。",
+      "document_id": 140,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.22507618251735,
+      "source": "bm25",
+      "rerank_score": 3.0040173530578613
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1791,
+      "text": "Configuration Selector \n若未向 linuxcnc 脚本传入 INI 文件，则会加载配置选择器，以便您选择并保存一个示例配置。一旦保存了示例配置，即\n可根据您的应用需求对其进行修改。 配置文件保存在 linuxcnc/configs 目录中。",
+      "document_id": 159,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 47.01122287491746,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 80,
+      "text": "\n通过这种方式，可打开任意 Python 脚本，并将其输出视为 G 代码。 此类示例脚本之一位于 nc_files/holecircle.py。\n该脚本生成沿圆周钻一系列孔的 G 代码。 更多 G 代码生成器可在 LinuxCNC 维基网站 https://wiki.linuxcnc.org/\n(https://wiki.linuxcnc.org/) 上找到。",
+      "document_id": 137,
+      "chunk_index": 79,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.332037996059334,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 115,
+      "text": "\n若使用 linuxcnc 脚本并配合 \"-H dirname\" 选项启动 LinuxCNC，则上述搜索路径将前置指定的 dirname，使 \ndirname 成为首个被搜索的目录。 \"-H dirname\" 选项可多次指定，目录将按指定顺序前置。\nHALFILE 亦可指定为绝对路径（当名称以 '/' 字符开头时）。 不推荐使用绝对路径，因其使用可能限制配置的重定位。",
+      "document_id": 137,
+      "chunk_index": 114,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.67377455726896,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1267,
+      "text": "USER_COMMAND_FILE \n可通过 INI 文件设置 '[DISPLAY]USER_COMMAND_FILE=filename.py' 指定一个配置专用的 Python 文件。与 \n~/.axisrc 文件类似，该文件在 AXIS 图形界面显示前即被载入。此文件专属于某个 INI 文件配置，而非用户主目录。",
+      "document_id": 151,
+      "chunk_index": 107,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.225293975010057,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 77,
+      "text": " 此输出即为将在文本区域中显示、在显示区域中预览，并于“运行”时由 LinuxCNC 执行的内容。\n如果您的后处理器输出的文件名全为大写字母，则可能需要添加以下行：\n以下各行添加对 LinuxCNC 所附带图像转 G 代码转换器的支持。",
+      "document_id": 137,
+      "chunk_index": 76,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8211803436279297,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 419,
+      "text": "HAL Components \n在此页面上，您可以添加自定义 HAL 文件可能需要的额外 HAL 组件。 通过这种方式，用户无需手动编辑主 HAL 文件\n，同时仍可添加所需组件。\n第一个选项是 pncconf 内部使用的组件。 您可以配置 pncconf 加载额外实例的组件，以供您的自定义 HAL 文件使用。\n请选择您的自定义文件所需的实例数量，PnCconf 将在其后添加所需内容。",
+      "document_id": 140,
+      "chunk_index": 101,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.444675117394524,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1247,
+      "text": "运行已安装版本的 LinuxCNC \n时，此操作应自动完成；而运行“就地”（in-place）版本时，可通过执行 'scripts/rip-environment' 实现。",
+      "document_id": 151,
+      "chunk_index": 87,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7899398803710938,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 323,
+      "text": "Create or Edit \n这允许您选择一个先前保存的配置，或创建一个新配置。 如果您选择“修改一个配置”，然后按“下一步”，将显示一\n个文件选择框。 PnCconf 会预先选中您上次保存的文件。 请选择您希望编辑的配置。 如果您对主 HAL 或 INI 文件进行\n了任何更改，PnCconf 将覆盖 这些文件，且这些更改将会丢失。 某些文件不会被覆盖，PnCconf 会在这些文件中添加\n注释。",
+      "document_id": 140,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.22507618251735,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 232,
+      "text": "Stepper \n警告\n以下是您可能在示例 INI 文件或向导生成的文件中找到的自定义 INI 文件条目。 这些条目不被 LinuxCNC 软件使用，仅\n用于将所有设置集中放置于一处。 有关自定义 INI 文件条目的更多信息，请参阅 Custom Sections and Variables 小节。",
+      "document_id": 137,
+      "chunk_index": 231,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7851077914237976,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1713,
+      "text": " 若从一个 空 的 HAL 开始并执行所有这些命令， 即可还原执行 'save' 命令时所\n存在的配置。 为保存这些命令以供日后使用，我们只需将输出重定向至一个文件：\n使用halcmd将配置保存到文件\nhalcmd: save all saved.hal",
+      "document_id": 158,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.364933024860917,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1785,
+      "text": "Starting LinuxCNC \nRunning LinuxCNC \n$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件\n选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_debug.txt 的行为。",
+      "document_id": 159,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7824340462684631,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1615,
+      "text": "\n• 通过 Python 脚本，以及\n• 在 C/C++ 程序内部，\nHAL 本身并非一个程序，它由一个或多个已加载程序（即组件）列表构成，这些程序按周期性方式（严格按顺序）执行\n，并配有一个共享内存区域，供这些组件交换数据之用。 主 HAL 脚本仅在机床启动时运行一次，用于设置实时线程与共\n享内存位置、加载组件，并在各组件之间建立数据连接（即“信号”与“引脚”）。",
+      "document_id": 157,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.321879300374412,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1786,
+      "text": "Starting LinuxCNC \nRunning LinuxCNC \n$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件\n选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_debug.txt 的行为。\n        在非交互式运行 linuxcnc 测试时使用。",
+      "document_id": 159,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7803919315338135,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1616,
+      "text": " 主 HAL 脚本仅在机床启动时运行一次，用于设置实时线程与共\n享内存位置、加载组件，并在各组件之间建立数据连接（即“信号”与“引脚”）。\n原则上，多台机床可共享一个通用 HAL 以实现相互协作，但当前 LinuxCNC 的实现仅限于单个解释器和单个任务模块。\n目前这几乎总是 G 代码解释器和“milltask”（经验证也适用于车床，并基本适用于机器人），但这些模块可在加载时\n选择。",
+      "document_id": 157,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.150216324466264,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1172,
+      "text": "File Menu \n• '打开...' — 打开标准对话框，用于在 AXIS 中加载 G 代码文件。若您已将 LinuxCNC 配置为使用滤波程序，也可通过\n此方式打开该程序。\n更多信息请参阅 INI 配置的 FILTER Section。\n• '最近打开的文件' — 显示最近打开过的文件列表。\n• '编辑...' — 若您已在 INI 文件中配置了编辑器，则可打开当前 G 代码文件进行编辑。",
+      "document_id": 151,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.779478132724762,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1723,
+      "text": "若您刚完成前一示例，则可使用已保存的文件加载 siggen。否则，我们\n可以像之前一样加载它：\nhalrun\nhalcmd: loadrt siggen\nhalcmd: loadrt threads name1=test-thread period1=1000000\nhalcmd: addf siggen.0.update test-thread\nhalcmd: start\nhalcmd: setp siggen.0.amplitude 5\n此时，siggen组件已加载并正在运行。",
+      "document_id": 158,
+      "chunk_index": 51,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.518515275395657,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1820,
+      "text": "G-code \nDefaults \nLinuxCNC首次启动时，默认加载许多G代码和M代码。 当前激活的G代码和M代码可在AXIS界面的MDI选项卡中“激活\n的G代码：”窗口内查看。 这些G代码和M代码定义了LinuxCNC的行为， 在运行LinuxCNC之前，您必须理解每个代码\n的作用。 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。",
+      "document_id": 160,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7760730981826782,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 129,
+      "text": "+\n更多信息请参见 HAL User Interface 章节。\n[HALUI] section\n• MDI_COMMAND = G53 G0 X0 Y0 Z0 -\n可通过使用 halui.mdi-command-00 执行 MDI 命令。对 [HALUI] 节中列出的每条命令，递增其编号。\n[APPLICATIONS] Section\nLinuxCNC 可在指定 GUI 启动前启动其他应用程序。",
+      "document_id": 137,
+      "chunk_index": 128,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7709395885467529,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1614,
+      "text": "\nHAL 不与用户直接交互。 但已提供多种接口，允许对 HAL 进行操作。\n• 通过命令行使用 \"halcmd\" 命令。\n• 通过 Python 脚本，以及\n• 在 C/C++ 程序内部，\nHAL 本身并非一个程序，它由一个或多个已加载程序（即组件）列表构成，这些程序按周期性方式（严格按顺序）执行\n，并配有一个共享内存区域，供这些组件交换数据之用。",
+      "document_id": 157,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.83851837770962,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1670,
+      "text": "\n在LinuxCNC中，您可能拥有一个50微秒线程和一个1 ms线程。 这些线程的创建基于BASE_PERIOD和SERVO_PERIOD\n，实际运行时间取决于INI文件中的对应数值。\n下一步是确定每个线程需要执行的操作。 其中部分决策在（几乎）所有 LinuxCNC 系统中均相同。 例如，\nmotion-command-handler 始终被加入伺服线程。\n其他连接将由集成人员完成。",
+      "document_id": 157,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7706539034843445,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 205.84650000091642
+}

@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-8523ed8d47a8cfb2-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 143,
+      "text": "NT_5 = C• JOINT_6 = U• JOINT_7 = V• JOINT_8 = W其他具有单位运动学的运动学模块可用于支持仅包含部分轴的配置。 例如，使用 trivkins 并设置 coordinates=XZ 时，关节轴与坐标轴之间的关系为：有关运动学模块的更多信息，请参阅手册页 'kins'（在 UNIX 终端中输入 man kins）。• TYPE = LINEAR — 关节类型",
+      "document_id": 137,
+      "chunk_index": 142,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7007532119750977,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 671,
+      "text": "near AxesX、Y 和 Z 轴构成标准右手系正交线性坐标系。三个线性运动机构的位置使用这些坐标轴上的坐标表示。U、V和W轴也构成标准右手坐标系。X与U轴平行，Y与V轴平行，Z与W轴平行（当A、B、C轴旋转至零位时）。Rotational Axes旋转轴以度为单位测量，作为“绕行线性轴”（wrapped linear axis）处理；其正向旋转方向定义为：从对应 X、Y 或Z 轴正向端观察时的",
+      "document_id": 145,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6804699897766113,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1622,
+      "text": "。 有关这些选项的配置信息，请参见 [EMCIO] section。 另请参见 G 代码章节中的 G28 和 G30小节。Coordinate Systems坐标系初看可能令人困惑。 在运行 CNC 机床之前，您必须理解 LinuxCNC 所用坐标系的基本概念。 有关 LinuxCNC 坐标系的深入信息见本手册的 Coordinate System 小节。G53 Machine Coordinat",
+      "document_id": 160,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6772298216819763,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 119,
+      "text": " SPINDLES = 3 — 支持的主轴数量。该数值必须与传递给运动模块的 \"num_spindles\" 参数相匹配。• COORDINATES = X Y Z — 被控制轴的名称。仅 X、Y、Z、A、B、C、U、V、W 是有效名称。仅在 COORDINATES 中命名的轴才可在 G 代码中使用。 允许重复书写同一轴名（例如 e.g., X Y Y Z，适用于龙门式机床）。 对于常见的 'tri",
+      "document_id": 137,
+      "chunk_index": 118,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6610673666000366,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 602,
+      "text": "部分描述均假设已选定 XY 平面。若选定其他平面，则行为类似，但须使用相应术语。例如，在 'G17.1' 平面中，固定循环的动作沿 W 方向进行，而位置或增量则以 U 和 V 给出。此时，在以下说明中应以 U、V、W 替代 X、Y、Z。固定循环中不允许使用旋转轴字。当活动平面属于XYZ族之一时，不允许使用UVW轴字；同理，当活动平面属于UVW族之一时，不允许使用XYZ轴字。Common Words",
+      "document_id": 144,
+      "chunk_index": 144,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6608763933181763,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 21.073199983220547
+}

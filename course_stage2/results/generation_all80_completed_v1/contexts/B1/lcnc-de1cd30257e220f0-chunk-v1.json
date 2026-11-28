@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-de1cd30257e220f0-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 550,
+      "text": "2/G3 圆弧移动。• 关闭刀具补偿后的直线移动距离小于刀具直径。G41, G42 Cutter CompensationG41 <D-> (left of programmed path)\nG42 <D-> (right of programmed path)D 字为可选项；若无 D 字，则使用当前加载刀具的半径（若未加载刀具且未提供 D 字，则使用半径 0）。如果提供了 D 字母字，则其为要使",
+      "document_id": 144,
+      "chunk_index": 92,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8390822410583496,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 555,
+      "text": " D- <L-> (left of programmed path)\nG42.1 D- <L-> (right of programmed path)• 'D' — 刀具直径• 'L' — 刀具方向（参见 lathe tool orientation）G41.1 与 G42.1 的功能与 G41 和 G42 相同，但额外支持编程指定刀具直径。若未指定 L 字地址，则其默认值为 0。• YZ平面处于",
+      "document_id": 144,
+      "chunk_index": 97,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8347964286804199,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 551,
+      "text": "未加载刀具且未提供 D 字，则使用半径 0）。如果提供了 D 字母字，则其为要使用的刀具编号。通常该编号即为主轴中刀具的编号（此时 D 字母字是冗余的，无需提供），但也可能是任意有效的刀具编号。注意'G41/G42 D0' 具有一定特殊性。其行为在随机刀库换刀机床与非随机刀库换刀机床上有所不同 （参见 Tool Change 章节）。在非随机刀库换刀机床上，'G41/G42 D0' 应用当前主轴中",
+      "document_id": 144,
+      "chunk_index": 93,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8101991415023804,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1619,
+      "text": "d Rate进给率的应用方式取决于参与运动的轴是否为旋转轴。 若您使用旋转轴或车床，请阅读并理解 Feed Rate 章节。Tool Radius Offset刀具半径补偿（G41/42）要求刀具必须能在每段编程轨迹上某处接触工件，且不得切入相邻两段轨迹。 若当前刀具直径无法满足此条件，则将报错。 较小直径的刀具可能在同一路径上运行而不报错。 这意味着您可以编程让一把比路径更宽的刀具沿窄于其直径的",
+      "document_id": 160,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7928746938705444,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 962,
+      "text": "以使编程的控制点对应于刀具尖端。 还请注意，当以相对坐标观察 Z 轴位置时，长度补偿的效果是立即显现的； 但在编程 Z 轴运动之前，长度补偿对实际机床位置不产生任何影响。刀具长度测试程序。刀具 #1 长一英寸。N01 G1 F15 X0 Y0 Z0\nN02 G43 H1 Z0 X1\nN03 G49 X0 Z0\nN04 G0 X2\nN05 G1 G43 H1 G4 P10 Z0 X3\nN06 G49",
+      "document_id": 150,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7920392155647278,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.887699999846518
+}

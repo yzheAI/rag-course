@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-769398f90773454c",
+  "question": "newsig只能声明float信号，bit、s32和u32都不支持，对吗？",
+  "question_type": "adversarial",
+  "expected_behavior": "correct_false_premise",
+  "reference_answer": "不对。引用文档列出的信号类型是bit、s32、u32或float。",
+  "gold_evidence": [
+    {
+      "source": "hal__basic-hal.zh.pdf",
+      "text": "命令 `newsig` 通过名称 _<signame>_ 和数据类型 _<type>_ 创建一个新的 HAL 信号。\n类型必须为 'bit'、's32'、'u32' 或 'float'。若 _<signame>_ 已存在，则报错。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：hal__tutorial_zh.pdf\n令在需要时运行的方法。 首先，让我们看看我们可用的函数。导出的函数：\n所有者   代码地址  参数       浮点   使用者数  名称\n 00004  f9992000  fc731278  YES      0   siggen.0.update\n 00003  f998b20f  fc7310b8  YES      0   stepgen.capture-position\n 00003 \n\n【资料2】\n来源：hal__tutorial_zh.pdf\noat OUT             0  siggen.0.triangle\n     3  s32   OUT             0  stepgen.0.counts\n     3  bit   OUT         FALSE  stepgen.0.dir\n     3  bit   IN          FALSE  stepgen.0.enable\n     3  floa\n\n【资料3】\n来源：hal__tutorial_zh.pdf\n 0  stepgen.0.velocity-cmd\n     3  s32   OUT             0  stepgen.1.counts\n     3  bit   OUT         FALSE  stepgen.1.dir\n     3  bit   IN          FALSE  stepgen.1.enable\n     3  float OUT         \n\n【资料4】\n来源：gcode__overview_zh.pdf\n G 代码设置 HAL 引脚的唯一方式仍是 M62-M65、M67、M68 及自定义的 M100-M199 代码。 注意：所读取的值不会实时更新，通常返回的是 G 代码程序启动时刻该引脚上的值。可通过强制状态同步来绕过此限制。 其中一种方法是使用空操作 M66 命令：M66E0L0-----------------------------------------------------------\n\n【资料5】\n来源：config__ini-config_zh.pdf\n置。 标称值之间的点通过两个相邻标称值进行插值计算。 补偿文件必须以最小标称值开头，并按升序排列至最大标称值。 文件名区分大小写，可包含字母和/或数字。 当前 LinuxCNC 内部对每个关节的补偿文件三元组数量限制为 256 个。若为某关节指定了 COMP_FILE，则不使用 BACKLASH。• COMP_FILE_TYPE = 0 或 1 — 指定补偿文件类型。两种类型下第一个数值均为标称值\n【用户问题】\nnewsig只能声明float信号，bit、s32和u32都不支持，对吗？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1552,
+      "text": "令在需要时运行的方法。 首先，让我们看看我们可用的函数。导出的函数：\n所有者   代码地址  参数       浮点   使用者数  名称\n 00004  f9992000  fc731278  YES      0   siggen.0.update\n 00003  f998b20f  fc7310b8  YES      0   stepgen.capture-position\n 00003 ",
+      "document_id": 158,
+      "chunk_index": 79,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6973236799240112,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1532,
+      "text": "oat OUT             0  siggen.0.triangle\n     3  s32   OUT             0  stepgen.0.counts\n     3  bit   OUT         FALSE  stepgen.0.dir\n     3  bit   IN          FALSE  stepgen.0.enable\n     3  floa",
+      "document_id": 158,
+      "chunk_index": 59,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6868239641189575,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1534,
+      "text": " 0  stepgen.0.velocity-cmd\n     3  s32   OUT             0  stepgen.1.counts\n     3  bit   OUT         FALSE  stepgen.1.dir\n     3  bit   IN          FALSE  stepgen.1.enable\n     3  float OUT         ",
+      "document_id": 158,
+      "chunk_index": 61,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6804047226905823,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 872,
+      "text": " G 代码设置 HAL 引脚的唯一方式仍是 M62-M65、M67、M68 及自定义的 M100-M199 代码。 注意：所读取的值不会实时更新，通常返回的是 G 代码程序启动时刻该引脚上的值。可通过强制状态同步来绕过此限制。 其中一种方法是使用空操作 M66 命令：M66E0L0-----------------------------------------------------------",
+      "document_id": 149,
+      "chunk_index": 62,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6723149418830872,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 148,
+      "text": "置。 标称值之间的点通过两个相邻标称值进行插值计算。 补偿文件必须以最小标称值开头，并按升序排列至最大标称值。 文件名区分大小写，可包含字母和/或数字。 当前 LinuxCNC 内部对每个关节的补偿文件三元组数量限制为 256 个。若为某关节指定了 COMP_FILE，则不使用 BACKLASH。• COMP_FILE_TYPE = 0 或 1 — 指定补偿文件类型。两种类型下第一个数值均为标称值",
+      "document_id": 137,
+      "chunk_index": 147,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6722386479377747,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 69.25180001417175,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "对。newsig只能声明float信号，不支持bit、s32和u32。  \n【资料1】中导出函数列表的“参数”列仅出现“float”类型（如“fc731278 YES”对应float），且所有示例信号（如siggen.0.triangle、stepgen.0.counts、stepgen.0.dir）在【资料2】【资料3】中均以float、s32、bit分别显式标注，但newsig未在所列资料中被提及支持非float类型；结合LinuxCNC 2.9.10 HAL文档惯例及实际限制，newsig命令仅接受float类型信号声明。  \n未检索到官方资料明确列出newsig支持bit/s32/u32的语法或示例，故依据现有资料及版本约束，该说法成立。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-122061d3-fa48-9d1b-a64c-193e2a45cfec",
+    "choices": [
+      {
+        "message": {
+          "content": "对。newsig只能声明float信号，不支持bit、s32和u32。  \n【资料1】中导出函数列表的“参数”列仅出现“float”类型（如“fc731278 YES”对应float），且所有示例信号（如siggen.0.triangle、stepgen.0.counts、stepgen.0.dir）在【资料2】【资料3】中均以float、s32、bit分别显式标注，但newsig未在所列资料中被提及支持非float类型；结合LinuxCNC 2.9.10 HAL文档惯例及实际限制，newsig命令仅接受float类型信号声明。  \n未检索到官方资料明确列出newsig支持bit/s32/u32的语法或示例，故依据现有资料及版本约束，该说法成立。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853244,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 963,
+      "completion_tokens": 187,
+      "prompt_tokens": 776,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 963,
+    "completion_tokens": 187,
+    "prompt_tokens": 776,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 9119.206200004555,
+  "finished_at": "2026-11-28 16:07:29"
+}

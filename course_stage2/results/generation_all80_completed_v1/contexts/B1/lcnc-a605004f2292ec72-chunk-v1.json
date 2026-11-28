@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-a605004f2292ec72-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 1342,
+      "text": "”中。若屏幕底部被截断，请降低 DPI 设置。MacrosTouchy 可通过 MDI 接口调用 O 字宏。要配置此功能，请在 INI 文件的 '[TOUCHY]' 小节中添加一行或多行 'MACRO'。每行格式如下：在此示例中，increment 是宏的名称，它接受两个参数，分别命名为 xinc 和 yinc。现在，将宏放入一个名为 'increment.ngc' 的文件中，存放在 'PROGR",
+      "document_id": 154,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8542540073394775,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1175,
+      "text": "s您可向GMOCCAPY添加宏，方式类似于Touchy。 宏本质上就是一个NGC文件。 您只需按下一个按钮，即可在MDI模式下执行完整的CNC程序。 为此，您首先必须指定宏的搜索路径：配置五个将在 MDI 按钮列表中显示的宏[MACROS]\nMACRO = i_am_lost\nMACRO = hello_world\nMACRO = jog_around\nMACRO = increment xinc",
+      "document_id": 152,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8050020933151245,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1179,
+      "text": "下的一个名为 'macros' 的文件夹中找到示例宏。 若您指定了多个子程序路径，则将按所给路径的顺序依次搜索。 首个被找到的文件将被采用。GMOCCAPY 还可接受请求参数的宏，例如：[MACROS]\nMACRO = go_to_position X-pos Y-pos Z-pos各参数之间须以空格分隔。 本示例调用一个名为 'go_to_position.ngc' 的文件，其内容如下：; 测试",
+      "document_id": 152,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7889810800552368,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1343,
+      "text": "将宏放入一个名为 'increment.ngc' 的文件中，存放在 'PROGRAM_PREFIX' 目录下，或 'SUBROUTINE_PATH' 中的任意目录内。O<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub请注意子程序名称与文件名及宏名称完全一致，包括大小写。当您在 Touchy 的 MDI 选项卡上按下宏按钮调用宏时，可输入 ",
+      "document_id": 154,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7630943059921265,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 350,
+      "text": "次构建的 lastconf。• “导入”——导入一个 Mach 配置文件，并尝试将其转换为 LinuxCNC 配置文件。导入完成后，您将依次浏览 StepConf 的各页面，以确认或修改各项条目。 原始的 Mach XML 文件不会被更改。接下来的这些选项将被记录到偏好设置文件中，供StepConf下次运行时使用。• “创建桌面快捷方式”——这将在您的桌面上放置一个指向这些文件的链接。• “创建桌",
+      "document_id": 141,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.761568546295166,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 22.506400011479855
+}

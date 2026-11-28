@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-f55cea1949c4a4a5",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 284,
+      "text": "HOME_USE_INDEX \n指定是否存在索引脉冲。 若该标志为真（HOME_USE_INDEX = YES），LinuxCNC 将在索引脉冲的上升沿锁存。 若为\n假，LinuxCNC 将在回零开关的上升沿或下降沿锁存（具体取决于 HOME_SEARCH_VEL 和 HOME_LATCH_VEL 的符号）\n。 默认值为 NO。",
+      "document_id": 138,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.461013851508405,
+      "source": "bm25",
+      "rerank_score": 4.46310567855835
+    },
+    {
+      "chunk_id": 1776,
+      "text": "电平可在屏幕顶部至底部范围内调节，并\n在滑块下方显示。位置指触发点在整个记录中的位置。当滑块完全拉至底部时，触发点位于记录末尾，halscope显示触\n发点之前发生的情况；当滑块完全拉至顶部时，触发点位于记录开头，显示触发之后发生的情况。触发点在屏幕上方的\n进度框中以一条垂直线显示。可通过点击触发电平显示正下方的按钮来改变触发极性，此时将变为“下降沿”。 注意：\n更改触发位置会使示波器停止运行；",
+      "document_id": 158,
+      "chunk_index": 104,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.612224620457884,
+      "source": "bm25",
+      "rerank_score": 2.5684585571289062
+    },
+    {
+      "chunk_id": 886,
+      "text": "\n输入的当前值将存入参数 #5399\n• '模式 1：RISE（上升沿）' — 等待所选输入发生上升沿事件。\n• '模式 2：FALL（下降沿）' — 等待所选输入发生下降沿事件。\n• '模式 3：HIGH（高电平）' — 等待所选输入进入 HIGH（高电平）状态。\n• '模式 4：LOW（低电平）' — 等待所选输入进入 LOW（低电平）状态。\n• 'Q-' — 指定等待超时时间（单位：秒）。",
+      "document_id": 146,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.684147825522064,
+      "source": "bm25",
+      "rerank_score": 1.6110237836837769
+    },
+    {
+      "chunk_id": 465,
+      "text": "若机床在回零过程初始阶段向错误方向运动，\n请将“回零搜索速度”的值取负。\n• “回零锁存方向” —\n选择“相同”时，轴将先脱离开关，再以极低速度重新接近开关； 第二次开关闭合时，设定回零位置。 选择“相反”时\n，轴将先脱离开关，当开关断开时，设定回零位置。\n• “加速至最高速度所需时间” —\n根据“最大加速度”和“最大速度”计算得出的达到最高速度所需时间。",
+      "document_id": 141,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8052128553390503,
+      "source": "faiss",
+      "rerank_score": 1.5961672067642212
+    },
+    {
+      "chunk_id": 885,
+      "text": "（可通过 motmod 参数 num_dio 调整）\n• 'E-' — 指定模拟输入编号，范围为 0 至 3。（可通过 motmod 参数 num_aio 调整）\n• 'L-' — 指定等待模式类型。\n• '模式 0：IMMEDIATE（立即）' — 不等待，立即返回。\n输入的当前值将存入参数 #5399\n• '模式 1：RISE（上升沿）' — 等待所选输入发生上升沿事件。",
+      "document_id": 146,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.55967676616907,
+      "source": "bm25",
+      "rerank_score": 1.476543664932251
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 205,
+      "text": " 值为零表示假定当前位置即为该轴的归零位置。 若您的机床无归零开关，则应将此值保持为零。\n• HOME_LATCH_VEL = 0.0 —\n向归零开关锁存位置运动的归零速度，单位为每秒机器单位。 符号表示运动方向。\n• HOME_FINAL_VEL = 0.0 —\n从归零锁存位置到归零位置的运动速度，单位为每秒机器单位。 若设为 0 或未在关节中指定，则使用关节快速移动速度。\n 此值必须为正数。",
+      "document_id": 137,
+      "chunk_index": 204,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.687308019477957,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 265,
+      "text": "\n• 若使用独立回零开关，则有可能从回零开关错误的一侧开始回零，\n结合 HOME_IGNORE_LIMITS 选项将导致硬碰撞。 您可通过使回零开关在挡块处于特定一侧时切换其状态、并在挡块\n再次经过触发点后恢复原状，从而避免此问题。 换言之，回零开关的状态必须反映挡块相对于开关的位置（即挡块在开\n关的 前方 或 后方）， 并且即使挡块沿同一方向越过开关，该状态也必须保持不变。",
+      "document_id": 138,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.200396820328045,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 289,
+      "text": "HOME \n关节在回零序列完成时将到达的位置。 在检测到回零开关，或检测到回零开关后再检测到索引脉冲（取决于配置）之后\n，并将该点坐标设为HOME_OFFSET，LinuxCNC会执行一次向HOME位置的移动，作为回零过程的最后一步。 默认值\n为零。 注意：即使该参数值与HOME_OFFSET相同，关节在停止时仍会略微超过锁存位置。",
+      "document_id": 138,
+      "chunk_index": 30,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.810817725959717,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 262,
+      "text": "\n• 回零开关偏置决定了原点的位置，但该偏置本身亦以原点为参考。\n• 使用编码器索引回零时，回零开关偏置是从编码器参考位置计算得出的，该计算发生在回零开关触发之后。\n• 负软（件）限位表示回零后可在负方向上移动的最大距离。\n（但其在绝对意义上未必为负）\n• 正软（件）限位表示回零后可在正方向上移动的最大距离。",
+      "document_id": 138,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.1280929569429,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 461,
+      "text": "请参阅 Finding Maximum Velocity 设置速度，以及 Finding Maximum\nAcceleration 设置加速度。\n• “回零位置” —\n该轴完成回零操作后机床所移动至的位置。对于无回零开关的机床，此即操作员在按下“回零”按钮前手动将机床移至\n的位置。若回零开关与限位开关共用，则必须从开关上移开至回零位置，否则将触发关节限位错误。",
+      "document_id": 141,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8231801986694336,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 886,
+      "text": "\n输入的当前值将存入参数 #5399\n• '模式 1：RISE（上升沿）' — 等待所选输入发生上升沿事件。\n• '模式 2：FALL（下降沿）' — 等待所选输入发生下降沿事件。\n• '模式 3：HIGH（高电平）' — 等待所选输入进入 HIGH（高电平）状态。\n• '模式 4：LOW（低电平）' — 等待所选输入进入 LOW（低电平）状态。\n• 'Q-' — 指定等待超时时间（单位：秒）。",
+      "document_id": 146,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.684147825522064,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 489,
+      "text": " 若点动操作将越过软限位，则该点动操作将在软限位处终止。\n‘回零开关’可安装于行程内任意位置（即两硬限位之间）。只要外部硬件在触达限位开关时未使电机放大器失能，则\n任一限位开关皆可用作回零开关。\n‘零位’是轴上在机床坐标系中为 0 的位置。 通常，‘零位’位于‘软限位’范围内。 在车床上，恒定表面速度模式要\n求：当未启用刀具偏置时，机床的 ‘X=0’ 对应主轴旋转中心。",
+      "document_id": 141,
+      "chunk_index": 60,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.810032844543457,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 284,
+      "text": "HOME_USE_INDEX \n指定是否存在索引脉冲。 若该标志为真（HOME_USE_INDEX = YES），LinuxCNC 将在索引脉冲的上升沿锁存。 若为\n假，LinuxCNC 将在回零开关的上升沿或下降沿锁存（具体取决于 HOME_SEARCH_VEL 和 HOME_LATCH_VEL 的符号）\n。 默认值为 NO。",
+      "document_id": 138,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.461013851508405,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1219,
+      "text": "“机器/取消回参考点”下拉菜单提供了取消回参考点的方\n法。\n若您的机床配置中未定义回零开关，则“回零”按钮会将所选轴的当前位置设为该轴的绝对位置 0，并为该轴设置“已回\n零”位。\n更多信息请参阅 Homing Configuration Chapter。\n回零（非恒等运动学）\n操作类似于恒等运动学，但回零前，选择单选按钮按关节编号选取关节。",
+      "document_id": 151,
+      "chunk_index": 59,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8069974184036255,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1776,
+      "text": "电平可在屏幕顶部至底部范围内调节，并\n在滑块下方显示。位置指触发点在整个记录中的位置。当滑块完全拉至底部时，触发点位于记录末尾，halscope显示触\n发点之前发生的情况；当滑块完全拉至顶部时，触发点位于记录开头，显示触发之后发生的情况。触发点在屏幕上方的\n进度框中以一条垂直线显示。可通过点击触发电平显示正下方的按钮来改变触发极性，此时将变为“下降沿”。 注意：\n更改触发位置会使示波器停止运行；",
+      "document_id": 158,
+      "chunk_index": 104,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.612224620457884,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 465,
+      "text": "若机床在回零过程初始阶段向错误方向运动，\n请将“回零搜索速度”的值取负。\n• “回零锁存方向” —\n选择“相同”时，轴将先脱离开关，再以极低速度重新接近开关； 第二次开关闭合时，设定回零位置。 选择“相反”时\n，轴将先脱离开关，当开关断开时，设定回零位置。\n• “加速至最高速度所需时间” —\n根据“最大加速度”和“最大速度”计算得出的达到最高速度所需时间。",
+      "document_id": 141,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8052128553390503,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 885,
+      "text": "（可通过 motmod 参数 num_dio 调整）\n• 'E-' — 指定模拟输入编号，范围为 0 至 3。（可通过 motmod 参数 num_aio 调整）\n• 'L-' — 指定等待模式类型。\n• '模式 0：IMMEDIATE（立即）' — 不等待，立即返回。\n输入的当前值将存入参数 #5399\n• '模式 1：RISE（上升沿）' — 等待所选输入发生上升沿事件。",
+      "document_id": 146,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.55967676616907,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 492,
+      "text": "Operating without Home Switches \n机床可在不使用回零开关的情况下运行。 如果机床装有限位开关但没有回零开关， 则最好将限位开关用作回零开关 （\ne.g，在引脚分配中选择“最小限位 + X 回零”）。 如果机床完全没有开关，或因其他原因无法将限位 开关用作回零开\n关，则必须通过目测或使用对齐标记进行回零。目测回零的重复性不如使用开关回零，但仍可使软限位功能有效。",
+      "document_id": 141,
+      "chunk_index": 63,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8040639162063599,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 712,
+      "text": " 该循环接受一个Q数值，表示沿Z轴的“增量”（delta）。\n• 初始运动。\n• 若当前Z轴位置低于R位置，则Z轴以rapid move方式移动至R位置。\n• 移动至X、Y坐标位置\n• 仅沿当前feed rate向下移动Z轴，移动距离为delta值或Z位置值二者中较小者（即深度较浅者）。\n• 快速上升.010英寸或0.254 mm。\n• 重复步骤2和3，直至在步骤2中达到目标Z位置。",
+      "document_id": 144,
+      "chunk_index": 154,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.20092030240751,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 462,
+      "text": "若回零开关与限位开关共用，则必须从开关上移开至回零位置，否则将触发关节限位错误。\n• “工作台行程” —\n基于机床原点，该轴的行程范围。 回零位置必须位于“工作台行程”范围内，且不得等于“工作台行程”的任一端点值。\n• “回零开关位置” —\n回零开关触发或释放位置相对于机床原点的坐标。当在并口引脚配置中选择了回零开关时，此项及以下两项才会显示。",
+      "document_id": 141,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7950958013534546,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 308,
+      "text": " 默认情况下，同\n步机制禁止在回零完成前进行 关节 点动，以防止可能造成机床失准（例如龙门架扭曲）的 关节 点动。\n系统集成商可通过 HAL 逻辑切换 [JOINT_N]HOME_SEQUENCE 项，从而允许在回零前进行 关节 点动。 该逻辑还应置\n位 motion.homing-inhibit 引脚，以确保启用 关节 点动时不会意外触发回零操作。",
+      "document_id": 138,
+      "chunk_index": 49,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7949381470680237,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 259,
+      "text": "Homing Configuration \nOverview \n回零操作设定G53机床坐标的零点原点。 软限位相对于机床原点定义。 软限位会在各轴抵达限位开关前自动使其减速并\n停止。 配置正确且运行正常的机床不会超出软（件）限位范围，且其机床原点的重复精度与回零开关/索引机构的精度一\n致。 LinuxCNC可通过目测（对齐标记）、开关、开关加编码器索引，或使用绝对编码器进行回零。",
+      "document_id": 138,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7911364436149597,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 266,
+      "text": " 换言之，回零开关的状态必须反映挡块相对于开关的位置（即挡块在开\n关的 前方 或 后方）， 并且即使挡块沿同一方向越过开关，该状态也必须保持不变。\n注意\n虽然可以将LinuxCNC与G53机床原点设置在软限位范围之外，但若未设置参数而直接使用G28或G30，系统将默认返回\n原点。 这将在到达目标位置前触发限位开关。",
+      "document_id": 138,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.201816043253203,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 162,
+      "text": "\n通常，仅允许在回零前进行点动操作。 对于采用恒等运动学（identity kinematics）的配置，设置\nNO_FORCE_HOMING = 1 可允许用户在未对机床执行回零操作前即进行 MDI 移动和运行程序。 采用恒等运动学但不\n具备回零能力的界面需将此选项设为 1。\n警告\n使用 NO_FORCE_HOMING = 1 时，LinuxCNC 将无法获知您的关节行程限位。",
+      "document_id": 137,
+      "chunk_index": 161,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7876103520393372,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1323,
+      "text": "若 INI 文件中未给出机器名称，则使用 \ngmoccapy.pref。 该文件将存储在您的配置目录中，因此在使用多个配置时，设置不会混杂。 如果您只想为多个机器使\n用一个文件，则需在 INI 文件中包含 PREFERENCE_FILE_PATH。\n• _MAX_FEED_OVERRIDE = 1.5_ - 设置最大进给倍率，在所给示例中，您将被允许将进给倍率调整为 150%。",
+      "document_id": 152,
+      "chunk_index": 20,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.826762418108656,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 2836.4397999830544
+}

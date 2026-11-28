@@ -1,0 +1,2312 @@
+[
+  {
+    "question_id": "lcnc-c2b39d5accd430bc-chunk-v1",
+    "question": "在AXIS界面中，有哪些方式可以缩放预览图？",
+    "first_hit_rank": null,
+    "latency_ms": 14.26780002657324,
+    "top5": [
+      {
+        "rank": 1,
+        "chunk_id": 1275,
+        "document_id": 151,
+        "chunk_index": 115,
+        "source": "gui__axis_zh.pdf",
+        "text": "Preview Control \n可在 G 代码文件中插入特殊注释，以控制 AXIS 预览行为。当您希望限制预览绘图时，请使用这些特殊注释。位于\n(AXIS,hide) 和 (AXIS,show) 之间的内容在预览过程中不会被绘制。(AXIS,hide) 和 (AXIS,show) 必须成对使用，且\n(AXIS,hide) 必须在前。位于 (AXIS,stop) 之后的内容在预览过程中不会被绘制。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 17.71906659879448,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "gui__axis_zh.pdf",
+            "actual_source": "gui__axis_zh.pdf",
+            "evidence_coverage": 0.0,
+            "passage_coverage": 0.0,
+            "shared_trigrams": 0,
+            "reason": "below_threshold"
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "chunk_id": 1097,
+        "document_id": 149,
+        "chunk_index": 122,
+        "source": "gcode__overview_zh.pdf",
+        "text": "File Size \n解释器和任务程序经过精心编写，因此零件程序大小的唯一限制仅为磁盘容量。TkLinuxCNC 和 Axis 界面均需将程序文\n本加载至内存以向用户显示，因此 RAM 成为限制因素。在 Axis 中，由于默认会绘制预览图，重绘时间也成为程序大小\n的实际限制。可在 Axis 中关闭预览功能以加快大型零件程序的加载速度。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 19.861712494224065,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "gui__axis_zh.pdf",
+            "actual_source": "gcode__overview_zh.pdf",
+            "evidence_coverage": 0.014925373134328358,
+            "passage_coverage": 0.014285714285714285,
+            "shared_trigrams": 2,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "chunk_id": 356,
+        "document_id": 140,
+        "chunk_index": 38,
+        "source": "config__pncconf_zh.pdf",
+        "text": " 若未使用 AXIS，则面板\n将作为独立的“单机”面板，与前端界面分离。\n您可以使用几何选项来调整面板尺寸和位置，例如在系统支持的情况下将其移至第二块屏幕。 如果您按下“显示示例面\n板”按钮，则尺寸和位置选项将被应用。\nGladeVCP： GladeVCP 可自然嵌入 Touchy 界面中，因为二者均使用 GTK 进行绘制；",
+        "retrieval_channel": "bm25",
+        "retriever_score": 16.416908782248516,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "gui__axis_zh.pdf",
+            "actual_source": "config__pncconf_zh.pdf",
+            "evidence_coverage": 0.0,
+            "passage_coverage": 0.0,
+            "shared_trigrams": 0,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "chunk_id": 1190,
+        "document_id": 151,
+        "chunk_index": 30,
+        "source": "gui__axis_zh.pdf",
+        "text": " 因此请熟悉您机床的设计，并据此正确解读显示信息。\n• '以英寸显示' — 设置 AXIS 对英寸单位的显示缩放比例。\n• '以毫米显示' — 设置 AXIS 对毫米单位的显示缩放比例。\n• '显示程序' — 如需，可完全禁用已加载 G 代码程序的预览显示。\n• '显示程序快速移动' — 已加载 G 代码程序的预览显示始终以白色显示进给率移动 (G1,G2,G3)。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 16.171242801159295,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "gui__axis_zh.pdf",
+            "actual_source": "gui__axis_zh.pdf",
+            "evidence_coverage": 0.007462686567164179,
+            "passage_coverage": 0.00847457627118644,
+            "shared_trigrams": 1,
+            "reason": "below_threshold"
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "chunk_id": 1277,
+        "document_id": 151,
+        "chunk_index": 117,
+        "source": "gui__axis_zh.pdf",
+        "text": "\n• (AXIS,hide) 停止预览（必须为第一条）\n• (AXIS,show) 恢复预览（必须紧随 hide 后）\n• (AXIS,stop) 从当前位置起停止预览直至文件末尾。\n• (AXIS,notify,the_text) 将 the_text 作为信息提示显示\n当（调试，消息）注释未显示时，此显示在 AXIS 预览中可能有用。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 16.07463692830949,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "gui__axis_zh.pdf",
+            "actual_source": "gui__axis_zh.pdf",
+            "evidence_coverage": 0.014925373134328358,
+            "passage_coverage": 0.017241379310344827,
+            "shared_trigrams": 2,
+            "reason": "below_threshold"
+          }
+        ]
+      }
+    ],
+    "candidate_pool": [
+      {
+        "chunk_id": 1275,
+        "text": "Preview Control \n可在 G 代码文件中插入特殊注释，以控制 AXIS 预览行为。当您希望限制预览绘图时，请使用这些特殊注释。位于\n(AXIS,hide) 和 (AXIS,show) 之间的内容在预览过程中不会被绘制。(AXIS,hide) 和 (AXIS,show) 必须成对使用，且\n(AXIS,hide) 必须在前。位于 (AXIS,stop) 之后的内容在预览过程中不会被绘制。"
+      },
+      {
+        "chunk_id": 1097,
+        "text": "File Size \n解释器和任务程序经过精心编写，因此零件程序大小的唯一限制仅为磁盘容量。TkLinuxCNC 和 Axis 界面均需将程序文\n本加载至内存以向用户显示，因此 RAM 成为限制因素。在 Axis 中，由于默认会绘制预览图，重绘时间也成为程序大小\n的实际限制。可在 Axis 中关闭预览功能以加快大型零件程序的加载速度。"
+      },
+      {
+        "chunk_id": 356,
+        "text": " 若未使用 AXIS，则面板\n将作为独立的“单机”面板，与前端界面分离。\n您可以使用几何选项来调整面板尺寸和位置，例如在系统支持的情况下将其移至第二块屏幕。 如果您按下“显示示例面\n板”按钮，则尺寸和位置选项将被应用。\nGladeVCP： GladeVCP 可自然嵌入 Touchy 界面中，因为二者均使用 GTK 进行绘制；"
+      },
+      {
+        "chunk_id": 1190,
+        "text": " 因此请熟悉您机床的设计，并据此正确解读显示信息。\n• '以英寸显示' — 设置 AXIS 对英寸单位的显示缩放比例。\n• '以毫米显示' — 设置 AXIS 对毫米单位的显示缩放比例。\n• '显示程序' — 如需，可完全禁用已加载 G 代码程序的预览显示。\n• '显示程序快速移动' — 已加载 G 代码程序的预览显示始终以白色显示进给率移动 (G1,G2,G3)。"
+      },
+      {
+        "chunk_id": 1277,
+        "text": "\n• (AXIS,hide) 停止预览（必须为第一条）\n• (AXIS,show) 恢复预览（必须紧随 hide 后）\n• (AXIS,stop) 从当前位置起停止预览直至文件末尾。\n• (AXIS,notify,the_text) 将 the_text 作为信息提示显示\n当（调试，消息）注释未显示时，此显示在 AXIS 预览中可能有用。"
+      },
+      {
+        "chunk_id": 1276,
+        "text": "位于 (AXIS,stop) 之后的内容在预览过程中不会被绘制。\n这些注释有助于简化预览显示（例如，在调试较大G代码文件时，可对已正常工作的部分禁用预览）。\n• (AXIS,hide) 停止预览（必须为第一条）\n• (AXIS,show) 恢复预览（必须紧随 hide 后）\n• (AXIS,stop) 从当前位置起停止预览直至文件末尾。"
+      },
+      {
+        "chunk_id": 1211,
+        "text": "\n按住鼠标左键并拖动，即可平移预览图。\n按住Shift键并按下鼠标左键拖动，或按下鼠标滚轮拖动，即可旋转预览图。当某条线段被高亮显示时，旋转中心为该线\n段的中心；否则，旋转中心为整个程序的中心。\n通过滚动鼠标滚轮、按住鼠标右键拖动，或按住 Ctrl 键并按住鼠标左键拖动，可对预览图进行缩放。\n通过单击某个“预设视图”图标，或按“V”键，可选择若干预设视图。"
+      },
+      {
+        "chunk_id": 1098,
+        "text": "可在 Axis 中关闭预览功能以加快大型零件程序的加载速度。在 Axis 中，可使用 preview control 注释关\n闭预览的某些部分。"
+      },
+      {
+        "chunk_id": 1261,
+        "text": "The X Resource Database \nAXIS 用户界面中大多数元素的颜色可通过 X 资源数据库进行自定义。示例文件 'axis_light_background' 将背投窗口（\nbackplot window）的颜色更改为“深色线条配白色背景”方案，同时也作为显示区域中可配置项目的参考。 示例文件 '\naxis_big_dro' 将位置读数的字体大小调大。"
+      },
+      {
+        "chunk_id": 1598,
+        "text": " ddt.0 在该线程中的位置并不关键。 因此我们将函数 ddt.0 添加至 servo-thread：\n这仅用于查看，因此我们留空位置字段，从而获取线程中的最后位置。 下图显示了执行该命令后 halshow 的状态。\n接下来我们需要将 ddt 连接到某个对象。 但我们如何知道有哪些引脚可用？ 答案是查看 pins 下的内容。"
+      },
+      {
+        "chunk_id": 1359,
+        "text": "Preview Control \n魔法注释可用于控制 G 代码预览。 对于非常大的程序，预览加载可能需要很长时间。 您可通过在 G 代码中添加本列表\n中的相应注释，来控制图形界面上显示或隐藏的内容："
+      },
+      {
+        "chunk_id": 1438,
+        "text": "\n• 鼠标按钮模式 - 此组合框允许您选择鼠标按钮的行为，以在预览中实现旋转、平移或缩放：\n• 左键：旋转，中键：移动，右键：缩放\n• 左键：缩放，中键：移动，右键：旋转\n• 左键：移动，中键：旋转，右键：缩放\n• 左键：缩放，中键：旋转，右键：移动\n• 左键：移动，中键：缩放，右键：旋转\n• 左键：旋转，中键：缩放，右键：移动\n默认为：左键平移、中键缩放、右键旋转。 鼠标滚轮在所有模式下仍用于缩放预览。"
+      },
+      {
+        "chunk_id": 350,
+        "text": "GUI Configuration \n在此处可设置显示屏幕的默认值、添加虚拟控制面板（VCP），以及设定部分 LinuxCNC 选项。\n默认选项允许为任意显示界面屏幕选择通用默认值。\nAXIS 默认值是专属于 AXIS 的选项。 若您选择了尺寸、位置或强制最大化选项，则 PnCconf 将询问是否允许覆盖偏好\n文件（.axisrc）。 除非您已手动向该文件中添加了命令，否则允许覆盖是安全的。"
+      },
+      {
+        "chunk_id": 1437,
+        "text": "否则仅在全尺寸预览中显示。\n• 鼠标按钮模式 - 此组合框允许您选择鼠标按钮的行为，以在预览中实现旋转、平移或缩放：\n• 左键：旋转，中键：移动，右键：缩放\n• 左键：缩放，中键：移动，右键：旋转\n• 左键：移动，中键：旋转，右键：缩放\n• 左键：缩放，中键：旋转，右键：移动\n• 左键：移动，中键：缩放，右键：旋转\n• 左键：旋转，中键：缩放，右键：移动\n默认为：左键平移、中键缩放、右键旋转。"
+      },
+      {
+        "chunk_id": 1262,
+        "text": " 示例文件 '\naxis_big_dro' 将位置读数的字体大小调大。 使用这些文件的方法如下：\n有关 Tk 应用程序中其他可配置项的信息，请参阅 Tk 手册页。\n由于现代桌面环境会自动在X资源数据库中设置某些影响AXIS的参数，因此默认情况下这些设置将被忽略。"
+      },
+      {
+        "chunk_id": 1363,
+        "text": "User CSS File \n与用户命令文件类似，可通过层叠样式表（CSS）级联方式影响外观。 若存在文件 ~/.gmoccapy_css，其内容将被载入\n样式表提供器，并由此应用于图形用户界面。"
+      },
+      {
+        "chunk_id": 1210,
+        "text": " 当坐标系未旋转时，网格亦将在前视图及侧视图中显示。 ‘网格’菜单中的预设值由INI文\n件项[DISPLAY]GRIDS控制。 若未指定，其默认值为10mm 20mm 50mm 100mm 1in 2in 5in 10in。\n交互操作\n在预览图的某一部分上左键单击，该行将在图形显示和文本显示中同时高亮显示。 在空白区域左键单击，将取消高亮显\n示。\n按住鼠标左键并拖动，即可平移预览图。"
+      },
+      {
+        "chunk_id": 1283,
+        "text": "AXIS Customization Hints \nAXIS 是一个相当庞大且难以深入理解的代码库，这有助于 保持代码稳定，但也使定制变得困难。 此处我们将展示用于\n修改界面行为或视觉效果的代码片段。 请注意，AXIS 的内部代码可能随时间而变化。 这些片段不能保证持续有效——\n可能需要进行调整。"
+      },
+      {
+        "chunk_id": 1439,
+        "text": " 鼠标滚轮在所有模式下仍用于缩放预览。\n提示\n若在预览中选择某个元素，则所选元素将被用作旋转中心点；在自动模式下，对应代码行将被高亮显示。\n这将显示小型弹出窗口，用于显示消息或错误文本，其样式与 AXIS 中已知的弹出窗口类似。 您可通过点击其关闭按钮\n来删除特定消息。 若要删除最后一条消息，只需按键盘上的 WINDOWS 键；或使用 Control + Space 一键删除全部消\n息。"
+      },
+      {
+        "chunk_id": 43,
+        "text": "当前仅 AXIS 支持。\n注意\n以下 [DISPLAY] 项由 GladeVCP 和 PyVCP 使用， 更多信息请参见 GladeVCP 章节中的 embedding a tab 小节或\nPyVCP Chapter。"
+      }
+    ]
+  },
+  {
+    "question_id": "lcnc-5a59718a6f636e2f-chunk-v1",
+    "question": "在PnCConf GUI配置中，'Display sample panel'按钮的作用是什么？",
+    "first_hit_rank": null,
+    "latency_ms": 15.384300029836595,
+    "top5": [
+      {
+        "rank": 1,
+        "chunk_id": 1336,
+        "document_id": 152,
+        "chunk_index": 33,
+        "source": "gui__gmoccapy_zh.pdf",
+        "text": "\n• 这些文件需放置于 INI 文件中 RS274NGC 小节下由 'SUBROUTINE_PATH' 指定的文件夹中。\nsub 与 endsub 之间的代码将在按下对应宏按钮时执行。\n注意\nGUI中最多显示16个宏。 由于空间限制，您可能需要单击箭头切换页面以显示隐藏的宏按钮。 宏按钮将按INI文件中的\n条目顺序显示。 在INI文件中放置超过16个宏并非错误，但超出数量的宏将不会显示。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 27.804607201378083,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "config__pncconf_zh.pdf",
+            "actual_source": "gui__gmoccapy_zh.pdf",
+            "evidence_coverage": 0.0,
+            "passage_coverage": 0.0,
+            "shared_trigrams": 0,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "chunk_id": 1273,
+        "document_id": 151,
+        "chunk_index": 113,
+        "source": "gui__axis_zh.pdf",
+        "text": "External Editor \n在 INI 文件的 [DISPLAY] 小节中定义编辑器后，菜单选项“文件 > 编辑...”和“文件 > 编辑刀具表...”即变为可用。 有\n用取值包括 EDITOR=gedit 和 EDITOR=gnome-terminal -e vim。 更多信息请参阅 INI 配置章节的 Display Section。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 25.17043824976774,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "config__pncconf_zh.pdf",
+            "actual_source": "gui__axis_zh.pdf",
+            "evidence_coverage": 0.0,
+            "passage_coverage": 0.0,
+            "shared_trigrams": 0,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "chunk_id": 1507,
+        "document_id": 154,
+        "chunk_index": 12,
+        "source": "gui__touchy_zh.pdf",
+        "text": "Recommended for any setup \nSetup \nEnabling Touchy \n要使用 Touchy，请在 INI 文件的 '[DISPLAY]' 小节中，将显示选择器行更改为 'DISPLAY = touchy'。",
+        "retrieval_channel": "faiss",
+        "retriever_score": 0.7397071123123169,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "config__pncconf_zh.pdf",
+            "actual_source": "gui__touchy_zh.pdf",
+            "evidence_coverage": 0.02877697841726619,
+            "passage_coverage": 0.047058823529411764,
+            "shared_trigrams": 4,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "chunk_id": 1162,
+        "document_id": 151,
+        "chunk_index": 2,
+        "source": "gui__axis_zh.pdf",
+        "text": "INI settings \n有关可更改AXIS工作方式的INI文件设置的更多信息，请参阅INI配置章节中的Display Section和Axis Section。\n• 'CYCLE_TIME' — 以毫秒为单位调整图形用户界面（GUI）的响应速率。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 32.370848694612114,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "config__pncconf_zh.pdf",
+            "actual_source": "gui__axis_zh.pdf",
+            "evidence_coverage": 0.014388489208633094,
+            "passage_coverage": 0.018867924528301886,
+            "shared_trigrams": 2,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "chunk_id": 1344,
+        "document_id": 152,
+        "chunk_index": 41,
+        "source": "gui__gmoccapy_zh.pdf",
+        "text": "\n• EMBED_TAB_LOCATION = 您的程序在 GUI 中的放置位置，参见图 Embedded tab locations。有效取值如下：\n• ntb_user_tabs （作为主选项卡，覆盖整个屏幕）\n• ntb_preview （作为预览侧的选项卡 (1))\n• hbox_jog （将隐藏点动按钮，并在此处引入您的 Glade 文件 (2))\n• box_left （位于左侧，高度占满整个屏幕）\n• box_right （位于右侧，在常规屏幕与按钮列表之间）\n• box_tool_and_code_info （将隐藏刀具信息和 G 代码框架，并在此处引入您的 Glade 文件 (3))\n• box_tool_info （将隐藏刀具信息框架，并在此处引入您的 Glade 文件）\n• box_code_info （将隐藏 G 代码信息框架，并在此处引入您的 Glade 文件）\n• box_vel_info （将隐藏速度相关框架，并在此处引入您的 Glade 文件 (4))\n• box_coolant_and_spindle （将隐藏冷却液和主轴框架，并在此处引入您的 Glade 文件 (5)+(6))\n• box_cooling （将隐藏冷却框架，并在此处引入您的 Glade 文件 (5))\n• box_spindle （将隐藏主轴框架，并在此处引入您的 Glade 文件 (6))\n• box_custom_1 （将在 vel_frame 左侧引入您的 Glade 文件）\n• box_custom_2 （将在 cooling_frame 左侧引入您的 Glade 文件）\n• box_custom_3 （将在 spindle_frame 左侧引入您的 Glade 文件）\n• box_custom_4 （将在 spindle_frame 右侧引入您的 Glade 文件）\n• box_dro_side （将在 DRO 右侧引入您的 Glade 文件）\n• EMBED_TAB_COMMAND = 要执行的命令，即 i.e。",
+        "retrieval_channel": "faiss",
+        "retriever_score": 0.7265021800994873,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "config__pncconf_zh.pdf",
+            "actual_source": "gui__gmoccapy_zh.pdf",
+            "evidence_coverage": 0.03597122302158273,
+            "passage_coverage": 0.01366120218579235,
+            "shared_trigrams": 5,
+            "reason": "source_mismatch"
+          }
+        ]
+      }
+    ],
+    "candidate_pool": [
+      {
+        "chunk_id": 1336,
+        "text": "\n• 这些文件需放置于 INI 文件中 RS274NGC 小节下由 'SUBROUTINE_PATH' 指定的文件夹中。\nsub 与 endsub 之间的代码将在按下对应宏按钮时执行。\n注意\nGUI中最多显示16个宏。 由于空间限制，您可能需要单击箭头切换页面以显示隐藏的宏按钮。 宏按钮将按INI文件中的\n条目顺序显示。 在INI文件中放置超过16个宏并非错误，但超出数量的宏将不会显示。"
+      },
+      {
+        "chunk_id": 1273,
+        "text": "External Editor \n在 INI 文件的 [DISPLAY] 小节中定义编辑器后，菜单选项“文件 > 编辑...”和“文件 > 编辑刀具表...”即变为可用。 有\n用取值包括 EDITOR=gedit 和 EDITOR=gnome-terminal -e vim。 更多信息请参阅 INI 配置章节的 Display Section。"
+      },
+      {
+        "chunk_id": 1507,
+        "text": "Recommended for any setup \nSetup \nEnabling Touchy \n要使用 Touchy，请在 INI 文件的 '[DISPLAY]' 小节中，将显示选择器行更改为 'DISPLAY = touchy'。"
+      },
+      {
+        "chunk_id": 1162,
+        "text": "INI settings \n有关可更改AXIS工作方式的INI文件设置的更多信息，请参阅INI配置章节中的Display Section和Axis Section。\n• 'CYCLE_TIME' — 以毫秒为单位调整图形用户界面（GUI）的响应速率。"
+      },
+      {
+        "chunk_id": 1344,
+        "text": "\n• EMBED_TAB_LOCATION = 您的程序在 GUI 中的放置位置，参见图 Embedded tab locations。有效取值如下：\n• ntb_user_tabs （作为主选项卡，覆盖整个屏幕）\n• ntb_preview （作为预览侧的选项卡 (1))\n• hbox_jog （将隐藏点动按钮，并在此处引入您的 Glade 文件 (2))\n• box_left （位于左侧，高度占满整个屏幕）\n• box_right （位于右侧，在常规屏幕与按钮列表之间）\n• box_tool_and_code_info （将隐藏刀具信息和 G 代码框架，并在此处引入您的 Glade 文件 (3))\n• box_tool_info （将隐藏刀具信息框架，并在此处引入您的 Glade 文件）\n• box_code_info （将隐藏 G 代码信息框架，并在此处引入您的 Glade 文件）\n• box_vel_info （将隐藏速度相关框架，并在此处引入您的 Glade 文件 (4))\n• box_coolant_and_spindle （将隐藏冷却液和主轴框架，并在此处引入您的 Glade 文件 (5)+(6))\n• box_cooling （将隐藏冷却框架，并在此处引入您的 Glade 文件 (5))\n• box_spindle （将隐藏主轴框架，并在此处引入您的 Glade 文件 (6))\n• box_custom_1 （将在 vel_frame 左侧引入您的 Glade 文件）\n• box_custom_2 （将在 cooling_frame 左侧引入您的 Glade 文件）\n• box_custom_3 （将在 spindle_frame 左侧引入您的 Glade 文件）\n• box_custom_4 （将在 spindle_frame 右侧引入您的 Glade 文件）\n• box_dro_side （将在 DRO 右侧引入您的 Glade 文件）\n• EMBED_TAB_COMMAND = 要执行的命令，即 i.e。"
+      },
+      {
+        "chunk_id": 1548,
+        "text": "HAL Files \n若您使用步进电机配置向导生成了您的配置，则您的配置目录中最多会有三个 HAL 文件。\n• 'my-mill.hal'（若您的配置名为 'my-mill'）此文件最先加载，若您使用了步进电机配置向导，则不应修改此文件。\n• 'custom.hal' 此文件在 GUI 加载前加载。\n您应在此处放置希望在 GUI 加载前加载的自定义 HAL 命令。"
+      },
+      {
+        "chunk_id": 1274,
+        "text": "Virtual Control Panel \nAXIS 可在右侧栏或底行显示自定义虚拟控制面板。 此外，一个或多个面板还可作为嵌入式标签页显示。 您可以编程按\n钮、指示灯、数据显示器等。更多信息请参见 PyVCP 和 GladeVCP 章节。"
+      },
+      {
+        "chunk_id": 1255,
+        "text": " 您可在 INI 文件中多次使用 'POSTGUI_HALFILE=<filename>' 行。 它们将按其在 INI 文件\n中出现的顺序依次执行。\n有关可改变 AXIS 工作方式的 INI 文件设置的更多信息，请参阅 INI 配置章节的 Display Section。"
+      },
+      {
+        "chunk_id": 1365,
+        "text": "\n可通过 INI 文件设置指定一个特定于配置的 CSS 文件\n[DISPLAY]\nUSER_CSS_FILE=filename.css\n若指定了该文件，则将使用此文件 替代 ~/.gmoccapy_css。\n可通过 CSS 控制的内容详见此处：Overview of CSS in GTK\n以下示例展示如何将已选中按钮的颜色设为黄色：\n示例 黄色用于已选中按钮\nbutton:checked {\n    background: rgba(250,230,0,0.8);\n}"
+      },
+      {
+        "chunk_id": 1483,
+        "text": "Tool Edit GUI \nOverview \n注意\n此处描述的 tooledit 元素自版本 2.5.1 起可用。 在版本 2.5.0 中，图形界面不支持这些调整。\n工具编辑图形界面 - 概述\nTool Edit GUI - Overview\n'tooledit' 程序可通过点击 SaveFile（保存文件）按钮，将编辑后的更改更新至刀具表文件。"
+      },
+      {
+        "chunk_id": 43,
+        "text": "当前仅 AXIS 支持。\n注意\n以下 [DISPLAY] 项由 GladeVCP 和 PyVCP 使用， 更多信息请参见 GladeVCP 章节中的 embedding a tab 小节或\nPyVCP Chapter。"
+      },
+      {
+        "chunk_id": 1709,
+        "text": "Saving the HAL configuration \n截至目前，我们对halcmd所做过的大部分操作，仅仅是使用'show'命令查看内容。 然而，其中有两个命令实际上改变了\n系统状态。 随着我们利用HAL设计更复杂的系统，将使用大量命令来精确配置所需功能。 HAL拥有极强的记忆能力，会\n一直保留该配置，直至我们将其关闭。 但下次启动时呢？ 我们并不希望每次使用系统时都手动输入一连串命令。"
+      },
+      {
+        "chunk_id": 918,
+        "text": " 可使用\n任意有效的可执行文件。该文件必须位于 INI 文件配置中指定的搜索路径内。 有关搜索路径的更多信息，请参阅 \nDisplay 章节。\n创建新的M1nn程序后，应重启GUI，以便使新程序生效，否则将出现“未知M代码”错误。\n警告\n请勿使用文字处理器创建或编辑这些文件。文字处理器会留下不可见的代码，从而引发问题，并可能导致 bash 或\npython 文件无法运行。"
+      },
+      {
+        "chunk_id": 1345,
+        "text": "有效取值如下：\n• ntb_user_tabs （作为主选项卡，覆盖整个屏幕）\n• ntb_preview （作为预览侧的选项卡 (1))\n• hbox_jog （将隐藏点动按钮，并在此处引入您的 Glade 文件 (2))\n• box_left （位于左侧，高度占满整个屏幕）\n• box_right （位于右侧，在常规屏幕与按钮列表之间）\n• box_tool_and_code_info （将隐藏刀具信息和 G 代码框架，并在此处引入您的 Glade 文件 (3))\n• box_tool_info （将隐藏刀具信息框架，并在此处引入您的 Glade 文件）\n• box_code_info （将隐藏 G 代码信息框架，并在此处引入您的 Glade 文件）\n• box_vel_info （将隐藏速度相关框架，并在此处引入您的 Glade 文件 (4))\n• box_coolant_and_spindle （将隐藏冷却液和主轴框架，并在此处引入您的 Glade 文件 (5)+(6))\n• box_cooling （将隐藏冷却框架，并在此处引入您的 Glade 文件 (5))\n• box_spindle （将隐藏主轴框架，并在此处引入您的 Glade 文件 (6))\n• box_custom_1 （将在 vel_frame 左侧引入您的 Glade 文件）\n• box_custom_2 （将在 cooling_frame 左侧引入您的 Glade 文件）\n• box_custom_3 （将在 spindle_frame 左侧引入您的 Glade 文件）\n• box_custom_4 （将在 spindle_frame 右侧引入您的 Glade 文件）\n• box_dro_side （将在 DRO 右侧引入您的 Glade 文件）\n• EMBED_TAB_COMMAND = 要执行的命令，即 i.e。\ngladevcp -x {XID} dro.glade\n包含一个名为 dro.glade 的自定义 glade 文件，位于前述位置。"
+      },
+      {
+        "chunk_id": 1024,
+        "text": "Named Parameters \n命名型参数的作用方式与编号型参数相同，但更易于阅读。 所有参数名均转换为小写，并移除空格与制表符，因此 '\n#<param>' 与 '#<P a R am >' 指向同一参数。 命名型参数必须用 '< >' 符号括起。\n'#<命名参数>' 是一个局部命名参数。默认情况下，命名参数对其被赋值的作用域是局部的。您无法在子程序外部访问\n该局部参数。"
+      },
+      {
+        "chunk_id": 1362,
+        "text": "\n可通过INI文件设置指定一个配置专用的Python文件\n[DISPLAY]\nUSER_COMMAND_FILE=filename.py\n若指定了该文件，则在GMOCCAPY图形界面显示后立即加载该文件，*而非*加载~/.gmoccapyrc。\n以下示例修改垂直按钮的尺寸：\ngmoccapyrc 文件示例\n----- self.widgets.vbtb_main.set_size_request(85,-1) BB_SIZE = (70, 70) # default = (90, 56)\nself.widgets.tbtn_estop.set_size_request(*BB_SIZE) self.widgets.tbtn_on.set_size_request(*BB_SIZE)\nself.widgets.rbt_manual.set_size_request(*BB_SIZE) self.widgets.rbt_mdi.set_size_request(*BB_SIZE)\nself.widgets.rbt_auto.set_size_request(*BB_SIZE) self.widgets.tbtn_setup.set_size_request(*BB_SIZE)\nself.widgets.tbtn_user_tabs.set_size_request(*BB_SIZE) self.widgets.btn_exit.set_size_request(*BB_SIZE) -----"
+      },
+      {
+        "chunk_id": 427,
+        "text": " 首次加载 PnCconf 时即可查看该文件内容——\n点击帮助按钮，并查看输出页面。\n请在 LinuxCNC 邮件列表或论坛中咨询有关自定义固件转换的信息。 并非所有固件均可与 PnCconf 配合使用。\n• custom.hal 用于无需在 GUI 前端加载后运行的 HAL 命令；它在配置命名的 HAL 文件之后运行。"
+      },
+      {
+        "chunk_id": 1316,
+        "text": "Basic Configuration \n• '-user_mode'：如果设置该选项，则设置按钮将被禁用，从而防止普通机床操作员编辑机床设置。\n• '-logo <logo文件路径>'：如果指定该选项，则logo将隐藏手动模式下的点动按钮标签；此功能仅适用于配备硬件点\n动按钮和增量选择按钮的机床。"
+      },
+      {
+        "chunk_id": 1223,
+        "text": "\n．主轴组 第一行的按钮用于选择主轴旋转方向：逆时针、停止、顺时针。仅当引脚 'spindle.0.reverse' 出现在 HAL 文 \n件中（例如可为 'net trick-axis spindle.0.reverse'）时，才会显示“逆时针”按钮。下一行的按钮用于增加或降低旋转\n速度。第三行的复选框用于启用或释放主轴制动器。根据您的机床配置，本组中并非所有项目都会显示。"
+      },
+      {
+        "chunk_id": 321,
+        "text": "此外还有一个帮助按钮，可提供有关各页面、图示及输出页面的\n帮助信息。\n提示：PnCconf 的帮助页面应提供最新信息，并附有更多细节。"
+      }
+    ]
+  },
+  {
+    "question_id": "lcnc-3b62da4c28deb919-chunk-v1",
+    "question": "在‘Blending without tolerance’模式下，受控点如何与每个指定运动交互？",
+    "first_hit_rank": null,
+    "latency_ms": 13.80720001179725,
+    "top5": [
+      {
+        "rank": 1,
+        "chunk_id": 825,
+        "document_id": 145,
+        "chunk_index": 19,
+        "source": "gcode__machining-center_zh.pdf",
+        "text": "Feed Rate \n受控点的移动速度名义上是恒定的，用户可设定该速度。在解释器中，进给速度按如下方式解释（除非使用‘反时间进\n给’或‘每转进给’模式，此时请参见第 G93-G94-G95-Mode,G93 G94 G95 节）。\n• 若 XYZ 中任一轴正在运动，则 F 的单位为 XYZ 笛卡尔坐标系下的每分钟单位，并且所有其他轴（ABCUVW）均以协\n调方式启停。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 33.95666707604572,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "user__user-concepts_zh.pdf",
+            "actual_source": "gcode__machining-center_zh.pdf",
+            "evidence_coverage": 0.03184713375796178,
+            "passage_coverage": 0.031446540880503145,
+            "shared_trigrams": 5,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "chunk_id": 195,
+        "document_id": 137,
+        "chunk_index": 194,
+        "source": "config__ini-config_zh.pdf",
+        "text": " 回零完成后，\n[AXIS_L]MIN_LIMIT/MAX_LIMIT 坐标限位将作为各轴（坐标字母）点动的约束条件，并被轨迹规划器用于 G 代码运动\n（程序和 MDI 命令）。 轨迹规划器工作于笛卡尔空间（XYZABCUVW），对任何运动学模块所实现的关节运动均无相\n关信息。 当使用非恒等运动学时，即使 G 代码满足轨迹规划器的位置限位，仍可能发生关节限位违规。",
+        "retrieval_channel": "faiss",
+        "retriever_score": 0.7190535068511963,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "user__user-concepts_zh.pdf",
+            "actual_source": "config__ini-config_zh.pdf",
+            "evidence_coverage": 0.012738853503184714,
+            "passage_coverage": 0.01282051282051282,
+            "shared_trigrams": 2,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "chunk_id": 821,
+        "document_id": 145,
+        "chunk_index": 15,
+        "source": "gcode__machining-center_zh.pdf",
+        "text": "该值通常为正在使用的切削刀具的长度，从而使受控点位于切削刀具的末端。在车床上，可为 X\n和 Z 轴分别指定刀具长度偏置，此时受控点位于刀尖处或略超出刀尖处（即由刀具‘正面’与‘侧面’所接触的垂直于\n坐标轴的直线交点所在位置）。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 37.50498087364908,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "user__user-concepts_zh.pdf",
+            "actual_source": "gcode__machining-center_zh.pdf",
+            "evidence_coverage": 0.0,
+            "passage_coverage": 0.0,
+            "shared_trigrams": 0,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "chunk_id": 194,
+        "document_id": 137,
+        "chunk_index": 193,
+        "source": "config__ini-config_zh.pdf",
+        "text": "\n 当指定 trivkins 运动学模块时，这些设置将在启动时验证。\n注意\n在回零完成前的关节模式点动过程中，强制执行 [JOINT_N]MIN_LIMIT/MAX_LIMIT 设置。 回零完成后，\n[AXIS_L]MIN_LIMIT/MAX_LIMIT 坐标限位将作为各轴（坐标字母）点动的约束条件，并被轨迹规划器用于 G 代码运动\n（程序和 MDI 命令）。",
+        "retrieval_channel": "faiss",
+        "retriever_score": 0.7051257491111755,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "user__user-concepts_zh.pdf",
+            "actual_source": "config__ini-config_zh.pdf",
+            "evidence_coverage": 0.006369426751592357,
+            "passage_coverage": 0.007194244604316547,
+            "shared_trigrams": 1,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "chunk_id": 822,
+        "document_id": 145,
+        "chunk_index": 16,
+        "source": "gcode__machining-center_zh.pdf",
+        "text": "Coordinated Linear Motion \n为驱动刀具沿指定路径运动，加工中心通常需协调多个坐标轴的运动。我们使用术语“协调线性运动”来描述这样一种\n情况：名义上各坐标轴均以恒定速度运动，且所有坐标轴同时从起始位置运动至终点位置。若仅 X、Y 和 Z 坐标轴（或\n其中任意一个或两个）运动，则产生直线运动，因此该术语中包含“线性”一词。",
+        "retrieval_channel": "faiss",
+        "retriever_score": 0.703507125377655,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "user__user-concepts_zh.pdf",
+            "actual_source": "gcode__machining-center_zh.pdf",
+            "evidence_coverage": 0.01910828025477707,
+            "passage_coverage": 0.01935483870967742,
+            "shared_trigrams": 3,
+            "reason": "source_mismatch"
+          }
+        ]
+      }
+    ],
+    "candidate_pool": [
+      {
+        "chunk_id": 825,
+        "text": "Feed Rate \n受控点的移动速度名义上是恒定的，用户可设定该速度。在解释器中，进给速度按如下方式解释（除非使用‘反时间进\n给’或‘每转进给’模式，此时请参见第 G93-G94-G95-Mode,G93 G94 G95 节）。\n• 若 XYZ 中任一轴正在运动，则 F 的单位为 XYZ 笛卡尔坐标系下的每分钟单位，并且所有其他轴（ABCUVW）均以协\n调方式启停。"
+      },
+      {
+        "chunk_id": 195,
+        "text": " 回零完成后，\n[AXIS_L]MIN_LIMIT/MAX_LIMIT 坐标限位将作为各轴（坐标字母）点动的约束条件，并被轨迹规划器用于 G 代码运动\n（程序和 MDI 命令）。 轨迹规划器工作于笛卡尔空间（XYZABCUVW），对任何运动学模块所实现的关节运动均无相\n关信息。 当使用非恒等运动学时，即使 G 代码满足轨迹规划器的位置限位，仍可能发生关节限位违规。"
+      },
+      {
+        "chunk_id": 821,
+        "text": "该值通常为正在使用的切削刀具的长度，从而使受控点位于切削刀具的末端。在车床上，可为 X\n和 Z 轴分别指定刀具长度偏置，此时受控点位于刀尖处或略超出刀尖处（即由刀具‘正面’与‘侧面’所接触的垂直于\n坐标轴的直线交点所在位置）。"
+      },
+      {
+        "chunk_id": 194,
+        "text": "\n 当指定 trivkins 运动学模块时，这些设置将在启动时验证。\n注意\n在回零完成前的关节模式点动过程中，强制执行 [JOINT_N]MIN_LIMIT/MAX_LIMIT 设置。 回零完成后，\n[AXIS_L]MIN_LIMIT/MAX_LIMIT 坐标限位将作为各轴（坐标字母）点动的约束条件，并被轨迹规划器用于 G 代码运动\n（程序和 MDI 命令）。"
+      },
+      {
+        "chunk_id": 822,
+        "text": "Coordinated Linear Motion \n为驱动刀具沿指定路径运动，加工中心通常需协调多个坐标轴的运动。我们使用术语“协调线性运动”来描述这样一种\n情况：名义上各坐标轴均以恒定速度运动，且所有坐标轴同时从起始位置运动至终点位置。若仅 X、Y 和 Z 坐标轴（或\n其中任意一个或两个）运动，则产生直线运动，因此该术语中包含“线性”一词。"
+      },
+      {
+        "chunk_id": 577,
+        "text": "‘P’字词必须为整数。若未指定\n‘P’，其行为等同于指定‘P1’，即仅生成一圈或部分圈的运动。例如，若对一个180 degree圆弧指定P2，则最终运\n动将为1 1/2圈。每增加一个大于1的P值，均会在所编程的圆弧上额外增加一整圈。多圈螺旋圆弧受支持，并可生成适用\n于铣削孔或螺纹的运动。\n警告：若螺旋线螺距极小（小于 naive CAM tolerance），则螺旋线可能被转换为直线。"
+      },
+      {
+        "chunk_id": 1500,
+        "text": "\n有关HAL文件和net命令的更多信息，请参阅HAL Basics。\nTouchy 具有若干输出引脚，旨在连接至运动控制器以控制手轮点动：\n• 'touchy.jog.wheel.increment'，应连接至各轴_N_的 'axis.N.jog-scale' 引脚。\n• 'touchy.jog.wheel.N'，应连接至各轴_N_的 'axis.N.jog-enable'。"
+      },
+      {
+        "chunk_id": 1807,
+        "text": "\n朴素 CAM 检测器：连续的 G1 移动（仅涉及 XYZ 轴），\n若其偏离直线的程度小于 Q-，则合并为一条直线。 此合并后的运动将替代单个 G1 运动，用于公差平滑处理。 在连续\n运动之间，受控点距各运动实际端点的最大距离不超过 P-。 受控点至少会经过每个运动上的一点。 机床绝不会以无法\n在当前运动（或下一运动，若您在平滑处理已开始时暂停）结束处精确停止的速度运行。"
+      },
+      {
+        "chunk_id": 196,
+        "text": " 当使用非恒等运动学时，即使 G 代码满足轨迹规划器的位置限位，仍可能发生关节限位违规。 运动模块始终\n检测关节位置限位违规，并在执行 G 代码命令期间发生违规时触发故障。 另请参阅相关 GitHub 问题 #97\n(https://github.com/LinuxCNC/linuxcnc/issues/97)。"
+      },
+      {
+        "chunk_id": 659,
+        "text": " 在反时间进给模式下，进\n给速率设定为：从当前点至编程点的整个运动耗时恰好等于所指定的时间。 当到达编程点，或探针输入发生所请求的变\n化（以先发生者为准）时，运动即停止（在机床加速度限制范围内）。\n成功探针测量后，参数#5061至#5069将被设为受控点在探针状态改变时刻的X、Y、Z、A、B、C、U、V、W坐标（以\n当前工件坐标系表示）。 探针测量失败后，这些参数将被设为程序中指定点的坐标。"
+      },
+      {
+        "chunk_id": 314,
+        "text": "\n注意\n对多个关节进行实时同步的手轮（MPG）式点动，需要为手轮型点动引脚（joint.N.enable、joint.N.scale、\njoint.N.counts）额外连接 HAL 信号。\n一个演示在使用负向回零序列时进行关节点动的仿真配置示例（gantry_jjog.ini）位于 configs/sim/axis/gantry/ 目录\n中。"
+      },
+      {
+        "chunk_id": 820,
+        "text": "Controlled Point \n受控点是指其位置与运动速率受到控制的点。当刀具长度偏置为零（默认值）时，该点位于主轴轴线上（常称为量规点）\n，且距主轴末端有一定固定距离，通常靠近装入主轴的刀柄末端。通过指定一个正值作为刀具长度偏置，可沿主轴轴线\n向外移动受控点位置。该值通常为正在使用的切削刀具的长度，从而使受控点位于切削刀具的末端。"
+      },
+      {
+        "chunk_id": 1501,
+        "text": "\n• 'touchy.jog.wheel.N'，应连接至各轴_N_的 'axis.N.jog-enable'。\n• 除连接至 'touchy.wheel-counts' 外，手轮计数还应连接至每个轴 N 的 'axis.N.jog-counts'。"
+      },
+      {
+        "chunk_id": 532,
+        "text": "一个典型用例是：在托盘上多个已知位置的\n夹具中加工若干相同零件，但托盘位置可能在各次运行之间或不同机床之间发生变化。 每个夹具位置相对于托盘上某一\n参考点的偏置值，预先设定于某一个工件坐标系 ‘G54’ 至 ‘G59.3’ 中，而 ‘G92’ 用于在托盘参考点处执行‘对\n刀’操作。随后，针对每个零件，选择对应的工件坐标系并执行该零件程序。"
+      },
+      {
+        "chunk_id": 830,
+        "text": "Current Position \n受控点始终位于某个称为“当前位置”的位置，控制器始终知晓该位置所在。若发生若干事件中的任一事件，且无任何\n轴运动，则表示当前位置的数值必须进行调整：\n• 长度单位已更改。\n• 刀具长度补偿已更改。\n• 坐标系偏置已更改。"
+      },
+      {
+        "chunk_id": 833,
+        "text": "Path Control Mode \n加工中心可置于以下三种路径控制模式中的任意一种：\n精确停止模式\n在精确停止模式下，机床在每个编程运动结束时短暂停止。\n精确路径模式\n在精确路径模式下，机床尽可能精确地沿编程路径运动；在路径尖角处必要时减速或停止。\n连续模式\n在连续模式下，路径的尖角可能被略微圆滑处理，以便维持进给速度（但圆滑量不超过所指定的公差，若已指定公差）。"
+      },
+      {
+        "chunk_id": 735,
+        "text": "Repeat Cycle \nL 参数为可选，表示重复次数。 L=0 is not allowed. If the repeat feature is used, it is 通常用于增量距离模式，以便\n沿一条直线在若干等间距位置重复执行相同的运动序列。"
+      },
+      {
+        "chunk_id": 488,
+        "text": " 若在正常运行过程中触碰到限位开关，LinuxCNC 将关闭电机放大器。 ‘硬限位\n’与‘限位开关’之间的距离必须足够长，以允许断电状态下的电机靠惯性滑行停止。\n在‘限位开关’之前存在一个‘软限位’。 这是回零后在软件中强制执行的限位。 若 MDI 命令或 G 代码程序将越过软\n限位，则该命令或程序不会执行。 若点动操作将越过软限位，则该点动操作将在软限位处终止。"
+      },
+      {
+        "chunk_id": 345,
+        "text": "External Configuration \n本页面允许您选择外部控制方式，例如用于点动或倍率调节的控制。\n外部控制\nExternal Controls\n如果您选择操纵杆进行点动，则 LinuxCNC 启动时必须始终连接该操纵杆。 若要使用模拟摇杆实现有效的点动，您可能\n需要添加一些自定义 HAL 代码。 手轮（MPG）点动需要将脉冲发生器连接至 MESA 编码器计数器。"
+      },
+      {
+        "chunk_id": 490,
+        "text": " 在车床上，恒定表面速度模式要\n求：当未启用刀具偏置时，机床的 ‘X=0’ 对应主轴旋转中心。\n‘回零位置’是轴在回零序列结束时将移动到的行程内位置。 该值必须位于‘软限位’范围内。 特别地，‘回零位置’\n绝不可恰好等于任一‘软限位’。"
+      }
+    ]
+  },
+  {
+    "question_id": "lcnc-d14aff08c186f108-chunk-v1",
+    "question": "如何使用halcmd从文件恢复HAL配置？",
+    "first_hit_rank": null,
+    "latency_ms": 8.767799998167902,
+    "top5": [
+      {
+        "rank": 1,
+        "chunk_id": 1590,
+        "document_id": 156,
+        "chunk_index": 26,
+        "source": "hal__halshow_zh.pdf",
+        "text": " 若这些命令格式不正确，halcmd 将显示错误消息。\n若您不确定如何正确构造命令，则需重新阅读 halcmd 及您正在使用的特定模块的相关文档。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 12.912708198649892,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "hal__tutorial_zh.pdf",
+            "actual_source": "hal__halshow_zh.pdf",
+            "evidence_coverage": 0.02666666666666667,
+            "passage_coverage": 0.06451612903225806,
+            "shared_trigrams": 4,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "chunk_id": 1713,
+        "document_id": 158,
+        "chunk_index": 41,
+        "source": "hal__tutorial_zh.pdf",
+        "text": " 若从一个 空 的 HAL 开始并执行所有这些命令， 即可还原执行 'save' 命令时所\n存在的配置。 为保存这些命令以供日后使用，我们只需将输出重定向至一个文件：\n使用halcmd将配置保存到文件\nhalcmd: save all saved.hal",
+        "retrieval_channel": "bm25",
+        "retriever_score": 12.331437999851698,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "hal__tutorial_zh.pdf",
+            "actual_source": "hal__tutorial_zh.pdf",
+            "evidence_coverage": 0.11333333333333333,
+            "passage_coverage": 0.1717171717171717,
+            "shared_trigrams": 17,
+            "reason": "below_threshold"
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "chunk_id": 1587,
+        "document_id": 156,
+        "chunk_index": 23,
+        "source": "hal__halshow_zh.pdf",
+        "text": "\n新增于 2.9\n命令输入框具有类似 BASH 的历史记录（在会话期间），因此您可以使用向上箭头键恢复已输入的命令。\n标有“HAL 命令：”的输入框可接受 halcmd 所列的任意命令。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 12.532640958665574,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "hal__tutorial_zh.pdf",
+            "actual_source": "hal__halshow_zh.pdf",
+            "evidence_coverage": 0.05333333333333334,
+            "passage_coverage": 0.1,
+            "shared_trigrams": 8,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "chunk_id": 1684,
+        "document_id": 158,
+        "chunk_index": 12,
+        "source": "hal__tutorial_zh.pdf",
+        "text": "Examining the HAL \n现在模块已加载，是时候介绍 halcmd 了， 这是用于配置 HAL 的命令行工具。 本教程仅介绍 halcmd 的部分功能。 如\n需更完整的说明，请尝试运行 man halcmd， 或参阅本文档中 HAL Commands 章节的参考内容。 halcmd 的第一个\n功能是 'show' 命令。 该命令显示有关 HAL 当前状态的信息。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 11.946273399652135,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "hal__tutorial_zh.pdf",
+            "actual_source": "hal__tutorial_zh.pdf",
+            "evidence_coverage": 0.08,
+            "passage_coverage": 0.08633093525179857,
+            "shared_trigrams": 12,
+            "reason": "below_threshold"
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "chunk_id": 1709,
+        "document_id": 158,
+        "chunk_index": 37,
+        "source": "hal__tutorial_zh.pdf",
+        "text": "Saving the HAL configuration \n截至目前，我们对halcmd所做过的大部分操作，仅仅是使用'show'命令查看内容。 然而，其中有两个命令实际上改变了\n系统状态。 随着我们利用HAL设计更复杂的系统，将使用大量命令来精确配置所需功能。 HAL拥有极强的记忆能力，会\n一直保留该配置，直至我们将其关闭。 但下次启动时呢？ 我们并不希望每次使用系统时都手动输入一连串命令。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 16.02311649344633,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "hal__tutorial_zh.pdf",
+            "actual_source": "hal__tutorial_zh.pdf",
+            "evidence_coverage": 0.18,
+            "passage_coverage": 0.14835164835164835,
+            "shared_trigrams": 27,
+            "reason": "below_threshold"
+          }
+        ]
+      }
+    ],
+    "candidate_pool": [
+      {
+        "chunk_id": 1590,
+        "text": " 若这些命令格式不正确，halcmd 将显示错误消息。\n若您不确定如何正确构造命令，则需重新阅读 halcmd 及您正在使用的特定模块的相关文档。"
+      },
+      {
+        "chunk_id": 1713,
+        "text": " 若从一个 空 的 HAL 开始并执行所有这些命令， 即可还原执行 'save' 命令时所\n存在的配置。 为保存这些命令以供日后使用，我们只需将输出重定向至一个文件：\n使用halcmd将配置保存到文件\nhalcmd: save all saved.hal"
+      },
+      {
+        "chunk_id": 1587,
+        "text": "\n新增于 2.9\n命令输入框具有类似 BASH 的历史记录（在会话期间），因此您可以使用向上箭头键恢复已输入的命令。\n标有“HAL 命令：”的输入框可接受 halcmd 所列的任意命令。"
+      },
+      {
+        "chunk_id": 1684,
+        "text": "Examining the HAL \n现在模块已加载，是时候介绍 halcmd 了， 这是用于配置 HAL 的命令行工具。 本教程仅介绍 halcmd 的部分功能。 如\n需更完整的说明，请尝试运行 man halcmd， 或参阅本文档中 HAL Commands 章节的参考内容。 halcmd 的第一个\n功能是 'show' 命令。 该命令显示有关 HAL 当前状态的信息。"
+      },
+      {
+        "chunk_id": 1709,
+        "text": "Saving the HAL configuration \n截至目前，我们对halcmd所做过的大部分操作，仅仅是使用'show'命令查看内容。 然而，其中有两个命令实际上改变了\n系统状态。 随着我们利用HAL设计更复杂的系统，将使用大量命令来精确配置所需功能。 HAL拥有极强的记忆能力，会\n一直保留该配置，直至我们将其关闭。 但下次启动时呢？ 我们并不希望每次使用系统时都手动输入一连串命令。"
+      },
+      {
+        "chunk_id": 1564,
+        "text": "Halshow \n脚本 halshow 可帮助您在运行中的 HAL 中定位导航。 它显示选定的 HAL 值并持续更新这些值。\n这是一个高度专用的系统，必须连接到一个正常运行的HAL。 它无法独立运行，因为它依赖HAL通过halcmd接口库实现\n“自省”能力，并报告其自身所知的信息。 当LinuxCNC的配置发生变化时，halshow的输出也将随之不同。"
+      },
+      {
+        "chunk_id": 1514,
+        "text": "HAL Basics \nHAL Commands \n更详细的信息可在 halcmd 的手册页中找到：在终端窗口中运行 'man halcmd'。\n要查看HAL配置并检查引脚和参数的状态，请在AXIS的“机器”菜单中打开HAL配置窗口。 要监视引脚状态，请打开“\n监视”选项卡，然后单击您希望监视的每个引脚，该引脚将被添加到监视窗口中。"
+      },
+      {
+        "chunk_id": 1673,
+        "text": "Halcmd \nhalcmd 是一个用于操作 HAL 的命令行工具。halcmd 有一份更完整的手册页，随 LinuxCNC 一同安装（无论是从源码\n编译还是通过软件包安装）。若 LinuxCNC 编译为 就地运行（run-in-place）模式，则手册页不会被安装，但可在\nLinuxCNC 主目录中通过以下命令访问："
+      },
+      {
+        "chunk_id": 1677,
+        "text": "\n您需输入足够多的字母以确保唯一匹配。 尝试在输入 HAL 命令开头后按 Tab 键：\n制表符补全\nhalcmd: loa<TAB>\nhalcmd: load\nhalcmd: loadrt\nhalcmd: loadrt cou<TAB>\nhalcmd: loadrt counter"
+      },
+      {
+        "chunk_id": 1700,
+        "text": "由于硬件限制，周期并非精确等于 1,000,000 ns，但我们拥有一个以近似正确速率运行的线程，且该线程可\n处理浮点函数。 下一步是将函数连接到该线程：\n到目前为止，我们仅使用 halcmd 查看 HAL。 然而，这一次我们使用了 addf（添加函数）命令实际更改 HAL 中的内容。\n 我们指示 'halcmd' 将函数 siggen.0.update 添加至线程 'test-thread'；"
+      },
+      {
+        "chunk_id": 1618,
+        "text": " 不\n过这有一定难度，社区仍在就此问题组织思路。\nHAL 位于 LinuxCNC 的核心，LinuxCNC 的所有组成部分（包括图形用户界面）均使用和/或扩展 HAL。 G 代码（或其\n他语言）解释器知道如何解释 G 代码，并通过触发 HAL 中的信号将其转换为机床操作。 用户可通过多种方式查询 HAL\n，以获取其状态信息，该状态信息同时也代表了机床的状态。"
+      },
+      {
+        "chunk_id": 1604,
+        "text": " 通过将我们的模\n块连接至该信号，我们避免了此运动指令正常流程中的任何复杂情况。\nHAL 显示区域使用 halcmd 来探查正在运行的 HAL 中发生的情况。 它向您提供所发现内容的完整信息。 当您从小编辑\n面板发出命令以修改该 HAL 时，它也会随之更新。 有时您希望显示一组不同的内容，而非本区域中可获得的全部信息。\n 此时 HAL 观察区域便具有价值。"
+      },
+      {
+        "chunk_id": 1614,
+        "text": "\nHAL 不与用户直接交互。 但已提供多种接口，允许对 HAL 进行操作。\n• 通过命令行使用 \"halcmd\" 命令。\n• 通过 Python 脚本，以及\n• 在 C/C++ 程序内部，\nHAL 本身并非一个程序，它由一个或多个已加载程序（即组件）列表构成，这些程序按周期性方式（严格按顺序）执行\n，并配有一个共享内存区域，供这些组件交换数据之用。"
+      },
+      {
+        "chunk_id": 1715,
+        "text": "Restoring the HAL configuration \n要恢复保存在文件“saved.hal”中的HAL配置，我们需要执行所有这些HAL命令。 为此，我们使用“-f _<file \nname>_”，它从文件中读取命令；并使用“-I”（大写字母i），它在执行完命令后显示halcmd提示符：\n请注意，saved.hal 中没有“start”命令。"
+      },
+      {
+        "chunk_id": 125,
+        "text": "\n• HALCMD = 命令 - 将 命令 作为单个 HAL 命令执行。\n若 HALCMD 在 INI 文件中被多次指定，则这些命令将按其在 INI 文件中出现的顺序执行。 HALCMD 行将在所有\nHALFILE 行之后执行。\n• SHUTDOWN = shutdown.hal - 当 LinuxCNC 退出时执行文件 'shutdown.hal'。"
+      },
+      {
+        "chunk_id": 1241,
+        "text": " 按下“确定”按钮后，程序将继续执行。\nhal_manualtoolchange组件包含一个用于按钮的HAL引脚， 该引脚可连接至物理按钮，以完成换刀操作并 移除窗口提\n示（hal_manualtoolchange.change_button）。\nHAL 配置文件 'lib/hallib/axis_manualtoolchange.hal' 展示了使用此组件所需的 HAL 命令。"
+      },
+      {
+        "chunk_id": 1676,
+        "text": "Tab-completion \n您所用版本的 halcmd 可能支持制表符补全功能。 它不像 shell 那样补全文件名，而是补全带有 HAL 标识符的命令。\n您需输入足够多的字母以确保唯一匹配。"
+      },
+      {
+        "chunk_id": 1598,
+        "text": " ddt.0 在该线程中的位置并不关键。 因此我们将函数 ddt.0 添加至 servo-thread：\n这仅用于查看，因此我们留空位置字段，从而获取线程中的最后位置。 下图显示了执行该命令后 halshow 的状态。\n接下来我们需要将 ddt 连接到某个对象。 但我们如何知道有哪些引脚可用？ 答案是查看 pins 下的内容。"
+      },
+      {
+        "chunk_id": 1179,
+        "text": "\n• '校准' - 启动校准助手（emccalib.tcl）。\n校准读取HAL文件，并对每个使用INI文件中[AXIS_L]、[JOINT_N]、[SPINDLE_S]或[TUNE]节内变量的'setp'指令，创建\n一个可编辑和测试的条目。\n• '显示HAL配置' - 打开HAL配置窗口，您可在其中监控HAL组件、引脚、参数、信号、函数和线程。"
+      },
+      {
+        "chunk_id": 1711,
+        "text": "\n使用单条命令保存整个HAL的配置。\nhalcmd: save\n# 组件\nloadrt threads name1=test-thread period1=1000000\nloadrt siggen\n# 引脚别名\n# 信号\n# 网络\n# 参数值\nsetp siggen.0.update.tmax 14687\n# 实时线程/函数链接\naddf siggen.0.update test-thread\nsave 命令的输出是一系列 HAL 命令。"
+      }
+    ]
+  },
+  {
+    "question_id": "lcnc-1e581458cd4c55fc-chunk-v1",
+    "question": "在O代码子程序嵌套中，示例中o100子程序内嵌套的条件块使用了哪个不同的编号？",
+    "first_hit_rank": null,
+    "latency_ms": 17.30950002092868,
+    "top5": [
+      {
+        "rank": 1,
+        "chunk_id": 923,
+        "document_id": 147,
+        "chunk_index": 0,
+        "source": "gcode__o-code_zh.pdf",
+        "text": "O Codes \nUse of O-codes \nO 代码为 NC 程序提供流程控制功能。每个程序段均关联一个编号，该编号即 O 后所跟的数字。必须谨慎确保 O 编号\n正确匹配。O 代码使用字母 'O' 而非数字零作为编号的首字符，例如 O100 或 o100。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 28.23808268660528,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "gcode__o-code_zh.pdf",
+            "actual_source": "gcode__o-code_zh.pdf",
+            "evidence_coverage": 0.03361344537815126,
+            "passage_coverage": 0.038461538461538464,
+            "shared_trigrams": 4,
+            "reason": "below_threshold"
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "chunk_id": 938,
+        "document_id": 147,
+        "chunk_index": 15,
+        "source": "gcode__o-code_zh.pdf",
+        "text": "某些控制器将紧随其后的括号内注释视为程序标题，本例中为 Example 1，\n但该注释在 rs274ngc 解释器中并无特殊含义。\n'M98 P- <L\\->'\n调用一个编号的子程序。块 M98 P100 类似于传统的 o100 call 语法，但仅可用于调用随后以 o100...M99 定义的编号\n子程序。可选的 'L' 字指定循环次数。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 37.69954799475823,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "gcode__o-code_zh.pdf",
+            "actual_source": "gcode__o-code_zh.pdf",
+            "evidence_coverage": 0.01680672268907563,
+            "passage_coverage": 0.014084507042253521,
+            "shared_trigrams": 2,
+            "reason": "below_threshold"
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "chunk_id": 941,
+        "document_id": 147,
+        "chunk_index": 18,
+        "source": "gcode__o-code_zh.pdf",
+        "text": "\n• 编号子程序必须位于程序文件中 M98 调用之后。\n若子程序出现在调用块之前，解释器将报错。\n• 参数 #1、#2、……、#30 为全局参数，在编号子程序中可访问，类似于传统风格调用中的高编号参数。\n在子程序内对这些参数的修改属于全局修改，子程序返回后仍保持有效。\n• M98 子程序调用无返回值。\n• M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 36.61522884131552,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "gcode__o-code_zh.pdf",
+            "actual_source": "gcode__o-code_zh.pdf",
+            "evidence_coverage": 0.0,
+            "passage_coverage": 0.0,
+            "shared_trigrams": 0,
+            "reason": "below_threshold"
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "chunk_id": 934,
+        "document_id": 147,
+        "chunk_index": 11,
+        "source": "gcode__o-code_zh.pdf",
+        "text": "Fanuc-Style Numbered Programs \n编号程序（包括主程序和子程序）、'M98'调用M代码与'M99'返回M代码，以及它们各自语义上的差异，是上述\nrs274ngc子程序的一种替代方案，旨在与FANUC及其他机床控制器兼容。\n编号程序默认启用，可通过在 .ini 文件的 [RS274NGC] 小节中添加 DISABLE_FANUC_STYLE_SUB = 1 来禁用。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 26.486867247328938,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "gcode__o-code_zh.pdf",
+            "actual_source": "gcode__o-code_zh.pdf",
+            "evidence_coverage": 0.04201680672268908,
+            "passage_coverage": 0.029239766081871343,
+            "shared_trigrams": 5,
+            "reason": "below_threshold"
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "chunk_id": 748,
+        "document_id": 144,
+        "chunk_index": 190,
+        "source": "gcode__g-code_zh.pdf",
+        "text": "\n本示例演示了如何使用 L 字地址重复执行一组增量式钻孔循环，以在相同的 G81 运动模式内对连续的代码块进行操作。\n此处我们使用固定循环模式下的五行代码加工出 12 个孔。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 27.540953509994004,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "gcode__o-code_zh.pdf",
+            "actual_source": "gcode__g-code_zh.pdf",
+            "evidence_coverage": 0.0,
+            "passage_coverage": 0.0,
+            "shared_trigrams": 0,
+            "reason": "source_mismatch"
+          }
+        ]
+      }
+    ],
+    "candidate_pool": [
+      {
+        "chunk_id": 923,
+        "text": "O Codes \nUse of O-codes \nO 代码为 NC 程序提供流程控制功能。每个程序段均关联一个编号，该编号即 O 后所跟的数字。必须谨慎确保 O 编号\n正确匹配。O 代码使用字母 'O' 而非数字零作为编号的首字符，例如 O100 或 o100。"
+      },
+      {
+        "chunk_id": 938,
+        "text": "某些控制器将紧随其后的括号内注释视为程序标题，本例中为 Example 1，\n但该注释在 rs274ngc 解释器中并无特殊含义。\n'M98 P- <L\\->'\n调用一个编号的子程序。块 M98 P100 类似于传统的 o100 call 语法，但仅可用于调用随后以 o100...M99 定义的编号\n子程序。可选的 'L' 字指定循环次数。"
+      },
+      {
+        "chunk_id": 941,
+        "text": "\n• 编号子程序必须位于程序文件中 M98 调用之后。\n若子程序出现在调用块之前，解释器将报错。\n• 参数 #1、#2、……、#30 为全局参数，在编号子程序中可访问，类似于传统风格调用中的高编号参数。\n在子程序内对这些参数的修改属于全局修改，子程序返回后仍保持有效。\n• M98 子程序调用无返回值。\n• M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。"
+      },
+      {
+        "chunk_id": 934,
+        "text": "Fanuc-Style Numbered Programs \n编号程序（包括主程序和子程序）、'M98'调用M代码与'M99'返回M代码，以及它们各自语义上的差异，是上述\nrs274ngc子程序的一种替代方案，旨在与FANUC及其他机床控制器兼容。\n编号程序默认启用，可通过在 .ini 文件的 [RS274NGC] 小节中添加 DISABLE_FANUC_STYLE_SUB = 1 来禁用。"
+      },
+      {
+        "chunk_id": 748,
+        "text": "\n本示例演示了如何使用 L 字地址重复执行一组增量式钻孔循环，以在相同的 G81 运动模式内对连续的代码块进行操作。\n此处我们使用固定循环模式下的五行代码加工出 12 个孔。"
+      },
+      {
+        "chunk_id": 940,
+        "text": "该程序段 O100 与 o100 sub 类似，但其在文件中的位置必须位于调用块 M98\nP100 之后。\n'M99' 从编号子程序返回\n代码块 M99 类似于传统的 o100 endsub 语法， 但仅可用于终止一个编号程序（本例中为 o100）， 而不可用于终止以\n o100 sub 语法开头的子程序。\n• 编号子程序必须位于程序文件中 M98 调用之后。"
+      },
+      {
+        "chunk_id": 990,
+        "text": "Subroutine Codes \n也称为 'o 代码'，它们提供程序流程控制（例如 if-else 逻辑和可调用子程序），相关内容在 o-Codes 页面及下方的 \nSubroutine Codes and Parameters 中有完整说明。"
+      },
+      {
+        "chunk_id": 933,
+        "text": "子程序只能在其定义之后被调用。子程序可被其他函数调用，也可在合理的情况下递归调用自身。\n最大子程序嵌套层级为 10。\n子程序可修改大于#30的参数值，且这些修改对调用代码可见。 子程序还可修改global named parameters（即i.e.参数\n，其名称以字符\"_\"开头）的值。"
+      },
+      {
+        "chunk_id": 935,
+        "text": "\n编号程序默认启用，可通过在 .ini 文件的 [RS274NGC] 小节中添加 DISABLE_FANUC_STYLE_SUB = 1 来禁用。\n注意\n带编号的主程序与子程序定义及调用，在语法和执行方式上均不同于传统的rs274ngc。为减少混淆的可能性，若混合使\n用一种风格的定义与另一种风格的调用，解释器将报错。"
+      },
+      {
+        "chunk_id": 927,
+        "text": "每个子程序必须使用唯一的编号。\n子程序示例\no100 sub\n  G53 G0 X0 Y0 Z0 (rapid move to machine home)\no100 endsub\n有关更多信息，请参阅 G53、G0 和 M2 章节。\nO- 返回\n在子程序内部，可执行 'O- return'。这将立即返回至调用代码，其效果等同于遇到 'O- endsub'。"
+      },
+      {
+        "chunk_id": 977,
+        "text": " 这些命令的字称为“G代码”和“M代码”。 同样常见的是以'o-'开头的子\n程序代码，称为“o代码”。\nLinuxCNC 语言没有程序起始标识符。然而，解释器处理的是文件。单个程序可存放于单个文件中，也可分布于多个文\n件中。文件可用百分号进行界定，方式如下：文件首行非空行可仅包含一个百分号 '%'（其前后可能有空白字符），而文\n件中稍后位置（通常在文件末尾）亦可存在类似的一行。"
+      },
+      {
+        "chunk_id": 1083,
+        "text": "\n以分号引入的注释按定义即为该行的最后一个注释，且始终按活动注释语法进行解释。\n注意：O 字代码不应使用行内注释，请参阅 O 代码 comments 小节以获取更多信息。"
+      },
+      {
+        "chunk_id": 925,
+        "text": "Comments \n与 O 字指令位于同一行的注释不应使用，因为其行为在未来版本中可能发生变更。\n• 同一数字被用于多个程序段。\n• 其他字（word）与 O 字（O-word）出现在同一行中。\n• 注释与 O 字（O-word）出现在同一行中。\n注意\n使用小写字母 'o' 可使其更易于与可能被误输入的 0 区分。 例如，'o100' 比 'O100' 更容易看出它并非 '0'。"
+      },
+      {
+        "chunk_id": 932,
+        "text": "以下调用一个带有 3 个参数的子程序：\nO- 调用示例\no100 sub\n  (测试参数 #2 是否大于 5)\n  o110 if [#2 GT 5]\n    (若测试为真，则返回子程序顶部)\n    o100 return\n  o110 endif\n    (仅当参数 #2 不大于 5 时才执行此部分)\n    (DEBUG, 参数 1 是 [#1])\n    (DEBUG, 参数 3 是 [#3])\no100 endsub\n子程序体不可嵌套。子程序只能在其定义之后被调用。"
+      },
+      {
+        "chunk_id": 38,
+        "text": "\n在多主轴机床上，每个主轴编号均对应一个条目。仅由基于 QtVCP 的用户界面使用。\n• 已弃用 — 请改用 [SPINDLE_n] 小节。\n• PROGRAM_PREFIX = ~/linuxcnc/nc_files — G 代码文件、命名子程序及用户自定义 M 代码的默认目录。"
+      },
+      {
+        "chunk_id": 931,
+        "text": "\n由于 '1 2 3' 被解析为数字 123，因此参数必须用方括号括起。以下调用一个带有 3 个参数的子程序：\nO- 调用示例\no100 sub\n  (测试参数 #2 是否大于 5)\n  o110 if [#2 GT 5]\n    (若测试为真，则返回子程序顶部)\n    o100 return\n  o110 endif\n    (仅当参数 #2 不大于 5 时才执行此部分)\n    (DEBUG, 参数 1 是 [#1])\n    (DEBUG, 参数 3 是 [#3])\no100 endsub\n子程序体不可嵌套。"
+      },
+      {
+        "chunk_id": 975,
+        "text": "G-code Overview \nOverview \nLinuxCNC G 代码语言基于 RS274/NGC 语言。 G 代码语言基于若干行代码。 每一行（也称为一个“块”）可包含执行\n若干不同操作的指令。 多行代码可汇集于一个文件中以构成一个程序。\n典型代码行由开头可选的行号及一个或多个“字（word）”组成。一个字由一个字母后跟一个数字（或可求值为数字的\n表达式）构成。"
+      },
+      {
+        "chunk_id": 1000,
+        "text": "全局命名参数以及编号自\n31 起的编号参数均为全局作用域。RS274/NGC 使用“词法作用域”——在子程序中，仅该子程序内定义的局部变量及\n任何全局变量可见；调用过程的局部变量在被调用过程中不可见。\n未初始化参数的行为：\n• 未初始化的全局参数及未使用的子程序参数，在表达式中使用时返回值零。\n• 未初始化的命名参数，在表达式中使用时将报错。\n模式：大多数参数为可读写，可在赋值语句中被赋值。"
+      },
+      {
+        "chunk_id": 902,
+        "text": "主程序级别仅有一个状态存储位置；若连续执行多个'M70'指令，则仅最近保存的状态会在执行'\nM72'时被恢复。\n• 在G代码子程序内执行。子程序内使用'M70'保存的状态行为与局部命名参数完全相同——仅可在本次子程序调用内通\n过'M72'引用，且子程序退出后该参数即消失。"
+      },
+      {
+        "chunk_id": 1099,
+        "text": "G-code Order of Execution \n一行中各项目的执行顺序并非由其在行内的位置决定，而是由以下列表规定：\n• O字命令（可选地后跟注释，但同一行上不允许其他任何词）\n• 注释（含消息）\n• 设置进给率模式（G93、G94）。\n• 设置进给率（F）。\n• 设置主轴转速（S）。\n• 选择刀具（T）。\n• HAL引脚输入/输出（M62-M68）。"
+      }
+    ]
+  },
+  {
+    "question_id": "lcnc-d7d99a4c861fe255-chunk-v1",
+    "question": "LinuxCNC命令行选项`-k`的作用是什么？",
+    "first_hit_rank": null,
+    "latency_ms": 12.77139998273924,
+    "top5": [
+      {
+        "rank": 1,
+        "chunk_id": 1820,
+        "document_id": 160,
+        "chunk_index": 28,
+        "source": "user__user-concepts_zh.pdf",
+        "text": "G-code \nDefaults \nLinuxCNC首次启动时，默认加载许多G代码和M代码。 当前激活的G代码和M代码可在AXIS界面的MDI选项卡中“激活\n的G代码：”窗口内查看。 这些G代码和M代码定义了LinuxCNC的行为， 在运行LinuxCNC之前，您必须理解每个代码\n的作用。 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 12.107361727260855,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "user__starting-linuxcnc_zh.pdf",
+            "actual_source": "user__user-concepts_zh.pdf",
+            "evidence_coverage": 0.02510460251046025,
+            "passage_coverage": 0.04316546762589928,
+            "shared_trigrams": 6,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "chunk_id": 109,
+        "document_id": 137,
+        "chunk_index": 108,
+        "source": "config__ini-config_zh.pdf",
+        "text": " 此设置可通过命令行 -m 选项覆盖（$ linuxcnc -h）。\n[TASK] Section\n• TASK = milltask -\n指定“task”可执行程序的名称。 “task”可执行程序执行多种任务，例如：\n• 通过 NML 与用户界面通信，\n• 通过非 HAL 共享内存与实时运动规划器通信，以及\n• 解释 G 代码。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 11.162587865665351,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "user__starting-linuxcnc_zh.pdf",
+            "actual_source": "config__ini-config_zh.pdf",
+            "evidence_coverage": 0.03347280334728033,
+            "passage_coverage": 0.06666666666666667,
+            "shared_trigrams": 8,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "chunk_id": 426,
+        "document_id": 140,
+        "chunk_index": 108,
+        "source": "config__pncconf_zh.pdf",
+        "text": "默认情况下，该路径在桌面搜索名为custom_firmware的文件夹及名为firmware.py的文件。\n隐藏的偏好设置文件位于用户主目录下，文件名为 .pncconf-preferences；需在文件管理器中启用“显示隐藏文件”选\n项才能查看和编辑该文件；或在命令行中使用带 '-a' 选项的 'ls' 命令。 首次加载 PnCconf 时即可查看该文件内容——\n点击帮助按钮，并查看输出页面。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 11.6743259257556,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "user__starting-linuxcnc_zh.pdf",
+            "actual_source": "config__pncconf_zh.pdf",
+            "evidence_coverage": 0.0,
+            "passage_coverage": 0.0,
+            "shared_trigrams": 0,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "chunk_id": 1786,
+        "document_id": 159,
+        "chunk_index": 1,
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "text": "Starting LinuxCNC \nRunning LinuxCNC \n$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件\n选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_debug.txt 的行为。\n        在非交互式运行 linuxcnc 测试时使用。",
+        "retrieval_channel": "faiss",
+        "retriever_score": 0.6749205589294434,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "user__starting-linuxcnc_zh.pdf",
+            "actual_source": "user__starting-linuxcnc_zh.pdf",
+            "evidence_coverage": 0.11297071129707113,
+            "passage_coverage": 0.17532467532467533,
+            "shared_trigrams": 27,
+            "reason": "below_threshold"
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "chunk_id": 1560,
+        "document_id": 155,
+        "chunk_index": 46,
+        "source": "hal__basic-hal_zh.pdf",
+        "text": " “hold”位会中断输入处理，从而使“sum”值不再\n变化。\n加载组件 weighted_sum 的语法\nloadrt weighted_sum wsum_sizes=size[,size,...]\n创建若干组`weighted_sum`，每组具有指定数量的输入位（大小）。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 19.373972784302712,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "user__starting-linuxcnc_zh.pdf",
+            "actual_source": "hal__basic-hal_zh.pdf",
+            "evidence_coverage": 0.0,
+            "passage_coverage": 0.0,
+            "shared_trigrams": 0,
+            "reason": "source_mismatch"
+          }
+        ]
+      }
+    ],
+    "candidate_pool": [
+      {
+        "chunk_id": 1820,
+        "text": "G-code \nDefaults \nLinuxCNC首次启动时，默认加载许多G代码和M代码。 当前激活的G代码和M代码可在AXIS界面的MDI选项卡中“激活\n的G代码：”窗口内查看。 这些G代码和M代码定义了LinuxCNC的行为， 在运行LinuxCNC之前，您必须理解每个代码\n的作用。 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。"
+      },
+      {
+        "chunk_id": 109,
+        "text": " 此设置可通过命令行 -m 选项覆盖（$ linuxcnc -h）。\n[TASK] Section\n• TASK = milltask -\n指定“task”可执行程序的名称。 “task”可执行程序执行多种任务，例如：\n• 通过 NML 与用户界面通信，\n• 通过非 HAL 共享内存与实时运动规划器通信，以及\n• 解释 G 代码。"
+      },
+      {
+        "chunk_id": 426,
+        "text": "默认情况下，该路径在桌面搜索名为custom_firmware的文件夹及名为firmware.py的文件。\n隐藏的偏好设置文件位于用户主目录下，文件名为 .pncconf-preferences；需在文件管理器中启用“显示隐藏文件”选\n项才能查看和编辑该文件；或在命令行中使用带 '-a' 选项的 'ls' 命令。 首次加载 PnCconf 时即可查看该文件内容——\n点击帮助按钮，并查看输出页面。"
+      },
+      {
+        "chunk_id": 1786,
+        "text": "Starting LinuxCNC \nRunning LinuxCNC \n$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件\n选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_debug.txt 的行为。\n        在非交互式运行 linuxcnc 测试时使用。"
+      },
+      {
+        "chunk_id": 1560,
+        "text": " “hold”位会中断输入处理，从而使“sum”值不再\n变化。\n加载组件 weighted_sum 的语法\nloadrt weighted_sum wsum_sizes=size[,size,...]\n创建若干组`weighted_sum`，每组具有指定数量的输入位（大小）。"
+      },
+      {
+        "chunk_id": 1785,
+        "text": "Starting LinuxCNC \nRunning LinuxCNC \n$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件\n选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_debug.txt 的行为。"
+      },
+      {
+        "chunk_id": 1517,
+        "text": "addf \naddf 命令将一个函数添加至实时线程。 若使用 StepConf 向导创建配置，则已创建两个线程（`base-thread and\nservo-thread`）。\naddf 将函数 functname 添加至线程 threadname。 默认按文件中出现的顺序添加函数。 若指定了 position，则将函\n数添加至该线程中的指定位置。"
+      },
+      {
+        "chunk_id": 1561,
+        "text": "\n加载组件 weighted_sum 的语法\nloadrt weighted_sum wsum_sizes=size[,size,...]\n创建若干组`weighted_sum`，每组具有指定数量的输入位（大小）。\n将 process_wsums 添加至伺服线程\naddf process_wsums servo-thread\n在以下示例中，一份 AXIS HAL 配置窗口的副本中，位 '0' 和 '2' 为真，它们无偏移量。"
+      },
+      {
+        "chunk_id": 1236,
+        "text": "Show LinuxCNC Status (linuxcnctop) \nAXIS 包含一个名为 'linuxcnctop' 的程序，用于显示 LinuxCNC 状态的部分细节。您可通过执行“机器 > 显示 \nLinuxCNC 状态”来运行该程序。\nLinuxCNC 状态窗口\nLinuxCNC Status Window\n每项的名称显示在左列。当前值显示在右列。若该值最近发生更改，则以红色背景显示。"
+      },
+      {
+        "chunk_id": 1234,
+        "text": "在运行程序时，'1234567890 将把进给\n倍率设为 0% - 100%。\n最常用的键盘快捷键\n按键组合\n执行的操作\n模式\nF1\n切换急停\n任意模式\nF2\n开启/关闭机床\n任意模式\n`, 1 .."
+      },
+      {
+        "chunk_id": 325,
+        "text": "\n桌面启动器将在桌面上添加一个图标，用于直接启动您的配置。 您也可通过主菜单中的配置选择器“LinuxCNC”（位\n于 CNC 菜单中）启动它，并选择您的配置名称。"
+      },
+      {
+        "chunk_id": 1110,
+        "text": "Common Error Messages \n• “G代码超出范围”——使用了大于G99的G代码，LinuxCNC中G代码的有效范围为0至99。并非0与99之间的每个数\n字都是有效的G代码。\n• “使用了未知G代码”——使用了不属于LinuxCNC G代码语言的G代码。\n• “i,j,k字无对应Gx代码使用”——i、j和k字必须与G代码在同一行使用。"
+      },
+      {
+        "chunk_id": 129,
+        "text": "+\n更多信息请参见 HAL User Interface 章节。\n[HALUI] section\n• MDI_COMMAND = G53 G0 X0 Y0 Z0 -\n可通过使用 halui.mdi-command-00 执行 MDI 命令。对 [HALUI] 节中列出的每条命令，递增其编号。\n[APPLICATIONS] Section\nLinuxCNC 可在指定 GUI 启动前启动其他应用程序。"
+      },
+      {
+        "chunk_id": 66,
+        "text": "\n• MDI_HISTORY_FILE = - 本地 MDI 历史文件的名称。\n若未指定此参数，AXIS 将把 MDI 历史记录保存在用户目录下的 .axis_mdi_history 文件中。 `s home directory. This\nis useful if you have multiple configurations on one computer."
+      },
+      {
+        "chunk_id": 1267,
+        "text": "USER_COMMAND_FILE \n可通过 INI 文件设置 '[DISPLAY]USER_COMMAND_FILE=filename.py' 指定一个配置专用的 Python 文件。与 \n~/.axisrc 文件类似，该文件在 AXIS 图形界面显示前即被载入。此文件专属于某个 INI 文件配置，而非用户主目录。"
+      },
+      {
+        "chunk_id": 253,
+        "text": " Set the\n`HOME_SEARCH_VELOCITY 设为零，以避免回零序列期间主轴旋转。\n[EMCIO] Section\n• EMCIO = io - IO 控制器程序的名称。\n• CYCLE_TIME = 0.100 - EMCIO 的运行周期（单位：秒）。\n将其设为 0.0 或负数将指示 EMCIO 完全不休眠。 通常无需更改此数值。"
+      },
+      {
+        "chunk_id": 1327,
+        "text": "\n提示\n另请参阅 Lathe Specific Section。\n• _PROGRAM_PREFIX = ../../nc_files/_ — 此条目用于告知LinuxCNC/GMOCCAPY在何处查找NGC文件。\n注意\n若未指定，GMOCCAPY将按以下顺序查找NGC文件： 首先查找linuxcnc/nc_files，然后查找用户主目录。"
+      },
+      {
+        "chunk_id": 1673,
+        "text": "Halcmd \nhalcmd 是一个用于操作 HAL 的命令行工具。halcmd 有一份更完整的手册页，随 LinuxCNC 一同安装（无论是从源码\n编译还是通过软件包安装）。若 LinuxCNC 编译为 就地运行（run-in-place）模式，则手册页不会被安装，但可在\nLinuxCNC 主目录中通过以下命令访问："
+      },
+      {
+        "chunk_id": 21,
+        "text": "\n您可在此处输入任意内容，只要保证其为单行即可。\n• DEBUG = 0 — 调试级别 0 表示当 LinuxCNC 从 terminal 运行时，不打印任何消息。\n调试标志通常仅对开发者有用。其他设置请参见 src/emc/nml_intf/debugflags.h。\n[DISPLAY] Section\n不同用户界面程序使用不同的选项，并非所有选项均被每个用户界面支持。"
+      },
+      {
+        "chunk_id": 244,
+        "text": " 此处“最大”指主轴转速的绝对值大小。\n• MIN_REVERSE_VELOCITY = 3000`\nThis setting is equivalent to MIN_FORWARD_VELOCITY but for reverse spindle rotation. It will default to the\nMIN_FORWARD_VELOCITY if omitted."
+      }
+    ]
+  },
+  {
+    "question_id": "lcnc-1d780eefb015abe2-chunk-v1",
+    "question": "G92.1代码在MDI窗口中执行的作用是什么？",
+    "first_hit_rank": null,
+    "latency_ms": 11.134600033983588,
+    "top5": [
+      {
+        "rank": 1,
+        "chunk_id": 545,
+        "document_id": 143,
+        "chunk_index": 34,
+        "source": "gcode__coordinates_zh.pdf",
+        "text": "若因在先前程序中存储了\n偏移量且未在程序末尾清除该偏移量，导致执行指令移动后出现意外位置， 则可在 MDI 窗口中发出 G92.1 指令以清除\n已存储的偏移量。\n如果 LinuxCNC 启动时 VAR 文件中已存在 G92 值，则 VAR 文件中的 G92 值将被应用到各坐标轴当前所在位置的值上。\n若该位置为回零位置，且回零位置被设为机床零点，则一切均正确。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 18.943094418778553,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "gcode__coordinates_zh.pdf",
+            "actual_source": "gcode__coordinates_zh.pdf",
+            "evidence_coverage": 0.39655172413793105,
+            "passage_coverage": 0.46938775510204084,
+            "shared_trigrams": 69,
+            "reason": "below_threshold"
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "chunk_id": 1225,
+        "document_id": 151,
+        "chunk_index": 65,
+        "source": "gui__axis_zh.pdf",
+        "text": "MDI \nMDI 允许手动输入 G 代码命令。 当机床未上电，或正在运行程序时，MDI 控制不可用。\n• '历史记录' — 显示本会话中此前已输入的 MDI 命令。\n• 'MDI 命令' — 允许您输入一条将被执行的 G 代码命令。按 Enter 键或单击 '执行' 按钮来执行该命令。\n• '激活的 G 代码' — 显示解释器中当前激活的 '模态代码'。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 16.223074910722612,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "gcode__coordinates_zh.pdf",
+            "actual_source": "gui__axis_zh.pdf",
+            "evidence_coverage": 0.005747126436781609,
+            "passage_coverage": 0.008130081300813009,
+            "shared_trigrams": 1,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "chunk_id": 792,
+        "document_id": 144,
+        "chunk_index": 234,
+        "source": "gcode__g-code_zh.pdf",
+        "text": "\n注意\nG92.1仅清除G92偏置；若要在G代码中更改G53-G59.3坐标系偏置，请使用G10 L2或G10 L20。\nG92.3 Restore G92 Offsets\n您可在某一个程序中设置坐标轴偏移量，并在另一程序中使用相同的偏移量。 在第一个程序中运行程序 G92。 这将设置\n参数 5211 至 5219。 在第一个程序的其余部分中请勿使用 G92.1。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 14.644822808074636,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "gcode__coordinates_zh.pdf",
+            "actual_source": "gcode__g-code_zh.pdf",
+            "evidence_coverage": 0.08620689655172414,
+            "passage_coverage": 0.10714285714285714,
+            "shared_trigrams": 15,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "chunk_id": 846,
+        "document_id": 146,
+        "chunk_index": 2,
+        "source": "gcode__m-code_zh.pdf",
+        "text": "LinuxCNC 保持在自动模式，因此 MDI 和其他手动操\n作不可用。按下恢复按钮后，程序将从下一行重新开始执行。\n注意\n在手动数据输入（MDI）模式下编写 'M0' 和 'M1' 是允许的， 但其效果可能并不明显， 因为 MDI 模式下的正常行为是 \n在每行输入后即停止运行。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 15.440793468656437,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "gcode__coordinates_zh.pdf",
+            "actual_source": "gcode__m-code_zh.pdf",
+            "evidence_coverage": 0.005747126436781609,
+            "passage_coverage": 0.008403361344537815,
+            "shared_trigrams": 1,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "chunk_id": 548,
+        "document_id": 143,
+        "chunk_index": 37,
+        "source": "gcode__coordinates_zh.pdf",
+        "text": "若你发出 G92.1 命\n令后 DRO 显示全为零，则表明你上次运行 LinuxCNC 时启用了 G92 偏置。\n除非您有意在下一个程序中继续使用相同的 G92 偏置量，否则最佳实践是在任何使用了 G92 偏置量的 G 代码文件末尾\n发出一条 G92.1 指令。\n当程序在处理过程中被中止，且此时有 'G92' 偏置生效，则启动时这些偏置将再次被激活。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 15.124418700348956,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "gcode__coordinates_zh.pdf",
+            "actual_source": "gcode__coordinates_zh.pdf",
+            "evidence_coverage": 0.05747126436781609,
+            "passage_coverage": 0.07246376811594203,
+            "shared_trigrams": 10,
+            "reason": "below_threshold"
+          }
+        ]
+      }
+    ],
+    "candidate_pool": [
+      {
+        "chunk_id": 545,
+        "text": "若因在先前程序中存储了\n偏移量且未在程序末尾清除该偏移量，导致执行指令移动后出现意外位置， 则可在 MDI 窗口中发出 G92.1 指令以清除\n已存储的偏移量。\n如果 LinuxCNC 启动时 VAR 文件中已存在 G92 值，则 VAR 文件中的 G92 值将被应用到各坐标轴当前所在位置的值上。\n若该位置为回零位置，且回零位置被设为机床零点，则一切均正确。"
+      },
+      {
+        "chunk_id": 1225,
+        "text": "MDI \nMDI 允许手动输入 G 代码命令。 当机床未上电，或正在运行程序时，MDI 控制不可用。\n• '历史记录' — 显示本会话中此前已输入的 MDI 命令。\n• 'MDI 命令' — 允许您输入一条将被执行的 G 代码命令。按 Enter 键或单击 '执行' 按钮来执行该命令。\n• '激活的 G 代码' — 显示解释器中当前激活的 '模态代码'。"
+      },
+      {
+        "chunk_id": 792,
+        "text": "\n注意\nG92.1仅清除G92偏置；若要在G代码中更改G53-G59.3坐标系偏置，请使用G10 L2或G10 L20。\nG92.3 Restore G92 Offsets\n您可在某一个程序中设置坐标轴偏移量，并在另一程序中使用相同的偏移量。 在第一个程序中运行程序 G92。 这将设置\n参数 5211 至 5219。 在第一个程序的其余部分中请勿使用 G92.1。"
+      },
+      {
+        "chunk_id": 846,
+        "text": "LinuxCNC 保持在自动模式，因此 MDI 和其他手动操\n作不可用。按下恢复按钮后，程序将从下一行重新开始执行。\n注意\n在手动数据输入（MDI）模式下编写 'M0' 和 'M1' 是允许的， 但其效果可能并不明显， 因为 MDI 模式下的正常行为是 \n在每行输入后即停止运行。"
+      },
+      {
+        "chunk_id": 548,
+        "text": "若你发出 G92.1 命\n令后 DRO 显示全为零，则表明你上次运行 LinuxCNC 时启用了 G92 偏置。\n除非您有意在下一个程序中继续使用相同的 G92 偏置量，否则最佳实践是在任何使用了 G92 偏置量的 G 代码文件末尾\n发出一条 G92.1 指令。\n当程序在处理过程中被中止，且此时有 'G92' 偏置生效，则启动时这些偏置将再次被激活。"
+      },
+      {
+        "chunk_id": 85,
+        "text": " 用于定义任意零位，而不受编码器安装朝向影响。\n• RS274NGC_STARTUP_CODE = G17 G20 G40 G49 G64 P0.001 G80 G90 G92.1 G94 G97 G98 —\n解释器初始化时加载的一串 NC 代码。 此项不能替代在每个 NGC 文件顶部指定模态 G 代码，因为不同机床的模态代码\n可能不同，且可能被会话中更早解释的 G 代码所更改。"
+      },
+      {
+        "chunk_id": 538,
+        "text": "\n注意\n良好的实践是在使用完'G92'偏移量后，用'G92.1'或'G92.2'将其清除。当启用'G92'持久化（默认设置）启动LinuxCNC\n时，'G92'变量中的任何偏移量将在某轴回零时被应用。参见下方的G92 Persistence Cautions。"
+      },
+      {
+        "chunk_id": 1237,
+        "text": "MDI interface \nAXIS 包含一个名为 mdi 的程序，该程序允许以文本模式向正在运行的 LinuxCNC 会话输入 MDI 命令。您可通过打开终\n端并键入以下命令来运行此程序：\n一旦运行，它将显示提示符 'MDI>'。当输入空行时，将显示机床当前的位置。 当输入一条命令时，该命令将被发送至 \nLinuxCNC 执行。"
+      },
+      {
+        "chunk_id": 1820,
+        "text": "G-code \nDefaults \nLinuxCNC首次启动时，默认加载许多G代码和M代码。 当前激活的G代码和M代码可在AXIS界面的MDI选项卡中“激活\n的G代码：”窗口内查看。 这些G代码和M代码定义了LinuxCNC的行为， 在运行LinuxCNC之前，您必须理解每个代码\n的作用。 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。"
+      },
+      {
+        "chunk_id": 539,
+        "text": "Setting G92 Values \n• 在 tklinuxcnc 的位置显示区域右键单击，将弹出一个窗口，可在其中输入数值。\n• 使用 G92 命令\n编程 'G92 X Y Z A B C U V W' 将为 G92 变量赋值，使各坐标轴取其名称所对应的值。这些值被赋予各轴的当前位置。\n该结果满足 NIST 文档第一段和第二段的要求。"
+      },
+      {
+        "chunk_id": 66,
+        "text": "\n• MDI_HISTORY_FILE = - 本地 MDI 历史文件的名称。\n若未指定此参数，AXIS 将把 MDI 历史记录保存在用户目录下的 .axis_mdi_history 文件中。 `s home directory. This\nis useful if you have multiple configurations on one computer."
+      },
+      {
+        "chunk_id": 550,
+        "text": "此外，可通过在 INI 文件的 '[RS274NGC]' 小节中设置 '\nDISABLE_G92_PERSISTENCE = 1' 来禁用 'G92' 的持久性。\nG92 and G52 Interaction Cautions\n'G52' 和 'G92' 共享相同的偏置寄存器。"
+      },
+      {
+        "chunk_id": 544,
+        "text": "\n• 5210 — 启用/禁用标志（1.0/0.0）\n• 5211 — X 轴偏移量\n• 5212 — Y 轴偏移量\n• 5213 — Z 轴偏移量\n• 5214 — A 轴偏移量\n• 5215 — B 轴偏移量\n• 5216 — C 轴偏移量\n• 5217 — U 轴偏移量\n• 5218 — V 轴偏移量\n• 5219 — W 轴偏移量\n其中 5210 是 'G92' 启用标志（1 表示启用，0 表示禁用）， 而 5211 至 5219 是各轴偏移量。若因在先前程序中存储了\n偏移量且未在程序末尾清除该偏移量，导致执行指令移动后出现意外位置， 则可在 MDI 窗口中发出 G92.1 指令以清除\n已存储的偏移量。"
+      },
+      {
+        "chunk_id": 790,
+        "text": "\nLinuxCNC 会保存 G92 偏置值，并在下次运行程序时复用这些值。为防止此行为，可编程一个 G92.1（以清除它们），\n或编程一个 G92.2（以移除它们——它们仍被存储）。\n注意\n'G52' 命令也可用于更改此偏移量； 有关 G92 和 G52 及其相互作用的更多细节，请参见 Offsets 小节。\n有关坐标系的概述，请参阅 Coordinate System 章节。"
+      },
+      {
+        "chunk_id": 1598,
+        "text": " ddt.0 在该线程中的位置并不关键。 因此我们将函数 ddt.0 添加至 servo-thread：\n这仅用于查看，因此我们留空位置字段，从而获取线程中的最后位置。 下图显示了执行该命令后 halshow 的状态。\n接下来我们需要将 ddt 连接到某个对象。 但我们如何知道有哪些引脚可用？ 答案是查看 pins 下的内容。"
+      },
+      {
+        "chunk_id": 786,
+        "text": "\nG91.1 将 I、J 与 K 恢复为其默认行为。\nG92 Coordinate System Offset\n警告\n仅在您的机床已定位至期望点后，才可使用 'G92'。\n‘G92’ 使当前点具有您指定的坐标（不产生运动），其中轴字包含您希望设定的轴编号。 所有轴字均为可选项，但至\n少需使用一个。 若某轴未使用轴字，则该轴的偏移量为零。\n当执行'G92'时，所有坐标系的origins将发生移动。"
+      },
+      {
+        "chunk_id": 1178,
+        "text": "按‘继续’以继续执行。\n• '跳过以“/”开头的行' - 若某行以“/”开头且此选项已勾选，则该行将被跳过。\n• '清空MDI历史记录' - 清空MDI历史记录窗口。\n• '从MDI历史记录复制' - 将MDI历史记录复制到剪贴板。\n• '粘贴至MDI历史记录' - 将剪贴板内容粘贴至MDI历史记录窗口。\n• '校准' - 启动校准助手（emccalib.tcl）。"
+      },
+      {
+        "chunk_id": 528,
+        "text": "\n临时局部偏移可通过 'G52 X0 Y0' 取消。未显式置零的各轴将保留先前的偏移量。\n'G52' 与 'G92' 共享相同的偏移寄存器，因此 'G52' 将显示在 DRO 和预览中，并标注为 'G92'。\nG92 Axes Offsets\nG92 是 LinuxCNC 中最易被误解且最精巧的可编程命令。其工作方式在最初版本与当前版本之间略有变化。这些变化无\n疑使许多用户感到困惑。"
+      },
+      {
+        "chunk_id": 1425,
+        "text": "Appearance \nGMOCCAPY 设置页面 外观\nConfiguration page\n在此处，您可以选择GUI的启动方式。 提供此功能的主要原因是希望为用户提供一种简便方法来设置启动选项，而无需\n修改代码。 您有三个选项：\n• 全屏启动\n• 最大化启动\n• 窗口模式启动 — 若选择窗口模式启动，则用于设置位置和尺寸的微调框将变为可用状态。"
+      },
+      {
+        "chunk_id": 551,
+        "text": "\nG92 and G52 Interaction Cautions\n'G52' 和 'G92' 共享相同的偏置寄存器。除非在 INI 文件中禁用了 'G92' 持久性（参见 G92 Commands）， 否则 '\nG52' 的偏置值在机床复位后也将持续保留， 包括 'M02' 或 'M30'。请注意：若程序中止时存在 'G52' 偏置，则下一程\n序运行时可能产生意外的偏置。"
+      }
+    ]
+  },
+  {
+    "question_id": "lcnc-e064f50410a8833e-chunk-v1",
+    "question": "在siggen.0组件的Pin列表中，哪个Pin是类型为bit、方向为OUT、值为FALSE的？",
+    "first_hit_rank": null,
+    "latency_ms": 19.078100041951984,
+    "top5": [
+      {
+        "rank": 1,
+        "chunk_id": 1688,
+        "document_id": 158,
+        "chunk_index": 16,
+        "source": "hal__tutorial_zh.pdf",
+        "text": " “类\n型”列下的 'User' 表示它是一个非实时组件。\n组件引脚：\n所有者   类型   方向        值  名称\n     3  float  IN             1  siggen.0.amplitude\n     3  bit    OUT        FALSE  siggen.0.clock\n     3  float  OUT            0  siggen.0.cosine\n     3  float  IN             1  siggen.0.frequency\n     3  float  IN             0  siggen.0.offset\n     3  float  OUT            0  siggen.0.sawtooth\n     3  float  OUT            0  siggen.0.sine\n     3  float  OUT            0  siggen.0.square\n     3  float  OUT            0  siggen.0.triangle\n该命令显示当前HAL中的全部引脚。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 27.7527458129459,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "hal__tutorial_zh.pdf",
+            "actual_source": "hal__tutorial_zh.pdf",
+            "evidence_coverage": 0.4119718309859155,
+            "passage_coverage": 0.73125,
+            "shared_trigrams": 117,
+            "reason": "below_threshold"
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "chunk_id": 1708,
+        "document_id": 158,
+        "chunk_index": 36,
+        "source": "hal__tutorial_zh.pdf",
+        "text": " 例如，我们可以使用 setp 命令来设置某个参数的值。 现在将信号发生器的幅度从\n1.0 更改为 5.0：\n参数：\n所有者   类型  方向         值  名称\n     3  s32   RO           1754  siggen.0.update.time\n     3  s32   RW          16997  siggen.0.update.tmax\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float 输入              5  siggen.0.amplitude\n     3  bit   输出         FALSE  siggen.0.clock\n     3  float 输出     0.8515425  siggen.0.cosine\n     3  float 输入              1  siggen.0.frequency\n     3  float 输入              0  siggen.0.offset\n     3  float 输出      2.772382  siggen.0.sawtooth\n     3  float 输出     -4.926954  siggen.0.sine\n     3  float 输出             5  siggen.0.square\n     3  float 输出      0.544764  siggen.0.triangle\n注意，参数 siggen.0.amplitude 的值已更改为 5，且引脚当前具有更大的值。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 21.121961727096853,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "hal__tutorial_zh.pdf",
+            "actual_source": "hal__tutorial_zh.pdf",
+            "evidence_coverage": 0.38028169014084506,
+            "passage_coverage": 0.4090909090909091,
+            "shared_trigrams": 108,
+            "reason": "below_threshold"
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "chunk_id": 1599,
+        "document_id": 156,
+        "chunk_index": 35,
+        "source": "hal__halshow_zh.pdf",
+        "text": " 答案是查看 pins 下的内容。 在那里我们找\n到 ddt 并看到如下内容：\nComponent Pins:\nOwner Type  Dir Value       Name\n08    float R-  0.00000e+00 ddt.0.in\n08    float -W  0.00000e+00 ddt.0.out\n这看起来很容易理解，但我们希望连接到它的信号或引脚究竟是哪一个？",
+        "retrieval_channel": "faiss",
+        "retriever_score": 0.7309512495994568,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "hal__tutorial_zh.pdf",
+            "actual_source": "hal__halshow_zh.pdf",
+            "evidence_coverage": 0.028169014084507043,
+            "passage_coverage": 0.06153846153846154,
+            "shared_trigrams": 8,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "chunk_id": 453,
+        "document_id": 141,
+        "chunk_index": 24,
+        "source": "config__stepconf_zh.pdf",
+        "text": "Parallel Port Setup \n并口设置页面\nParallel Port 1 Setup Page\n您可以将地址指定为十六进制格式（通常为0x378），或指定为Linux默认端口号（可能为0）\n针对每个引脚，选择与您的并口引脚排列相匹配的信号。 如果信号为反向，则勾选“反向”复选框（0V 表示真/有效，\n5V 表示假/无效）。",
+        "retrieval_channel": "faiss",
+        "retriever_score": 0.7307170629501343,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "hal__tutorial_zh.pdf",
+            "actual_source": "config__stepconf_zh.pdf",
+            "evidence_coverage": 0.0,
+            "passage_coverage": 0.0,
+            "shared_trigrams": 0,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "chunk_id": 1280,
+        "document_id": 151,
+        "chunk_index": 120,
+        "source": "gui__axis_zh.pdf",
+        "text": "\nType Dir  Name\nbit  OUT  axisui.jog.x\nbit  OUT  axisui.jog.y\nbit  OUT  axisui.jog.z\nbit  OUT  axisui.jog.a\nbit  OUT  axisui.jog.b\nbit  OUT  axisui.jog.c\nbit  OUT  axisui.jog.u\nbit  OUT  axisui.jog.v\nbit  OUT  axisui.jog.w\nAXIS 具有一个 HAL 输出引脚，用于指示是否发生了中止操作。“axisui.abort”引脚在中止发生时为“TRUE”，并在\n0.3ms 后恢复为“FALSE”。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 27.201798134246115,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "hal__tutorial_zh.pdf",
+            "actual_source": "gui__axis_zh.pdf",
+            "evidence_coverage": 0.02464788732394366,
+            "passage_coverage": 0.056451612903225805,
+            "shared_trigrams": 7,
+            "reason": "source_mismatch"
+          }
+        ]
+      }
+    ],
+    "candidate_pool": [
+      {
+        "chunk_id": 1688,
+        "text": " “类\n型”列下的 'User' 表示它是一个非实时组件。\n组件引脚：\n所有者   类型   方向        值  名称\n     3  float  IN             1  siggen.0.amplitude\n     3  bit    OUT        FALSE  siggen.0.clock\n     3  float  OUT            0  siggen.0.cosine\n     3  float  IN             1  siggen.0.frequency\n     3  float  IN             0  siggen.0.offset\n     3  float  OUT            0  siggen.0.sawtooth\n     3  float  OUT            0  siggen.0.sine\n     3  float  OUT            0  siggen.0.square\n     3  float  OUT            0  siggen.0.triangle\n该命令显示当前HAL中的全部引脚。"
+      },
+      {
+        "chunk_id": 1708,
+        "text": " 例如，我们可以使用 setp 命令来设置某个参数的值。 现在将信号发生器的幅度从\n1.0 更改为 5.0：\n参数：\n所有者   类型  方向         值  名称\n     3  s32   RO           1754  siggen.0.update.time\n     3  s32   RW          16997  siggen.0.update.tmax\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float 输入              5  siggen.0.amplitude\n     3  bit   输出         FALSE  siggen.0.clock\n     3  float 输出     0.8515425  siggen.0.cosine\n     3  float 输入              1  siggen.0.frequency\n     3  float 输入              0  siggen.0.offset\n     3  float 输出      2.772382  siggen.0.sawtooth\n     3  float 输出     -4.926954  siggen.0.sine\n     3  float 输出             5  siggen.0.square\n     3  float 输出      0.544764  siggen.0.triangle\n注意，参数 siggen.0.amplitude 的值已更改为 5，且引脚当前具有更大的值。"
+      },
+      {
+        "chunk_id": 1599,
+        "text": " 答案是查看 pins 下的内容。 在那里我们找\n到 ddt 并看到如下内容：\nComponent Pins:\nOwner Type  Dir Value       Name\n08    float R-  0.00000e+00 ddt.0.in\n08    float -W  0.00000e+00 ddt.0.out\n这看起来很容易理解，但我们希望连接到它的信号或引脚究竟是哪一个？"
+      },
+      {
+        "chunk_id": 453,
+        "text": "Parallel Port Setup \n并口设置页面\nParallel Port 1 Setup Page\n您可以将地址指定为十六进制格式（通常为0x378），或指定为Linux默认端口号（可能为0）\n针对每个引脚，选择与您的并口引脚排列相匹配的信号。 如果信号为反向，则勾选“反向”复选框（0V 表示真/有效，\n5V 表示假/无效）。"
+      },
+      {
+        "chunk_id": 1280,
+        "text": "\nType Dir  Name\nbit  OUT  axisui.jog.x\nbit  OUT  axisui.jog.y\nbit  OUT  axisui.jog.z\nbit  OUT  axisui.jog.a\nbit  OUT  axisui.jog.b\nbit  OUT  axisui.jog.c\nbit  OUT  axisui.jog.u\nbit  OUT  axisui.jog.v\nbit  OUT  axisui.jog.w\nAXIS 具有一个 HAL 输出引脚，用于指示是否发生了中止操作。“axisui.abort”引脚在中止发生时为“TRUE”，并在\n0.3ms 后恢复为“FALSE”。"
+      },
+      {
+        "chunk_id": 1399,
+        "text": " 参见 Configuration of User Created\nMessages。\n用户消息示例（INI文件）\nMESSAGE_TEXT = LUBE FAULT\nMESSAGE_TYPE = okdialog\nMESSAGE_PINNAME = lube-fault\nMESSAGE_TEXT = X SHEAR PIN BROKEN\nMESSAGE_TYPE = status\nMESSAGE_PINNAME = pin\n要连接这些新引脚，您需在 postgui HAL 文件中执行此操作。"
+      },
+      {
+        "chunk_id": 1705,
+        "text": " 当您对配置满意后，可按如下方式启动实时代码：\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float IN              1  siggen.0.amplitude\n     3  bit   OUT         FALSE  siggen.0.clock\n     3  float OUT    -0.1640929  siggen.0.cosine\n     3  float IN              1  siggen.0.frequency\n     3  float IN              0  siggen.0.offset\n     3  float OUT    -0.4475303  siggen.0.sawtooth\n     3  float OUT     0.9864449  siggen.0.sine\n     3  float OUT            -1  siggen.0.square\n     3  float OUT    -0.1049393  siggen.0.triangle\n组件引脚：\n所有者   类型  方向         值    名称\n     3  浮点型 IN              1  siggen.0.amplitude\n     3  布尔型 OUT         FALSE  siggen.0.clock\n     3  浮点型 OUT     0.0507619  siggen.0.cosine\n     3  浮点型 IN              1  siggen.0.frequency\n     3  浮点型 IN              0  siggen.0.offset\n     3  浮点型 OUT     -0.516165  siggen.0.sawtooth\n     3  浮点型 OUT     0.9987108  siggen.0.sine\n     3  浮点型 OUT            -1  siggen.0.square\n     3  浮点型 OUT    0.03232994  siggen.0.triangle\n我们连续快速执行了两次 show pin 命令，您可观察到输出值已不再为零。 正弦、余弦、锯齿波和三角波输出持续变化。"
+      },
+      {
+        "chunk_id": 1400,
+        "text": "\n用户消息示例（INI文件）\nMESSAGE_TEXT = LUBE FAULT\nMESSAGE_TYPE = okdialog\nMESSAGE_PINNAME = lube-fault\nMESSAGE_TEXT = X SHEAR PIN BROKEN\nMESSAGE_TYPE = status\nMESSAGE_PINNAME = pin\n要连接这些新引脚，您需在 postgui HAL 文件中执行此操作。 以下是一些示例连接，用于将消息信号连接到 HAL 文件\n中的其他位置。"
+      },
+      {
+        "chunk_id": 1654,
+        "text": " 所有 HAL 引脚均具有名称，且在相互连接时使用这些引脚名称。 HAL 引脚是仅存在于计算机内部的软\n件实体。\nPhysical_Pin：\n许多 I/O 设备具有真实物理引脚或端子，用于连接外部硬件，例如并口连接器的引脚。 为避免混淆，这些引脚称为“物\n理引脚”。 这些是“伸入”现实世界的部件。"
+      },
+      {
+        "chunk_id": 1579,
+        "text": "\n若搜索某一个引脚，可能会得到两个结果，例如：\nComponent Pins:\nOwner  Type  Dir  Value  Name\n06     bit    -W   TRUE  parport.0.pin-10-in\n06     bit    -W  FALSE  parport.0.pin-10-in-not\n2.9中的新增功能\n可在“显示”选项卡内通过右键单击或CTRL-C复制所选文本。+ “显示”区域允许通过右键菜单从所选文本中添加引脚。"
+      },
+      {
+        "chunk_id": 1704,
+        "text": " 这是为了允许您在\n实时代码启动前完全配置系统。 当您对配置满意后，可按如下方式启动实时代码：\n组件引脚：\n所有者   类型  方向         值  名称\n     3  float IN              1  siggen.0.amplitude\n     3  bit   OUT         FALSE  siggen.0.clock\n     3  float OUT    -0.1640929  siggen.0.cosine\n     3  float IN              1  siggen.0.frequency\n     3  float IN              0  siggen.0.offset\n     3  float OUT    -0.4475303  siggen.0.sawtooth\n     3  float OUT     0.9864449  siggen.0.sine\n     3  float OUT            -1  siggen.0.square\n     3  float OUT    -0.1049393  siggen.0.triangle\n组件引脚：\n所有者   类型  方向         值    名称\n     3  浮点型 IN              1  siggen.0.amplitude\n     3  布尔型 OUT         FALSE  siggen.0.clock\n     3  浮点型 OUT     0.0507619  siggen.0.cosine\n     3  浮点型 IN              1  siggen.0.frequency\n     3  浮点型 IN              0  siggen.0.offset\n     3  浮点型 OUT     -0.516165  siggen.0.sawtooth\n     3  浮点型 OUT     0.9987108  siggen.0.sine\n     3  浮点型 OUT            -1  siggen.0.square\n     3  浮点型 OUT    0.03232994  siggen.0.triangle\n我们连续快速执行了两次 show pin 命令，您可观察到输出值已不再为零。"
+      },
+      {
+        "chunk_id": 1578,
+        "text": " 这是 halcmd 自身搜索例程特性的缘故。\n若搜索某一个引脚，可能会得到两个结果，例如：\nComponent Pins:\nOwner  Type  Dir  Value  Name\n06     bit    -W   TRUE  parport.0.pin-10-in\n06     bit    -W  FALSE  parport.0.pin-10-in-not\n2.9中的新增功能\n可在“显示”选项卡内通过右键单击或CTRL-C复制所选文本。"
+      },
+      {
+        "chunk_id": 1689,
+        "text": "\n组件引脚：\n所有者   类型   方向        值  名称\n     3  float  IN             1  siggen.0.amplitude\n     3  bit    OUT        FALSE  siggen.0.clock\n     3  float  OUT            0  siggen.0.cosine\n     3  float  IN             1  siggen.0.frequency\n     3  float  IN             0  siggen.0.offset\n     3  float  OUT            0  siggen.0.sawtooth\n     3  float  OUT            0  siggen.0.sine\n     3  float  OUT            0  siggen.0.square\n     3  float  OUT            0  siggen.0.triangle\n该命令显示当前HAL中的全部引脚。 复杂系统可能拥有数十乃至数百个引脚。"
+      },
+      {
+        "chunk_id": 8,
+        "text": "\n带行延伸的变量示例\nAPP = sim_pin \\\nini.0.max_acceleration \\\nini.1.max_acceleration \\\nini.2.max_acceleration \\\nini.0.max_velocity \\\nini.1.max_velocity \\\nini.2.max_velocity\n布尔值可取以下之一表示真/启用：TRUE、YES 或 1；可取以下之一表示假/禁用：FALSE、NO 或 0。"
+      },
+      {
+        "chunk_id": 1392,
+        "text": "Hardware Unlock Pin \n为能够使用钥匙开关解锁设置页面，导出以下引脚：\n• gmoccapy.unlock-settings（bit 输入）— 若该引脚为高电平，则设置页面处于解锁状态。\n若要使用此引脚，需在设置页面上将其激活。"
+      },
+      {
+        "chunk_id": 133,
+        "text": " 若按上述名称均未找到可执行文件，则使用用户搜索\nPATH 查找该应用程序。 + 示例：\n• 为测试目的模拟 HAL 引脚输入（使用 sim_pin — 一个用于设置引脚参数、未连接引脚或无写入者的信号的简易 GUI）\n：\nAPP = sim_pin motion.probe-input halui.abort motion.analog-in-00\n• 使用先前保存的观察列表调用 halshow。"
+      },
+      {
+        "chunk_id": 1687,
+        "text": " 组件列表中“halcmd”后的数字是 UNIX 进程 \nID（PID）。 可以同时运行多个 halcmd 实例（例如在不同的终端窗口中）， 因此 PID 被附加到名称末尾以确保其唯一\n性。 该列表还显示了我们在上一步中安装的 'siggen' 组件。 “类型”列下的 'RT' 表示 'siggen' 是一个实时组件。 “类\n型”列下的 'User' 表示它是一个非实时组件。"
+      },
+      {
+        "chunk_id": 13,
+        "text": "\nHAL 示例\nsetp offset.1.offset [PROBE]Z_OFFSET\nsetp stepgen.0.position-scale [JOINT_0]SCALE\n注意\n变量中存储的值必须与组件引脚所指定的类型一致。\n要在 G 代码中使用自定义变量，请采用全局变量语法 #<_ini[section]variable>。"
+      },
+      {
+        "chunk_id": 1657,
+        "text": " 引脚与信号均有类型，且信号仅可连接至相同类型的引脚。 当前共有4种类型，如下所示：\n• bit — 单个TRUE/FALSE或ON/OFF值\n• float — 64位浮点数值，分辨率约为53位，动态范围超过1000位。"
+      },
+      {
+        "chunk_id": 868,
+        "text": "如果 spindle-orient 为真期间\nspindle-orient-fault 不为零，M19 命令将失败并产生错误消息。\n• 'spindle.N.is-oriented' (in bit)\nspindle-orient 的确认引脚，用于完成定向周期。"
+      }
+    ]
+  },
+  {
+    "question_id": "lcnc-80710996a61014d5-chunk-v1",
+    "question": "在‘Finding Maximum Velocity’过程中，确定轴‘Maximum Velocity’的最终取值方法是什么？",
+    "first_hit_rank": null,
+    "latency_ms": 14.886300021316856,
+    "top5": [
+      {
+        "rank": 1,
+        "chunk_id": 469,
+        "document_id": 141,
+        "chunk_index": 40,
+        "source": "config__stepconf_zh.pdf",
+        "text": "Finding Maximum Velocity \n从较低的加速度开始\n（例如， 2 inches/秒^2 或 50 mm/s^2） 以及您希望达到的速度。 使用提供的按钮，点动轴至行程中心附近。 请注\n意：由于加速度值较低，轴减速至停止所需的距离可能出乎意料地长。\n在测量可用行程量后，在“测试区域”中输入一个安全距离，并注意：电机失速后，可能随即朝意外方向运动。 然后单\n击“运行”。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 47.44181188202899,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "config__stepconf_zh.pdf",
+            "actual_source": "config__stepconf_zh.pdf",
+            "evidence_coverage": 0.0379746835443038,
+            "passage_coverage": 0.03468208092485549,
+            "shared_trigrams": 6,
+            "reason": "below_threshold"
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "chunk_id": 201,
+        "document_id": 137,
+        "chunk_index": 200,
+        "source": "config__ini-config_zh.pdf",
+        "text": " If MIN_FERROR is present in the INI file, velocity-proportional following errors are used. 此处，最大\n允许跟随误差与速度成正比， 其中 FERROR 适用于由 [TRAJ]MAX_VELOCITY 设定的快速移动速率，并随速度降低而成\n比例减小跟随误差。 最大允许跟随误差始终大于 MIN_FERROR。",
+        "retrieval_channel": "faiss",
+        "retriever_score": 0.721875786781311,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "config__stepconf_zh.pdf",
+            "actual_source": "config__ini-config_zh.pdf",
+            "evidence_coverage": 0.04430379746835443,
+            "passage_coverage": 0.045454545454545456,
+            "shared_trigrams": 7,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "chunk_id": 460,
+        "document_id": 141,
+        "chunk_index": 31,
+        "source": "config__stepconf_zh.pdf",
+        "text": " 若机床运动方向错误，请在此处输入负数而非正数，或反转该轴的方向信号引脚。\n• “最大速度” —\n以每秒单位数为单位，输入该轴的最大速度。\n• “最大加速度” —\n这些项目的正确值只能通过实验确定。请参阅 Finding Maximum Velocity 设置速度，以及 Finding Maximum\nAcceleration 设置加速度。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 62.78503519675971,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "config__stepconf_zh.pdf",
+            "actual_source": "config__stepconf_zh.pdf",
+            "evidence_coverage": 0.0759493670886076,
+            "passage_coverage": 0.09302325581395349,
+            "shared_trigrams": 12,
+            "reason": "below_threshold"
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "chunk_id": 139,
+        "document_id": 137,
+        "chunk_index": 138,
+        "source": "config__ini-config_zh.pdf",
+        "text": "\n对此稍作展开说明：该值可在一定程度上任意选择。 以下公式可用于估算特定配置所需的‘深度’：\n# n = v_max / (2.0 * a_max * t_c)\n# where:\n# n = optimization depth\n# v_max = max axis velocity (UU / sec)\n# a_max = max axis acceleration (UU / sec)\n# t_c = servo period (seconds)\n因此，一台最大轴速度为 10 英寸/秒（IPS）、最大加速度为 100 英寸/秒²（IPS^2）、伺服周期为 0.001 秒的机床，需\n要：\n10 / (2.0 100 0.001) = 50 段，才能始终沿最快轴达到最大速度。",
+        "retrieval_channel": "faiss",
+        "retriever_score": 0.720750093460083,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "config__stepconf_zh.pdf",
+            "actual_source": "config__ini-config_zh.pdf",
+            "evidence_coverage": 0.04430379746835443,
+            "passage_coverage": 0.03017241379310345,
+            "shared_trigrams": 7,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "chunk_id": 461,
+        "document_id": 141,
+        "chunk_index": 32,
+        "source": "config__stepconf_zh.pdf",
+        "text": "请参阅 Finding Maximum Velocity 设置速度，以及 Finding Maximum\nAcceleration 设置加速度。\n• “回零位置” —\n该轴完成回零操作后机床所移动至的位置。对于无回零开关的机床，此即操作员在按下“回零”按钮前手动将机床移至\n的位置。若回零开关与限位开关共用，则必须从开关上移开至回零位置，否则将触发关节限位错误。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 56.67835568354444,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "config__stepconf_zh.pdf",
+            "actual_source": "config__stepconf_zh.pdf",
+            "evidence_coverage": 0.04430379746835443,
+            "passage_coverage": 0.04827586206896552,
+            "shared_trigrams": 7,
+            "reason": "below_threshold"
+          }
+        ]
+      }
+    ],
+    "candidate_pool": [
+      {
+        "chunk_id": 469,
+        "text": "Finding Maximum Velocity \n从较低的加速度开始\n（例如， 2 inches/秒^2 或 50 mm/s^2） 以及您希望达到的速度。 使用提供的按钮，点动轴至行程中心附近。 请注\n意：由于加速度值较低，轴减速至停止所需的距离可能出乎意料地长。\n在测量可用行程量后，在“测试区域”中输入一个安全距离，并注意：电机失速后，可能随即朝意外方向运动。 然后单\n击“运行”。"
+      },
+      {
+        "chunk_id": 201,
+        "text": " If MIN_FERROR is present in the INI file, velocity-proportional following errors are used. 此处，最大\n允许跟随误差与速度成正比， 其中 FERROR 适用于由 [TRAJ]MAX_VELOCITY 设定的快速移动速率，并随速度降低而成\n比例减小跟随误差。 最大允许跟随误差始终大于 MIN_FERROR。"
+      },
+      {
+        "chunk_id": 460,
+        "text": " 若机床运动方向错误，请在此处输入负数而非正数，或反转该轴的方向信号引脚。\n• “最大速度” —\n以每秒单位数为单位，输入该轴的最大速度。\n• “最大加速度” —\n这些项目的正确值只能通过实验确定。请参阅 Finding Maximum Velocity 设置速度，以及 Finding Maximum\nAcceleration 设置加速度。"
+      },
+      {
+        "chunk_id": 139,
+        "text": "\n对此稍作展开说明：该值可在一定程度上任意选择。 以下公式可用于估算特定配置所需的‘深度’：\n# n = v_max / (2.0 * a_max * t_c)\n# where:\n# n = optimization depth\n# v_max = max axis velocity (UU / sec)\n# a_max = max axis acceleration (UU / sec)\n# t_c = servo period (seconds)\n因此，一台最大轴速度为 10 英寸/秒（IPS）、最大加速度为 100 英寸/秒²（IPS^2）、伺服周期为 0.001 秒的机床，需\n要：\n10 / (2.0 100 0.001) = 50 段，才能始终沿最快轴达到最大速度。"
+      },
+      {
+        "chunk_id": 461,
+        "text": "请参阅 Finding Maximum Velocity 设置速度，以及 Finding Maximum\nAcceleration 设置加速度。\n• “回零位置” —\n该轴完成回零操作后机床所移动至的位置。对于无回零开关的机床，此即操作员在按下“回零”按钮前手动将机床移至\n的位置。若回零开关与限位开关共用，则必须从开关上移开至回零位置，否则将触发关节限位错误。"
+      },
+      {
+        "chunk_id": 565,
+        "text": "Rapid Velocity Rate \nINI文件[TRAJ]节中的MAX_VELOCITY设置定义了最大快速移动速率。在协调运动期间，最大快速移动速率可高于各轴单\n独的MAX_VELOCITY设置。若某轴的MAX_VELOCITY或轨迹约束限制了该速率，则最大快速移动速率可能低于[TRAJ]\n节中的MAX_VELOCITY设置。"
+      },
+      {
+        "chunk_id": 473,
+        "text": "Finding Maximum Acceleration \n利用上一步中确定的最大速度， 输入待测试的加速度值。 采用与上述相同的步骤， 必要时向上或向下调整加速度值。\n在此测试中，重要的是加速度与测试区域的组合必须允许机床达到所选定的速度。 一旦找到一个在本测试过程中轴不发\n生失步或丢步的加速度值， 将其减小 10%，并以此作为该轴的最大加速度。"
+      },
+      {
+        "chunk_id": 1377,
+        "text": " 最大速度（max velocity）已不再存在，因\n众多用户需求而被快速进给倍率（rapid override）所取代。\n• gmoccapy.jog.jog-velocity.counts (s32 输入) - 点动速度\n• gmoccapy.jog.jog-velocity.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.feed.feed-override.counts (s32 输入) - 进给倍率\n• gmoccapy.feed.feed-override.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.feed.reset-feed-override (位 输入) - 将进给倍率重置为 *0%\n• gmoccapy.spindle.spindle-override.counts (s32 输入) - 主轴倍率\n• gmoccapy.spindle.spindle-override.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.spindle.reset-spindle-override (位 输入) - 将主轴倍率重置为 *0%\n• gmoccapy.rapid.rapid-override.counts (s32 输入) - *chine 的最大速度\n• gmoccapy.rapid.rapid-override.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.jog.jog-velocity.direct-value （浮点型输入） — 用于调节点动速度滑块\n• gmoccapy.jog.jog-velocity.analog-enable （位型输入） — 必须为真，才允许模拟输入\n• gmoccapy.feed.feed-override.direct-value （浮点型输入） — 用于调节进给倍率滑块\n• gmoccapy.feed.feed-override.analog-enable （位型输入） — 必须为真，才允许模拟输入\n• gmoccapy.spindle.spindle-override.direct-value （浮点型输入） — 用于调节主轴倍率滑块\n• gmoccapy.spindle.spindle-override.analog-enable （位型输入） — 必须为真，才允许模拟输入\n• gmoccapy.rapid.rapid-override.direct-value （浮点型） — 用于调节最大速度滑块\n• gmoccapy.rapid.rapid-override.analog-enable （位型输入） — 必须为真，才允许模拟输入\n此外，GMOCCAPY 3 还提供了额外的 HAL 引脚，用于通过瞬动开关控制新型滑块小部件。"
+      },
+      {
+        "chunk_id": 143,
+        "text": " 经验法则是：\n# min_length ~= v_req * t_c\n# where:\n# v_req = desired velocity in UU / sec\n# t_c = servo period (seconds)\n若希望以 1 英寸/秒（IPS）= 60 英寸/分钟（IPM）的速度沿路径运动，且伺服周期为 0.001 秒，则任何短于\nmin_length 的段均会减慢路径速度。 若将朴素 CAM 容差设为约该 min_length 值，则过短段将被合并，从而消除此瓶\n颈。"
+      },
+      {
+        "chunk_id": 490,
+        "text": " 在车床上，恒定表面速度模式要\n求：当未启用刀具偏置时，机床的 ‘X=0’ 对应主轴旋转中心。\n‘回零位置’是轴在回零序列结束时将移动到的行程内位置。 该值必须位于‘软限位’范围内。 特别地，‘回零位置’\n绝不可恰好等于任一‘软限位’。"
+      },
+      {
+        "chunk_id": 244,
+        "text": " 此处“最大”指主轴转速的绝对值大小。\n• MIN_REVERSE_VELOCITY = 3000`\nThis setting is equivalent to MIN_FORWARD_VELOCITY but for reverse spindle rotation. It will default to the\nMIN_FORWARD_VELOCITY if omitted."
+      },
+      {
+        "chunk_id": 773,
+        "text": "\nG83 Peck Drilling Cycle\n‘G83’循环（通常称为断续钻孔）适用于深孔钻削或带断屑功能的铣削。该循环中的退刀动作可清除孔内切屑，并切\n断任何长条状切屑（在铝材钻孔中常见）。该循环接受一个Q数值，表示Z轴方向上的‘增量’。在最终深度前的退刀始\n终退至‘退刀平面’，即使启用了G98亦如此。最终退刀将遵循当前生效的G98/99。"
+      },
+      {
+        "chunk_id": 193,
+        "text": " 对于无限制旋转的旋转关节，若其\n在 [JOINT_N] 小节中未定义 MAX_LIMIT，则采用值 1e99。\n注意\n对于 恒等 运动学，[JOINT_N]MIN_LIMIT/MAX_LIMIT 设置值必须等于或超过对应的（一一对应的恒等）[AXIS_L] 限值。\n 当指定 trivkins 运动学模块时，这些设置将在启动时验证。"
+      },
+      {
+        "chunk_id": 488,
+        "text": " 若在正常运行过程中触碰到限位开关，LinuxCNC 将关闭电机放大器。 ‘硬限位\n’与‘限位开关’之间的距离必须足够长，以允许断电状态下的电机靠惯性滑行停止。\n在‘限位开关’之前存在一个‘软限位’。 这是回零后在软件中强制执行的限位。 若 MDI 命令或 G 代码程序将越过软\n限位，则该命令或程序不会执行。 若点动操作将越过软限位，则该点动操作将在软限位处终止。"
+      },
+      {
+        "chunk_id": 49,
+        "text": "\n• MIN_ANGULAR_VELOCITY = .01 — 角度点动滑块的大致最小值。\n• MAX_ANGULAR_VELOCITY = 1.0 — 角度点动的最大速度，单位为每秒机床单位。\n• INCREMENTS = 1 mm, .5 in, ... — 定义增量点动可用的增量值。\n可使用 INCREMENTS 覆盖默认值。"
+      },
+      {
+        "chunk_id": 489,
+        "text": " 若点动操作将越过软限位，则该点动操作将在软限位处终止。\n‘回零开关’可安装于行程内任意位置（即两硬限位之间）。只要外部硬件在触达限位开关时未使电机放大器失能，则\n任一限位开关皆可用作回零开关。\n‘零位’是轴上在机床坐标系中为 0 的位置。 通常，‘零位’位于‘软限位’范围内。 在车床上，恒定表面速度模式要\n求：当未启用刀具偏置时，机床的 ‘X=0’ 对应主轴旋转中心。"
+      },
+      {
+        "chunk_id": 144,
+        "text": " 若将朴素 CAM 容差设为约该 min_length 值，则过短段将被合并，从而消除此瓶\n颈。 当然，容差设得过高会导致路径大幅偏离，因此需反复调试以找到合适值。 建议从 min_length 的 1/2 开始，再视\n需要逐步上调。\n• ARC_BLEND_GAP_CYCLES = 4 — 上一段轨迹必须多短，轨迹规划器才会将其“吞并”。\n通常，圆弧平滑过渡会在各平滑段之间留下很短的直线段。"
+      },
+      {
+        "chunk_id": 1829,
+        "text": "G54-59.3 User Coordinates \n通常您使用G54坐标系。 当对当前用户坐标系应用偏移时，若AXIS的DRO显示为‘位置：相对实际’，则一个小的蓝色\n球体带线标记将位于machine origin处。 若您的偏移是临时性的，请从‘机器’菜单中选择‘零坐标系’，或在G代码\n文件末尾编写‘G10 L2 P1 X0 Y0 Z0’。 请根据希望清除偏移的坐标系修改‘P’编号。"
+      },
+      {
+        "chunk_id": 242,
+        "text": " 此设置亦会将 MAX_REVERSE_VELOCITY 设为负值，除非另行覆盖。\n• MIN_FORWARD_VELOCITY = 3000\n指定主轴的最小转速（单位：rpm）。可选。 许多主轴具有最低运行转速限制，低于该限制则不应运行。 任何低于此限\n值的主轴转速指令均将被 /提高/ 至该限值。"
+      },
+      {
+        "chunk_id": 593,
+        "text": "接近整圆的情况更糟。其他尺寸的圆弧\n（范围从极小到 165 degrees 或 195 到 345 degrees）是 OK。\n在半径格式中，需指定所选平面内圆弧终点的坐标以及圆弧的半径。 程序‘G2’的‘axes’指令使用‘R-’（或用\n‘G3’代替‘G2’）。R表示半径。各轴字均为可选项，但所选平面内的两个轴字中至少须使用一个。R数值即为半径。"
+      }
+    ]
+  },
+  {
+    "question_id": "lcnc-4c7f7cafa3ca3210-chunk-v1",
+    "question": "在Watch Tab Area中，点击某个pin后可以执行哪些操作？",
+    "first_hit_rank": null,
+    "latency_ms": 13.52539996150881,
+    "top5": [
+      {
+        "rank": 1,
+        "chunk_id": 340,
+        "document_id": 140,
+        "chunk_index": 22,
+        "source": "config__pncconf_zh.pdf",
+        "text": " 在 BIOS 页面中，您可以找到并口地址，并\n设置模式（如 SPP、EPP 等）；某些计算机在启动过程中会短暂显示此信息几秒钟。 对于 PCI 并口卡，可通过点击“并\n口地址搜索”按钮查找其地址。 这将弹出帮助输出页面，其中列出所有可检测到的 PCI 设备。 其中应包含一个指向并口\n设备的引用及其地址列表。 这些地址中的一个应当可用。并非所有 PCI 并口均能正常工作。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 19.12281714457769,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "hal__halshow_zh.pdf",
+            "actual_source": "config__pncconf_zh.pdf",
+            "evidence_coverage": 0.0,
+            "passage_coverage": 0.0,
+            "shared_trigrams": 0,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "chunk_id": 351,
+        "document_id": 140,
+        "chunk_index": 33,
+        "source": "config__pncconf_zh.pdf",
+        "text": " 除非您已手动向该文件中添加了命令，否则允许覆盖是安全的。 位置和强制最大化选项可用于在系统\n支持的情况下将 AXIS 移动到第二台显示器。\nTouchy 的默认值是专属于 Touchy 的选项。 Touchy 的大多数选项可在 Touchy 运行时通过首选项页面进行更改。\nTouchy 使用 GTK 绘制其界面，而 GTK 支持主题。主题控制程序的基本外观和风格。",
+        "retrieval_channel": "faiss",
+        "retriever_score": 0.6993710398674011,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "hal__halshow_zh.pdf",
+            "actual_source": "config__pncconf_zh.pdf",
+            "evidence_coverage": 0.0,
+            "passage_coverage": 0.0,
+            "shared_trigrams": 0,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "chunk_id": 1581,
+        "document_id": 156,
+        "chunk_index": 17,
+        "source": "hal__halshow_zh.pdf",
+        "text": "Watch Tab Area \n单击“监视”选项卡将显示一个空白画布。 您可向该画布添加信号和引脚，并实时观察其值。 当“监视”选项卡处于显\n示状态时，您可通过在树状视图中单击其名称来添加信号或引脚。\n新增于 2.9\n您还可通过右键菜单中选择该项，一次性添加该节点下的所有子项（参见图 Halshow Watch Tab）。\n监视器 使用代表 LED 的彩色圆圈显示位类型（二进制）值。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 33.71291905127731,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "hal__halshow_zh.pdf",
+            "actual_source": "hal__halshow_zh.pdf",
+            "evidence_coverage": 0.09900990099009901,
+            "passage_coverage": 0.0625,
+            "shared_trigrams": 10,
+            "reason": "below_threshold"
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "chunk_id": 1427,
+        "document_id": 152,
+        "chunk_index": 124,
+        "source": "gui__gmoccapy_zh.pdf",
+        "text": "（默认：标题栏可见）\n• 隐藏光标 — 允许隐藏光标，这在使用触摸屏时非常有用。\n• 隐藏工具提示 — 隐藏工具提示。\n复选框允许用户选择是否在进入 MDI 模式、偏置页面、刀具编辑部件（tooledit widget）或在 EDIT 模式下打开程序时\n立即显示板载键盘。底部按钮列表中的键盘按钮不受这些设置影响，因此您仍可通过按该按钮来显示或隐藏键盘。",
+        "retrieval_channel": "faiss",
+        "retriever_score": 0.6932945251464844,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "hal__halshow_zh.pdf",
+            "actual_source": "gui__gmoccapy_zh.pdf",
+            "evidence_coverage": 0.009900990099009901,
+            "passage_coverage": 0.006622516556291391,
+            "shared_trigrams": 1,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "chunk_id": 1576,
+        "document_id": 156,
+        "chunk_index": 12,
+        "source": "hal__halshow_zh.pdf",
+        "text": "HAL Show Area \n点击树形结构中的节点名称（例如“Components”），将在“Show”标签页下显示 HAL 所知的该节点内容的全部信\n息。 图 Halshow Show Tab 展示了点击“Components”名称后您将看到的列表。 信息显示方式与传统基于文本的\nHAL 分析工具中所展示的完全一致。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 32.651895063045465,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "hal__halshow_zh.pdf",
+            "actual_source": "hal__halshow_zh.pdf",
+            "evidence_coverage": 0.04950495049504951,
+            "passage_coverage": 0.03968253968253968,
+            "shared_trigrams": 5,
+            "reason": "below_threshold"
+          }
+        ]
+      }
+    ],
+    "candidate_pool": [
+      {
+        "chunk_id": 340,
+        "text": " 在 BIOS 页面中，您可以找到并口地址，并\n设置模式（如 SPP、EPP 等）；某些计算机在启动过程中会短暂显示此信息几秒钟。 对于 PCI 并口卡，可通过点击“并\n口地址搜索”按钮查找其地址。 这将弹出帮助输出页面，其中列出所有可检测到的 PCI 设备。 其中应包含一个指向并口\n设备的引用及其地址列表。 这些地址中的一个应当可用。并非所有 PCI 并口均能正常工作。"
+      },
+      {
+        "chunk_id": 351,
+        "text": " 除非您已手动向该文件中添加了命令，否则允许覆盖是安全的。 位置和强制最大化选项可用于在系统\n支持的情况下将 AXIS 移动到第二台显示器。\nTouchy 的默认值是专属于 Touchy 的选项。 Touchy 的大多数选项可在 Touchy 运行时通过首选项页面进行更改。\nTouchy 使用 GTK 绘制其界面，而 GTK 支持主题。主题控制程序的基本外观和风格。"
+      },
+      {
+        "chunk_id": 1581,
+        "text": "Watch Tab Area \n单击“监视”选项卡将显示一个空白画布。 您可向该画布添加信号和引脚，并实时观察其值。 当“监视”选项卡处于显\n示状态时，您可通过在树状视图中单击其名称来添加信号或引脚。\n新增于 2.9\n您还可通过右键菜单中选择该项，一次性添加该节点下的所有子项（参见图 Halshow Watch Tab）。\n监视器 使用代表 LED 的彩色圆圈显示位类型（二进制）值。"
+      },
+      {
+        "chunk_id": 1427,
+        "text": "（默认：标题栏可见）\n• 隐藏光标 — 允许隐藏光标，这在使用触摸屏时非常有用。\n• 隐藏工具提示 — 隐藏工具提示。\n复选框允许用户选择是否在进入 MDI 模式、偏置页面、刀具编辑部件（tooledit widget）或在 EDIT 模式下打开程序时\n立即显示板载键盘。底部按钮列表中的键盘按钮不受这些设置影响，因此您仍可通过按该按钮来显示或隐藏键盘。"
+      },
+      {
+        "chunk_id": 1576,
+        "text": "HAL Show Area \n点击树形结构中的节点名称（例如“Components”），将在“Show”标签页下显示 HAL 所知的该节点内容的全部信\n息。 图 Halshow Show Tab 展示了点击“Components”名称后您将看到的列表。 信息显示方式与传统基于文本的\nHAL 分析工具中所展示的完全一致。"
+      },
+      {
+        "chunk_id": 1431,
+        "text": "也可通过向本\n地文件夹添加启动器来实现。\n对于 matchbox-keyboard，您需要自行创建布局；如需德语布局，请在论坛中咨询。\nGMOCCAPY 在编辑模式下使用机载键盘\n机载键盘\n此选项用于决定在单击对应底部按钮进入触碰设定（touch off）模式时，是显示预览标签页还是偏置页面标签页。\nDRO 选项\n您可以选择不同 DRO 状态的背景颜色。"
+      },
+      {
+        "chunk_id": 1598,
+        "text": " ddt.0 在该线程中的位置并不关键。 因此我们将函数 ddt.0 添加至 servo-thread：\n这仅用于查看，因此我们留空位置字段，从而获取线程中的最后位置。 下图显示了执行该命令后 halshow 的状态。\n接下来我们需要将 ddt 连接到某个对象。 但我们如何知道有哪些引脚可用？ 答案是查看 pins 下的内容。"
+      },
+      {
+        "chunk_id": 133,
+        "text": " 若按上述名称均未找到可执行文件，则使用用户搜索\nPATH 查找该应用程序。 + 示例：\n• 为测试目的模拟 HAL 引脚输入（使用 sim_pin — 一个用于设置引脚参数、未连接引脚或无写入者的信号的简易 GUI）\n：\nAPP = sim_pin motion.probe-input halui.abort motion.analog-in-00\n• 使用先前保存的观察列表调用 halshow。"
+      },
+      {
+        "chunk_id": 1721,
+        "text": "要打开一个halmeter并使其在后台运行以释放控制台，请\n执行以下命令：\n可以启动 halmeter 并使其立即显示某一项。为此，请在命令行中添加 pin|sig|par[am] name 参数。它将在启动后立即\n显示信号、引脚或参数 name。如果所指定的项不存在，则将正常启动。"
+      },
+      {
+        "chunk_id": 360,
+        "text": "它需要一个导电对刀板和一个接地的导电刀具。有关其工作\n原理的示例，请参见：\nhttps://wiki.linuxcnc.org/cgi-bin/wiki.pl?ClassicLadderExamples#Single_button_probe_touchoff\n在“显示选项”下，“尺寸”、“位置”和“强制最大化”可用于此类“独立式”面板，例如在系统支持的情况下将屏\n幕置于第二台显示器上。"
+      },
+      {
+        "chunk_id": 175,
+        "text": "\n在本例中，所选关节为 4，对应于采用 trivkins（恒等）运动学的 XYZAB 系统中的 B 轴。 设置后，对该轴执行 G0 移动\n将触发一次解锁操作（通过 joint.4.unlock pin），随后等待 joint.4.is-unlocked 引脚信号，再以该关节的快速进给速率\n驱动该关节。"
+      },
+      {
+        "chunk_id": 1495,
+        "text": "The Touchy Graphical User Interface \nTouchy是LinuxCNC的一种用户界面，专为机床控制面板设计， 因此无需键盘或鼠标。\n该功能专为触摸屏设计，并与手轮/MPG 及若干按钮和开关配合使用。\n‘手轮’选项卡包含单选按钮，用于为手轮/手摇脉冲发生器（MPG）输入选择‘进给倍率’、‘主轴倍率’、‘最大速\n度’和‘点动’功能。"
+      },
+      {
+        "chunk_id": 1600,
+        "text": " 在那里我们找\n到 ddt 并看到如下内容：\nComponent Pins:\nOwner Type  Dir Value       Name\n08    float R-  0.00000e+00 ddt.0.in\n08    float -W  0.00000e+00 ddt.0.out\n这看起来很容易理解，但我们希望连接到它的信号或引脚究竟是哪一个？ 它可能是某个坐标轴引脚、某个脉冲发生器引\n脚，或某个信号。"
+      },
+      {
+        "chunk_id": 74,
+        "text": " 在回零前以关节模式运行时，键盘点动按键按固定顺序分配：左右键对应关节0，上下键对应关节1，\n页上/页下键对应关节2，左右方括号键对应关节3\n• USER_COMMAND_FILE = mycommands.py — 一个可选的、特定于配置的 Python 文件名，由 AXIS 图形界面加\n载，用以替代用户特定的文件 ~/.axisrc。\n[FILTER] Section\nAXIS 和 GMOCCAPY 具备将已加载文件经由过滤器程序处理的能力。"
+      },
+      {
+        "chunk_id": 176,
+        "text": " 设置后，对该轴执行 G0 移动\n将触发一次解锁操作（通过 joint.4.unlock pin），随后等待 joint.4.is-unlocked 引脚信号，再以该关节的快速进给速率\n驱动该关节。 移动完成后，joint.4.unlock 将变为假（false），运动将等待 joint.4.is-unlocked 变为假（false）。 在\n移动已锁定的旋转关节期间，不允许与其他关节协同运动。"
+      },
+      {
+        "chunk_id": 350,
+        "text": "GUI Configuration \n在此处可设置显示屏幕的默认值、添加虚拟控制面板（VCP），以及设定部分 LinuxCNC 选项。\n默认选项允许为任意显示界面屏幕选择通用默认值。\nAXIS 默认值是专属于 AXIS 的选项。 若您选择了尺寸、位置或强制最大化选项，则 PnCconf 将询问是否允许覆盖偏好\n文件（.axisrc）。 除非您已手动向该文件中添加了命令，否则允许覆盖是安全的。"
+      },
+      {
+        "chunk_id": 1432,
+        "text": "\nDRO 选项\n您可以选择不同 DRO 状态的背景颜色。 因此，患有红色/绿色弱视（色觉缺陷）的用户可选择合适的颜色。\n注意\n您可通过点击DRO上的数字，在DRO模式（绝对坐标、相对坐标、剩余距离）之间切换！ 若点击DRO左侧字母，将弹\n出窗口供您设置各轴数值，使设定更便捷，无需再通过“触碰归零”按钮操作。\n• size —— 允许设置 DRO 字体大小，默认为 28；"
+      },
+      {
+        "chunk_id": 346,
+        "text": " 手轮（MPG）点动需要将脉冲发生器连接至 MESA 编码器计数器。 倍率控制既可使\n用脉冲发生器（MPG），也可使用开关（例如旋转拨盘）。 外部按钮可与基于开关的 OEM 操纵杆配合使用。\n操纵杆点动\n需要在系统中安装自定义的“设备规则”。 这是一个 LinuxCNC 用来连接 Linux 设备列表的文件。 PnCconf 将协助准\n备该文件。"
+      },
+      {
+        "chunk_id": 339,
+        "text": " 您必须设置并口地址。 您可以输入 Linux 并口编号系统（0、1\n或 2），也可以输入实际地址。 板载并口的地址通常为 0x0278 或 0x0378（以十六进制表示），但可在 BIOS 页面中找\n到。 BIOS 页面在计算机首次启动时出现，您需按某个键（例如 F2）进入。 在 BIOS 页面中，您可以找到并口地址，并\n设置模式（如 SPP、EPP 等）；"
+      },
+      {
+        "chunk_id": 1316,
+        "text": "Basic Configuration \n• '-user_mode'：如果设置该选项，则设置按钮将被禁用，从而防止普通机床操作员编辑机床设置。\n• '-logo <logo文件路径>'：如果指定该选项，则logo将隐藏手动模式下的点动按钮标签；此功能仅适用于配备硬件点\n动按钮和增量选择按钮的机床。"
+      }
+    ]
+  },
+  {
+    "question_id": "lcnc-7ba51a67db4cddee-chunk-v1",
+    "question": "HAL中'function'的定义及其在实时组件中的作用是什么？",
+    "first_hit_rank": null,
+    "latency_ms": 13.791200006380677,
+    "top5": [
+      {
+        "rank": 1,
+        "chunk_id": 1520,
+        "document_id": 155,
+        "chunk_index": 6,
+        "source": "hal__basic-hal_zh.pdf",
+        "text": " 在以下\n示例中，组件 'or2' 被加载，而 show function 显示了 or2 函数的名称。\n$ halrun\nhalcmd: loadrt or2\nhalcmd: show function\nExported Functions:\nOwner   CodeAddr  Arg       FP   Users  Name\n 00004  f8bc5000  f8f950c8  NO       0   or2.0\n必须将 HAL 实时组件中的一个函数添加到某个线程中，才能使该函数以该线程的速率更新。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 25.503564578169804,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "hal__intro_zh.pdf",
+            "actual_source": "hal__basic-hal_zh.pdf",
+            "evidence_coverage": 0.011627906976744186,
+            "passage_coverage": 0.011627906976744186,
+            "shared_trigrams": 2,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "chunk_id": 1664,
+        "document_id": 157,
+        "chunk_index": 59,
+        "source": "hal__intro_zh.pdf",
+        "text": "HAL components \n每个HAL组件都是一段具有明确定义的输入、输出和行为的软件，可根据需要安装并相互连接。 HAL Components List\n章节列出了所有可用组件以及每个组件功能的简要说明。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 19.986240655633924,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "hal__intro_zh.pdf",
+            "actual_source": "hal__intro_zh.pdf",
+            "evidence_coverage": 0.01744186046511628,
+            "passage_coverage": 0.034482758620689655,
+            "shared_trigrams": 3,
+            "reason": "below_threshold"
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "chunk_id": 1649,
+        "document_id": 157,
+        "chunk_index": 44,
+        "source": "hal__intro_zh.pdf",
+        "text": "HAL Concepts \n本节是一个术语表，用于定义关键的 HAL 术语，但它与传统术语表略有不同，因为这些术语并非按字母顺序排列。 它们\n是按照其在 HAL 中的关系或流程顺序排列的。\n组件：\n在讨论硬件设计时，我们将各个部件称为“零件”、“构建模块”、“黑盒”等。 HAL 中的对应概念是“组件”或\n“HAL 组件”。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 22.1939076819754,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "hal__intro_zh.pdf",
+            "actual_source": "hal__intro_zh.pdf",
+            "evidence_coverage": 0.0,
+            "passage_coverage": 0.0,
+            "shared_trigrams": 0,
+            "reason": "below_threshold"
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "chunk_id": 1519,
+        "document_id": 155,
+        "chunk_index": 5,
+        "source": "hal__basic-hal_zh.pdf",
+        "text": " 函数名通常为组件名后加一个数字。 在以下\n示例中，组件 'or2' 被加载，而 show function 显示了 or2 函数的名称。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 22.815684634497917,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": false,
+            "expected_source": "hal__intro_zh.pdf",
+            "actual_source": "hal__basic-hal_zh.pdf",
+            "evidence_coverage": 0.005813953488372093,
+            "passage_coverage": 0.017857142857142856,
+            "shared_trigrams": 1,
+            "reason": "source_mismatch"
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "chunk_id": 1662,
+        "document_id": 157,
+        "chunk_index": 57,
+        "source": "hal__intro_zh.pdf",
+        "text": " 线程首次创建时具有特定的时间间隔（周期）\n，但不包含任何函数。 可向线程中添加函数，这些函数将在每次线程运行时按顺序执行。\n例如，假设我们有一个名为hal_parport的并口组件。 该组件为每个物理引脚定义了一个或多个HAL引脚。 这些引脚在\n该组件的文档章节中有详细说明： 它们的名称、各引脚与物理引脚的对应关系、是否被反相、能否更改极性等。",
+        "retrieval_channel": "bm25",
+        "retriever_score": 17.74129769194625,
+        "rerank_score": null,
+        "relevant": false,
+        "matching": [
+          {
+            "relevant": false,
+            "source_match": true,
+            "expected_source": "hal__intro_zh.pdf",
+            "actual_source": "hal__intro_zh.pdf",
+            "evidence_coverage": 0.05813953488372093,
+            "passage_coverage": 0.062111801242236024,
+            "shared_trigrams": 10,
+            "reason": "below_threshold"
+          }
+        ]
+      }
+    ],
+    "candidate_pool": [
+      {
+        "chunk_id": 1520,
+        "text": " 在以下\n示例中，组件 'or2' 被加载，而 show function 显示了 or2 函数的名称。\n$ halrun\nhalcmd: loadrt or2\nhalcmd: show function\nExported Functions:\nOwner   CodeAddr  Arg       FP   Users  Name\n 00004  f8bc5000  f8f950c8  NO       0   or2.0\n必须将 HAL 实时组件中的一个函数添加到某个线程中，才能使该函数以该线程的速率更新。"
+      },
+      {
+        "chunk_id": 1664,
+        "text": "HAL components \n每个HAL组件都是一段具有明确定义的输入、输出和行为的软件，可根据需要安装并相互连接。 HAL Components List\n章节列出了所有可用组件以及每个组件功能的简要说明。"
+      },
+      {
+        "chunk_id": 1649,
+        "text": "HAL Concepts \n本节是一个术语表，用于定义关键的 HAL 术语，但它与传统术语表略有不同，因为这些术语并非按字母顺序排列。 它们\n是按照其在 HAL 中的关系或流程顺序排列的。\n组件：\n在讨论硬件设计时，我们将各个部件称为“零件”、“构建模块”、“黑盒”等。 HAL 中的对应概念是“组件”或\n“HAL 组件”。"
+      },
+      {
+        "chunk_id": 1519,
+        "text": " 函数名通常为组件名后加一个数字。 在以下\n示例中，组件 'or2' 被加载，而 show function 显示了 or2 函数的名称。"
+      },
+      {
+        "chunk_id": 1662,
+        "text": " 线程首次创建时具有特定的时间间隔（周期）\n，但不包含任何函数。 可向线程中添加函数，这些函数将在每次线程运行时按顺序执行。\n例如，假设我们有一个名为hal_parport的并口组件。 该组件为每个物理引脚定义了一个或多个HAL引脚。 这些引脚在\n该组件的文档章节中有详细说明： 它们的名称、各引脚与物理引脚的对应关系、是否被反相、能否更改极性等。"
+      },
+      {
+        "chunk_id": 1618,
+        "text": " 不\n过这有一定难度，社区仍在就此问题组织思路。\nHAL 位于 LinuxCNC 的核心，LinuxCNC 的所有组成部分（包括图形用户界面）均使用和/或扩展 HAL。 G 代码（或其\n他语言）解释器知道如何解释 G 代码，并通过触发 HAL 中的信号将其转换为机床操作。 用户可通过多种方式查询 HAL\n，以获取其状态信息，该状态信息同时也代表了机床的状态。"
+      },
+      {
+        "chunk_id": 1551,
+        "text": "Basic Logic Components \nHAL包含若干实时逻辑组件。 逻辑组件遵循“真值表”，该表规定了任意给定输入下的输出值。 此类组件通常为位操作\n器，并遵循电气逻辑门的真值表。\n有关更多组件，请参阅 HAL Components List 或手册页。"
+      },
+      {
+        "chunk_id": 1687,
+        "text": " 组件列表中“halcmd”后的数字是 UNIX 进程 \nID（PID）。 可以同时运行多个 halcmd 实例（例如在不同的终端窗口中）， 因此 PID 被附加到名称末尾以确保其唯一\n性。 该列表还显示了我们在上一步中安装的 'siggen' 组件。 “类型”列下的 'RT' 表示 'siggen' 是一个实时组件。 “类\n型”列下的 'User' 表示它是一个非实时组件。"
+      },
+      {
+        "chunk_id": 112,
+        "text": "\n若多次指定 HALFILE，则按其在 INI 文件中出现的顺序依次解释这些文件。 HAL 文件是描述性的；HAL 文件中所描述\n内容的执行由嵌入其中的函数所属线程触发，而非由读取 HAL 文件本身触发。"
+      },
+      {
+        "chunk_id": 1683,
+        "text": "\n在第一个示例中，我们将使用一个名为“siggen”的HAL组件，它是一个简单的信号发生器。关于“siggen”组件的完\n整说明可在本手册的SigGen章节中找到。 它是一个实时组件。 要加载“siggen”组件，请使用HAL命令loadrt。"
+      },
+      {
+        "chunk_id": 1672,
+        "text": "HAL Tutorial \nIntroduction \n配置从理论走向设备——即 HAL 设备。 对于具备少量计算机编程经验的用户，本节即为 HAL 的“Hello World”。\nhalrun 可用于构建一个可运行的系统。 它是一个命令行或文本文件工具，用于配置与调优。 以下示例说明其设置与运\n行方式。"
+      },
+      {
+        "chunk_id": 1678,
+        "text": "The RTAPI environment \nRTAPI 是实时应用编程接口（Real Time Application Programming Interface）的缩写。许多 HAL 组件在实时模式下\n运行，且所有 HAL 组件均将数据存储于共享内存中，以便实时组件访问。常规 Linux 不支持实时编程，也不支持 HAL\n所需类型的共享内存。"
+      },
+      {
+        "chunk_id": 1643,
+        "text": "\nHAL 提供了相当于电压表、示波器、信号发生器及其他系统测试与调优所需工具的软件功能。 用于构建系统的相同命令\n也可按需用于进行修改。"
+      },
+      {
+        "chunk_id": 1684,
+        "text": "Examining the HAL \n现在模块已加载，是时候介绍 halcmd 了， 这是用于配置 HAL 的命令行工具。 本教程仅介绍 halcmd 的部分功能。 如\n需更完整的说明，请尝试运行 man halcmd， 或参阅本文档中 HAL Commands 章节的参考内容。 halcmd 的第一个\n功能是 'show' 命令。 该命令显示有关 HAL 当前状态的信息。"
+      },
+      {
+        "chunk_id": 1650,
+        "text": " HAL 中的对应概念是“组件”或\n“HAL 组件”。 本文件在可能与其他类型的组件产生混淆时使用“HAL 组件”，但通常仅使用“组件”。 HAL 组件是\n一段具有明确定义的输入、输出及行为的软件，可根据需要安装并相互连接。\n许多 HAL 组件模拟了机床某个有形部件的行为， 而一个 引脚 实际上可能意在连接到设备上的 物理引脚 以实现通信，\n因此得名。 但大多数情况下并非如此。"
+      },
+      {
+        "chunk_id": 1271,
+        "text": " 该函数在 .axisrc 文件被调用之后、任何 \nGladeVCP 面板 / 嵌入式标签初始化之前立即执行。 此函数可在 ~/.axisrc Python 脚本或 '\n[DISPLAY]USER_COMMAND_FILE' Python 脚本中实现，以创建使用 'axisui.' 前缀的自定义 HAL 引脚。 使用 'comp' \n作为 HAL 组件实例引用。"
+      },
+      {
+        "chunk_id": 1526,
+        "text": "loadusr \n命令 loadusr 用于加载一个非实时 HAL 组件。 非实时程序是各自独立的进程，可选择性地通过引脚（pins）和参数（\nparameters）与其他 HAL 组件通信。 您不能将实时组件加载到非实时空间中。\n-W：等待该组件就绪。假定该组件名称与命令的第一个参数相同。\n-Wn <name>：等待指定名称的组件启动。仅当该组件支持name选项时此参数才生效。"
+      },
+      {
+        "chunk_id": 1615,
+        "text": "\n• 通过 Python 脚本，以及\n• 在 C/C++ 程序内部，\nHAL 本身并非一个程序，它由一个或多个已加载程序（即组件）列表构成，这些程序按周期性方式（严格按顺序）执行\n，并配有一个共享内存区域，供这些组件交换数据之用。 主 HAL 脚本仅在机床启动时运行一次，用于设置实时线程与共\n享内存位置、加载组件，并在各组件之间建立数据连接（即“信号”与“引脚”）。"
+      },
+      {
+        "chunk_id": 424,
+        "text": "\n若您希望将某组件连接至自定义 HAL 文件中的某对象，请在组合框输入框中键入唯一的信号名称。某些组件会为您的自\n定义信号名称添加后缀：\n通过这种方式，可在自定义 HAL 文件中连接这些信号，同时仍保留在将来重新布置它们的灵活性。\nHAL 组件页面可用于加载用户自定义所需加载的组件。\nPnCconf在系统中搜索固件，然后查找可转换为其可识别格式的XML文件。"
+      },
+      {
+        "chunk_id": 1241,
+        "text": " 按下“确定”按钮后，程序将继续执行。\nhal_manualtoolchange组件包含一个用于按钮的HAL引脚， 该引脚可连接至物理按钮，以完成换刀操作并 移除窗口提\n示（hal_manualtoolchange.change_button）。\nHAL 配置文件 'lib/hallib/axis_manualtoolchange.hal' 展示了使用此组件所需的 HAL 命令。"
+      }
+    ]
+  }
+]

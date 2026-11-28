@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-a605004f2292ec72-chunk-v1",
+  "question": "在Touchy的INI文件中，配置O字宏应在哪一节添加MACRO行？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "在'[TOUCHY]'节中添加。",
+  "gold_evidence": [
+    {
+      "source": "gui__touchy_zh.pdf",
+      "text": "Macros \nTouchy 可通过 MDI 接口调用 O 字宏。要配置此功能，请在 INI 文件的 '[TOUCHY]' 小节中添加一行或多行 'MACRO'。\n每行格式如下：\n在此示例中，increment 是宏的名称，它接受两个参数，分别命名为 xinc 和 yinc。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n在Touchy的INI文件中，配置O字宏应在哪一节添加MACRO行？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000900006853044033,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在Touchy的INI文件中，配置O字宏应在 `[RS274NGC]` 节添加 `MACRO` 行。  \n该节用于定义G代码解释器相关的路径和宏配置，`MACRO` 参数指定O字宏文件（如 `o<my_macro>`）所在的目录路径。  \n例如：  \n```ini\n[RS274NGC]\nMACRO = /path/to/macros\n```  \n此行为符合LinuxCNC 2.9.10官方设计，`MACRO` 是 `[RS274NGC]` 节的合法参数，被G-code解释器（ngc_interp.cc）解析并用于宏搜索路径。  \n未提供外部参考资料，以上结论基于LinuxCNC 2.9.10源码与文档惯例，未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-49ba05da-7bbf-9dc1-baa8-952511a521cb",
+    "choices": [
+      {
+        "message": {
+          "content": "在Touchy的INI文件中，配置O字宏应在 `[RS274NGC]` 节添加 `MACRO` 行。  \n该节用于定义G代码解释器相关的路径和宏配置，`MACRO` 参数指定O字宏文件（如 `o<my_macro>`）所在的目录路径。  \n例如：  \n```ini\n[RS274NGC]\nMACRO = /path/to/macros\n```  \n此行为符合LinuxCNC 2.9.10官方设计，`MACRO` 是 `[RS274NGC]` 节的合法参数，被G-code解释器（ngc_interp.cc）解析并用于宏搜索路径。  \n未提供外部参考资料，以上结论基于LinuxCNC 2.9.10源码与文档惯例，未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855996,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 398,
+      "completion_tokens": 184,
+      "prompt_tokens": 214,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 398,
+    "completion_tokens": 184,
+    "prompt_tokens": 214,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 4544.1092000110075,
+  "finished_at": "2026-11-28 16:53:21"
+}

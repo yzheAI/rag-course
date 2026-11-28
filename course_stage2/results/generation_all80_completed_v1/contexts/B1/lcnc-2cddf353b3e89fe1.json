@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-2cddf353b3e89fe1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 1343,
+      "text": "将宏放入一个名为 'increment.ngc' 的文件中，存放在 'PROGRAM_PREFIX' 目录下，或 'SUBROUTINE_PATH' 中的任意目录内。O<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub请注意子程序名称与文件名及宏名称完全一致，包括大小写。当您在 Touchy 的 MDI 选项卡上按下宏按钮调用宏时，可输入 ",
+      "document_id": 154,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7560338973999023,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1517,
+      "text": "是一个非常简单的程序，相当于 HAL 领域中便捷的万用表（或对老一辈人而言，就是模拟式电表）。它可通过显示这些实体的当前值来观察引脚、信号或参数。 这是一个在图形环境中非常易于使用的应用程序。 在控制台中输入：将出现两个窗口。其中选择窗口最大，并包含三个选项卡：• 一个列出 HAL 中当前定义的所有引脚，• 一个列出所有信号，• 一个列出所有参数。单击一个标签页，然后单击其中某一项以选中它。小窗口",
+      "document_id": 158,
+      "chunk_index": 44,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7380117774009705,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1180,
+      "text": "一个名为 'go_to_position.ngc' 的文件，其内容如下：; 测试文件 \"移动至指定位置\"\n; 将使机床以点动方式移动至给定位置单击“执行宏按钮”后， 系统将提示您输入“X-pos Y-pos Z-pos”的值；仅当所有值均已提供时，宏才会运行。注意若您希望使用不涉及任何运动的宏，请另参阅 known problems 中的说明。使用“移动到位置”宏的宏示例Embedded Tabs",
+      "document_id": 152,
+      "chunk_index": 30,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7337877750396729,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1321,
+      "text": "_VELOCITY = xxx。 请将该条目更改为MAX_VELOCITY = xxx。Not ending macroGMOCCAPY 将无法识别宏的结束，因为解释器需要将其状态更改为 IDLE，但该宏甚至未将解释器设置为新状态。 为避免此问题，只需添加一行 G4 P0.1 即可获得所需信号。 正确的宏如下：",
+      "document_id": 152,
+      "chunk_index": 171,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7271016240119934,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 58,
+      "text": "执行的程序。 该程序将输入文件名作为其第一个参数，并必须将 RS274NGC 代码写入标准输出。 此输出即为将在文本区域中显示、在显示区域中预览，并于“运行”时由 LinuxCNC 执行的内容。如果您的后处理器输出的文件名全为大写字母，则可能需要添加以下行：以下各行添加对 LinuxCNC 所附带图像转 G 代码转换器的支持。PROGRAM_EXTENSION = .png,.gif,.jpg #",
+      "document_id": 137,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.720874011516571,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 66.1872000200674
+}

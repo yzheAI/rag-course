@@ -1,0 +1,124 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-6da092440f380615",
+  "question": "我安装的那个版本中，G代码文件结束标记的规则与以前完全一样吗？我没有记录当前或以前的版本号。",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请先提供当前版本与要比较的旧版本。本库只锁定2.9.10对应的一个commit，不能据此断言未知版本之间行为完全相同，也不能编造版本差异。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gui__axis_zh.pdf\n载' — 重新加载当前 G 代码文件。若您已编辑该文件，则必须重新加载才能使更改生效。若您已停止运行某文件并希望从头开始运行，则需重新加载该文件。 工具栏中的重新加载功能与菜单中功能相同。• '另存为 G 代码...' — 以新名称保存当前文件。• '属性' — 快速移动与进给移动的总和。未计入加速度、路径平滑或路径模式，因此报告的时间永远不会少于实际运行时间。• '编辑刀具表...' — 若您已\n\n【资料2】\n来源：user__user-concepts_zh.pdf\nCNC的行为， 在运行LinuxCNC之前，您必须理解每个代码的作用。 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。 最佳实践是在G代码文件的序言部分设置作业所需的所有默认值， 而不要假定默认值未被更改。 打印G代码Quick Reference页面有助于您记住每个代码的含义。Feed Rate进给率的应用方式取决于参与运动的轴是否为旋转轴。 若您使用旋转轴或车\n\n【资料3】\n来源：gcode__overview_zh.pdf\n仅从INI文件读取一次，并在解释器中缓存。这些参数为只读——赋值操作将导致运行时错误。在G代码中，参数名不区分大小写；在查询INI文件前，所有参数名均被转换为大写。因此，包含小写字母的INI条目无法从G代码中访问。• '#<_hal[HAL item]>'允许 G 代码程序读取 HAL 引脚的值。变量访问为只读；目前从 G 代码设置 HAL 引脚的唯一方式仍是 M62-M65、M67、M68 及自\n\n【资料4】\n来源：gcode__machining-center_zh.pdf\n范围内即可。参数编号必须按升序排列；若未按升序排列，将报告错误。解释器所读取的文件中包含的任何参数，均会包含于解释器退出时所写入的文件中。当新文件被写入时，原始文件将被保存为备份文件。写入文件时，注释不会被保留。参数文件格式参数编号\n参数值\n注释5161\n0.0\nG28 X 轴回零5162\n0.0\nG28 Y 轴回零\n\n【资料5】\n来源：gcode__m-code_zh.pdf\n 和 Q 值作为其两个参数执行。G 代码文件的执行将暂停，直至外部程序退出。 若外部程序以非 '0' 的退出码退出，则 G 代码程序执行将停止。 可使用任意有效的可执行文件。该文件必须位于 INI 文件配置中指定的搜索路径内。 有关搜索路径的更多信息，请参阅 Display 章节。创建新的M1nn程序后，应重启GUI，以便使新程序生效，否则将出现“未知M代码”错误。警告请勿使用文字处理器创建或编辑\n【用户问题】\n我安装的那个版本中，G代码文件结束标记的规则与以前完全一样吗？我没有记录当前或以前的版本号。\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 979,
+      "text": "载' — 重新加载当前 G 代码文件。若您已编辑该文件，则必须重新加载才能使更改生效。若您已停止运行某文件并希望从头开始运行，则需重新加载该文件。 工具栏中的重新加载功能与菜单中功能相同。• '另存为 G 代码...' — 以新名称保存当前文件。• '属性' — 快速移动与进给移动的总和。未计入加速度、路径平滑或路径模式，因此报告的时间永远不会少于实际运行时间。• '编辑刀具表...' — 若您已",
+      "document_id": 151,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7834746837615967,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1618,
+      "text": "CNC的行为， 在运行LinuxCNC之前，您必须理解每个代码的作用。 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。 最佳实践是在G代码文件的序言部分设置作业所需的所有默认值， 而不要假定默认值未被更改。 打印G代码Quick Reference页面有助于您记住每个代码的含义。Feed Rate进给率的应用方式取决于参与运动的轴是否为旋转轴。 若您使用旋转轴或车",
+      "document_id": 160,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7760270237922668,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 871,
+      "text": "仅从INI文件读取一次，并在解释器中缓存。这些参数为只读——赋值操作将导致运行时错误。在G代码中，参数名不区分大小写；在查询INI文件前，所有参数名均被转换为大写。因此，包含小写字母的INI条目无法从G代码中访问。• '#<_hal[HAL item]>'允许 G 代码程序读取 HAL 引脚的值。变量访问为只读；目前从 G 代码设置 HAL 引脚的唯一方式仍是 M62-M65、M67、M68 及自",
+      "document_id": 149,
+      "chunk_index": 61,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7639728784561157,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 692,
+      "text": "范围内即可。参数编号必须按升序排列；若未按升序排列，将报告错误。解释器所读取的文件中包含的任何参数，均会包含于解释器退出时所写入的文件中。当新文件被写入时，原始文件将被保存为备份文件。写入文件时，注释不会被保留。参数文件格式参数编号\n参数值\n注释5161\n0.0\nG28 X 轴回零5162\n0.0\nG28 Y 轴回零",
+      "document_id": 145,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7535955905914307,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 755,
+      "text": " 和 Q 值作为其两个参数执行。G 代码文件的执行将暂停，直至外部程序退出。 若外部程序以非 '0' 的退出码退出，则 G 代码程序执行将停止。 可使用任意有效的可执行文件。该文件必须位于 INI 文件配置中指定的搜索路径内。 有关搜索路径的更多信息，请参阅 Display 章节。创建新的M1nn程序后，应重启GUI，以便使新程序生效，否则将出现“未知M代码”错误。警告请勿使用文字处理器创建或编辑",
+      "document_id": 146,
+      "chunk_index": 62,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7513208985328674,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 79.37970000784844,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。  \nLinuxCNC 2.9.10 中 G 代码文件结束标记的规则未在提供的【资料1】–【资料5】中提及，且未提供关于文件结束标记（如 `M2`、`M30`、空行、EOF 等）行为变更或兼容性说明的任何内容。  \n官方文档未明确声明该规则“与以前完全一样”，亦未指出其有变更；因此，缺乏支持“完全一样”这一断言的依据。  \n需查阅 `gcode__overview_zh.pdf` 或 `gcode__rs274ngc_zh.pdf`（未提供）中关于程序终止的章节方可确认。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-27a4cab0-183c-9639-9179-0c626468c1a9",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。  \nLinuxCNC 2.9.10 中 G 代码文件结束标记的规则未在提供的【资料1】–【资料5】中提及，且未提供关于文件结束标记（如 `M2`、`M30`、空行、EOF 等）行为变更或兼容性说明的任何内容。  \n官方文档未明确声明该规则“与以前完全一样”，亦未指出其有变更；因此，缺乏支持“完全一样”这一断言的依据。  \n需查阅 `gcode__overview_zh.pdf` 或 `gcode__rs274ngc_zh.pdf`（未提供）中关于程序终止的章节方可确认。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853604,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1072,
+      "completion_tokens": 151,
+      "prompt_tokens": 921,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1072,
+    "completion_tokens": 151,
+    "prompt_tokens": 921,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 8340.086899988819,
+  "finished_at": "2026-11-28 16:13:28"
+}

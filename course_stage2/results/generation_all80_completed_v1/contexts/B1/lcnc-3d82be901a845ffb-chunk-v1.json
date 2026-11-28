@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-3d82be901a845ffb-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 285,
+      "text": "lasmaC选项专用于QtPlasmac；任何非必需的通用选项将被禁用。 若已选择QtPlasmac，则接下来的屏幕将是专用于QtPlasmaC的用户按钮设置界面，且VCP选项将不可用。VCP选项： 虚拟控制面板允许用户在屏幕上添加自定义控件与显示界面。 AXIS和Touchy可在屏幕指定位置集成这些控件。 VCP分为两类：PyVCP使用'Tkinter'绘制界面，GladeVCP使用'GTK'绘",
+      "document_id": 140,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8091747164726257,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 275,
+      "text": "选项。AXIS• 完全支持车床。• 是目前开发最完善、使用最广泛的前端界面。• 设计为配合鼠标和键盘使用。• 基于 tkinter，因此可自然集成 PyVCP（基于 Python 的虚拟控制面板）。• 具备一个3D图形窗口。• 允许将 VCP 集成在侧边栏或中央标签页中。TkLinuxCNC• 高对比度亮蓝色屏幕• 独立的图形窗口• 不集成 VCPTouchy• Touchy 设计为配合触摸屏、若",
+      "document_id": 140,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7278885841369629,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 277,
+      "text": " 无图形化窗口• 外观可通过自定义主题更改QtPlasmaC• 基于 QtVCP 基础设施的完整功能等离子配置。• 鼠标/键盘操作或触摸屏操作• 不支持 VCP 集成External Configuration本页面允许您选择外部控制方式，例如用于点动或倍率调节的控制。外部控制External Controls如果您选择操纵杆进行点动，则 LinuxCNC 启动时必须始终连接该操纵杆。 若要使用模",
+      "document_id": 140,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7266521453857422,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 18,
+      "text": "LAY = axis — 提供用户界面的可执行文件的文件名。常见的有效选项（全部小写）为：axis、touchy、gmoccapy、gscreen、tklinuxcnc、qtvcp、qtvcp-qtdragon 或qtvcp-qtplasmac。• POSITION_OFFSET = RELATIVE — 用户界面启动时在数字读出器（DRO）上显示的坐标系（RELATIVE 或MACHINE）。R",
+      "document_id": 137,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.70001220703125,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1200,
+      "text": ".gmoccapyrc，则其内容将在 GUI 显示后立即作为 Python 源代码执行。 ~/.gmoccapyrc 中可编写内容的具体细节，在开发周期内可能发生变化。可通过INI文件设置指定一个配置专用的Python文件[DISPLAY]\nUSER_COMMAND_FILE=filename.py若指定了该文件，则在GMOCCAPY图形界面显示后立即加载该文件，*而非*加载~/.gmoccapy",
+      "document_id": 152,
+      "chunk_index": 50,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6972259283065796,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.086299998685718
+}

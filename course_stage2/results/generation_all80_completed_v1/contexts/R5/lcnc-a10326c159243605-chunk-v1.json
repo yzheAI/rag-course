@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-a10326c159243605-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 509,
+      "text": "\n以下程序将测试Z轴配置是否设置正确。将该程序复制到您的~/emc2/nc_files目录中，并将其命名为TestZ.ngc或类似名\n称。将机床归零，使Z = 0.000位于工作台表面。加载并运行该程序。它将在0.5至1之间来回移动200次。如果您存在配\n置问题，则最终位置将不会与轴窗口所显示的数值一致为0.500。如需测试其他轴，只需在G0行中将Z替换为对应轴即可。",
+      "document_id": 142,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 42.60448092087565,
+      "source": "bm25",
+      "rerank_score": 7.426004886627197
+    },
+    {
+      "chunk_id": 510,
+      "text": "如需测试其他轴，只需在G0行中将Z替换为对应轴即可。\n( test program to see if Z axis loses position )\n( msg, test 1 of Z axis configuration )\nG20 #1000=100 ( loop 100 times )\n( this loop has delays after moves )\n( tests acc and velocity settings )\no100 while [#1000]\n   G0 Z1.000\n   G4 P0.250\n   G0 Z0.500\n   G4 P0.250\n   #1000 = [#1000 - 1]\no100 endwhile\n( msg, test 2 of Z axis configuration S to continue)\nM1 (stop here)\n#1000=100 ( loop 100 times )\n( the next loop has no delays after moves )\n( tests direction hold times on driver config and also max accel setting )\no101 while [#1000]\n   G0 Z1.000\n   G0 Z0.500\n   #1000 = [#1000 - 1]\no101 endwhile\n( msg, Done...Z should be exactly .5\" above table )\nM2",
+      "document_id": 142,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7714762687683105,
+      "source": "faiss",
+      "rerank_score": 5.541993618011475
+    },
+    {
+      "chunk_id": 769,
+      "text": "\n由于OLD_Z低于R值，其对运动本身不产生任何作用；但由于Z的初始值小于R中指定的值，因此在初步移动阶段将发生\n一次初始Z轴移动。\n由于该刀路从（X0，Y0，Z0）开始，解释器会添加初始 Z0 和 R1.8，并快速移动至该位置。在完成该初始 Z 轴移动后\n，重复功能的工作方式与示例 3 中相同，最终 Z 轴深度为低于 R 值 0.6。",
+      "document_id": 144,
+      "chunk_index": 211,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.089317615927413,
+      "source": "bm25",
+      "rerank_score": 3.9808616638183594
+    },
+    {
+      "chunk_id": 760,
+      "text": "\n• Z 轴执行一次 rapid move 动作以清除 Z 轴。\n假设当前坐标位置为 (X1, Y2, Z3)，且前一行 NC 代码已被解释。\n这要求采用绝对距离模式（G90）和 OLD_Z 回退模式（G98），并要求执行一次 G81 钻孔循环。\n• X 值与 X 位置为 4。\n• Y 值与 Y 位置为 5。\n• Z 值与 Z 位置为 1.5。\n• R 值与退刀高度（clear Z）为 2.8。",
+      "document_id": 144,
+      "chunk_index": 202,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7701393365859985,
+      "source": "faiss",
+      "rerank_score": 3.820230722427368
+    },
+    {
+      "chunk_id": 699,
+      "text": "\n• 'P' - 使用的切削次数，默认为 1。\n‘G70’ 循环旨在子程序（编号为 Q）所定义的轮廓已使用 G71 或 G72 加工完成后调用。\n• 初步运动。\n• 若使用Z轴或X轴，则执行至该位置的rapid move。\n此位置亦用于每次精加工走刀之间。\n• 然后执行至轮廓起点的rapid move。\n• 使用G1和gcode:g2-g3指令沿Q-参数指定的路径运动。",
+      "document_id": 144,
+      "chunk_index": 141,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.791622850987128,
+      "source": "bm25",
+      "rerank_score": 3.7905631065368652
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 509,
+      "text": "\n以下程序将测试Z轴配置是否设置正确。将该程序复制到您的~/emc2/nc_files目录中，并将其命名为TestZ.ngc或类似名\n称。将机床归零，使Z = 0.000位于工作台表面。加载并运行该程序。它将在0.5至1之间来回移动200次。如果您存在配\n置问题，则最终位置将不会与轴窗口所显示的数值一致为0.500。如需测试其他轴，只需在G0行中将Z替换为对应轴即可。",
+      "document_id": 142,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 42.60448092087565,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 508,
+      "text": "Testing \nStep Timing \n若您观察到某轴在多次移动后最终停在错误位置，则很可能您的步进驱动器方向保持时间或脉冲时序设置不正确。每次\n方向改变时均可能丢失一个或多个脉冲。若电机发生堵转，则也可能是该轴的MAX_ACCELERATION或MAX_VELOCITY\n设置过高所致。\n以下程序将测试Z轴配置是否设置正确。",
+      "document_id": 142,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.16715082682305,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 152,
+      "text": "\n最后，无论怎样调整，都无法加快包含大量微小、急转弯的刀具路径，因为您受限于拐角加速度。\n• SPINDLES = 3 — 支持的主轴数量。该数值必须与传递给运动模块的 \"num_spindles\" 参数相匹配。\n• COORDINATES = X Y Z — 被控制轴的名称。仅 X、Y、Z、A、B、C、U、V、W 是有效名称。\n仅在 COORDINATES 中命名的轴才可在 G 代码中使用。",
+      "document_id": 137,
+      "chunk_index": 151,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.033038888867395,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 769,
+      "text": "\n由于OLD_Z低于R值，其对运动本身不产生任何作用；但由于Z的初始值小于R中指定的值，因此在初步移动阶段将发生\n一次初始Z轴移动。\n由于该刀路从（X0，Y0，Z0）开始，解释器会添加初始 Z0 和 R1.8，并快速移动至该位置。在完成该初始 Z 轴移动后\n，重复功能的工作方式与示例 3 中相同，最终 Z 轴深度为低于 R 值 0.6。",
+      "document_id": 144,
+      "chunk_index": 211,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.089317615927413,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 713,
+      "text": "\n• 重复步骤2和3，直至在步骤2中达到目标Z位置。\n• Z轴快速移动至R位置。\nG74 Left-hand Tapping Cycle with Dwell\n• 'R-' - Z轴方向的退刀位置。\n• 'L-' - 增量模式下使用；表示循环重复次数。\n示例参见G81。\n• 'P-' - 暂停时间（秒）。\n• '$-' - 选定的主轴。",
+      "document_id": 144,
+      "chunk_index": 155,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.68715348065768,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 641,
+      "text": " 例如，若起\n始位置为'Z=0'，则 'G33 Z-1 K.0625' 将产生在Z方向上1 inch的运动，对应主轴旋转16圈。 该指令可能用于生成16TPI\n螺纹的程序中。 另一个公制示例：'G33 Z-15 K1.5' 产生15mm的位移，同时主轴旋转10圈，形成1.5mm螺距的螺纹。\n（可选的）$ 参数用于设定运动同步所关联的主轴（默认为零）。",
+      "document_id": 144,
+      "chunk_index": 83,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.078503909622857,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 810,
+      "text": " 此即所谓“运动学”。\n注意\n在 LinuxCNC 中，XYYZ 型龙门机床（单轴配两个电机）的情形，由运动学模块处理比增加一个线性轴更合适。\n主直线轴\nX、Y 和 Z 轴在三个相互正交的方向上产生直线运动。\n次线性轴（Secondary Linear Axes）\nU、V 和 W 轴在三个相互正交的方向上产生线性运动。通常，X 与 U 平行，Y 与 V 平行，Z 与 W 平行。",
+      "document_id": 145,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.53570917502483,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 649,
+      "text": "若所指定坐标并非调用\nG33.1 进行攻丝时的当前坐标， 则运动将不沿 Z 轴进行，而是从当前位置到指定位置再返回的协调运动，且该运动与主\n轴同步。\n对于刚性攻丝（主轴同步运动并返回），使用代码 'G33.1 X- Y- Z- K-'，其中‘K-’表示主轴每转一圈所移动的距离。\n• 从当前坐标移动至指定坐标，\n并以给定比率与选定主轴同步运动，且从当前坐标开始、以主轴索引脉冲为起点。",
+      "document_id": 144,
+      "chunk_index": 91,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.191817359879437,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 58,
+      "text": "\n• GEOMETRY = XYZABCUVW — 控制运动的*预览*和*回放*。\n此项由一系列轴字母和控制字符组成，可选地以减号（\"-\"）开头：\n• 字母X、Y、Z指定沿对应坐标轴的平移。\n• 字母A、B、C指定绕对应轴X、Y、Z的旋转。\n• 字母U、V、W指定沿相关轴X、Y、Z的平移。\n• 每个指定的字母必须出现在[TRAJ]COORDINATES中才生效。",
+      "document_id": 137,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.047002371547446,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 510,
+      "text": "如需测试其他轴，只需在G0行中将Z替换为对应轴即可。\n( test program to see if Z axis loses position )\n( msg, test 1 of Z axis configuration )\nG20 #1000=100 ( loop 100 times )\n( this loop has delays after moves )\n( tests acc and velocity settings )\no100 while [#1000]\n   G0 Z1.000\n   G4 P0.250\n   G0 Z0.500\n   G4 P0.250\n   #1000 = [#1000 - 1]\no100 endwhile\n( msg, test 2 of Z axis configuration S to continue)\nM1 (stop here)\n#1000=100 ( loop 100 times )\n( the next loop has no delays after moves )\n( tests direction hold times on driver config and also max accel setting )\no101 while [#1000]\n   G0 Z1.000\n   G0 Z0.500\n   #1000 = [#1000 - 1]\no101 endwhile\n( msg, Done...Z should be exactly .5\" above table )\nM2",
+      "document_id": 142,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7714762687683105,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1194,
+      "text": "\n在加载新 G 代码程序，或检查需多少工件偏置才能使 G 代码程序处于机床行程限位范围内时，此功能十分有用。 若无\n需此功能，可将其关闭。\n• '显示速度' — 有时显示速度有助于了解机床运行速度与其设计速度的接近程度。可依需禁用。\n• '显示剩余距离' — 运行未知 G 代码程序首次运行时，'剩余距离' 是一项非常实用的信息。\n结合快速倍率和进给率倍率控制，可避免意外的刀具及机床损坏。",
+      "document_id": 151,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.149640161772577,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 643,
+      "text": "\n注意\nK 沿 'X- Y- Z-' 描述的驱动线运动。例如在切削锥螺纹时，若使用 X 或 Y 终点，则 K 不平行于 Z 轴。\nHAL 连接\n必须将引脚 'spindle.N.at-speed' 设置为真或驱动为真，运动才能启动。 此外，主轴每旋转一圈，spindle.N.revs 必须\n增加 1；",
+      "document_id": 144,
+      "chunk_index": 85,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7714239358901978,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 81,
+      "text": " 更多 G 代码生成器可在 LinuxCNC 维基网站 https://wiki.linuxcnc.org/\n(https://wiki.linuxcnc.org/) 上找到。\n此示例程序对一个文件进行过滤，并添加一个W轴以匹配Z轴。 它依赖于各轴字之间存在空格才能正常工作。",
+      "document_id": 137,
+      "chunk_index": 80,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7704958915710449,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 699,
+      "text": "\n• 'P' - 使用的切削次数，默认为 1。\n‘G70’ 循环旨在子程序（编号为 Q）所定义的轮廓已使用 G71 或 G72 加工完成后调用。\n• 初步运动。\n• 若使用Z轴或X轴，则执行至该位置的rapid move。\n此位置亦用于每次精加工走刀之间。\n• 然后执行至轮廓起点的rapid move。\n• 使用G1和gcode:g2-g3指令沿Q-参数指定的路径运动。",
+      "document_id": 144,
+      "chunk_index": 141,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.791622850987128,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 760,
+      "text": "\n• Z 轴执行一次 rapid move 动作以清除 Z 轴。\n假设当前坐标位置为 (X1, Y2, Z3)，且前一行 NC 代码已被解释。\n这要求采用绝对距离模式（G90）和 OLD_Z 回退模式（G98），并要求执行一次 G81 钻孔循环。\n• X 值与 X 位置为 4。\n• Y 值与 Y 位置为 5。\n• Z 值与 Z 位置为 1.5。\n• R 值与退刀高度（clear Z）为 2.8。",
+      "document_id": 144,
+      "chunk_index": 202,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7701393365859985,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1193,
+      "text": "\n• '显示偏置' — 可选择显示所选工件偏置 (G54-G59.3) 的原点位置，形式为一组三根正交直线，颜色分别为红色、蓝色\n和绿色。\n此偏置原点（或工件零点）显示可依需禁用。\n• '显示机床限位' — 机床各轴的最大行程限位（在 INI 文件中设定）将以红色虚线绘制的矩形框形式显示。\n在加载新 G 代码程序，或检查需多少工件偏置才能使 G 代码程序处于机床行程限位范围内时，此功能十分有用。",
+      "document_id": 151,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.362655188742952,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 770,
+      "text": "在完成该初始 Z 轴移动后\n，重复功能的工作方式与示例 3 中相同，最终 Z 轴深度为低于 R 值 0.6。\n由于该图解始于(X0, Y0, Z0)，解释器将初始Z0与R1.8及快速移动添加至该位置，如‘示例4’所示。 完成该初始Z轴移\n动后，执行至X4 Y5的rapid move移动。 随后最终Z深度位于R值下方0.6处。重复功能将使Z轴在同一位置再次执行移动。",
+      "document_id": 144,
+      "chunk_index": 212,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7694668173789978,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 153,
+      "text": "\n仅在 COORDINATES 中命名的轴才可在 G 代码中使用。 允许重复书写同一轴名（例如 e.g., X Y Y Z，适用于龙门式机\n床）。 对于常见的 'trivkins 运动学'，关节编号将根据 trivkins 参数 'coordinates=' 按顺序分配。 因此，对于 trivkins '\ncoordinates=xz'，joint0 对应 X，joint1 对应 Z。",
+      "document_id": 137,
+      "chunk_index": 152,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7614405751228333,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 728,
+      "text": "\n示例程序 'g76.ngc' 展示了 G76 固定循环的用法，并可在任意机器上使用 'sim/lathe.ini' 配置进行预览与执行。\nG76 示例代码\n--------------- G0 Z-0.5 X0.2 G76 P0.05 Z-1 I-.075 J0.008 K0.045 Q29.5 L2 E0.045 ---------------\n在图中，刀具处于G76循环完成后的最终位置。",
+      "document_id": 144,
+      "chunk_index": 170,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.02802414708494,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 986,
+      "text": "\n词语及其含义\n字母\n含义\nA\n机床的A轴\nB\n机床的B轴\nC\n机床的C轴\nD\n刀具半径补偿号\nF\n进给率\nG\n通用功能（参见表 G-code Modal Groups）\nH\n刀具长度偏置索引\nI\n圆弧及 G87 固定循环中的X轴偏置\nJ\n圆弧及 G87 固定循环中的Y轴偏置\nK\n圆弧及 G87 固定循环中的Z轴偏置。\n主轴-运动比，用于 G33 同步运动。",
+      "document_id": 149,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.884889032818293,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 314.1917000175454
+}

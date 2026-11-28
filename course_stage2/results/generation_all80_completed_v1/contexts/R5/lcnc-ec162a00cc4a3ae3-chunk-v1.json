@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-ec162a00cc4a3ae3-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 724,
+      "text": "X 位置为‘驱动线’，Z 位置为螺纹起始点。\n刀具将在每次螺纹切削前短暂暂停以进行同步，因此入口处需设置退刀槽，除非螺纹起始点位于材料末端之外，或采用\n了入口锥度。\n除非使用退刀锥度，否则退刀移动不与主轴转速同步，将为 rapid move。在主轴转速较低时，退刀移动可能仅占不到一\n转的小部分。若在完成若干次切削后提高主轴转速，则后续退刀移动将需要更大比例的一转，导致退刀移动期间切削量\n极大。",
+      "document_id": 144,
+      "chunk_index": 166,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 73.31764893563266,
+      "source": "bm25",
+      "rerank_score": 4.879382610321045
+    },
+    {
+      "chunk_id": 723,
+      "text": "\n编程 'L0' 表示无锥度（默认），'L1' 表示入口锥度，'L2' 表示出口锥度，或 'L3' 表示入口与出口均应用锥度。 入口锥度\n将在驱动线处暂停以与索引脉冲同步，然后以 feed rate 进入锥度起始位置。无入口锥度时，刀具将快速到达切削深度，\n再同步并开始切削。\n在发出 G76 前，刀具被移动至初始 X 和 Z 位置。X 位置为‘驱动线’，Z 位置为螺纹起始点。",
+      "document_id": 144,
+      "chunk_index": 165,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 65.47200811199642,
+      "source": "bm25",
+      "rerank_score": 3.7783520221710205
+    },
+    {
+      "chunk_id": 716,
+      "text": " 例如，主轴转速S100，\n螺距为1.25MM，则进给速率为F125。\nG76 Threading Cycle\n• '驱动线' —— 一条穿过初始 X 位置且平行于 Z 轴的直线。\n• 'P-' —— '螺距'，单位为每转距离。\n• 'Z-' —— 螺纹的最终位置。循环结束时，刀具将位于该 Z 位置。\n注意\n当启用 G7 “车床直径模式”时，“I”、“J”和“K”的值为直径测量值。",
+      "document_id": 144,
+      "chunk_index": 158,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.35163172484249,
+      "source": "bm25",
+      "rerank_score": 2.0237512588500977
+    },
+    {
+      "chunk_id": 709,
+      "text": "\n在绝对模式下，U（代表 X）和 W（代表 Z）可用作增量位移。\nG7x.1 循环不切削型腔。G7x.2 循环仅在首个型腔之后开始切削，并在 G7x.1 停止处继续。建议在 G7x.2 循环之前预留\n一些额外材料待切削，以便若 G7x.1 使用 D1.0，则 G7x.2 可使用 D0.5，且在从一个型腔移动至下一个型腔过程中将去\n除 0.5mm。\n• 初始运动。",
+      "document_id": 144,
+      "chunk_index": 151,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 40.388817593452906,
+      "source": "bm25",
+      "rerank_score": 0.6434621810913086
+    },
+    {
+      "chunk_id": 1124,
+      "text": "\n在典型的铣床上，您可能需要为 Z 轴（刀具长度补偿）设置一项。 在典型的车床上，您可能需要为 X 轴（X 向刀具偏置）\n和 Z 轴（Z 向刀具偏置）各设置一项。 在典型使用刀具直径补偿（cutter comp）的铣床上，您可能还需要添加一项 D\n（刀具直径）。 在典型使用刀尖圆弧半径补偿（tool comp）的车床上，您可能还需要添加一项 D（刀尖圆弧半径）。",
+      "document_id": 150,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7540517449378967,
+      "source": "faiss",
+      "rerank_score": 0.5788648128509521
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 722,
+      "text": "\n锥度角度将确保最后一刀沿 E 指定的距离锥削至螺纹牙顶。 'E0.2' 将在螺纹首尾 0.2 长度单位范围内形成锥度。 对于 \n45 degree 锥度，程序中 E 应与 K 相同。\n• 'L-' — 指定螺纹哪一端应用锥度。\n编程 'L0' 表示无锥度（默认），'L1' 表示入口锥度，'L2' 表示出口锥度，或 'L3' 表示入口与出口均应用锥度。",
+      "document_id": 144,
+      "chunk_index": 164,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 48.705548110888905,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 724,
+      "text": "X 位置为‘驱动线’，Z 位置为螺纹起始点。\n刀具将在每次螺纹切削前短暂暂停以进行同步，因此入口处需设置退刀槽，除非螺纹起始点位于材料末端之外，或采用\n了入口锥度。\n除非使用退刀锥度，否则退刀移动不与主轴转速同步，将为 rapid move。在主轴转速较低时，退刀移动可能仅占不到一\n转的小部分。若在完成若干次切削后提高主轴转速，则后续退刀移动将需要更大比例的一转，导致退刀移动期间切削量\n极大。",
+      "document_id": 144,
+      "chunk_index": 166,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 73.31764893563266,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 721,
+      "text": "\n此参数用于使刀具一侧比另一侧切除更多材料。 正的 'Q' 值使刀具前缘切削更重。典型值为 29、29.5 或 30。\n• 'H-' — “弹簧行程”（spring passes）的数量。\n弹簧行程是在全螺纹深度下进行的额外切削行程。 若不需额外行程，请编程 'H0'。\n• 'E-' — 指定用于锥度的驱动线长度。\n锥度角度将确保最后一刀沿 E 指定的距离锥削至螺纹牙顶。",
+      "document_id": 144,
+      "chunk_index": 163,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 44.234200151875406,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 725,
+      "text": "若在完成若干次切削后提高主轴转速，则后续退刀移动将需要更大比例的一转，导致退刀移动期间切削量\n极大。可通过在退刀处设置退刀槽，或在螺纹加工过程中不改变主轴转速来避免此问题。\n刀具的最终位置将位于“驱动线”的末端。 对于内螺纹加工，需执行一次安全的 Z 轴移动以将刀具从孔中退出。\n• 当前激活平面不是 ZX 平面。\n• 指定了其他轴字，例如 X- 或 Y-。\n• 'R-' 退化值小于 1.0。",
+      "document_id": 144,
+      "chunk_index": 167,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 36.71851876528244,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 718,
+      "text": "\n• 'J-' — 指定 '初始切深' 的正值。\n第一次螺纹切削将超出 '螺纹牙顶' 位置 'J'。\n• 'K-' — 指定 '完整螺纹深度' 的正值。\n最终螺纹切削将超出 '螺纹牙顶' 位置 'K'。\n• '$-' —— 运动将同步的主轴编号（默认为0）。\n例如，若编程为$1，则运动将在spindle.1.index-enable复位时开始，并与spindle.1.revs的值同步进行。",
+      "document_id": 144,
+      "chunk_index": 160,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 38.49082778268137,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 723,
+      "text": "\n编程 'L0' 表示无锥度（默认），'L1' 表示入口锥度，'L2' 表示出口锥度，或 'L3' 表示入口与出口均应用锥度。 入口锥度\n将在驱动线处暂停以与索引脉冲同步，然后以 feed rate 进入锥度起始位置。无入口锥度时，刀具将快速到达切削深度，\n再同步并开始切削。\n在发出 G76 前，刀具被移动至初始 X 和 Z 位置。X 位置为‘驱动线’，Z 位置为螺纹起始点。",
+      "document_id": 144,
+      "chunk_index": 165,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 65.47200811199642,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 716,
+      "text": " 例如，主轴转速S100，\n螺距为1.25MM，则进给速率为F125。\nG76 Threading Cycle\n• '驱动线' —— 一条穿过初始 X 位置且平行于 Z 轴的直线。\n• 'P-' —— '螺距'，单位为每转距离。\n• 'Z-' —— 螺纹的最终位置。循环结束时，刀具将位于该 Z 位置。\n注意\n当启用 G7 “车床直径模式”时，“I”、“J”和“K”的值为直径测量值。",
+      "document_id": 144,
+      "chunk_index": 158,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.35163172484249,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1157,
+      "text": "Programming Entry Moves \n任何足够长以执行补偿的移动均可作为进入移动。 最小长度为刀具半径。这可以是工件上方的快速移动。 若在 G41/42\n后发出多个快速移动，则仅最后一个快速移动会将刀具移至补偿后的位置。\n在下图中，您可以看到切入移动被补偿到直线右侧。 在此情况下，这使得刀具中心位于 X0 的右侧。",
+      "document_id": 150,
+      "chunk_index": 45,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7621058821678162,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 709,
+      "text": "\n在绝对模式下，U（代表 X）和 W（代表 Z）可用作增量位移。\nG7x.1 循环不切削型腔。G7x.2 循环仅在首个型腔之后开始切削，并在 G7x.1 停止处继续。建议在 G7x.2 循环之前预留\n一些额外材料待切削，以便若 G7x.1 使用 D1.0，则 G7x.2 可使用 D0.5，且在从一个型腔移动至下一个型腔过程中将去\n除 0.5mm。\n• 初始运动。",
+      "document_id": 144,
+      "chunk_index": 151,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 40.388817593452906,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1155,
+      "text": " 为便于理解，请想象您正站在工件上，跟随刀具在工件表面行进。 G41 是该线的左侧，G42 是该线的右侧。\n每次移动的终点取决于下一次移动。 如果下一次移动形成外角，则本次移动将到达补偿切削线的终点。 如果下一次移动\n形成内角，则本次移动将提前停止，以避免切削过深损伤工件。 下图展示了根据下一次移动的不同，补偿移动将在不同\n位置停止。\n补偿终点\nCompensation End Point",
+      "document_id": 150,
+      "chunk_index": 43,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7585092782974243,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1124,
+      "text": "\n在典型的铣床上，您可能需要为 Z 轴（刀具长度补偿）设置一项。 在典型的车床上，您可能需要为 X 轴（X 向刀具偏置）\n和 Z 轴（Z 向刀具偏置）各设置一项。 在典型使用刀具直径补偿（cutter comp）的铣床上，您可能还需要添加一项 D\n（刀具直径）。 在典型使用刀尖圆弧半径补偿（tool comp）的车床上，您可能还需要添加一项 D（刀尖圆弧半径）。",
+      "document_id": 150,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7540517449378967,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 643,
+      "text": "\n注意\nK 沿 'X- Y- Z-' 描述的驱动线运动。例如在切削锥螺纹时，若使用 X 或 Y 终点，则 K 不平行于 Z 轴。\nHAL 连接\n必须将引脚 'spindle.N.at-speed' 设置为真或驱动为真，运动才能启动。 此外，主轴每旋转一圈，spindle.N.revs 必须\n增加 1；",
+      "document_id": 144,
+      "chunk_index": 85,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 37.412872992415735,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 820,
+      "text": "Controlled Point \n受控点是指其位置与运动速率受到控制的点。当刀具长度偏置为零（默认值）时，该点位于主轴轴线上（常称为量规点）\n，且距主轴末端有一定固定距离，通常靠近装入主轴的刀柄末端。通过指定一个正值作为刀具长度偏置，可沿主轴轴线\n向外移动受控点位置。该值通常为正在使用的切削刀具的长度，从而使受控点位于切削刀具的末端。",
+      "document_id": 145,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 37.033306598917704,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1823,
+      "text": "Tool Radius Offset \n刀具半径补偿（G41/42）要求刀具必须能在每段编程轨迹上某处接触工件，且不得切入相邻两段轨迹。 若当前刀具直径\n无法满足此条件，则将报错。 较小直径的刀具可能在同一路径上运行而不报错。 这意味着您可以编程让一把比路径更宽\n的刀具沿窄于其直径的路径通过，而不会产生任何错误。 更多信息请参阅 Cutter Compensation 章节。",
+      "document_id": 160,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.748494029045105,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 710,
+      "text": "\n• 初始运动。\n• 若使用 Z 或 X 轴，则会移动至该轴对应位置的 rapid move。\n• 轮廓加工完成后，刀具将在轮廓末端停止，包括 D 参数所指定的距离。\n• D 参数用于保持与最终轮廓之间的距离，以便为精加工保留余量。\n• 未使用Q中给出的编号定义子程序。\n• 轮廓中给出的路径在Z或X方向上不是单调的。\n• 未使用gcode:g17-g19.1选择ZX平面。",
+      "document_id": 144,
+      "chunk_index": 152,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7473431825637817,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 835,
+      "text": "Feed and Speed Override Switches \n解释器将解析启用 'M48' 或禁用 'M49' 进给与速度倍率开关的RS274/NGC指令。对于某些运动（例如螺纹循环中螺纹\n末端的快速退刀），这些开关会自动禁用。\n当启用这些开关时，LinuxCNC 会对速度和进给倍率设置作出响应。",
+      "document_id": 145,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.909769059002606,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 258,
+      "text": " 更多信息请参见 G-code Parameters\n和 G-code G30-G30.1。\n• RANDOM_TOOLCHANGER = 1 -\n此参数适用于无法将刀具放回其原始刀库槽位的机床。 例如，在活动刀库槽位中交换刀具与主轴中刀具的机床。",
+      "document_id": 137,
+      "chunk_index": 257,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7453274130821228,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 706,
+      "text": "\n• 'X' — 起始 X 位置，默认为初始位置。\n• 'Z' — 起始 Z 位置，默认为初始位置。\n• 'D' — 到轮廓的剩余距离，默认为 0。\n• 'I' — 切削增量，默认为 1。\n• 'R' — 回退距离，默认为 0.5。\nG71/G72 循环旨在车床上粗加工轮廓。G71 循环在沿 Z 方向行进的同时逐层去除材料。 G72 循环在沿 X 轴行进的同时\n去除材料，即所谓端面车削循环。",
+      "document_id": 144,
+      "chunk_index": 148,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 34.79533000465449,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1208,
+      "text": " “刀具锥体”不提供关于刀具形状、长度或半径的任何指导。\n当加载一把刀具时（例如，使用 MDI 指令 'T1 M6'）， 锥形图标将变为圆柱体，其直径显示为刀具表文件中所定义的该\n刀具直径。\n回溯轨迹\n当机床运动时，会留下一条称为回溯轨迹的轨迹。 线条的颜色表示运动类型： 黄色表示点动，浅绿色表示快速移动， 红\n色表示以进给速度进行的直线运动， 品红色表示以进给速度进行的圆弧运动。",
+      "document_id": 151,
+      "chunk_index": 48,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7440845966339111,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 719,
+      "text": "\n例如，若编程为$1，则运动将在spindle.1.index-enable复位时开始，并与spindle.1.revs的值同步进行。\n• 'R-' —— ‘深度递减量’。'R1.0'选择连续螺纹切削中恒定的切削深度。'R2.0'选择恒定的切削面积。\n1.0与2.0之间的值选择递减的切削深度但递增的切削面积。 超过2.0的值选择递减的切削面积。",
+      "document_id": 144,
+      "chunk_index": 161,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.70545333753121,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 237.84179997164756
+}

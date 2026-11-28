@@ -1,0 +1,124 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-671bdc2432016fc8",
+  "question": "我安装的那个版本中，PnCconf可选择的界面类型与以前完全一样吗？我没有记录当前或以前的版本号。",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "reference_answer": "请先提供当前版本与要比较的旧版本。本库只锁定2.9.10对应的一个commit，不能据此断言未知版本之间行为完全相同，也不能编造版本差异。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__pncconf_zh.pdf\n文件选择框。 PnCconf 会预先选中您上次保存的文件。 请选择您希望编辑的配置。 如果您对主 HAL 或 INI 文件进行了任何更改，PnCconf 将覆盖 这些文件，且这些更改将会丢失。 某些文件不会被覆盖，PnCconf 会在这些文件中添加注释。 它还允许您选择桌面快捷方式/启动器选项。 桌面快捷方式将在桌面上放置一个指向您的新配置文件的文件夹图标。 否则，您必须在您的主目录下的 linu\n\n【资料2】\n来源：config__pncconf_zh.pdf\n 请将发现的缺陷及改进建议提交至 LinuxCNC论坛页面或邮件列表。一种方法是始终使用 PnCconf 来配置您的系统——如果您决定更改选项，请重新加载 PnCconf，并允许它配置新选项。如果您的机床相当标准，并且您可使用自定义文件添加非标准功能，则此方法将运行良好。 PnCconf 在这方面力求与您协同工作。另一种方法是使用 PnCconf 构建一个接近您需求的配置，然后手动编辑全部内容以按\n\n【资料3】\n来源：config__pncconf_zh.pdf\nCconf 的帮助页面应提供最新信息，并附有更多细节。Step by Step InstructionsPnCconf 启动画面PnCconf Configuration WizardCreate or Edit这允许您选择一个先前保存的配置，或创建一个新配置。 如果您选择“修改一个配置”，然后按“下一步”，将显示一个文件选择框。 PnCconf 会预先选中您上次保存的文件。 请选择您希望编辑的配\n\n【资料4】\n来源：config__pncconf_zh.pdf\n为custom_firmware的文件夹及名为firmware.py的文件。隐藏的偏好设置文件位于用户主目录下，文件名为 .pncconf-preferences；需在文件管理器中启用“显示隐藏文件”选项才能查看和编辑该文件；或在命令行中使用带 '-a' 选项的 'ls' 命令。 首次加载 PnCconf 时即可查看该文件内容——点击帮助按钮，并查看输出页面。请在 LinuxCNC 邮件列表或论坛\n\n【资料5】\n来源：config__pncconf_zh.pdf\n。 可定制固件，联系LinuxCNC开发者及Mesa时请礼貌提出请求。 在PnCconf中使用定制固件需执行特殊流程，且并非总能实现——尽管我尽力使PnCconf尽可能灵活。在选择完所有这些选项后，按下“接受组件更改”按钮，PnCconf 将更新 I/O 设置页面。 仅针对可用连接器显示 I/O 选项卡，具体取决于 Mesa 板。Mesa I/O Setup标签页用于配置 Mesa 板卡的输入与输\n【用户问题】\n我安装的那个版本中，PnCconf可选择的界面类型与以前完全一样吗？我没有记录当前或以前的版本号。\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 260,
+      "text": "文件选择框。 PnCconf 会预先选中您上次保存的文件。 请选择您希望编辑的配置。 如果您对主 HAL 或 INI 文件进行了任何更改，PnCconf 将覆盖 这些文件，且这些更改将会丢失。 某些文件不会被覆盖，PnCconf 会在这些文件中添加注释。 它还允许您选择桌面快捷方式/启动器选项。 桌面快捷方式将在桌面上放置一个指向您的新配置文件的文件夹图标。 否则，您必须在您的主目录下的 linu",
+      "document_id": 140,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7945209741592407,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 257,
+      "text": " 请将发现的缺陷及改进建议提交至 LinuxCNC论坛页面或邮件列表。一种方法是始终使用 PnCconf 来配置您的系统——如果您决定更改选项，请重新加载 PnCconf，并允许它配置新选项。如果您的机床相当标准，并且您可使用自定义文件添加非标准功能，则此方法将运行良好。 PnCconf 在这方面力求与您协同工作。另一种方法是使用 PnCconf 构建一个接近您需求的配置，然后手动编辑全部内容以按",
+      "document_id": 140,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7787744998931885,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 259,
+      "text": "Cconf 的帮助页面应提供最新信息，并附有更多细节。Step by Step InstructionsPnCconf 启动画面PnCconf Configuration WizardCreate or Edit这允许您选择一个先前保存的配置，或创建一个新配置。 如果您选择“修改一个配置”，然后按“下一步”，将显示一个文件选择框。 PnCconf 会预先选中您上次保存的文件。 请选择您希望编辑的配",
+      "document_id": 140,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7649391293525696,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 344,
+      "text": "为custom_firmware的文件夹及名为firmware.py的文件。隐藏的偏好设置文件位于用户主目录下，文件名为 .pncconf-preferences；需在文件管理器中启用“显示隐藏文件”选项才能查看和编辑该文件；或在命令行中使用带 '-a' 选项的 'ls' 命令。 首次加载 PnCconf 时即可查看该文件内容——点击帮助按钮，并查看输出页面。请在 LinuxCNC 邮件列表或论坛",
+      "document_id": 140,
+      "chunk_index": 88,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7542834877967834,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 301,
+      "text": "。 可定制固件，联系LinuxCNC开发者及Mesa时请礼貌提出请求。 在PnCconf中使用定制固件需执行特殊流程，且并非总能实现——尽管我尽力使PnCconf尽可能灵活。在选择完所有这些选项后，按下“接受组件更改”按钮，PnCconf 将更新 I/O 设置页面。 仅针对可用连接器显示 I/O 选项卡，具体取决于 Mesa 板。Mesa I/O Setup标签页用于配置 Mesa 板卡的输入与输",
+      "document_id": 140,
+      "chunk_index": 45,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7528680562973022,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 71.81270001456141,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。  \n问题中未提供当前安装的LinuxCNC版本号，也未说明“以前”的具体版本号；而PnCconf界面类型（如向导步骤、标签页布局、可选组件等）在不同LinuxCNC版本间存在变更，例如2.9.x系列中PnCconf的Mesa I/O Setup标签页显示逻辑依赖于检测到的Mesa板卡型号【资料5】，且“自定义固件”支持流程为特殊流程【资料5】，但未说明该流程或界面类型是否与旧版完全一致。  \n参考资料中无任何关于PnCconf界面类型跨版本一致性或变更日志的描述，无法比对“完全一样”这一断言。  \n需提供当前及“以前”所指的具体LinuxCNC版本号（如2.8.3 vs 2.9.10）方可判断。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-0a2b626d-af23-9736-9c2f-ddb65595c679",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。  \n问题中未提供当前安装的LinuxCNC版本号，也未说明“以前”的具体版本号；而PnCconf界面类型（如向导步骤、标签页布局、可选组件等）在不同LinuxCNC版本间存在变更，例如2.9.x系列中PnCconf的Mesa I/O Setup标签页显示逻辑依赖于检测到的Mesa板卡型号【资料5】，且“自定义固件”支持流程为特殊流程【资料5】，但未说明该流程或界面类型是否与旧版完全一致。  \n参考资料中无任何关于PnCconf界面类型跨版本一致性或变更日志的描述，无法比对“完全一样”这一断言。  \n需提供当前及“以前”所指的具体LinuxCNC版本号（如2.8.3 vs 2.9.10）方可判断。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853028,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1066,
+      "completion_tokens": 195,
+      "prompt_tokens": 871,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1066,
+    "completion_tokens": 195,
+    "prompt_tokens": 871,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 9259.143300005235,
+  "finished_at": "2026-11-28 16:03:53"
+}

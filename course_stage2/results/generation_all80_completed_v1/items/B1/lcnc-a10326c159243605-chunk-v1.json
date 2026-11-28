@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-a10326c159243605-chunk-v1",
+  "question": "用于测试Z轴配置的G代码程序TestZ.ngc中，Z轴的运动范围和次数是多少？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "该程序使Z轴在0.5英寸到1英寸之间往返运动共200次。",
+  "gold_evidence": [
+    {
+      "source": "config__stepper-diagnostics_zh.pdf",
+      "text": "\n以下程序将测试Z轴配置是否设置正确。将该程序复制到您的~/emc2/nc_files目录中，并将其命名为TestZ.ngc或类似名\n称。将机床归零，使Z = 0.000位于工作台表面。加载并运行该程序。它将在0.5至1之间来回移动200次。如果您存在配\n置问题，则最终位置将不会与轴窗口所显示的数值一致为0.500。如需测试其他轴，只需在G0行中将Z替换为对应轴即可。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__stepper-diagnostics_zh.pdf\n可能丢失一个或多个脉冲。若电机发生堵转，则也可能是该轴的MAX_ACCELERATION或MAX_VELOCITY设置过高所致。以下程序将测试Z轴配置是否设置正确。将该程序复制到您的~/emc2/nc_files目录中，并将其命名为TestZ.ngc或类似名称。将机床归零，使Z = 0.000位于工作台表面。加载并运行该程序。它将在0.5至1之间来回移动200次。如果您存在配置问题，则最终位置将不\n\n【资料2】\n来源：config__ini-config_zh.pdf\n SPINDLES = 3 — 支持的主轴数量。该数值必须与传递给运动模块的 \"num_spindles\" 参数相匹配。• COORDINATES = X Y Z — 被控制轴的名称。仅 X、Y、Z、A、B、C、U、V、W 是有效名称。仅在 COORDINATES 中命名的轴才可在 G 代码中使用。 允许重复书写同一轴名（例如 e.g., X Y Y Z，适用于龙门式机床）。 对于常见的 'tri\n\n【资料3】\n来源：gcode__g-code_zh.pdf\nng Cycle• 如 Preliminary and In-Between Motion 小节所述的初步运动。• 将 Z 轴以当前 feed rate 移动至 Z 坐标位置。• Z 轴执行一次 rapid move 动作以清除 Z 轴。假设当前坐标位置为 (X1, Y2, Z3)，且前一行 NC 代码已被解释。这要求采用绝对距离模式（G90）和 OLD_Z 回退模式（G98），并要求执行一次 G\n\n【资料4】\n来源：gcode__g-code_zh.pdf\n现在假设您从(X0, Y0, Z0)而非从(X1, Y2, Z3)处执行第一个G81代码块。由于OLD_Z低于R值，其对运动本身不产生任何作用；但由于Z的初始值小于R中指定的值，因此在初步移动阶段将发生一次初始Z轴移动。由于该刀路从（X0，Y0，Z0）开始，解释器会添加初始 Z0 和 R1.8，并快速移动至该位置。在完成该初始 Z 轴移动后，重复功能的工作方式与示例 3 中相同，最终 Z 轴深度为\n\n【资料5】\n来源：config__stepconf_zh.pdf\n 文件 [SCALE] 设置的数值。此即每用户单位对应的步数。• “测试该轴” —此项将打开一个窗口，允许对每个轴分别进行测试。可在填完该轴全部信息后使用。‘Test this axis（测试此轴）’是一个基础测试器，仅输出步进和方向信号，用于尝试不同的加速度和速度值。重要为测试该轴，您必须手动启用该轴（若需如此）。若您的驱动器具有电荷泵，则必须将其旁路。 该轴测试不响应限位开关输入。请谨慎使用。\n【用户问题】\n用于测试Z轴配置的G代码程序TestZ.ngc中，Z轴的运动范围和次数是多少？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 412,
+      "text": "可能丢失一个或多个脉冲。若电机发生堵转，则也可能是该轴的MAX_ACCELERATION或MAX_VELOCITY设置过高所致。以下程序将测试Z轴配置是否设置正确。将该程序复制到您的~/emc2/nc_files目录中，并将其命名为TestZ.ngc或类似名称。将机床归零，使Z = 0.000位于工作台表面。加载并运行该程序。它将在0.5至1之间来回移动200次。如果您存在配置问题，则最终位置将不",
+      "document_id": 142,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7930637001991272,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 119,
+      "text": " SPINDLES = 3 — 支持的主轴数量。该数值必须与传递给运动模块的 \"num_spindles\" 参数相匹配。• COORDINATES = X Y Z — 被控制轴的名称。仅 X、Y、Z、A、B、C、U、V、W 是有效名称。仅在 COORDINATES 中命名的轴才可在 G 代码中使用。 允许重复书写同一轴名（例如 e.g., X Y Y Z，适用于龙门式机床）。 对于常见的 'tri",
+      "document_id": 137,
+      "chunk_index": 118,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7815732955932617,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 623,
+      "text": "ng Cycle• 如 Preliminary and In-Between Motion 小节所述的初步运动。• 将 Z 轴以当前 feed rate 移动至 Z 坐标位置。• Z 轴执行一次 rapid move 动作以清除 Z 轴。假设当前坐标位置为 (X1, Y2, Z3)，且前一行 NC 代码已被解释。这要求采用绝对距离模式（G90）和 OLD_Z 回退模式（G98），并要求执行一次 G",
+      "document_id": 144,
+      "chunk_index": 165,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7664914131164551,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 630,
+      "text": "现在假设您从(X0, Y0, Z0)而非从(X1, Y2, Z3)处执行第一个G81代码块。由于OLD_Z低于R值，其对运动本身不产生任何作用；但由于Z的初始值小于R中指定的值，因此在初步移动阶段将发生一次初始Z轴移动。由于该刀路从（X0，Y0，Z0）开始，解释器会添加初始 Z0 和 R1.8，并快速移动至该位置。在完成该初始 Z 轴移动后，重复功能的工作方式与示例 3 中相同，最终 Z 轴深度为",
+      "document_id": 144,
+      "chunk_index": 172,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.765519380569458,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 378,
+      "text": " 文件 [SCALE] 设置的数值。此即每用户单位对应的步数。• “测试该轴” —此项将打开一个窗口，允许对每个轴分别进行测试。可在填完该轴全部信息后使用。‘Test this axis（测试此轴）’是一个基础测试器，仅输出步进和方向信号，用于尝试不同的加速度和速度值。重要为测试该轴，您必须手动启用该轴（若需如此）。若您的驱动器具有电荷泵，则必须将其旁路。 该轴测试不响应限位开关输入。请谨慎使用。",
+      "document_id": 141,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7631406784057617,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.534099974203855,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "Z轴运动范围为0.5至1.0（单位：未明确，但依据上下文应为用户单位，如mm），来回移动200次。  \n【资料1】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-79a12f5e-2556-978d-8435-9955c289e454",
+    "choices": [
+      {
+        "message": {
+          "content": "Z轴运动范围为0.5至1.0（单位：未明确，但依据上下文应为用户单位，如mm），来回移动200次。  \n【资料1】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855951,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 952,
+      "completion_tokens": 42,
+      "prompt_tokens": 910,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 952,
+    "completion_tokens": 42,
+    "prompt_tokens": 910,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 1652.02280000085,
+  "finished_at": "2026-11-28 16:52:33"
+}

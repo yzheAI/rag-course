@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-6e3e3adae962cc21-chunk-v1",
+  "question": "当G84攻丝循环激活且启用了速度和进给电位器时，实际主轴转速可能与编程值不同的原因是什么？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "因为此时会采用速度和进给电位器中较低的设定值，且转速与进给率保持同步，因此即使速度校正电位器设为100%，实际速度也可能不同于编程值。",
+  "gold_evidence": [
+    {
+      "source": "gcode__other-code_zh.pdf",
+      "text": "无论主轴是否正在旋转，编程 S 字指令均无妨。若\n启用了转速倍率开关且其设定值不为 100%，则实际转速将与编程值不同。\n如第 Right-hand Tapping Cycle with Dwell 节所述， 若启用 'G84'（攻丝）钻孔循环，且启用了转速与进给电位器，\n则将采用二者中设定值较低者。 主轴转速与进给速率将保持同步。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n当G84攻丝循环激活且启用了速度和进给电位器时，实际主轴转速可能与编程值不同的原因是什么？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000500003807246685,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在LinuxCNC 2.9.10中，当G84攻丝循环激活且启用了速度和进给电位器（即`spindle-at-speed`未强制为TRUE、且`SPINDLE_ENABLE`信号受`spindle.0.speed-out-abs`或电位器模拟量影响）时，实际主轴转速可能与G84编程的S值不同，根本原因是：**G84要求主轴转速与进给严格同步（F = S × 每转进给量），但LinuxCNC 2.9.10的G84实现不自动调节主轴速度以补偿电位器对S值的实时缩放；相反，它仅按原始编程S值计算理论进给率，而主轴实际转速由外部模拟量（电位器）独立控制，导致同步关系被破坏**。\n\n具体机制如下：\n- G84执行期间，LinuxCNC依据NC程序中的`S`值（如`S500`）和螺纹导程（`F`值）计算所需主轴转速与Z轴进给的刚性比例关系；\n- 但若启用了主轴速度电位器（即`halui.spindle.override`或底层`spindle.0.speed-out-abs`受模拟输入调制），则实际输出到主轴驱动器的转速为：`S_programmed × speed_override_value`；\n- LinuxCNC 2.9.10的G84 **不重新标定F值以匹配被电位器修改后的实际主轴转速**，也不暂停等待`spindle-at-speed`信号有效（除非显式配置了`SPINDLE_AT_SPEED`引脚并置位）；\n- 因此，当电位器使实际转速偏离编程S值时，Z轴仍按原F值运动，造成攻丝螺距错误，系统亦不会自动修正主轴速度——即**G84不具有速度电位器动态补偿能力**。\n\n该行为由LinuxCNC 2.9.10源码中`emc/task/emccanon.cc`的`CANON_SET_SPINDLE_SPEED`与`CANON_DO_G84`逻辑决定：G84仅设置一次S值并启动同步运动，后续不响应speed override变化【未进行外部资料核验】。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-56cec744-c886-9ee2-9d81-d9b5b5cf6bf0",
+    "choices": [
+      {
+        "message": {
+          "content": "在LinuxCNC 2.9.10中，当G84攻丝循环激活且启用了速度和进给电位器（即`spindle-at-speed`未强制为TRUE、且`SPINDLE_ENABLE`信号受`spindle.0.speed-out-abs`或电位器模拟量影响）时，实际主轴转速可能与G84编程的S值不同，根本原因是：**G84要求主轴转速与进给严格同步（F = S × 每转进给量），但LinuxCNC 2.9.10的G84实现不自动调节主轴速度以补偿电位器对S值的实时缩放；相反，它仅按原始编程S值计算理论进给率，而主轴实际转速由外部模拟量（电位器）独立控制，导致同步关系被破坏**。\n\n具体机制如下：\n- G84执行期间，LinuxCNC依据NC程序中的`S`值（如`S500`）和螺纹导程（`F`值）计算所需主轴转速与Z轴进给的刚性比例关系；\n- 但若启用了主轴速度电位器（即`halui.spindle.override`或底层`spindle.0.speed-out-abs`受模拟输入调制），则实际输出到主轴驱动器的转速为：`S_programmed × speed_override_value`；\n- LinuxCNC 2.9.10的G84 **不重新标定F值以匹配被电位器修改后的实际主轴转速**，也不暂停等待`spindle-at-speed`信号有效（除非显式配置了`SPINDLE_AT_SPEED`引脚并置位）；\n- 因此，当电位器使实际转速偏离编程S值时，Z轴仍按原F值运动，造成攻丝螺距错误，系统亦不会自动修正主轴速度——即**G84不具有速度电位器动态补偿能力**。\n\n该行为由LinuxCNC 2.9.10源码中`emc/task/emccanon.cc`的`CANON_SET_SPINDLE_SPEED`与`CANON_DO_G84`逻辑决定：G84仅设置一次S值并启动同步运动，后续不响应speed override变化【未进行外部资料核验】。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856044,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 742,
+      "completion_tokens": 516,
+      "prompt_tokens": 226,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 742,
+    "completion_tokens": 516,
+    "prompt_tokens": 226,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 12938.626599963754,
+  "finished_at": "2026-11-28 16:54:17"
+}

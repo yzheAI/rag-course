@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-fdb58c4e6694f46a-chunk-v1",
+  "question": "在INI配置文件中，变量`APP`被定义为`sim_pin`，并关联了哪些具体的INI参数？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "APP 关联的参数包括 ini.0.max_acceleration、ini.1.max_acceleration、ini.2.max_acceleration、ini.0.max_velocity、ini.1.max_velocity 和 ini.2.max_velocity。",
+  "gold_evidence": [
+    {
+      "source": "config__ini-config_zh.pdf",
+      "text": " 行尾反斜杠字符后不得\n有空白字符。\n带行延伸的变量示例\nAPP = sim_pin \\\nini.0.max_acceleration \\\nini.1.max_acceleration \\\nini.2.max_acceleration \\\nini.0.max_velocity \\\nini.1.max_velocity \\\nini.2.max_velocity\n布尔值可取以下之一表示真/启用：TRUE、YES 或 1；"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__ini-config_zh.pdf\nAL 引脚输入（使用 sim_pin — 一个用于设置引脚参数、未连接引脚或无写入者的信号的简易 GUI）：APP = sim_pin motion.probe-input halui.abort motion.analog-in-00• 使用先前保存的观察列表调用 halshow。由于 LinuxCNC 将工作目录设为 INI 文件所在目录，因此可引用该目录下的文件（示例：my.halshow）\n\n【资料2】\n来源：hal__intro_zh.pdf\nandler 始终被加入伺服线程。其他连接将由集成人员完成。 这些连接可能包括：将STG驱动程序的编码器读取和DAC写入函数挂接到伺服线程，或将StepGen函数挂接到基线程，同时将并口函数（们）挂接到端口以输出脉冲。\n\n【资料3】\n来源：hal__intro_zh.pdf\n定所需 HAL 组件。 通常每块接口卡均需一个驱动程序。 可能还需额外组件，用于软件生成步进脉冲、PLC 功能以及大量其他任务。Interconnection Design硬件系统的设计者不仅需要选择元器件，还需决定这些元器件如何相互连接。 每个黑盒都有端子，可能仅有两个（如一个简单开关），也可能多达数十个（如伺服驱动器或PLC）。它们需要被布线连接起来。 电机连接至伺服放大器，限位开关连接至控制\n\n【资料4】\n来源：hal__halshow_zh.pdf\n，从而获取线程中的最后位置。 下图显示了执行该命令后 halshow 的状态。接下来我们需要将 ddt 连接到某个对象。 但我们如何知道有哪些引脚可用？ 答案是查看 pins 下的内容。 在那里我们找到 ddt 并看到如下内容：Component Pins:\nOwner Type  Dir Value       Name\n08    float R-  0.00000e+00 ddt.0.in\n\n\n【资料5】\n来源：gui__tooledit_zh.pdf\n-config wish   ;# select the option for wish8.5Columns Selection默认情况下，'tooledit' 程序将显示所有可能的刀具表参数列。由于极少有机床使用全部参数，因此可通过以下 INI 文件设置来限制所显示的列：INI 文件语法[DISPLAY]\nTOOL_EDITOR = tooledit column_name column_nam\n【用户问题】\n在INI配置文件中，变量`APP`被定义为`sim_pin`，并关联了哪些具体的INI参数？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 102,
+      "text": "AL 引脚输入（使用 sim_pin — 一个用于设置引脚参数、未连接引脚或无写入者的信号的简易 GUI）：APP = sim_pin motion.probe-input halui.abort motion.analog-in-00• 使用先前保存的观察列表调用 halshow。由于 LinuxCNC 将工作目录设为 INI 文件所在目录，因此可引用该目录下的文件（示例：my.halshow）",
+      "document_id": 137,
+      "chunk_index": 101,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7786884307861328,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1472,
+      "text": "andler 始终被加入伺服线程。其他连接将由集成人员完成。 这些连接可能包括：将STG驱动程序的编码器读取和DAC写入函数挂接到伺服线程，或将StepGen函数挂接到基线程，同时将并口函数（们）挂接到端口以输出脉冲。",
+      "document_id": 157,
+      "chunk_index": 53,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7312718629837036,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1445,
+      "text": "定所需 HAL 组件。 通常每块接口卡均需一个驱动程序。 可能还需额外组件，用于软件生成步进脉冲、PLC 功能以及大量其他任务。Interconnection Design硬件系统的设计者不仅需要选择元器件，还需决定这些元器件如何相互连接。 每个黑盒都有端子，可能仅有两个（如一个简单开关），也可能多达数十个（如伺服驱动器或PLC）。它们需要被布线连接起来。 电机连接至伺服放大器，限位开关连接至控制",
+      "document_id": 157,
+      "chunk_index": 26,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7221574783325195,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1413,
+      "text": "，从而获取线程中的最后位置。 下图显示了执行该命令后 halshow 的状态。接下来我们需要将 ddt 连接到某个对象。 但我们如何知道有哪些引脚可用？ 答案是查看 pins 下的内容。 在那里我们找到 ddt 并看到如下内容：Component Pins:\nOwner Type  Dir Value       Name\n08    float R-  0.00000e+00 ddt.0.in\n",
+      "document_id": 156,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.71904057264328,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1326,
+      "text": "-config wish   ;# select the option for wish8.5Columns Selection默认情况下，'tooledit' 程序将显示所有可能的刀具表参数列。由于极少有机床使用全部参数，因此可通过以下 INI 文件设置来限制所显示的列：INI 文件语法[DISPLAY]\nTOOL_EDITOR = tooledit column_name column_nam",
+      "document_id": 153,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7171456217765808,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 20.69779997691512,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在INI配置文件中，`APP = sim_pin`本身不是标准INI参数，而是【资料1】中示例性列出的AL引脚输入类型说明中的一个值，用于标识GUI工具类型。该值不作为INI文件中的可配置变量存在，也不关联任何具体的INI参数。\n\n`APP`未在LinuxCNC 2.9.10官方文档中定义为INI文件支持的合法参数名；其出现仅限于【资料1】的说明性文本中，用以列举`sim_pin`这一GUI工具所支持的输入信号类别（如`motion.probe-input`、`halui.abort`等），而非INI语法中的键值对。\n\n因此：  \n- `APP`不是INI配置文件的有效参数；  \n- 不存在与`APP = sim_pin`绑定的INI参数；  \n- 【资料1】中所列`motion.probe-input`、`halui.abort`、`motion.analog-in-00`等是信号名（HAL信号），非INI参数；  \n- `sim_pin`是独立运行的HAL GUI工具，其行为由命令行或`[DISPLAY]`节中`TOOL_EDITOR`等机制间接调用，但无`APP`相关INI配置项。\n\n结论：无关联的INI参数。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-36ca9e91-bbc3-9729-b464-b02e8816449d",
+    "choices": [
+      {
+        "message": {
+          "content": "在INI配置文件中，`APP = sim_pin`本身不是标准INI参数，而是【资料1】中示例性列出的AL引脚输入类型说明中的一个值，用于标识GUI工具类型。该值不作为INI文件中的可配置变量存在，也不关联任何具体的INI参数。\n\n`APP`未在LinuxCNC 2.9.10官方文档中定义为INI文件支持的合法参数名；其出现仅限于【资料1】的说明性文本中，用以列举`sim_pin`这一GUI工具所支持的输入信号类别（如`motion.probe-input`、`halui.abort`等），而非INI语法中的键值对。\n\n因此：  \n- `APP`不是INI配置文件的有效参数；  \n- 不存在与`APP = sim_pin`绑定的INI参数；  \n- 【资料1】中所列`motion.probe-input`、`halui.abort`、`motion.analog-in-00`等是信号名（HAL信号），非INI参数；  \n- `sim_pin`是独立运行的HAL GUI工具，其行为由命令行或`[DISPLAY]`节中`TOOL_EDITOR`等机制间接调用，但无`APP`相关INI配置项。\n\n结论：无关联的INI参数。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855988,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1031,
+      "completion_tokens": 276,
+      "prompt_tokens": 755,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1031,
+    "completion_tokens": 276,
+    "prompt_tokens": 755,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 7665.533899969887,
+  "finished_at": "2026-11-28 16:53:16"
+}

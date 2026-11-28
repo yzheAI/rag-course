@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-8c24e5a7c7742cb1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 1319,
+      "text": "asma)。Videos on YouTube以下是展示 GMOCCAPY 实际运行效果的一系列视频。 遗憾的是，这些视频并未展示 GMOCCAPY 的最新版本，但其使用方式与当前版本仍完全一致。 我将尽快更新这些视频。Basic UsageSimulated Jog WheelsSettings PageSimulated Hardware ButtonUser TabsTool Measure",
+      "document_id": 152,
+      "chunk_index": 169,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.738845944404602,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1209,
+      "text": " gmoccapy.log若未设置 LOG_FILE，则日志将写入 $HOME/<base_log_name>.log。HAL PinsGMOCCAPY 导出若干 HAL 引脚，以便响应硬件设备。 其目标是获得一种可在工具车间操作的图形用户界面，完全或大部分无需鼠标或键盘。注意您必须在您的 postgui.hal 文件中完成所有到 GMOCCAPY 引脚的连接。 当 GMOCCAPY 启动时，它会",
+      "document_id": 152,
+      "chunk_index": 59,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7347934246063232,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1259,
+      "text": "tion.tooloffset.x\nnet tooloffset-z gmoccapy.tooloffset-z <= motion.tooloffset.z重要请注意，GMOCCAPY 会自行负责更新偏置，在每次换刀后发送一个 G43，但在自动模式下除外！ 因此，编写程序时，您有责任在每次换刀后包含一个 G43！Auto Tool MeasurementGMOCCAPY 提供集成式自动刀具测量功",
+      "document_id": 152,
+      "chunk_index": 109,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7306643724441528,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1160,
+      "text": "储设备安装。 这使您能够通过常规 Debian 软件包接收更新。在链接：gmoccapy_release_notes.txt[发行说明]（即变更列表）中，您可以追踪最新的错误修复和功能更新。您将看到与以下类似的界面（具体设计可能因您的配置而异）：Basic Configuration• '-user_mode'：如果设置该选项，则设置按钮将被禁用，从而防止普通机床操作员编辑机床设置。• '-log",
+      "document_id": 152,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7305011749267578,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 40,
+      "text": "时不加载任何文件。 GMOCCAPY 不会使用此设置，因其在设置页面中提供了对应选项。• EDITOR = gedit — 在 AXIS 菜单中选择“文件 > 编辑”以编辑 G 代码时所使用的编辑器。必须为此菜单项进行配置才能使其生效。 另一个有效条目是 gnome-terminal -e vim。 此条目不适用于 GMOCCAPY，因为 GMOCCAPY 具有集成编辑器。• TOOL_EDITO",
+      "document_id": 137,
+      "chunk_index": 39,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7261269092559814,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 70.28169999830425
+}

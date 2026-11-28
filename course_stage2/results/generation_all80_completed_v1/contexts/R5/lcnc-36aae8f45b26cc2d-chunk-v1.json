@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-36aae8f45b26cc2d-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 592,
+      "text": "Radius Format Arcs \n以半径格式编程接近整圆或接近半圆的圆弧并非良好实践，因为端点位置的微小变动会导致圆心位置（进而导致圆弧中\n点位置）发生大得多的变化。这种放大效应十分显著，以至于数值中的舍入误差即可导致超差切削。例如，一段 180\ndegree 圆弧的端点发生 1% 位移，将导致圆弧上 90 degrees 点发生 7% 位移。接近整圆的情况更糟。",
+      "document_id": 144,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 57.47881383592498,
+      "source": "bm25",
+      "rerank_score": 7.816884517669678
+    },
+    {
+      "chunk_id": 593,
+      "text": "接近整圆的情况更糟。其他尺寸的圆弧\n（范围从极小到 165 degrees 或 195 到 345 degrees）是 OK。\n在半径格式中，需指定所选平面内圆弧终点的坐标以及圆弧的半径。 程序‘G2’的‘axes’指令使用‘R-’（或用\n‘G3’代替‘G2’）。R表示半径。各轴字均为可选项，但所选平面内的两个轴字中至少须使用一个。R数值即为半径。",
+      "document_id": 144,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 48.18298693339067,
+      "source": "bm25",
+      "rerank_score": 5.804959774017334
+    },
+    {
+      "chunk_id": 1194,
+      "text": "\n在加载新 G 代码程序，或检查需多少工件偏置才能使 G 代码程序处于机床行程限位范围内时，此功能十分有用。 若无\n需此功能，可将其关闭。\n• '显示速度' — 有时显示速度有助于了解机床运行速度与其设计速度的接近程度。可依需禁用。\n• '显示剩余距离' — 运行未知 G 代码程序首次运行时，'剩余距离' 是一项非常实用的信息。\n结合快速倍率和进给率倍率控制，可避免意外的刀具及机床损坏。",
+      "document_id": 151,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.131590586120478,
+      "source": "bm25",
+      "rerank_score": 1.4315576553344727
+    },
+    {
+      "chunk_id": 1105,
+      "text": " 虽然允许在数字中间插入空白字符，但并无必要这样做。\n使用圆心格式圆弧 圆心格式圆弧（使用 'I- J- K-' 而非 'R-'）的行为比 R 格式圆弧更一致，尤其在包含角接近 180 或 \n360 degrees 时。\n使用序言（Preamble）设置模态组\n当您的程序正确执行依赖于模态设置时，请务必在零件程序开头设置这些模态。模态设置可能从先前的程序或MDI命令\n中继承下来。",
+      "document_id": 149,
+      "chunk_index": 130,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 39.72498917698282,
+      "source": "bm25",
+      "rerank_score": 0.8995840549468994
+    },
+    {
+      "chunk_id": 995,
+      "text": "以包含前导零或尾随零方式书写的数字，在被读取时其值与省略这些额外零时相同。\n在 RS274/NGC 中用于特定用途的数字通常被限制在某个有限值集合内，或限制在某个取值范围内。在许多用法中，十\n进制数必须接近整数；这包括索引值（例如参数索引和刀库槽号）、M 代码以及乘以十后的 G 代码。一个本意表示整数\n的十进制数，若其与某个整数值之差的绝对值不超过 0.0001，则视为足够接近。",
+      "document_id": 149,
+      "chunk_index": 20,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.328045402729536,
+      "source": "bm25",
+      "rerank_score": 0.4902830421924591
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 593,
+      "text": "接近整圆的情况更糟。其他尺寸的圆弧\n（范围从极小到 165 degrees 或 195 到 345 degrees）是 OK。\n在半径格式中，需指定所选平面内圆弧终点的坐标以及圆弧的半径。 程序‘G2’的‘axes’指令使用‘R-’（或用\n‘G3’代替‘G2’）。R表示半径。各轴字均为可选项，但所选平面内的两个轴字中至少须使用一个。R数值即为半径。",
+      "document_id": 144,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 48.18298693339067,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 592,
+      "text": "Radius Format Arcs \n以半径格式编程接近整圆或接近半圆的圆弧并非良好实践，因为端点位置的微小变动会导致圆心位置（进而导致圆弧中\n点位置）发生大得多的变化。这种放大效应十分显著，以至于数值中的舍入误差即可导致超差切削。例如，一段 180\ndegree 圆弧的端点发生 1% 位移，将导致圆弧上 90 degrees 点发生 7% 位移。接近整圆的情况更糟。",
+      "document_id": 144,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 57.47881383592498,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 580,
+      "text": "Center Format Arcs \n圆心格式圆弧比半径格式圆弧更精确，且为推荐使用的格式。\n圆弧终点位置以及当前点至圆弧中心的偏移量，共同用于编程小于整圆的圆弧。允许圆弧终点与当前点位置相同。\n使用当前坐标位置到圆弧中心的偏移量，以及可选的旋转圈数，来编程整圆。",
+      "document_id": 144,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 50.19446923740211,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1105,
+      "text": " 虽然允许在数字中间插入空白字符，但并无必要这样做。\n使用圆心格式圆弧 圆心格式圆弧（使用 'I- J- K-' 而非 'R-'）的行为比 R 格式圆弧更一致，尤其在包含角接近 180 或 \n360 degrees 时。\n使用序言（Preamble）设置模态组\n当您的程序正确执行依赖于模态设置时，请务必在零件程序开头设置这些模态。模态设置可能从先前的程序或MDI命令\n中继承下来。",
+      "document_id": 149,
+      "chunk_index": 130,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 39.72498917698282,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 594,
+      "text": "R数值即为半径。\n正值半径表示圆弧转过的角度小于180 degrees，而负值半径则表示转过的角度大于180 degrees。若圆弧为螺旋形，则\n还需指定圆弧终点在平行于螺旋轴的坐标轴上的值。\n• 所选平面的两个轴字均被省略\n• 圆弧终点与当前点相同。",
+      "document_id": 144,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.987464180990877,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 581,
+      "text": "\n使用当前坐标位置到圆弧中心的偏移量，以及可选的旋转圈数，来编程整圆。\n在编程圆弧时，若英寸单位下小数位数少于 4 位（即 0.0000），或毫米单位下小数位数少于 3 位（即 0.000），则可能\n因舍入而产生误差。\n增量式圆弧距离模式\n圆弧中心偏置是从圆弧起点起算的相对距离。 增量式圆弧距离模式为默认模式。\n对于小于360 degrees的圆弧，必须编程一个或多个轴字和一个或多个偏置。",
+      "document_id": 144,
+      "chunk_index": 23,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.39948004954714,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 576,
+      "text": " 如果圆弧为圆形，则其位于一个平行于所选平面的平面内。\n要编程一个螺旋线，需包含垂直于圆弧所在平面的轴字，例如，若在 'G17' 平面内，则需包含一个 'Z' 字。这将使 'Z' 轴\n在执行圆形 'XY' 运动的同时移动至所编程的值。\n若要编程超过一整圈的圆弧，需使用‘P’字词，指定整圈数加上所编程的圆弧角度。‘P’字词必须为整数。",
+      "document_id": 144,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.13182198322644,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 985,
+      "text": " 表示轴名称的字母在无对应轴的机床上无效。\n词语及其含义\n字母\n含义\nA\n机床的A轴\nB\n机床的B轴\nC\n机床的C轴\nD\n刀具半径补偿号\nF\n进给率\nG\n通用功能（参见表 G-code Modal Groups）\nH\n刀具长度偏置索引\nI\n圆弧及 G87 固定循环中的X轴偏置\nJ\n圆弧及 G87 固定循环中的Y轴偏置\nK\n圆弧及 G87 固定循环中的Z轴偏置。",
+      "document_id": 149,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.666265805246983,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 995,
+      "text": "以包含前导零或尾随零方式书写的数字，在被读取时其值与省略这些额外零时相同。\n在 RS274/NGC 中用于特定用途的数字通常被限制在某个有限值集合内，或限制在某个取值范围内。在许多用法中，十\n进制数必须接近整数；这包括索引值（例如参数索引和刀库槽号）、M 代码以及乘以十后的 G 代码。一个本意表示整数\n的十进制数，若其与某个整数值之差的绝对值不超过 0.0001，则视为足够接近。",
+      "document_id": 149,
+      "chunk_index": 20,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.328045402729536,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 586,
+      "text": "Center Format Examples \n手工计算圆弧有时较为困难。一种方法是使用 CAD 软件绘制圆弧以获取坐标和偏移量。 请注意上文提到的公差，您可\n能需要调整 CAD 软件的精度以获得所需结果。另一种方法是使用公式计算坐标和偏移量。如以下图示所示，可由当前位\n置、终点位置和圆弧中心构成一个三角形。\n在下图中，您可以看到起始位置为 X0 Y0，结束位置为 X1 Y1。",
+      "document_id": 144,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7327753305435181,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 583,
+      "text": "\n对于小于360 degrees的圆弧，必须编程指定一个或多个轴字以及'both'偏置。\n编程完整圆时不得提供轴字，并且必须同时给出两个偏置。 'P' 字的默认值为 1，是可选项。\n有关“绝对圆弧距离模式”的更多信息，请参见 G90.1 小节。\n• 未使用F字设定进给率。\n• 未编程任何偏置。",
+      "document_id": 144,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.72967928647995,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1194,
+      "text": "\n在加载新 G 代码程序，或检查需多少工件偏置才能使 G 代码程序处于机床行程限位范围内时，此功能十分有用。 若无\n需此功能，可将其关闭。\n• '显示速度' — 有时显示速度有助于了解机床运行速度与其设计速度的接近程度。可依需禁用。\n• '显示剩余距离' — 运行未知 G 代码程序首次运行时，'剩余距离' 是一项非常实用的信息。\n结合快速倍率和进给率倍率控制，可避免意外的刀具及机床损坏。",
+      "document_id": 151,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.131590586120478,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 582,
+      "text": "\n对于小于360 degrees的圆弧，必须编程一个或多个轴字和一个或多个偏置。\n完整圆弧插补必须编程无轴字且至少一个偏置。 'P' 字默认为 1，为可选项。\n有关“增量圆弧距离模式”的更多信息，请参见 G91.1 节。\n绝对圆弧距离模式 圆弧中心偏移量是从当前0位置到该轴的绝对距离。\n对于小于360 degrees的圆弧，必须编程指定一个或多个轴字以及'both'偏置。",
+      "document_id": 144,
+      "chunk_index": 24,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7247340679168701,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 585,
+      "text": "\n• 当圆弧投影至所选平面时，当前点至圆心的距离与终点至圆心的距离之差大于（.05 inch/.5 mm）\n或（（.0005 inch/.005mm）且.1%倍半径）。\n解读错误信息“圆弧终点半径与圆弧起点半径不同：”\n• 'start' — 当前位置\n• 'center' — 使用i、j或k字计算得出的中心位置\n• 'end' — 编程设定的终点\n• 'r1' — 从起点到中心的半径\n• 'r2' — 从终点到中心的半径",
+      "document_id": 144,
+      "chunk_index": 27,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.680050435721455,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 579,
+      "text": "\n如果启用了刀具半径补偿，则运动轨迹将不同于上文；请参阅Cutter Compensation章节。\n圆弧中心为绝对坐标或相对坐标，具体取决于G90.1 or G91.1的设置。",
+      "document_id": 144,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7103430032730103,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 451,
+      "text": "\n如果您的最大抖动数值小于约15-20 µs（15000-20000 ns），则该计算机在使用软件步进时应能获得非常理想的结果。\n如果最大延迟接近30-50 µs，则仍可获得良好结果，但您的最大步进速率可能略显不足，尤其是在使用微步进或螺距极\n细的丝杠时。如果数值达到100 µs或更高（100,000 ns），则该PC并不适合作为软件步进的候选设备。",
+      "document_id": 141,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.70017282746712,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 64,
+      "text": "\n注意\n如果INI文件中未包含[DISPLAY]GEOMETRY，则由[DISPLAY]DISPLAY GUI程序提供默认值（通常为\"XYZABCUVW\"）。\n• ARCDIVISION = 64 - 设定圆弧预览的质量。\n圆弧通过将其划分为若干直线段进行预览；半圆被划分为 ARCDIVISION 段。 较大的值可提供更精确的预览，但加载时\n间更长，且导致显示响应更迟钝。",
+      "document_id": 137,
+      "chunk_index": 63,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7058988213539124,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1126,
+      "text": "该数值仅在启用此刀具的刀具补偿时使用。 若补偿期间的编程路径为被切材料边缘，则该值\n应为表示刀具实测直径的正实数。 若补偿期间的编程路径为名义直径刀具的路径， 则该值应为一个很小的数（可正可负\n，但接近零），仅表示刀具实测直径与名义直径之间的差值。 若某刀具未使用刀具补偿，则该列中填写任何数值均无影\n响。\n‘注释’列可选地用于描述刀具。任何类型的描述均可接受。 此列仅为便于人工阅读而设。",
+      "document_id": 150,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.27766504525363,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 701,
+      "text": "\n• 距离计算基于循环起始位置，正值表示朝向该点的方向。\n• 轮廓中的圆角和倒角。\n可在轮廓中添加圆角或倒角，详见gcode:g71-g72以获取更多细节。\n• 未用Q中给出的编号定义子程序。\n• 轮廓中给出的路径在Z或X方向上非单调。\n• 未使用gcode:g17-g19.1选择ZX平面。",
+      "document_id": 144,
+      "chunk_index": 143,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7030442953109741,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 93,
+      "text": "\n搜索过程中找到的第一个可执行 M1xx 将被用于每个 M1xx。\n注意\nUSER_M_PATH 目录的最大数量在编译时定义（典型值：USER_DEFINED_FUNCTION_MAX_DIRS == 5）。\n• INI_VARS = 1（默认值：1）+\n允许 G 代码程序使用格式 #<_ini[section]name> 从 INI 文件中读取数值。 参见 G-code Parameters。",
+      "document_id": 137,
+      "chunk_index": 92,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.265167858171278,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 233.40359999565408
+}

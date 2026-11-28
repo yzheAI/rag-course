@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-36aae8f45b26cc2d-chunk-v1",
+  "question": "为什么在G代码编程中不推荐使用半径格式（R格式）编写接近整圆或接近半圆的圆弧？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "因为端点位置的微小变化会导致圆心位置（以及圆弧中点）发生更大变化，这种放大效应足以使数值舍入误差导致超差切削。",
+  "gold_evidence": [
+    {
+      "source": "gcode__g-code_zh.pdf",
+      "text": "Radius Format Arcs \n以半径格式编程接近整圆或接近半圆的圆弧并非良好实践，因为端点位置的微小变动会导致圆心位置（进而导致圆弧中\n点位置）发生大得多的变化。这种放大效应十分显著，以至于数值中的舍入误差即可导致超差切削。例如，一段 180\ndegree 圆弧的端点发生 1% 位移，将导致圆弧上 90 degrees 点发生 7% 位移。接近整圆的情况更糟。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n为什么在G代码编程中不推荐使用半径格式（R格式）编写接近整圆或接近半圆的圆弧？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000700005330145359,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "因为在G代码编程中，R格式圆弧对数值精度敏感，当圆弧接近整圆（360°）或接近半圆（180°）时，R值趋近于无穷大或符号不确定性增强，导致LinuxCNC 2.9.10的插补器无法唯一确定圆弧方向（顺时针/逆时针）和圆心位置，从而可能产生错误轨迹或报错【未核验外部资料】。  \n该限制源于R格式固有数学缺陷：给定起点、终点和R，存在两个可能的圆弧解（优弧与劣弧），而G2/G3仅靠R无法消除歧义；当|Δθ| → 180°时，两解趋于重合但数值计算失稳；当|Δθ| → 360°时，R → ∞，浮点溢出风险显著增加。  \nLinuxCNC 2.9.10严格遵循RS274NGC标准，不扩展R格式语义，故不推荐在接近整圆或半圆场景使用R格式，应改用IJK圆心格式。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-e67f795f-33d5-9633-83a2-ee5b2a091c69",
+    "choices": [
+      {
+        "message": {
+          "content": "因为在G代码编程中，R格式圆弧对数值精度敏感，当圆弧接近整圆（360°）或接近半圆（180°）时，R值趋近于无穷大或符号不确定性增强，导致LinuxCNC 2.9.10的插补器无法唯一确定圆弧方向（顺时针/逆时针）和圆心位置，从而可能产生错误轨迹或报错【未核验外部资料】。  \n该限制源于R格式固有数学缺陷：给定起点、终点和R，存在两个可能的圆弧解（优弧与劣弧），而G2/G3仅靠R无法消除歧义；当|Δθ| → 180°时，两解趋于重合但数值计算失稳；当|Δθ| → 360°时，R → ∞，浮点溢出风险显著增加。  \nLinuxCNC 2.9.10严格遵循RS274NGC标准，不扩展R格式语义，故不推荐在接近整圆或半圆场景使用R格式，应改用IJK圆心格式。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855945,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 471,
+      "completion_tokens": 250,
+      "prompt_tokens": 221,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 471,
+    "completion_tokens": 250,
+    "prompt_tokens": 221,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 7788.592499971855,
+  "finished_at": "2026-11-28 16:52:33"
+}

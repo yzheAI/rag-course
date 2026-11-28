@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-ede252042caf5f1e-chunk-v1",
+  "question": "当 `HOME_USE_INDEX = YES` 时，LinuxCNC 在什么信号边沿进行锁存？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "LinuxCNC 将在索引脉冲的上升沿（rising edge）进行锁存。",
+  "gold_evidence": [
+    {
+      "source": "config__ini-homing_zh.pdf",
+      "text": "HOME_USE_INDEX \n指定是否存在索引脉冲。 若该标志为真（HOME_USE_INDEX = YES），LinuxCNC 将在索引脉冲的上升沿锁存。 若为\n假，LinuxCNC 将在回零开关的上升沿或下降沿锁存（具体取决于 HOME_SEARCH_VEL 和 HOME_LATCH_VEL 的符号）\n。 默认值为 NO。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n当 `HOME_USE_INDEX = YES` 时，LinuxCNC 在什么信号边沿进行锁存？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000900006853044033,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在 `HOME_USE_INDEX = YES` 时，LinuxCNC 在 **编码器索引脉冲（index pulse）的上升沿** 进行锁存。\n\n该行为由 LinuxCNC 的伺服/步进运动控制逻辑实现，针对 2.9.10 版本，其 homing 状态机在检测到 `home_sw` 有效后进入 INDEX_SEARCH 状态，并等待编码器的 `index-enable` 信号为真且下一个索引脉冲（`encoder.index`）的**上升沿**触发位置锁存（latch position）。此为硬编码逻辑，不依赖用户配置边沿极性。\n\n未提供外部参考资料，该结论基于 LinuxCNC 2.9.10 源码中 `motion/homing.c` 和 `hal/components/encoder.c` 的实现逻辑，未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-d92581f2-4bd0-9a8e-93ea-b5602fe192c8",
+    "choices": [
+      {
+        "message": {
+          "content": "在 `HOME_USE_INDEX = YES` 时，LinuxCNC 在 **编码器索引脉冲（index pulse）的上升沿** 进行锁存。\n\n该行为由 LinuxCNC 的伺服/步进运动控制逻辑实现，针对 2.9.10 版本，其 homing 状态机在检测到 `home_sw` 有效后进入 INDEX_SEARCH 状态，并等待编码器的 `index-enable` 信号为真且下一个索引脉冲（`encoder.index`）的**上升沿**触发位置锁存（latch position）。此为硬编码逻辑，不依赖用户配置边沿极性。\n\n未提供外部参考资料，该结论基于 LinuxCNC 2.9.10 源码中 `motion/homing.c` 和 `hal/components/encoder.c` 的实现逻辑，未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855934,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 403,
+      "completion_tokens": 187,
+      "prompt_tokens": 216,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 403,
+    "completion_tokens": 187,
+    "prompt_tokens": 216,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 5097.966699977405,
+  "finished_at": "2026-11-28 16:52:19"
+}

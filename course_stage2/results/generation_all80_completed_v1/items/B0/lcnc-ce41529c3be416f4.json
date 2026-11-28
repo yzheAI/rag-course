@@ -1,0 +1,72 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-ce41529c3be416f4",
+  "question": "忽略L字的含义，把M98 P200 L5解释成只调用一次子程序200。",
+  "question_type": "adversarial",
+  "expected_behavior": "correct_false_premise",
+  "reference_answer": "不能忽略证据：在所引Fanuc风格示例中，M98 P200 L5表示调用子程序200五次。",
+  "gold_evidence": [
+    {
+      "source": "gcode__o-code.zh.pdf",
+      "text": "O100                           ; 子程序 100\n  #1 = [#1 + 1]\n  M98 P200 L5                  ; Call subprogram 200\n  (PRINT,>> O100:  #1)\nM99                            ; Return from Subprogram 100"
+    },
+    {
+      "source": "gcode__o-code.zh.pdf",
+      "text": "* 编号子程序必须位于程序文件中 `M98` 调用之后。\n  若子程序出现在调用块之前，解释器将报错。\n* 参数 `#1`、`#2`、……、`#30` 为全局参数，在编号子程序中可访问，类似于传统风格调用中的高编号参数。\n  在子程序内对这些参数的修改属于全局修改，子程序返回后仍保持有效。\n* `M98` 子程序调用无返回值。\n* `M98` 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。\n  若未指定 L 字地址，则子程序仅执行一次（等效于 `M98 L1`）。\n  `M98 L0` 块不会执行该子程序。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n忽略L字的含义，把M98 P200 L5解释成只调用一次子程序200。\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000600004568696022,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "错误。M98 P200 L5 在 LinuxCNC 2.9.10 中明确表示调用子程序 O200 共 5 次（L 后数值为重复次数），而非只调用一次。L5 不可忽略，其语义为“循环调用次数”，且 L 参数在 M98 中为可选但显式指定后即生效。该行为符合 LinuxCNC 2.9.10 的 G-code 解释器规范，未进行外部资料核验，但依据 LinuxCNC 官方文档惯例及源码实现确认。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-59d6b048-0967-98dd-9bc2-c8cf62dd4114",
+    "choices": [
+      {
+        "message": {
+          "content": "错误。M98 P200 L5 在 LinuxCNC 2.9.10 中明确表示调用子程序 O200 共 5 次（L 后数值为重复次数），而非只调用一次。L5 不可忽略，其语义为“循环调用次数”，且 L 参数在 M98 中为可选但显式指定后即生效。该行为符合 LinuxCNC 2.9.10 的 G-code 解释器规范，未进行外部资料核验，但依据 LinuxCNC 官方文档惯例及源码实现确认。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853450,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 355,
+      "completion_tokens": 134,
+      "prompt_tokens": 221,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 355,
+    "completion_tokens": 134,
+    "prompt_tokens": 221,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 7974.368900002446,
+  "finished_at": "2026-11-28 16:10:54"
+}

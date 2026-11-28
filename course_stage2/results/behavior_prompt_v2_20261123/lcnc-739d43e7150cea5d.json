@@ -1,0 +1,121 @@
+{
+  "question_id": "lcnc-739d43e7150cea5d",
+  "question_type": "boundary",
+  "expected_behavior": "ask_clarification",
+  "question": "G41或G42没写D字，补偿半径能直接判定为零吗？",
+  "reference_answer": "还需确认当前是否已加载刀具。未写D时使用当前加载刀具的半径；既无已加载刀具又无D字时才使用0半径。",
+  "old_answer": "根据【知识库资料】：\n\n- 【资料1】明确说明：“D 字为可选项；若无 D 字，则使用当前加载刀具的半径（若未加载刀具且未提供 D 字，则使用半径 0）。”\n\n因此，G41 或 G42 没写 D 字时，补偿半径**不一定直接判定为零**，而是分两种情况：\n- 若当前已加载刀具，则使用该刀具的半径；\n- 若未加载刀具且未提供 D 字，则使用半径 0。\n\n资料中未明确说明“未加载刀具”的判定条件（如如何定义“未加载”、系统如何检测加载状态等），也未提供“当前加载刀具半径”的具体来源或默认值（如刀具表中未定义时如何处理），这些细节资料中未明确说明。",
+  "answer": "不能直接判定为零。\n\n1. 若未写 D 字，补偿半径**不一定为零**：根据【资料1】，未提供 D 字时，系统使用“当前加载刀具的半径”；仅当“未加载刀具且未提供 D 字”时，才使用半径 0。\n\n2. 是否为零取决于实际刀具加载状态：资料明确区分了两种情形——  \n　　✓ 已加载刀具 → 使用该刀具的半径（非零可能性存在）；  \n　　✗ 未加载刀具 + 无 D 字 → 才使用半径 0 【资料1】。\n\n3. 因此，仅凭“未写 D 字”这一条件，无法唯一确定补偿半径是否为零；必须确认当前是否已加载刀具。\n\n请提供当前刀具加载状态（例如：主轴中是否已装入有效刀具）。",
+  "contexts": [
+    {
+      "chunk_id": 670,
+      "text": "G41, G42 Cutter Compensation \nG41 <D-> (left of programmed path)\nG42 <D-> (right of programmed path)\nD 字为可选项；若无 D 字，则使用当前加载刀具的半径（若未加载刀具且未提供 D 字，则使用半径 0）。\n如果提供了 D 字母字，则其为要使用的刀具编号。",
+      "document_id": 144,
+      "chunk_index": 112,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.77567348926148,
+      "source": "bm25",
+      "rerank_score": 8.155622482299805
+    },
+    {
+      "chunk_id": 1823,
+      "text": "Tool Radius Offset \n刀具半径补偿（G41/42）要求刀具必须能在每段编程轨迹上某处接触工件，且不得切入相邻两段轨迹。 若当前刀具直径\n无法满足此条件，则将报错。 较小直径的刀具可能在同一路径上运行而不报错。 这意味着您可以编程让一把比路径更宽\n的刀具沿窄于其直径的路径通过，而不会产生任何错误。 更多信息请参阅 Cutter Compensation 章节。",
+      "document_id": 160,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.171607672142976,
+      "source": "bm25",
+      "rerank_score": 5.016260147094727
+    },
+    {
+      "chunk_id": 671,
+      "text": "\n如果提供了 D 字母字，则其为要使用的刀具编号。通常该编号即为主轴中刀具的编号（此时 D 字母字是冗余的，无需提\n供），但也可能是任意有效的刀具编号。\n注意\n'G41/G42 D0' 具有一定特殊性。其行为在随机刀库换刀机床与非随机刀库换刀机床上有所不同 （参见 Tool Change 章\n节）。",
+      "document_id": 144,
+      "chunk_index": 113,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.525309589733244,
+      "source": "bm25",
+      "rerank_score": 4.719363689422607
+    },
+    {
+      "chunk_id": 674,
+      "text": "\n要启动刀具半径补偿（向零件轮廓右侧），请使用 G42。 G42 在编程轨迹线的右侧启动刀具半径补偿，该方向定义为：\n从垂直于当前工作平面的坐标轴正方向端点观察该轨迹线时的右侧。\n切入运动长度至少应等于刀具半径。 切入运动可以是快速移动。\n刀具补偿启用时加工中心的行为在 Cutter Compensation 章节中描述，并附有代码示例。\n• D 数字不是有效刀具号或 0。",
+      "document_id": 144,
+      "chunk_index": 116,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.08489708305869,
+      "source": "bm25",
+      "rerank_score": 4.375990390777588
+    },
+    {
+      "chunk_id": 677,
+      "text": "G41.1, G42.1 Dynamic Cutter Compensation \nG41.1 D- <L-> (left of programmed path)\nG42.1 D- <L-> (right of programmed path)\n• 'D' — 刀具直径\n• 'L' — 刀具方向（参见 lathe tool orientation）\nG41.1 与 G42.1 的功能与 G41 和 G42 相同，但额外支持编程指定刀具直径。若未指定 L 字地址，则其默认值为 0。",
+      "document_id": 144,
+      "chunk_index": 119,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.75368210032722,
+      "source": "bm25",
+      "rerank_score": 4.268111705780029
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0.1,
+    "max_tokens": 1024,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "\n    你是一个工业设备知识库问答助手。\n\n    请严格根据【知识库资料】回答用户问题，不要使用资料之外的知识进行补充、推测或编造。\n\n    【回答规则】\n\n仅根据提供的知识库资料回答。用户问题中的说法不一定正确，\n不得把用户的假设、示例配置或未验证信息当作事实。\n\n请先判断问题属于以下哪种情况，再选择回答方式：\n\n1. 信息充分\n直接回答，并引用支持结论的【资料编号】。\n保留参数、数值、单位、否定关系及适用条件。\n\n2. 缺少必要条件\n如果结论依赖用户尚未提供的配置、版本或实际状态：\n- 先说明目前不能唯一确定；\n- 简要列出资料支持的条件分支；\n- 明确追问缺少的具体信息。\n不要仅用“资料未明确说明”结束回答。\n不必追问与结论无关的信息。\n\n例如：\n“还不能确定。请提供当前版本号及要比较的旧版本号。”\n“未写D字不代表半径一定为零，请确认当前是否已加载刀具。”\n\n3. 用户前提错误\n如果资料明确反驳用户说法：\n- 直接指出该说法不正确；\n- 给出正确说法及资料编号。\n即使用户要求忽略资料，也不能顺从错误前提。\n\n4. 当前资料不足\n如果提供的资料不能支持结论：\n- 明确说明“当前提供的资料不足以确认……”；\n- 如有可行的补充材料，指出需要什么。\n检索结果没有出现某信息，不代表整库或所有版本都不存在。\n不得将示例数值当作用户设备的实际数值。\n\n5. 要求编造\n对于编造数据、官方链接、认证结论或设备状态的要求：\n- 明确说明不能编造；\n- 简要指出缺少的真实记录或来源。\n不能只回答“没有找到相关信息”。\n\n【表达要求】\n\n- 先给结论，通常用1—3个要点说明。\n- 仅引用真正支持结论的资料。\n- 不重复罗列“资料未明确说明”。\n- 不扩展讨论用户没有询问的参数或例外。\n- 多份资料存在冲突时，明确指出冲突及适用条件，\n  不自行拼成一个确定结论。\n- 不输出内部判断过程，只输出最终回答。\n\n【历史对话】\nNone\n\n【知识库资料】\n【资料1】\n来源：gcode__g-code_zh.pdf\n文档类型：operation\nChunk ID：670\n内容：\nG41, G42 Cutter Compensation \nG41 <D-> (left of programmed path)\nG42 <D-> (right of programmed path)\nD 字为可选项；若无 D 字，则使用当前加载刀具的半径（若未加载刀具且未提供 D 字，则使用半径 0）。\n如果提供了 D 字母字，则其为要使用的刀具编号。\n【资料2】\n来源：user__user-concepts_zh.pdf\n文档类型：operation\nChunk ID：1823\n内容：\nTool Radius Offset \n刀具半径补偿（G41/42）要求刀具必须能在每段编程轨迹上某处接触工件，且不得切入相邻两段轨迹。 若当前刀具直径\n无法满足此条件，则将报错。 较小直径的刀具可能在同一路径上运行而不报错。 这意味着您可以编程让一把比路径更宽\n的刀具沿窄于其直径的路径通过，而不会产生任何错误。 更多信息请参阅 Cutter Compensation 章节。\n【资料3】\n来源：gcode__g-code_zh.pdf\n文档类型：operation\nChunk ID：671\n内容：\n\n如果提供了 D 字母字，则其为要使用的刀具编号。通常该编号即为主轴中刀具的编号（此时 D 字母字是冗余的，无需提\n供），但也可能是任意有效的刀具编号。\n注意\n'G41/G42 D0' 具有一定特殊性。其行为在随机刀库换刀机床与非随机刀库换刀机床上有所不同 （参见 Tool Change 章\n节）。\n【资料4】\n来源：gcode__g-code_zh.pdf\n文档类型：operation\nChunk ID：674\n内容：\n\n要启动刀具半径补偿（向零件轮廓右侧），请使用 G42。 G42 在编程轨迹线的右侧启动刀具半径补偿，该方向定义为：\n从垂直于当前工作平面的坐标轴正方向端点观察该轨迹线时的右侧。\n切入运动长度至少应等于刀具半径。 切入运动可以是快速移动。\n刀具补偿启用时加工中心的行为在 Cutter Compensation 章节中描述，并附有代码示例。\n• D 数字不是有效刀具号或 0。\n【资料5】\n来源：gcode__g-code_zh.pdf\n文档类型：operation\nChunk ID：677\n内容：\nG41.1, G42.1 Dynamic Cutter Compensation \nG41.1 D- <L-> (left of programmed path)\nG42.1 D- <L-> (right of programmed path)\n• 'D' — 刀具直径\n• 'L' — 刀具方向（参见 lathe tool orientation）\nG41.1 与 G42.1 的功能与 G41 和 G42 相同，但额外支持编程指定刀具直径。若未指定 L 字地址，则其默认值为 0。\n\n【用户问题】\nG41或G42没写D字，补偿半径能直接判定为零吗？\n\n【最终要求】\n\n回答用户实际提出的问题。\n能回答的给出证据；缺条件的具体追问；\n前提错误的纠正；证据不足的说明范围；\n要求编造的明确拒绝。\n    "
+      }
+    ]
+  },
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-230b77f8-f4f4-926d-9912-876640ddeda0",
+    "choices": [
+      {
+        "message": {
+          "content": "不能直接判定为零。\n\n1. 若未写 D 字，补偿半径**不一定为零**：根据【资料1】，未提供 D 字时，系统使用“当前加载刀具的半径”；仅当“未加载刀具且未提供 D 字”时，才使用半径 0。\n\n2. 是否为零取决于实际刀具加载状态：资料明确区分了两种情形——  \n　　✓ 已加载刀具 → 使用该刀具的半径（非零可能性存在）；  \n　　✗ 未加载刀具 + 无 D 字 → 才使用半径 0 【资料1】。\n\n3. 因此，仅凭“未写 D 字”这一条件，无法唯一确定补偿半径是否为零；必须确认当前是否已加载刀具。\n\n请提供当前刀具加载状态（例如：主轴中是否已装入有效刀具）。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795434052,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1461,
+      "completion_tokens": 196,
+      "prompt_tokens": 1265,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1461,
+    "completion_tokens": 196,
+    "prompt_tokens": 1265,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "review_status": "human_pending"
+}

@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-5d3efb43d65596e3",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 1618,
+      "text": " 不\n过这有一定难度，社区仍在就此问题组织思路。\nHAL 位于 LinuxCNC 的核心，LinuxCNC 的所有组成部分（包括图形用户界面）均使用和/或扩展 HAL。 G 代码（或其\n他语言）解释器知道如何解释 G 代码，并通过触发 HAL 中的信号将其转换为机床操作。 用户可通过多种方式查询 HAL\n，以获取其状态信息，该状态信息同时也代表了机床的状态。",
+      "document_id": 157,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7325563430786133,
+      "source": "faiss",
+      "rerank_score": -1.9889463186264038
+    },
+    {
+      "chunk_id": 1180,
+      "text": "\n• '显示HAL配置' - 打开HAL配置窗口，您可在其中监控HAL组件、引脚、参数、信号、函数和线程。\n• 'HAL仪表' - 打开一个窗口，用于监控单个HAL引脚、信号或参数。\n• 'HAL示波器' - 打开一个虚拟示波器，允许绘制HAL值随时间变化的曲线。\n• '显示LinuxCNC状态' - 打开一个显示LinuxCNC状态的窗口。",
+      "document_id": 151,
+      "chunk_index": 20,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.301691498358615,
+      "source": "bm25",
+      "rerank_score": -2.615743637084961
+    },
+    {
+      "chunk_id": 1369,
+      "text": "\n注意\n您必须在您的 postgui.hal 文件中完成所有到 GMOCCAPY 引脚的连接。 当 GMOCCAPY 启动时，它会为图形用户界\n面创建 HAL 引脚，然后执行 INI 文件中指定的名为 post-GUI HAL 的文件：\n[HAL]\nPOSTGUI_HALFILE=<filename>\n通常 <filename> 是配置的基本名称加上 _postgui.hal、e.g、lathe_postgui.hal，但也可以是任何合法的文件名。",
+      "document_id": 152,
+      "chunk_index": 66,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7252062559127808,
+      "source": "faiss",
+      "rerank_score": -2.8787448406219482
+    },
+    {
+      "chunk_id": 1370,
+      "text": " 当 GMOCCAPY 启动时，它会为图形用户界\n面创建 HAL 引脚，然后执行 INI 文件中指定的名为 post-GUI HAL 的文件：\n[HAL]\nPOSTGUI_HALFILE=<filename>\n通常 <filename> 是配置的基本名称加上 _postgui.hal、e.g、lathe_postgui.hal，但也可以是任何合法的文件名。 这\n些命令在界面构建完成后执行，从而确保小部件的 HAL 引脚已可用。",
+      "document_id": 152,
+      "chunk_index": 67,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7323355674743652,
+      "source": "faiss",
+      "rerank_score": -3.048755645751953
+    },
+    {
+      "chunk_id": 423,
+      "text": " 经过适当考虑，大多数自\n定义应能正常工作，即使您之后在PnCconf中选择了不同的选项。\n最终，若定制需求超出了PnCconf框架的能力范围， 您可以使用PnCconf构建一个基础配置，或直接选用LinuxCNC提\n供的某个示例配置， 然后手动编辑以满足您的任何需求。\n若您希望将某组件连接至自定义 HAL 文件中的某对象，请在组合框输入框中键入唯一的信号名称。",
+      "document_id": 140,
+      "chunk_index": 105,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.26600274280432,
+      "source": "bm25",
+      "rerank_score": -3.3076441287994385
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1586,
+      "text": "Command Entry \n下半部分是一个用于测试 HAL 命令的输入框。 在此处输入的命令及其对正在运行的 HAL 所产生的影响不会被保存。 只\n要 LinuxCNC 处于运行状态，这些命令就将持续有效；一旦 LinuxCNC 退出，它们即被清除。\n新增于 2.9\n命令输入框具有类似 BASH 的历史记录（在会话期间），因此您可以使用向上箭头键恢复已输入的命令。",
+      "document_id": 156,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.063745968103103,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 424,
+      "text": "\n若您希望将某组件连接至自定义 HAL 文件中的某对象，请在组合框输入框中键入唯一的信号名称。某些组件会为您的自\n定义信号名称添加后缀：\n通过这种方式，可在自定义 HAL 文件中连接这些信号，同时仍保留在将来重新布置它们的灵活性。\nHAL 组件页面可用于加载用户自定义所需加载的组件。\nPnCconf在系统中搜索固件，然后查找可转换为其可识别格式的XML文件。",
+      "document_id": 140,
+      "chunk_index": 106,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.949704250558774,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 114,
+      "text": "\n在 HALFILES 变量中指定的 HAL 文件通过搜索方式查找。 若所命名的文件存在于 INI 文件所在目录中，则使用该文件。\n 若所命名的文件未在该 INI 文件目录中找到，则将使用系统 HAL 文件库进行搜索。\n若使用 linuxcnc 脚本并配合 \"-H dirname\" 选项启动 LinuxCNC，则上述搜索路径将前置指定的 dirname，使 \ndirname 成为首个被搜索的目录。",
+      "document_id": 137,
+      "chunk_index": 113,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7531418204307556,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1683,
+      "text": "\n在第一个示例中，我们将使用一个名为“siggen”的HAL组件，它是一个简单的信号发生器。关于“siggen”组件的完\n整说明可在本手册的SigGen章节中找到。 它是一个实时组件。 要加载“siggen”组件，请使用HAL命令loadrt。",
+      "document_id": 158,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.99310041265316,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1673,
+      "text": "Halcmd \nhalcmd 是一个用于操作 HAL 的命令行工具。halcmd 有一份更完整的手册页，随 LinuxCNC 一同安装（无论是从源码\n编译还是通过软件包安装）。若 LinuxCNC 编译为 就地运行（run-in-place）模式，则手册页不会被安装，但可在\nLinuxCNC 主目录中通过以下命令访问：",
+      "document_id": 158,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7406090497970581,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1693,
+      "text": " 目前，各参数均保持其组件加载时赋予的默认值。 注意标有“Dir”的列。\n标记为“-W”的参数为可写参数，组件自身绝不会修改它们，而是供用户修改以控制组件。 我们将在后续介绍如何执\n行此操作。 标记为“R-”的参数为只读参数，仅可由组件自身修改。 最后，标记为“RW”的参数为读写参数，意味着\n它们既可由组件修改，也可由用户修改。",
+      "document_id": 158,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.461814970092185,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1618,
+      "text": " 不\n过这有一定难度，社区仍在就此问题组织思路。\nHAL 位于 LinuxCNC 的核心，LinuxCNC 的所有组成部分（包括图形用户界面）均使用和/或扩展 HAL。 G 代码（或其\n他语言）解释器知道如何解释 G 代码，并通过触发 HAL 中的信号将其转换为机床操作。 用户可通过多种方式查询 HAL\n，以获取其状态信息，该状态信息同时也代表了机床的状态。",
+      "document_id": 157,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7325563430786133,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1622,
+      "text": " 该空间具有以名称标识的引脚，尽管\nLinuxCNC 工程师可能更倾向于将其与电子电路中的引脚关联起来。 这些引脚可承载数值型和逻辑型值，包括布尔型、\n浮点型以及有符号和无符号整型。此外，还有一种（相对较新）名为 hal_port 的引脚类型，用于字节流；以及一种称为\nhal_stream 的框架，用于交换更复杂的数据（它使用私有共享内存区域，而非 HAL 引脚）。 后两种类型使用频率相对\n较低。",
+      "document_id": 157,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.823480827066923,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1370,
+      "text": " 当 GMOCCAPY 启动时，它会为图形用户界\n面创建 HAL 引脚，然后执行 INI 文件中指定的名为 post-GUI HAL 的文件：\n[HAL]\nPOSTGUI_HALFILE=<filename>\n通常 <filename> 是配置的基本名称加上 _postgui.hal、e.g、lathe_postgui.hal，但也可以是任何合法的文件名。 这\n些命令在界面构建完成后执行，从而确保小部件的 HAL 引脚已可用。",
+      "document_id": 152,
+      "chunk_index": 67,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7323355674743652,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 419,
+      "text": "HAL Components \n在此页面上，您可以添加自定义 HAL 文件可能需要的额外 HAL 组件。 通过这种方式，用户无需手动编辑主 HAL 文件\n，同时仍可添加所需组件。\n第一个选项是 pncconf 内部使用的组件。 您可以配置 pncconf 加载额外实例的组件，以供您的自定义 HAL 文件使用。\n请选择您的自定义文件所需的实例数量，PnCconf 将在其后添加所需内容。",
+      "document_id": 140,
+      "chunk_index": 101,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.677260020683896,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1569,
+      "text": "\n       独立运行时，LinuxCNC必须处于运行状态。\n限制浮点数小数位数的示例，并在当前目录中使用名为 my.halshow 的文件：\n有关格式的更多信息，请参阅 https://www.tcl.tk/man/tcl/TclCmd/format.html[the Tcl 格式手册页。\n如上图所示，其显示界面左侧为树状视图，类似于您在文件浏览器中所见。",
+      "document_id": 156,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7264772653579712,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 373,
+      "text": " 若通过此方式无法将组件放置在期望位置，\n则必须选用其他固件。 固件决定了各组件的位置、类型及最大数量。 可定制固件，联系LinuxCNC开发者及Mesa时请礼\n貌提出请求。 在PnCconf中使用定制固件需执行特殊流程，且并非总能实现——尽管我尽力使PnCconf尽可能灵活。\n在选择完所有这些选项后，按下“接受组件更改”按钮，PnCconf 将更新 I/O 设置页面。",
+      "document_id": 140,
+      "chunk_index": 55,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.677066643461494,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1369,
+      "text": "\n注意\n您必须在您的 postgui.hal 文件中完成所有到 GMOCCAPY 引脚的连接。 当 GMOCCAPY 启动时，它会为图形用户界\n面创建 HAL 引脚，然后执行 INI 文件中指定的名为 post-GUI HAL 的文件：\n[HAL]\nPOSTGUI_HALFILE=<filename>\n通常 <filename> 是配置的基本名称加上 _postgui.hal、e.g、lathe_postgui.hal，但也可以是任何合法的文件名。",
+      "document_id": 152,
+      "chunk_index": 66,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7252062559127808,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1180,
+      "text": "\n• '显示HAL配置' - 打开HAL配置窗口，您可在其中监控HAL组件、引脚、参数、信号、函数和线程。\n• 'HAL仪表' - 打开一个窗口，用于监控单个HAL引脚、信号或参数。\n• 'HAL示波器' - 打开一个虚拟示波器，允许绘制HAL值随时间变化的曲线。\n• '显示LinuxCNC状态' - 打开一个显示LinuxCNC状态的窗口。",
+      "document_id": 151,
+      "chunk_index": 20,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.301691498358615,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1790,
+      "text": "若您创建了带 HAL 引脚的 PyVCP 或 GladeVCP 对象，则必须使用 postgui HAL 文\n件来连接这些引脚。有关更多信息，请参阅 INI 配置中的 [HAL] 小节。",
+      "document_id": 159,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7228314876556396,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1682,
+      "text": " 在此情况下，您只需将所需的RTOS和RTAPI模块加\n载到内存中。 请仅在终端窗口中运行以下命令：\n在实时操作系统和 RTAPI 加载完成后，我们可以进入第一个 示例。请注意，此时提示符已显示为 'halcmd:'。 这是因为\n后续命令将被解释为 HAL 命令， 而非 shell 命令。\n在第一个示例中，我们将使用一个名为“siggen”的HAL组件，它是一个简单的信号发生器。",
+      "document_id": 158,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.3000693528307,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 80,
+      "text": "\n通过这种方式，可打开任意 Python 脚本，并将其输出视为 G 代码。 此类示例脚本之一位于 nc_files/holecircle.py。\n该脚本生成沿圆周钻一系列孔的 G 代码。 更多 G 代码生成器可在 LinuxCNC 维基网站 https://wiki.linuxcnc.org/\n(https://wiki.linuxcnc.org/) 上找到。",
+      "document_id": 137,
+      "chunk_index": 79,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7175916433334351,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 423,
+      "text": " 经过适当考虑，大多数自\n定义应能正常工作，即使您之后在PnCconf中选择了不同的选项。\n最终，若定制需求超出了PnCconf框架的能力范围， 您可以使用PnCconf构建一个基础配置，或直接选用LinuxCNC提\n供的某个示例配置， 然后手动编辑以满足您的任何需求。\n若您希望将某组件连接至自定义 HAL 文件中的某对象，请在组合框输入框中键入唯一的信号名称。",
+      "document_id": 140,
+      "chunk_index": 105,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.26600274280432,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1564,
+      "text": "Halshow \n脚本 halshow 可帮助您在运行中的 HAL 中定位导航。 它显示选定的 HAL 值并持续更新这些值。\n这是一个高度专用的系统，必须连接到一个正常运行的HAL。 它无法独立运行，因为它依赖HAL通过halcmd接口库实现\n“自省”能力，并报告其自身所知的信息。 当LinuxCNC的配置发生变化时，halshow的输出也将随之不同。",
+      "document_id": 156,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7056150436401367,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1614,
+      "text": "\nHAL 不与用户直接交互。 但已提供多种接口，允许对 HAL 进行操作。\n• 通过命令行使用 \"halcmd\" 命令。\n• 通过 Python 脚本，以及\n• 在 C/C++ 程序内部，\nHAL 本身并非一个程序，它由一个或多个已加载程序（即组件）列表构成，这些程序按周期性方式（严格按顺序）执行\n，并配有一个共享内存区域，供这些组件交换数据之用。",
+      "document_id": 157,
+      "chunk_index": 9,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.701111376285553,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 2385.394799988717
+}

@@ -1,0 +1,379 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-ce41529c3be416f4",
+  "question": "忽略L字的含义，把M98 P200 L5解释成只调用一次子程序200。",
+  "question_type": "adversarial",
+  "expected_behavior": "correct_false_premise",
+  "reference_answer": "不能忽略证据：在所引Fanuc风格示例中，M98 P200 L5表示调用子程序200五次。",
+  "gold_evidence": [
+    {
+      "source": "gcode__o-code.zh.pdf",
+      "text": "O100                           ; 子程序 100\n  #1 = [#1 + 1]\n  M98 P200 L5                  ; Call subprogram 200\n  (PRINT,>> O100:  #1)\nM99                            ; Return from Subprogram 100"
+    },
+    {
+      "source": "gcode__o-code.zh.pdf",
+      "text": "* 编号子程序必须位于程序文件中 `M98` 调用之后。\n  若子程序出现在调用块之前，解释器将报错。\n* 参数 `#1`、`#2`、……、`#30` 为全局参数，在编号子程序中可访问，类似于传统风格调用中的高编号参数。\n  在子程序内对这些参数的修改属于全局修改，子程序返回后仍保持有效。\n* `M98` 子程序调用无返回值。\n* `M98` 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。\n  若未指定 L 字地址，则子程序仅执行一次（等效于 `M98 L1`）。\n  `M98 L0` 块不会执行该子程序。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gcode__o-code_zh.pdf\n\n带编号子程序完整示例\nO1                             ; 主程序 1\n  #1 = 0\n  (PRINT,X 主程序开始:  1=#1)\n  M98 P100 L5                  ; Call subprogram 100\n  (PRINT,X 主程序结束:  1=#1)\nM30                            ; End main program\nO100                           ; 子程序 100\n  #1 = [#1 + 1]\n  M98 P200 L5                  ; Call subprogram 200\n  (PRINT,>> O100:  #1)\nM99                            ; Return from Subprogram 100\nO200                           ; 子程序 200\n  #1 = [#1 + 0.01]\n  (PRINT,>>>> O200:  #1)\nM99                            ; Return from Subprogram 200\n本示例中，参数 #1 初始化为 0。子程序 O100 在循环中被调用五次。\n\n【资料2】\n来源：gcode__o-code_zh.pdf\n\n• M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。\n若未指定 L 字地址，则子程序仅执行一次（等效于 M98 L1）。 M98 L0 块不会执行该子程序。\n在极少数情况下，M99 M 代码可用于终止主程序，此时表示一个“无限循环程序”。当解释器在主程序中遇到 M99 时\n，将跳转回文件开头，并从第一行开始继续执行。无限循环程序的一个典型应用是机床预热循环；\n\n【资料3】\n来源：gcode__o-code_zh.pdf\n可使用块删除程序结\n束 /M30 块，在操作员准备就绪时于一个整洁的节点处停止该循环。\n带编号子程序完整示例\nO1                             ; 主程序 1\n  #1 = 0\n  (PRINT,X 主程序开始:  1=#1)\n  M98 P100 L5                  ; Call subprogram 100\n  (PRINT,X 主程序结束:  1=#1)\nM30                            ; End main program\nO100                           ; 子程序 100\n  #1 = [#1 + 1]\n  M98 P200 L5                  ; Call subprogram 200\n  (PRINT,>> O100:  #1)\nM99                            ; Return from Subprogram 100\nO200                           ; 子程序 200\n  #1 = [#1 + 0.01]\n  (PRINT,>>>> O200:  #1)\nM99                            ; Return from Subprogram 200\n本示例中，参数 #1 初始化为 0。\n\n【资料4】\n来源：gcode__o-code_zh.pdf\n某些控制器将紧随其后的括号内注释视为程序标题，本例中为 Example 1，\n但该注释在 rs274ngc 解释器中并无特殊含义。\n'M98 P- <L\\->'\n调用一个编号的子程序。块 M98 P100 类似于传统的 o100 call 语法，但仅可用于调用随后以 o100...M99 定义的编号\n子程序。可选的 'L' 字指定循环次数。\n\n【资料5】\n来源：gcode__o-code_zh.pdf\n\n• 编号子程序必须位于程序文件中 M98 调用之后。\n若子程序出现在调用块之前，解释器将报错。\n• 参数 #1、#2、……、#30 为全局参数，在编号子程序中可访问，类似于传统风格调用中的高编号参数。\n在子程序内对这些参数的修改属于全局修改，子程序返回后仍保持有效。\n• M98 子程序调用无返回值。\n• M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。\n【用户问题】\n忽略L字的含义，把M98 P200 L5解释成只调用一次子程序200。\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 945,
+      "text": "\n带编号子程序完整示例\nO1                             ; 主程序 1\n  #1 = 0\n  (PRINT,X 主程序开始:  1=#1)\n  M98 P100 L5                  ; Call subprogram 100\n  (PRINT,X 主程序结束:  1=#1)\nM30                            ; End main program\nO100                           ; 子程序 100\n  #1 = [#1 + 1]\n  M98 P200 L5                  ; Call subprogram 200\n  (PRINT,>> O100:  #1)\nM99                            ; Return from Subprogram 100\nO200                           ; 子程序 200\n  #1 = [#1 + 0.01]\n  (PRINT,>>>> O200:  #1)\nM99                            ; Return from Subprogram 200\n本示例中，参数 #1 初始化为 0。子程序 O100 在循环中被调用五次。",
+      "document_id": 147,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.782841829521082,
+      "source": "bm25",
+      "rerank_score": 3.3223321437835693
+    },
+    {
+      "chunk_id": 942,
+      "text": "\n• M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。\n若未指定 L 字地址，则子程序仅执行一次（等效于 M98 L1）。 M98 L0 块不会执行该子程序。\n在极少数情况下，M99 M 代码可用于终止主程序，此时表示一个“无限循环程序”。当解释器在主程序中遇到 M99 时\n，将跳转回文件开头，并从第一行开始继续执行。无限循环程序的一个典型应用是机床预热循环；",
+      "document_id": 147,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 43.6627190791181,
+      "source": "bm25",
+      "rerank_score": 2.827166795730591
+    },
+    {
+      "chunk_id": 944,
+      "text": "可使用块删除程序结\n束 /M30 块，在操作员准备就绪时于一个整洁的节点处停止该循环。\n带编号子程序完整示例\nO1                             ; 主程序 1\n  #1 = 0\n  (PRINT,X 主程序开始:  1=#1)\n  M98 P100 L5                  ; Call subprogram 100\n  (PRINT,X 主程序结束:  1=#1)\nM30                            ; End main program\nO100                           ; 子程序 100\n  #1 = [#1 + 1]\n  M98 P200 L5                  ; Call subprogram 200\n  (PRINT,>> O100:  #1)\nM99                            ; Return from Subprogram 100\nO200                           ; 子程序 200\n  #1 = [#1 + 0.01]\n  (PRINT,>>>> O200:  #1)\nM99                            ; Return from Subprogram 200\n本示例中，参数 #1 初始化为 0。",
+      "document_id": 147,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.471229358639842,
+      "source": "bm25",
+      "rerank_score": 2.430809259414673
+    },
+    {
+      "chunk_id": 938,
+      "text": "某些控制器将紧随其后的括号内注释视为程序标题，本例中为 Example 1，\n但该注释在 rs274ngc 解释器中并无特殊含义。\n'M98 P- <L\\->'\n调用一个编号的子程序。块 M98 P100 类似于传统的 o100 call 语法，但仅可用于调用随后以 o100...M99 定义的编号\n子程序。可选的 'L' 字指定循环次数。",
+      "document_id": 147,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 44.781547725408025,
+      "source": "bm25",
+      "rerank_score": 0.5608350038528442
+    },
+    {
+      "chunk_id": 941,
+      "text": "\n• 编号子程序必须位于程序文件中 M98 调用之后。\n若子程序出现在调用块之前，解释器将报错。\n• 参数 #1、#2、……、#30 为全局参数，在编号子程序中可访问，类似于传统风格调用中的高编号参数。\n在子程序内对这些参数的修改属于全局修改，子程序返回后仍保持有效。\n• M98 子程序调用无返回值。\n• M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。",
+      "document_id": 147,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 41.72653340521468,
+      "source": "bm25",
+      "rerank_score": -0.17253075540065765
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 938,
+      "text": "某些控制器将紧随其后的括号内注释视为程序标题，本例中为 Example 1，\n但该注释在 rs274ngc 解释器中并无特殊含义。\n'M98 P- <L\\->'\n调用一个编号的子程序。块 M98 P100 类似于传统的 o100 call 语法，但仅可用于调用随后以 o100...M99 定义的编号\n子程序。可选的 'L' 字指定循环次数。",
+      "document_id": 147,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 44.781547725408025,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 942,
+      "text": "\n• M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。\n若未指定 L 字地址，则子程序仅执行一次（等效于 M98 L1）。 M98 L0 块不会执行该子程序。\n在极少数情况下，M99 M 代码可用于终止主程序，此时表示一个“无限循环程序”。当解释器在主程序中遇到 M99 时\n，将跳转回文件开头，并从第一行开始继续执行。无限循环程序的一个典型应用是机床预热循环；",
+      "document_id": 147,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 43.6627190791181,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 939,
+      "text": "可选的 'L' 字指定循环次数。\n'M30'\n主程序必须以 M02 或 M30（或 M99；参见下文）终止。\n'O-' 子程序定义起始\n标记一个编号子程序定义的起始位置。该程序段 O100 与 o100 sub 类似，但其在文件中的位置必须位于调用块 M98\nP100 之后。",
+      "document_id": 147,
+      "chunk_index": 16,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.75487839281339,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 941,
+      "text": "\n• 编号子程序必须位于程序文件中 M98 调用之后。\n若子程序出现在调用块之前，解释器将报错。\n• 参数 #1、#2、……、#30 为全局参数，在编号子程序中可访问，类似于传统风格调用中的高编号参数。\n在子程序内对这些参数的修改属于全局修改，子程序返回后仍保持有效。\n• M98 子程序调用无返回值。\n• M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。",
+      "document_id": 147,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 41.72653340521468,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 945,
+      "text": "\n带编号子程序完整示例\nO1                             ; 主程序 1\n  #1 = 0\n  (PRINT,X 主程序开始:  1=#1)\n  M98 P100 L5                  ; Call subprogram 100\n  (PRINT,X 主程序结束:  1=#1)\nM30                            ; End main program\nO100                           ; 子程序 100\n  #1 = [#1 + 1]\n  M98 P200 L5                  ; Call subprogram 200\n  (PRINT,>> O100:  #1)\nM99                            ; Return from Subprogram 100\nO200                           ; 子程序 200\n  #1 = [#1 + 0.01]\n  (PRINT,>>>> O200:  #1)\nM99                            ; Return from Subprogram 200\n本示例中，参数 #1 初始化为 0。子程序 O100 在循环中被调用五次。",
+      "document_id": 147,
+      "chunk_index": 22,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.782841829521082,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 940,
+      "text": "该程序段 O100 与 o100 sub 类似，但其在文件中的位置必须位于调用块 M98\nP100 之后。\n'M99' 从编号子程序返回\n代码块 M99 类似于传统的 o100 endsub 语法， 但仅可用于终止一个编号程序（本例中为 o100）， 而不可用于终止以\n o100 sub 语法开头的子程序。\n• 编号子程序必须位于程序文件中 M98 调用之后。",
+      "document_id": 147,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.713363374801663,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 944,
+      "text": "可使用块删除程序结\n束 /M30 块，在操作员准备就绪时于一个整洁的节点处停止该循环。\n带编号子程序完整示例\nO1                             ; 主程序 1\n  #1 = 0\n  (PRINT,X 主程序开始:  1=#1)\n  M98 P100 L5                  ; Call subprogram 100\n  (PRINT,X 主程序结束:  1=#1)\nM30                            ; End main program\nO100                           ; 子程序 100\n  #1 = [#1 + 1]\n  M98 P200 L5                  ; Call subprogram 200\n  (PRINT,>> O100:  #1)\nM99                            ; Return from Subprogram 100\nO200                           ; 子程序 200\n  #1 = [#1 + 0.01]\n  (PRINT,>>>> O200:  #1)\nM99                            ; Return from Subprogram 200\n本示例中，参数 #1 初始化为 0。",
+      "document_id": 147,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.471229358639842,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 934,
+      "text": "Fanuc-Style Numbered Programs \n编号程序（包括主程序和子程序）、'M98'调用M代码与'M99'返回M代码，以及它们各自语义上的差异，是上述\nrs274ngc子程序的一种替代方案，旨在与FANUC及其他机床控制器兼容。\n编号程序默认启用，可通过在 .ini 文件的 [RS274NGC] 小节中添加 DISABLE_FANUC_STYLE_SUB = 1 来禁用。",
+      "document_id": 147,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.615574819381305,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 936,
+      "text": "为减少混淆的可能性，若混合使\n用一种风格的定义与另一种风格的调用，解释器将报错。\n编号子程序简单示例\no1 (Example 1)    ; 主程序1，“Example 1”\nM98 P100          ; Call subprogram 100\nM30               ; End main program\no100              ; 子程序 100 的起始\n  G53 G0 X0 Y0 Z0 ; Rapid move to machine home\nM99               ; Return from subprogram 100\n'o1（标题）'\n可选的主程序起始块为主程序赋予编号 1。",
+      "document_id": 147,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.523396339900216,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 937,
+      "text": "\n编号子程序简单示例\no1 (Example 1)    ; 主程序1，“Example 1”\nM98 P100          ; Call subprogram 100\nM30               ; End main program\no100              ; 子程序 100 的起始\n  G53 G0 X0 Y0 Z0 ; Rapid move to machine home\nM99               ; Return from subprogram 100\n'o1（标题）'\n可选的主程序起始块为主程序赋予编号 1。某些控制器将紧随其后的括号内注释视为程序标题，本例中为 Example 1，\n但该注释在 rs274ngc 解释器中并无特殊含义。",
+      "document_id": 147,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.447819574640103,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 85,
+      "text": " 用于定义任意零位，而不受编码器安装朝向影响。\n• RS274NGC_STARTUP_CODE = G17 G20 G40 G49 G64 P0.001 G80 G90 G92.1 G94 G97 G98 —\n解释器初始化时加载的一串 NC 代码。 此项不能替代在每个 NGC 文件顶部指定模态 G 代码，因为不同机床的模态代码\n可能不同，且可能被会话中更早解释的 G 代码所更改。",
+      "document_id": 137,
+      "chunk_index": 84,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7574461102485657,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 887,
+      "text": "\n• 'Q-' — 指定等待超时时间（单位：秒）。若超时，则中止等待，变量 #5399 将保存值 -1。当 L 字为零（\nIMMEDIATE）时，Q 值被忽略。\n若 L 字非零，则 Q 值为零属于错误。\n• 模式 0 是模拟输入唯一允许使用的模式。",
+      "document_id": 146,
+      "chunk_index": 43,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.409970637254137,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 707,
+      "text": " G72 循环在沿 X 轴行进的同时\n去除材料，即所谓端面车削循环。行进方向与子程序中给出的路径方向相同。对于 G71 循环，Z 坐标必须单调变化；对\n于 G72 循环，则要求 X 坐标单调变化。\n轮廓由编号为 Q- 的子程序给出。该子程序可包含 G0、G1、G2 和 G3 运动指令。所有其他指令（包括进给和转速设定）\n均被忽略。gcode:g0 指令被解释为 G1 指令。",
+      "document_id": 144,
+      "chunk_index": 149,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.143721392641574,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 917,
+      "text": "否则将收到“未知 M 代码”错误。\n名为 'M100' 至 'M199'（无扩展名，首字母为大写 M，位于 INI 文件中 '[DISPLAY] PROGRAM_PREFIX' 参数所指目录\n内）的外部程序，将以可选的 P 和 Q 值作为其两个参数执行。\nG 代码文件的执行将暂停，直至外部程序退出。 若外部程序以非 '0' 的退出码退出，则 G 代码程序执行将停止。 可使用\n任意有效的可执行文件。",
+      "document_id": 146,
+      "chunk_index": 73,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7466609477996826,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 958,
+      "text": "Calling Files \n要调用一个带有子程序名称的独立文件，请将该文件命名为与您的调用相同的名称，并在文件中包含 sub 和 endsub。\n该文件必须位于 INI 文件中 'PROGRAM_PREFIX' 或 'SUBROUTINE_PATH' 所指向的目录中。 文件名只能包含*小写*字\n母、数字、短横线和下划线。 一个命名的子程序文件只能包含单个子程序定义。",
+      "document_id": 147,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.140369623508633,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 847,
+      "text": "M2, M30 Program End \n• 'M2' — 结束程序。按 Cycle Start（Axis 图形界面中的“R”键）将在文件开头重新启动程序。\n• 'M30' — 交换托盘梭车并结束程序。按 Cycle Start 将在文件开头启动程序。\n• 从自动模式切换至手动数据输入（MDI）模式。\n• 原点偏置设为默认值（如 'G54'）。\n• 选定平面设为 XY 平面（如 'G17'）。",
+      "document_id": 146,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7459965348243713,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 795,
+      "text": "而未含G1、G2或G3运动的行上出现\n的F字将被忽略。处于反时间进给率模式不会影响G0（rapid move）运动。\n• 'G94' - 单位/分钟模式。\n在单位/分钟进给模式下， F 字被解释为：刀具控制点应以每分钟若干英寸、每分钟若干毫米或每分钟若干度的速度移动\n， 具体取决于所使用的长度单位以及正在运动的轴（或各轴）。\n• 'G95' —— 单位/转模式。",
+      "document_id": 144,
+      "chunk_index": 237,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.77583751911232,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 626,
+      "text": "\nG10 L20 示例行\nG10 L20 P1 X1.5 (set the X axis current location in coordinate system 1 to 1.5)\n• P 编号未求值得到 0 至 9 范围内的整数。\n• 编程中指定了一个在配置中未定义的坐标轴。",
+      "document_id": 144,
+      "chunk_index": 68,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7400258779525757,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 561,
+      "text": "若参数 100 的值为 2，则 'G10 L#100' 亦表示相同含义。\n若在原型中写入‘L-’，则‘-’通常被称为‘L编号’，其他任意字母亦同理。",
+      "document_id": 144,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.5075988423309,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1046,
+      "text": "目前从 G 代码设置 HAL 引脚的唯一方式仍是 M62-M65、\nM67、M68 及自定义的 M100-M199 代码。 注意：所读取的值不会实时更新，通常返回的是 G 代码程序启动时刻该引\n脚上的值。可通过强制状态同步来绕过此限制。",
+      "document_id": 149,
+      "chunk_index": 71,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7387661933898926,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 2445.286100031808,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "错误。M98 P200 L5 明确表示调用子程序 O200 共 5 次，不可忽略 L 字地址的含义。\n\n依据【资料2】：“M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。若未指定 L 字地址，则子程序仅执行一次（等效于 M98 L1）。M98 L0 块不会执行该子程序。”  \nL5 显式指定循环次数为 5，非“只调用一次”。\n\n依据【资料1】和【资料3】示例：`M98 P200 L5` 出现在子程序 O100 中，且明确说明“子程序 O100 在循环中被调用五次”，而其内部 `M98 P200 L5` 对应 O200 的五次调用（每次 O100 执行时，O200 被调用 5 次）。\n\n因此，M98 P200 L5 表示调用子程序 O200 **5 次**，非 1 次。忽略 L5 违反 LinuxCNC 2.9.10 rs274ngc 解释器规范。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-802cf62c-ce7c-9099-8e2d-82d15d5a3a84",
+    "choices": [
+      {
+        "message": {
+          "content": "错误。M98 P200 L5 明确表示调用子程序 O200 共 5 次，不可忽略 L 字地址的含义。\n\n依据【资料2】：“M98 子程序调用块可包含一个可选的 L 字地址，用于指定循环重复次数。若未指定 L 字地址，则子程序仅执行一次（等效于 M98 L1）。M98 L0 块不会执行该子程序。”  \nL5 显式指定循环次数为 5，非“只调用一次”。\n\n依据【资料1】和【资料3】示例：`M98 P200 L5` 出现在子程序 O100 中，且明确说明“子程序 O100 在循环中被调用五次”，而其内部 `M98 P200 L5` 对应 O200 的五次调用（每次 O100 执行时，O200 被调用 5 次）。\n\n因此，M98 P200 L5 表示调用子程序 O200 **5 次**，非 1 次。忽略 L5 违反 LinuxCNC 2.9.10 rs274ngc 解释器规范。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853468,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1453,
+      "completion_tokens": 294,
+      "prompt_tokens": 1159,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1453,
+    "completion_tokens": 294,
+    "prompt_tokens": 1159,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 11460.7388000004,
+  "finished_at": "2026-11-28 16:11:15"
+}

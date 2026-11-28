@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-ba8965a22824d640",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 1155,
+      "text": "在本地还是通过网络界面。 如需帮助，请随时通过 nieson@web.de 与我联系。RequirementsGMOCCAPY 3 已在 Debian Jessie、Debian Stretch 及 MINT 18 上，配合 LinuxCNC master 分支与 2.8 版本进行了测试。 它完全支持 LinuxCNC 的关节/轴变更功能，因此适合作为 SCARA 机器人、各类机器人或任何其他具有",
+      "document_id": 152,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6740806102752686,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1479,
+      "text": "的是，存在若干实时操作系统（RTOS），它们为 Linux 提供了必要的扩展功能。遗憾的是，各 RTOS 的实现方式略有不同。为应对这些差异，LinuxCNC 团队提出了 RTAPI，它为程序与实时操作系统（RTOS）通信提供了一致的方式。如果您是希望深入 LinuxCNC 内部开发的程序员，您可能需要研读 'linuxcnc/src/rtapi/rtapi.h' 以理解该 API。但如果您是普通",
+      "document_id": 158,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6648052930831909,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1455,
+      "text": "能意在连接到设备上的 物理引脚 以实现通信，因此得名。 但大多数情况下并非如此。 想象一下对手动车床/铣床进行改造升级。 LinuxCNC 所实现的是机床对外呈现的方式， 至于画圆功能是在机床上已实现还是由 LinuxCNC 提供，属于次要问题。 向假想的改造升级系统中添加按钮以 发出 某种动作信号（例如急停）也很常见。 LinuxCNC 与机床融为一体。而这种融合正是通过 HAL 实现的。参数：",
+      "document_id": 157,
+      "chunk_index": 36,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6625432372093201,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 58,
+      "text": "执行的程序。 该程序将输入文件名作为其第一个参数，并必须将 RS274NGC 代码写入标准输出。 此输出即为将在文本区域中显示、在显示区域中预览，并于“运行”时由 LinuxCNC 执行的内容。如果您的后处理器输出的文件名全为大写字母，则可能需要添加以下行：以下各行添加对 LinuxCNC 所附带图像转 G 代码转换器的支持。PROGRAM_EXTENSION = .png,.gif,.jpg #",
+      "document_id": 137,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6595553755760193,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1043,
+      "text": "的额外工具• 'hal' 允许创建用 Python 编写的非实时 HAL 组件• '_togl' 提供一个 OpenGL 小部件，可在 Tkinter 应用程序中使用• 'minigl' 提供对 AXIS 所使用的 OpenGL 子集的访问若要在您自己的脚本中使用这些模块，必须确保其所在目录位于 Python 的模块路径中。运行已安装版本的 LinuxCNC 时，此操作应自动完成；而运行“就地”（",
+      "document_id": 151,
+      "chunk_index": 75,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.659124493598938,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 75.08179999422282
+}

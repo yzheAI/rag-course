@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-8c24e5a7c7742cb1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 1478,
+      "text": "Videos on YouTube \n以下是展示 GMOCCAPY 实际运行效果的一系列视频。 遗憾的是，这些视频并未展示 GMOCCAPY 的最新版本，但其\n使用方式与当前版本仍完全一致。 我将尽快更新这些视频。",
+      "document_id": 152,
+      "chunk_index": 175,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.40522880477842,
+      "source": "bm25",
+      "rerank_score": 5.490340232849121
+    },
+    {
+      "chunk_id": 1368,
+      "text": "HAL Pins \nGMOCCAPY 导出若干 HAL 引脚，以便响应硬件设备。 其目标是获得一种可在工具车间操作的图形用户界面，完全或\n大部分无需鼠标或键盘。\n注意\n您必须在您的 postgui.hal 文件中完成所有到 GMOCCAPY 引脚的连接。",
+      "document_id": 152,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.732818672493615,
+      "source": "bm25",
+      "rerank_score": 2.158742904663086
+    },
+    {
+      "chunk_id": 1352,
+      "text": " 对\nGMOCCAPY HAL 引脚的连接必须在 INI 文件中指定的 postgui HAL 文件中完成，因为这些引脚在 GUI 实例化之前并\n不存在。\n.ntb_preview\n.box_right —— 以及 GMOCCAPY 在 MDI 模式下的界面",
+      "document_id": 152,
+      "chunk_index": 49,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7284731268882751,
+      "source": "faiss",
+      "rerank_score": 2.052020788192749
+    },
+    {
+      "chunk_id": 1405,
+      "text": "\n• gmoccapy.program.current-line（s32 输出）— 指示程序当前正在执行的行号。\n• gmoccapy.program.progress（float 输出）— 以百分比形式表示程序执行进度。\n若正在使用子程序或大型重映射过程，则这些值可能不够准确。 此外，循环也会导致不同数值。",
+      "document_id": 152,
+      "chunk_index": 102,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.060273803920595,
+      "source": "bm25",
+      "rerank_score": 0.9588757753372192
+    },
+    {
+      "chunk_id": 1314,
+      "text": "How to get GMOCCAPY \nGMOCCAPY 3 自 2.7 版本起已包含在 LinuxCNC 的标准发行版中。 因此，在您的控制计算机上获取 GMOCCAPY 的\n最简便方式，就是直接下载 https://linuxcnc.org/downloads/[ISO 并从 CD/DVD/USB 存储设备安装。 这使您能够通\n过常规 Debian 软件包接收更新。",
+      "document_id": 152,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.6384376398581,
+      "source": "bm25",
+      "rerank_score": 0.644395112991333
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1478,
+      "text": "Videos on YouTube \n以下是展示 GMOCCAPY 实际运行效果的一系列视频。 遗憾的是，这些视频并未展示 GMOCCAPY 的最新版本，但其\n使用方式与当前版本仍完全一致。 我将尽快更新这些视频。",
+      "document_id": 152,
+      "chunk_index": 175,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.40522880477842,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1405,
+      "text": "\n• gmoccapy.program.current-line（s32 输出）— 指示程序当前正在执行的行号。\n• gmoccapy.program.progress（float 输出）— 以百分比形式表示程序执行进度。\n若正在使用子程序或大型重映射过程，则这些值可能不够准确。 此外，循环也会导致不同数值。",
+      "document_id": 152,
+      "chunk_index": 102,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.060273803920595,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1368,
+      "text": "HAL Pins \nGMOCCAPY 导出若干 HAL 引脚，以便响应硬件设备。 其目标是获得一种可在工具车间操作的图形用户界面，完全或\n大部分无需鼠标或键盘。\n注意\n您必须在您的 postgui.hal 文件中完成所有到 GMOCCAPY 引脚的连接。",
+      "document_id": 152,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.732818672493615,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1314,
+      "text": "How to get GMOCCAPY \nGMOCCAPY 3 自 2.7 版本起已包含在 LinuxCNC 的标准发行版中。 因此，在您的控制计算机上获取 GMOCCAPY 的\n最简便方式，就是直接下载 https://linuxcnc.org/downloads/[ISO 并从 CD/DVD/USB 存储设备安装。 这使您能够通\n过常规 Debian 软件包接收更新。",
+      "document_id": 152,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 19.6384376398581,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1315,
+      "text": " 这使您能够通\n过常规 Debian 软件包接收更新。\n在链接：gmoccapy_release_notes.txt[发行说明]（即变更列表）中，您可以追踪最新的错误修复和功能更新。\n您将看到与以下类似的界面（具体设计可能因您的配置而异）：",
+      "document_id": 152,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7380589246749878,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1776,
+      "text": "电平可在屏幕顶部至底部范围内调节，并\n在滑块下方显示。位置指触发点在整个记录中的位置。当滑块完全拉至底部时，触发点位于记录末尾，halscope显示触\n发点之前发生的情况；当滑块完全拉至顶部时，触发点位于记录开头，显示触发之后发生的情况。触发点在屏幕上方的\n进度框中以一条垂直线显示。可通过点击触发电平显示正下方的按钮来改变触发极性，此时将变为“下降沿”。 注意：\n更改触发位置会使示波器停止运行；",
+      "document_id": 158,
+      "chunk_index": 104,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.528319885912524,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1352,
+      "text": " 对\nGMOCCAPY HAL 引脚的连接必须在 INI 文件中指定的 postgui HAL 文件中完成，因为这些引脚在 GUI 实例化之前并\n不存在。\n.ntb_preview\n.box_right —— 以及 GMOCCAPY 在 MDI 模式下的界面",
+      "document_id": 152,
+      "chunk_index": 49,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7284731268882751,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1646,
+      "text": " 它使得‘系统接线图’能够展示控制器的部分内部结构，\n而不仅是一个大黑盒。 最重要的是，它允许系统集成商使用与处理其余硬件相同的方法，来测试和修改控制器。\n电机、驱动器和编码器等术语对大多数机床集成商而言十分熟悉。 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？",
+      "document_id": 157,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.555345032980075,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1322,
+      "text": "\n大多数情况下此行不需要，GMOCCAPY 使用它来存储您的 GUI 设置， 如主题、DRO 单位、颜色和键盘设置等，更多\n详情请参见 settings page。\n注意\n若未指定路径或文件，GMOCCAPY 默认使用 <your_machinename>.pref；若 INI 文件中未给出机器名称，则使用 \ngmoccapy.pref。",
+      "document_id": 152,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7238972187042236,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1361,
+      "text": " ~/.gmoccapyrc 中可编写内容\n的具体细节，在开发周期内可能发生变化。\n可通过INI文件设置指定一个配置专用的Python文件\n[DISPLAY]\nUSER_COMMAND_FILE=filename.py\n若指定了该文件，则在GMOCCAPY图形界面显示后立即加载该文件，*而非*加载~/.gmoccapyrc。",
+      "document_id": 152,
+      "chunk_index": 58,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7221227884292603,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1647,
+      "text": " 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？”\nHAL 的使用同样需要此类思维方式，但具体的思维路径可能需要稍加适应才能理顺。 初看 HAL 术语或许略显陌生，但\n“从一个连接推进至下一个连接”的概念是相同的。\n将接线图扩展至控制器内部这一理念，正是 HAL 的核心所在。",
+      "document_id": 157,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.04717781309871,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1309,
+      "text": " 欢迎协助我引入更多语言，无论是在本地还是通过网络界面。 如需帮助，\n请随时通过 nieson@web.de 与我联系。",
+      "document_id": 152,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.351379857468906,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1174,
+      "text": " 工具栏中的重新加载功能与菜单中功能相同。\n• '另存为 G 代码...' — 以新名称保存当前文件。\n• '属性' — 快速移动与进给移动的总和。未计入加速度、路径平滑或路径模式，因此报告的时间永远不会少于实际运行\n时间。\n• '编辑刀具表...' — 若您已定义编辑器，则其功能与“编辑”相同，可打开并编辑刀具表。\n• '重新加载刀具表' — 编辑刀具表后，必须重新加载它。",
+      "document_id": 151,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7164283394813538,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 492,
+      "text": "Operating without Home Switches \n机床可在不使用回零开关的情况下运行。 如果机床装有限位开关但没有回零开关， 则最好将限位开关用作回零开关 （\ne.g，在引脚分配中选择“最小限位 + X 回零”）。 如果机床完全没有开关，或因其他原因无法将限位 开关用作回零开\n关，则必须通过目测或使用对齐标记进行回零。目测回零的重复性不如使用开关回零，但仍可使软限位功能有效。",
+      "document_id": 141,
+      "chunk_index": 63,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.41317249976347,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1318,
+      "text": "\n仅运行GMOCCAPY时，实际需配置的内容并不多，但若您希望充分利用该GUI的所有功能，则需注意若干要点。\n您会发现包含了许多仿真配置（INI文件），仅用于展示基本用法：\n• gmoccapy.ini\n• gmoccapy_4_axis.ini\n• lathe_configs/gmoccapy_lathe.ini\n• lathe_configs/gmoccapy_lathe_imperial.ini\n• gmoccapy_left_panel.ini\n• gmoccapy_right_panel.ini\n• gmoccapy_messages.ini\n• gmoccapy_pendant.ini\n• gmoccapy_sim_hardware_button.ini\n• gmoccapy_tool_sensor.ini\n• gmoccapy_with_user_tabs.ini\n• gmoccapy_XYZAB.ini\n• gmoccapy_XYZAC.ini\n• gmoccapy_XYZCW.ini\n• gmoccapy-JA/Gantry/gantry_mm.ini\n• gmoccapy-JA/scara/scara.ini\n• gmoccapy-JA/table-rotary-tilting/xyzac-trt.ini\n• 以及更多……\n如果您使用机器的现有配置，请仅根据本文档编辑您的INI文件。",
+      "document_id": 152,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7127876877784729,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1718,
+      "text": "Halmeter \n您可以完全不使用图形界面而构建非常复杂的 HAL 系统。然而，亲眼看到自己工作的成果总有一种令人满足的感觉。\nHAL 的第一个也是最简单的 GUI 工具是 halmeter。它是一个非常简单的程序，相当于 HAL 领域中便捷的万用表（或对\n老一辈人而言，就是模拟式电表）。\n它可通过显示这些实体的当前值来观察引脚、信号或参数。 这是一个在图形环境中非常易于使用的应用程序。",
+      "document_id": 158,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.76593455901134,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1412,
+      "text": "Auto Tool Measurement \nGMOCCAPY 提供集成式自动刀具测量功能。 要使用此功能，您需要进行一些额外设置，并且可能希望使用所提供的\nHAL 引脚，以便在您自己的 NGC 重映射过程中获取数值。\n重要\n首次测试开始前，请勿忘记在设置页面输入探针高度和探针速度！ 参见 Settings Page Tool Measurement。",
+      "document_id": 152,
+      "chunk_index": 109,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7122159004211426,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1630,
+      "text": "这些子程序进而知晓如何与中间层组件 e.g 通信，从而生成圆弧。\n引脚与信号\nHAL 的程序员对其表示模块间数据流的方式怀有特别的情感。 当传统程序员想到变量、地址或 I/O 端口时，HAL 称之\n为“引脚”。 这些引脚则通过信号连接或赋值。 正如电气工程师会将导线连接至铣床各部件的引脚一样，HAL 工程师也\n在模块实例的引脚之间建立数据流。",
+      "document_id": 157,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.085662012003358,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1453,
+      "text": " 刀具将在所有坐标轴完成回零后加载，因为在此之前不允许执行 MDI 命令。如果您使用 NO_FORCE_HOMING，\n则无法使用此功能，因为所需的 all_homed_signal 信号永远不会发出。\n选择您希望在启动时加载的文件。 若已加载某文件，可通过按“当前”按钮设定该文件。 为避免启动时加载任何程序，\n只需按“无”按钮即可。\n文件选择界面将使用您在 INI 文件中设定的过滤器；",
+      "document_id": 152,
+      "chunk_index": 150,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7105932831764221,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1443,
+      "text": "Hardware \n为将手轮（MPG）连接至不同的 HAL 引脚，您可以为各引脚分别选择缩放比例。 这样做的主要原因是我本人曾尝试通\n过 HAL 连接来解决该问题，结果导致 HAL 文件变得极为复杂。 设想一位用户的手轮（MPG）分辨率为 100 脉冲/转，\n他希望将最大速度从 14000 降低至 2000 mm/min， 这需要 12000 个脉冲，相当于手轮转动 120 圈！",
+      "document_id": 152,
+      "chunk_index": 140,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.300126324826934,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 5262.445400003344
+}

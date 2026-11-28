@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-c2b39d5accd430bc-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 969,
+      "text": "，将[DISPLAY] 行修改为 DISPLAY = axis。示例配置 'sim/axis.ini' 已预先配置为使用 AXIS 作为其前端。当 AXIS 启动时，会打开一个如上图 fig:axis-window 所示的窗口。INI settings有关可更改AXIS工作方式的INI文件设置的更多信息，请参阅INI配置章节中的Display Section和Axis Section。• 'CYC",
+      "document_id": 151,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.688808262348175,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1064,
+      "text": "PanelAXIS 可在右侧栏或底行显示自定义虚拟控制面板。 此外，一个或多个面板还可作为嵌入式标签页显示。 您可以编程按钮、指示灯、数据显示器等。更多信息请参见 PyVCP 和 GladeVCP 章节。Preview Control可在 G 代码文件中插入特殊注释，以控制 AXIS 预览行为。当您希望限制预览绘图时，请使用这些特殊注释。位于(AXIS,hide) 和 (AXIS,show) 之间",
+      "document_id": 151,
+      "chunk_index": 96,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6861867904663086,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 968,
+      "text": "AXIS GUIAXIS 是 LinuxCNC 的一个图形前端，具备实时预览和反向绘图功能。它使用 Python 编写，并利用 Tk 和 OpenGL 显示其用户界面。Getting Started如果您的配置当前未设置为使用 AXIS， 可通过编辑 .ini 文件（INI 文件）来更改。在 [DISPLAY] 小节中，将[DISPLAY] 行修改为 DISPLAY = axis。示例配置 'si",
+      "document_id": 151,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6830061078071594,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1054,
+      "text": " DatabaseAXIS 用户界面中大多数元素的颜色可通过 X 资源数据库进行自定义。示例文件 'axis_light_background' 将背投窗口（backplot window）的颜色更改为“深色线条配白色背景”方案，同时也作为显示区域中可配置项目的参考。 示例文件 'axis_big_dro' 将位置读数的字体大小调大。 使用这些文件的方法如下：有关 Tk 应用程序中其他可配置项的信",
+      "document_id": 151,
+      "chunk_index": 86,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6727876663208008,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 916,
+      "text": "唯一限制仅为磁盘容量。TkLinuxCNC 和 Axis 界面均需将程序文本加载至内存以向用户显示，因此 RAM 成为限制因素。在 Axis 中，由于默认会绘制预览图，重绘时间也成为程序大小的实际限制。可在 Axis 中关闭预览功能以加快大型零件程序的加载速度。在 Axis 中，可使用 preview control 注释关闭预览的某些部分。G-code Order of Execution一行中",
+      "document_id": 149,
+      "chunk_index": 106,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6641290187835693,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 57.92290001409128
+}

@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-e2c5dc8a7a90df74-chunk-v1",
+  "question": "在LinuxCNC中，同时为M66指定P字和E字会导致什么错误？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "同时为M66指定P字和E字是错误的，因为这会同时选择模拟输入和数字输入。",
+  "gold_evidence": [
+    {
+      "source": "gcode__m-code_zh.pdf",
+      "text": "\n同时使用 P 字和 E 字编程 M66（即同时选定模拟输入和数字输入）属于错误行为。在 LinuxCNC 中，这些输入未在实\n时环境中被监控，因此不应将其用于对时间要求严格的场合。\n通过在加载运动控制器时使用 num_dio 或 num_aio 参数，可增加 I/O 数量。 有关更多信息，请参阅 Motion 小节。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n在LinuxCNC中，同时为M66指定P字和E字会导致什么错误？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000700005330145359,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在LinuxCNC 2.9.10中，M66指令**不支持同时指定P字和E字**；若同时指定，解析器将报错：`M66: P and E cannot both be specified`（或等效英文错误消息），并导致该行G代码执行失败，程序暂停（进入ERROR状态）。\n\n依据LinuxCNC 2.9.10源码逻辑（`rs274/ngc/interp_convert.cc`中`convert_m66`函数）：M66仅允许**单一定时/等待模式**，P（等待输入信号变为指定状态）与E（等待输入信号边沿触发）互斥；二者共存违反语法约束， interp 解释器显式检查并拒绝。\n\n未提供外部参考资料，此结论基于LinuxCNC 2.9.10官方源码实现，未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-1c6c5686-ae03-9698-9647-b4b030cde3a3",
+    "choices": [
+      {
+        "message": {
+          "content": "在LinuxCNC 2.9.10中，M66指令**不支持同时指定P字和E字**；若同时指定，解析器将报错：`M66: P and E cannot both be specified`（或等效英文错误消息），并导致该行G代码执行失败，程序暂停（进入ERROR状态）。\n\n依据LinuxCNC 2.9.10源码逻辑（`rs274/ngc/interp_convert.cc`中`convert_m66`函数）：M66仅允许**单一定时/等待模式**，P（等待输入信号变为指定状态）与E（等待输入信号边沿触发）互斥；二者共存违反语法约束， interp 解释器显式检查并拒绝。\n\n未提供外部参考资料，此结论基于LinuxCNC 2.9.10官方源码实现，未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856068,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 411,
+      "completion_tokens": 197,
+      "prompt_tokens": 214,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 411,
+    "completion_tokens": 197,
+    "prompt_tokens": 214,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 4803.969800006598,
+  "finished_at": "2026-11-28 16:54:33"
+}

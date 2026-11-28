@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-b110ef218141b425-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 1622,
+      "text": "。 有关这些选项的配置信息，请参见 [EMCIO] section。 另请参见 G 代码章节中的 G28 和 G30小节。Coordinate Systems坐标系初看可能令人困惑。 在运行 CNC 机床之前，您必须理解 LinuxCNC 所用坐标系的基本概念。 有关 LinuxCNC 坐标系的深入信息见本手册的 Coordinate System 小节。G53 Machine Coordinat",
+      "document_id": 160,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6987303495407104,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 8,
+      "text": "0。大小写不敏感。以下各节将详述配置文件的每一部分，并为配置行提供示例值。LinuxCNC 所使用的变量必须始终采用所示的节名称和变量名称。Custom Sections and Variables大多数示例配置均使用自定义节和变量，以便将所有设置集中放置于一处，便于使用。要在现有LinuxCNC节中添加自定义变量，只需将该变量包含在该节内即可。自定义变量示例：将值'LINEAR'赋给变量'TYP",
+      "document_id": 137,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6917368173599243,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1478,
+      "text": "vironmentRTAPI 是实时应用编程接口（Real Time Application Programming Interface）的缩写。许多 HAL 组件在实时模式下运行，且所有 HAL 组件均将数据存储于共享内存中，以便实时组件访问。常规 Linux 不支持实时编程，也不支持 HAL所需类型的共享内存。幸运的是，存在若干实时操作系统（RTOS），它们为 Linux 提供了必要的扩展功能",
+      "document_id": 158,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6905339360237122,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1618,
+      "text": "CNC的行为， 在运行LinuxCNC之前，您必须理解每个代码的作用。 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。 最佳实践是在G代码文件的序言部分设置作业所需的所有默认值， 而不要假定默认值未被更改。 打印G代码Quick Reference页面有助于您记住每个代码的含义。Feed Rate进给率的应用方式取决于参与运动的轴是否为旋转轴。 若您使用旋转轴或车",
+      "document_id": 160,
+      "chunk_index": 21,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6901868581771851,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 957,
+      "text": "值是固定的，但可通过编辑[EMCIO]TOOL_TABLE或在使用[EMCIO]DB_PROGRAM时以编程方式更改。 LinuxCNC会向数据源（[EMCIO]TOOL_TABLE或[EMCIO]DB_PROGRAM）推送G代码G10L1、G10L10、G10L11及M61的更新。 LinuxCNC可通过用户界面（UI）命令（Python示例：linuxcnc.command().load_to",
+      "document_id": 150,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6768673658370972,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.593099968507886
+}

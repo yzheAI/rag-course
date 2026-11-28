@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-1b4d1482fa327159",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 210,
+      "text": "\n• HOME_ABSOLUTE_ENCODER = 0 | 1 | 2 — 用于指示该关节使用绝对式编码器。\n发出归零请求时，当前关节值被设为 HOME_OFFSET 值。 若 HOME_ABSOLUTE_ENCODER 设置为 1，机床将照常执\n行最终运动至 HOME 值。 若 HOME_ABSOLUTE_ENCODER 设置为 2，则不执行最终运动。",
+      "document_id": 137,
+      "chunk_index": 209,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 36.58350988736765,
+      "source": "bm25",
+      "rerank_score": -1.0790271759033203
+    },
+    {
+      "chunk_id": 293,
+      "text": "HOME_ABSOLUTE_ENCODER \n用于绝对式编码器。当发出归零（homing）该坐标轴的请求时，当前坐标轴位置将被设为'[JOINT_n]HOME_OFFSET'\n的值。",
+      "document_id": 138,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 37.4279130885133,
+      "source": "bm25",
+      "rerank_score": -1.3666738271713257
+    },
+    {
+      "chunk_id": 285,
+      "text": " 默认值为 NO。\n注意\nHOME_USE_INDEX 需要在您的 HAL 文件中连接至 joint.n.index-enable，其来源为 encoder.n.index-enable。",
+      "document_id": 138,
+      "chunk_index": 26,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7421125173568726,
+      "source": "faiss",
+      "rerank_score": -1.9425890445709229
+    },
+    {
+      "chunk_id": 294,
+      "text": "当发出归零（homing）该坐标轴的请求时，当前坐标轴位置将被设为'[JOINT_n]HOME_OFFSET'\n的值。\n最终移至 '[JOINT_n]HOME' 位置的操作是可选的，具体取决于 'HOME_ABSOLUTE_ENCODER' 设置：\nHOME_ABSOLUTE_ENCODER = 0 (Default) joint does not use an absolute encoder\nHOME_ABSOLUTE_ENCODER = 1 Absolute encoder, final move to [JOINT_n]HOME\nHOME_ABSOLUTE_ENCODER = 2 Absolute encoder, NO final move to [JOINT_n]HOME",
+      "document_id": 138,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 39.25912217812018,
+      "source": "bm25",
+      "rerank_score": -2.5974082946777344
+    },
+    {
+      "chunk_id": 211,
+      "text": " 若 HOME_ABSOLUTE_ENCODER 设置为 2，则不执行最终运动。\n• HOME_SEQUENCE = <n> — 用于定义“全部归零”（Home All）序列。\n<n> 必须从 0 或 1 或 -1 开始。 后续序列可通过递增 1（绝对值）的数字来指定。 不允许跳过序列编号。 若某关节未\n指定 HOME_SEQUENCE，则“全部归零”功能不会对该关节执行归零。",
+      "document_id": 137,
+      "chunk_index": 210,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.853290918777684,
+      "source": "bm25",
+      "rerank_score": -3.1031596660614014
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 294,
+      "text": "当发出归零（homing）该坐标轴的请求时，当前坐标轴位置将被设为'[JOINT_n]HOME_OFFSET'\n的值。\n最终移至 '[JOINT_n]HOME' 位置的操作是可选的，具体取决于 'HOME_ABSOLUTE_ENCODER' 设置：\nHOME_ABSOLUTE_ENCODER = 0 (Default) joint does not use an absolute encoder\nHOME_ABSOLUTE_ENCODER = 1 Absolute encoder, final move to [JOINT_n]HOME\nHOME_ABSOLUTE_ENCODER = 2 Absolute encoder, NO final move to [JOINT_n]HOME",
+      "document_id": 138,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 39.25912217812018,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 293,
+      "text": "HOME_ABSOLUTE_ENCODER \n用于绝对式编码器。当发出归零（homing）该坐标轴的请求时，当前坐标轴位置将被设为'[JOINT_n]HOME_OFFSET'\n的值。",
+      "document_id": 138,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 37.4279130885133,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 207,
+      "text": " 当前，除非您使用处于速度模式并配合 PID 的 StepGen，否则无法对步进电机执行基于索引脉冲的归零。\n• HOME_INDEX_NO_ENCODER_RESET = NO —\n若本关节所用编码器在检测到索引脉冲后、关节 index_enable HAL 引脚置位时不会重置其计数器，则应设为 YES。 仅\n适用于 HOME_USE_INDEX = YES。",
+      "document_id": 137,
+      "chunk_index": 206,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 25.861845038578352,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 286,
+      "text": "HOME_INDEX_NO_ENCODER_RESET \n默认值为NO。 若用于该关节的编码器在关节index_enable HAL引脚置位后检测到索引脉冲时并不重置其计数器，则应\n使用YES。 仅适用于HOME_USE_INDEX = YES。",
+      "document_id": 138,
+      "chunk_index": 27,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.384491817138777,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 305,
+      "text": "Immediate Homing \n若某关节无回零开关，或为旋转关节等无逻辑回零位置的关节，且您希望在 AXIS 图形界面中单击“全部回零”按钮时，\n该关节于当前位置执行回零操作， 则需为该关节配置以下 INI 条目。\nHOME_SEARCH_VEL = 0\nHOME_LATCH_VEL = 0\nHOME_USE_INDEX = NO\nHOME_OFFSET = 0 (Or the home position offset (HOME))\nHOME_SEQUENCE = 0 (or other valid sequence number)\n注意\n未指定的HOME_SEARCH_VEL、HOME_LATCH_VEL、HOME_USE_INDEX、HOME及HOME_OFFSET的默认值均为*\n零*，因此在请求立即回零时可省略这些参数。",
+      "document_id": 138,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 23.665139401745748,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 289,
+      "text": "HOME \n关节在回零序列完成时将到达的位置。 在检测到回零开关，或检测到回零开关后再检测到索引脉冲（取决于配置）之后\n，并将该点坐标设为HOME_OFFSET，LinuxCNC会执行一次向HOME位置的移动，作为回零过程的最后一步。 默认值\n为零。 注意：即使该参数值与HOME_OFFSET相同，关节在停止时仍会略微超过锁存位置。",
+      "document_id": 138,
+      "chunk_index": 30,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.65366745253985,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 209,
+      "text": "否则归零运动结束后将报限位开关错误。\n• HOME_IS_SHARED = <n> —\n若归零输入由多个关节共用，请将 <n> 设为 1，以防止任一共用开关已闭合时启动归零。 将 <n> 设为 0，则允许在开\n关已闭合时执行归零。\n• HOME_ABSOLUTE_ENCODER = 0 | 1 | 2 — 用于指示该关节使用绝对式编码器。",
+      "document_id": 137,
+      "chunk_index": 208,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 24.111234754866505,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 20,
+      "text": "INI File Sections \n[EMC] Section\n• VERSION = 1.1 — 配置的版本号。\n任何不等于 1.1 的值都将导致配置检查器运行，并尝试将配置更新为新型关节轴（joint axes）风格的配置。\n• MACHINE = My Controller — 控制器名称，在大多数图形界面顶部显示。\n您可在此处输入任意内容，只要保证其为单行即可。",
+      "document_id": 137,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.000031963618543,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 297,
+      "text": " 顺序编号的绝对值必须逐次递增一，不支持跳过编号。 如果省略\n某个编号，HOME ALL 回零会在最后一个有效编号执行完毕后停止。\n负的 HOME_SEQUENCE 值表示序列中的关节应在最终移动阶段通过等待，直至序列中所有关节均准备就绪，从而与\n[JOINT_n]HOME 同步。",
+      "document_id": 138,
+      "chunk_index": 38,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.00062350578539,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1453,
+      "text": " 刀具将在所有坐标轴完成回零后加载，因为在此之前不允许执行 MDI 命令。如果您使用 NO_FORCE_HOMING，\n则无法使用此功能，因为所需的 all_homed_signal 信号永远不会发出。\n选择您希望在启动时加载的文件。 若已加载某文件，可通过按“当前”按钮设定该文件。 为避免启动时加载任何程序，\n只需按“无”按钮即可。\n文件选择界面将使用您在 INI 文件中设定的过滤器；",
+      "document_id": 152,
+      "chunk_index": 150,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7516417503356934,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 285,
+      "text": " 默认值为 NO。\n注意\nHOME_USE_INDEX 需要在您的 HAL 文件中连接至 joint.n.index-enable，其来源为 encoder.n.index-enable。",
+      "document_id": 138,
+      "chunk_index": 26,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7421125173568726,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 210,
+      "text": "\n• HOME_ABSOLUTE_ENCODER = 0 | 1 | 2 — 用于指示该关节使用绝对式编码器。\n发出归零请求时，当前关节值被设为 HOME_OFFSET 值。 若 HOME_ABSOLUTE_ENCODER 设置为 1，机床将照常执\n行最终运动至 HOME 值。 若 HOME_ABSOLUTE_ENCODER 设置为 2，则不执行最终运动。",
+      "document_id": 137,
+      "chunk_index": 209,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 36.58350988736765,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1478,
+      "text": "Videos on YouTube \n以下是展示 GMOCCAPY 实际运行效果的一系列视频。 遗憾的是，这些视频并未展示 GMOCCAPY 的最新版本，但其\n使用方式与当前版本仍完全一致。 我将尽快更新这些视频。",
+      "document_id": 152,
+      "chunk_index": 175,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.40522880477842,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 432,
+      "text": " 如果您对主 HAL 文件或 INI 文件进行了任何修改\n，这些修改将会丢失。 对 custom.hal 和 custom_postgui.hal 所做的修改不会被 StepConf 向导更改。 StepConf 将\n高亮显示最近一次构建的 lastconf。\n• “导入”——导入一个 Mach 配置文件，并尝试将其转换为 LinuxCNC 配置文件。",
+      "document_id": 141,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7368543148040771,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 274,
+      "text": "Homing Sequence \n由 HOME_SEARCH_VEL 和 HOME_LATCH_VEL 的符号共同定义了四种可能的回零顺序，相关配置参数如以下表格所示。\n存在两种基本情形：HOME_SEARCH_VEL 和 HOME_LATCH_VEL 符号相同，或符号相反。 关于每个配置参数的具体\n作用，请参见后续章节的详细说明。\n回零序列\nHoming Sequences",
+      "document_id": 138,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.211934269431175,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 211,
+      "text": " 若 HOME_ABSOLUTE_ENCODER 设置为 2，则不执行最终运动。\n• HOME_SEQUENCE = <n> — 用于定义“全部归零”（Home All）序列。\n<n> 必须从 0 或 1 或 -1 开始。 后续序列可通过递增 1（绝对值）的数字来指定。 不允许跳过序列编号。 若某关节未\n指定 HOME_SEQUENCE，则“全部归零”功能不会对该关节执行归零。",
+      "document_id": 137,
+      "chunk_index": 210,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.853290918777684,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1174,
+      "text": " 工具栏中的重新加载功能与菜单中功能相同。\n• '另存为 G 代码...' — 以新名称保存当前文件。\n• '属性' — 快速移动与进给移动的总和。未计入加速度、路径平滑或路径模式，因此报告的时间永远不会少于实际运行\n时间。\n• '编辑刀具表...' — 若您已定义编辑器，则其功能与“编辑”相同，可打开并编辑刀具表。\n• '重新加载刀具表' — 编辑刀具表后，必须重新加载它。",
+      "document_id": 151,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7307324409484863,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1646,
+      "text": " 它使得‘系统接线图’能够展示控制器的部分内部结构，\n而不仅是一个大黑盒。 最重要的是，它允许系统集成商使用与处理其余硬件相同的方法，来测试和修改控制器。\n电机、驱动器和编码器等术语对大多数机床集成商而言十分熟悉。 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？",
+      "document_id": 157,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.555345032980075,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1647,
+      "text": " 当我们提到使用额外柔性的八芯屏蔽电缆将编码器连\n接至计算机中的伺服输入板时，读者会立即理解其含义，并进而提出问题：“我需要为每端制作何种类型的连接器？”\nHAL 的使用同样需要此类思维方式，但具体的思维路径可能需要稍加适应才能理顺。 初看 HAL 术语或许略显陌生，但\n“从一个连接推进至下一个连接”的概念是相同的。\n将接线图扩展至控制器内部这一理念，正是 HAL 的核心所在。",
+      "document_id": 157,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.04717781309871,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1830,
+      "text": " 请根据希望清除偏移的坐标系修改‘P’编号。\n• 存储在用户坐标系中的偏置值在 LinuxCNC 关机后仍被保留。\n• 在 AXIS 中使用“触碰设零（Touch Off）”按钮可为所选用户坐标系设置偏置值。",
+      "document_id": 160,
+      "chunk_index": 38,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7304257154464722,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 3709.949099982623
+}

@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-77b754a548ffb553-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 970,
+      "text": "仅最近一次出现的 T 字将在下次刀具更换时生效。\n注意：当 LinuxCNC 配置为非随机刀库（参见 RANDOM_TOOLCHANGER 在 EMCIO Section 中的条目）时， 'T0' 将\n获得特殊处理：不选择任何刀具。这在您希望换刀后主轴为空时非常有用。",
+      "document_id": 148,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gcode__other-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 61.2523880825221,
+      "source": "bm25",
+      "rerank_score": 8.452583312988281
+    },
+    {
+      "chunk_id": 971,
+      "text": "这在您希望换刀后主轴为空时非常有用。\n注意：当LinuxCNC配置为随机刀库（参见RANDOM_TOOLCHANGER在EMCIO Section中的条目）时，'T0'不会获得\n任何特殊处理：T0与其他任意刀具一样是有效的刀具。在随机刀库机床上习惯使用T0来跟踪空刀位，以便其行为类似于\n非随机刀库机床并卸下主轴上的刀具。",
+      "document_id": 148,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "gcode__other-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 64.78388107256988,
+      "source": "bm25",
+      "rerank_score": 7.64479923248291
+    },
+    {
+      "chunk_id": 672,
+      "text": "其行为在随机刀库换刀机床与非随机刀库换刀机床上有所不同 （参见 Tool Change 章\n节）。在非随机刀库换刀机床上，'G41/G42 D0' 应用当前主轴中刀具的刀具长度偏置（TLO），若主轴中无刀具，则应\n用 TLO 值 0。在随机刀库换刀机床上，'G41/G42 D0' 应用工具表文件中定义的 T0 刀具的 TLO（若工具表中未定义 T0\n，则触发错误）。",
+      "document_id": 144,
+      "chunk_index": 114,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 38.209626232351425,
+      "source": "bm25",
+      "rerank_score": 5.2956929206848145
+    },
+    {
+      "chunk_id": 680,
+      "text": "\n注意\n'G43 H0' 具有特殊性。其行为在随机刀库换刀机床与非随机刀库换刀机床上有所不同（参见 Tool Changers 章节）。在\n非随机刀库换刀机床上，'G43 H0' 应用主轴中当前所装刀具的刀具长度偏置（TLO），若主轴中未装刀具，则应用 0 的 \nTLO。在随机刀库换刀机床上，'G43 H0' 应用工具表文件中定义的 T0 刀具的 TLO（若工具表中未定义 T0，则报错）。",
+      "document_id": 144,
+      "chunk_index": 122,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 38.01716398517653,
+      "source": "bm25",
+      "rerank_score": 5.224766254425049
+    },
+    {
+      "chunk_id": 1131,
+      "text": "\n刀具数据通过一个有序索引（idx）进行访问，该索引取决于由[EMCIO]RANDOM_TOOLCHANGER=type所指定的刀\n具更换器类型。\n• 对于 RANDOM_TOOLCHANGER = 0，（0 为默认值，表示非随机刀具交换器）idx 是一个数字，指示 tooldata 被\n加载的顺序。",
+      "document_id": 150,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 42.078099551633755,
+      "source": "bm25",
+      "rerank_score": 5.174197673797607
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 970,
+      "text": "仅最近一次出现的 T 字将在下次刀具更换时生效。\n注意：当 LinuxCNC 配置为非随机刀库（参见 RANDOM_TOOLCHANGER 在 EMCIO Section 中的条目）时， 'T0' 将\n获得特殊处理：不选择任何刀具。这在您希望换刀后主轴为空时非常有用。",
+      "document_id": 148,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gcode__other-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 61.2523880825221,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 971,
+      "text": "这在您希望换刀后主轴为空时非常有用。\n注意：当LinuxCNC配置为随机刀库（参见RANDOM_TOOLCHANGER在EMCIO Section中的条目）时，'T0'不会获得\n任何特殊处理：T0与其他任意刀具一样是有效的刀具。在随机刀库机床上习惯使用T0来跟踪空刀位，以便其行为类似于\n非随机刀库机床并卸下主轴上的刀具。",
+      "document_id": 148,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "gcode__other-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 64.78388107256988,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1143,
+      "text": " 当LinuxCNC配置\n为固定位置刀具更换器时，‘P’编号在LinuxCNC内部不被使用（但会被读取、保留并重写）， 因此您可以将P用于任\n何您所需的记账编号。\n注意\n使用[EMCIO]RANDOM_TOOLCHANGER = 0（默认方式）时， “P”刀具号是自刀具数据源（[EMCIO]TOOL_TABLE\n或[EMCIO]DB_PROGRAM）检索到的刀具数据的一个参数。",
+      "document_id": 150,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.66908908528725,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 972,
+      "text": "在随机刀库机床上习惯使用T0来跟踪空刀位，以便其行为类似于\n非随机刀库机床并卸下主轴上的刀具。\n• 使用了负的 T 号，\n• 使用了未出现在刀具表文件中的 T 号\n（但非随机刀库上使用 T0 的情况除外，如上文所述，此情况被接受）。\n在某些机床上，当程序中出现 T 字（T word）时，刀库会随之移动，且该移动与切削加工同时进行。对于此类机床，将\nT 字提前数行编程可节省时间。",
+      "document_id": 148,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "gcode__other-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 38.84986361381175,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1132,
+      "text": "\n• 对于 RANDOM_TOOLCHANGER = 0，（0 为默认值，表示非随机刀具交换器）idx 是一个数字，指示 tooldata 被\n加载的顺序。\n• 对于 RANDOM_TOOLCHANGER = 1，idx 是 G 代码选刀命令 Tn 所指定刀具号对应的*当前*刀位号。",
+      "document_id": 150,
+      "chunk_index": 20,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 42.044461609189206,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1786,
+      "text": "Starting LinuxCNC \nRunning LinuxCNC \n$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件\n选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_debug.txt 的行为。\n        在非交互式运行 linuxcnc 测试时使用。",
+      "document_id": 159,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 20.733260297039642,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 681,
+      "text": "在随机刀库换刀机床上，'G43 H0' 应用工具表文件中定义的 T0 刀具的 TLO（若工具表中未定义 T0，则报错）。\nG43 H- 示例行\nG43 H1 (set tool offsets using the values from tool 1 in the tool table)\n• H编号不是整数，或\n• H编号为负数，或\n• H编号不是有效的刀具编号（但请注意，0在非随机刀库机床上是有效刀具编号，表示“主轴中当前所装刀具”）\nG43.1 Dynamic Tool Length Offset\n• 'G43.1 轴' —— 通过替换当前轴的偏置值来改变后续运动。",
+      "document_id": 144,
+      "chunk_index": 123,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 31.88383230748891,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1670,
+      "text": "\n在LinuxCNC中，您可能拥有一个50微秒线程和一个1 ms线程。 这些线程的创建基于BASE_PERIOD和SERVO_PERIOD\n，实际运行时间取决于INI文件中的对应数值。\n下一步是确定每个线程需要执行的操作。 其中部分决策在（几乎）所有 LinuxCNC 系统中均相同。 例如，\nmotion-command-handler 始终被加入伺服线程。\n其他连接将由集成人员完成。",
+      "document_id": 157,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7822269797325134,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1131,
+      "text": "\n刀具数据通过一个有序索引（idx）进行访问，该索引取决于由[EMCIO]RANDOM_TOOLCHANGER=type所指定的刀\n具更换器类型。\n• 对于 RANDOM_TOOLCHANGER = 0，（0 为默认值，表示非随机刀具交换器）idx 是一个数字，指示 tooldata 被\n加载的顺序。",
+      "document_id": 150,
+      "chunk_index": 19,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 42.078099551633755,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 21,
+      "text": "\n您可在此处输入任意内容，只要保证其为单行即可。\n• DEBUG = 0 — 调试级别 0 表示当 LinuxCNC 从 terminal 运行时，不打印任何消息。\n调试标志通常仅对开发者有用。其他设置请参见 src/emc/nml_intf/debugflags.h。\n[DISPLAY] Section\n不同用户界面程序使用不同的选项，并非所有选项均被每个用户界面支持。",
+      "document_id": 137,
+      "chunk_index": 20,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7764264345169067,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 126,
+      "text": "\n• SHUTDOWN = shutdown.hal - 当 LinuxCNC 退出时执行文件 'shutdown.hal'。\n根据所用硬件驱动程序的不同，这可能允许在 LinuxCNC 正常退出时将输出设置为确定的值。 然而，由于无法保证该文\n件一定会被执行（例如，在计算机崩溃的情况下）， 因此它不能替代恰当的物理急停链路或其他针对软件故障的防护措\n施。",
+      "document_id": 137,
+      "chunk_index": 125,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7755576372146606,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 672,
+      "text": "其行为在随机刀库换刀机床与非随机刀库换刀机床上有所不同 （参见 Tool Change 章\n节）。在非随机刀库换刀机床上，'G41/G42 D0' 应用当前主轴中刀具的刀具长度偏置（TLO），若主轴中无刀具，则应\n用 TLO 值 0。在随机刀库换刀机床上，'G41/G42 D0' 应用工具表文件中定义的 T0 刀具的 TLO（若工具表中未定义 T0\n，则触发错误）。",
+      "document_id": 144,
+      "chunk_index": 114,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 38.209626232351425,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1785,
+      "text": "Starting LinuxCNC \nRunning LinuxCNC \n$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件\n选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_debug.txt 的行为。",
+      "document_id": 159,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7736635208129883,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 680,
+      "text": "\n注意\n'G43 H0' 具有特殊性。其行为在随机刀库换刀机床与非随机刀库换刀机床上有所不同（参见 Tool Changers 章节）。在\n非随机刀库换刀机床上，'G43 H0' 应用主轴中当前所装刀具的刀具长度偏置（TLO），若主轴中未装刀具，则应用 0 的 \nTLO。在随机刀库换刀机床上，'G43 H0' 应用工具表文件中定义的 T0 刀具的 TLO（若工具表中未定义 T0，则报错）。",
+      "document_id": 144,
+      "chunk_index": 122,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 38.01716398517653,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 890,
+      "text": "\n同时使用 P 字和 E 字编程 M66（即同时选定模拟输入和数字输入）属于错误行为。在 LinuxCNC 中，这些输入未在实\n时环境中被监控，因此不应将其用于对时间要求严格的场合。\n通过在加载运动控制器时使用 num_dio 或 num_aio 参数，可增加 I/O 数量。 有关更多信息，请参阅 Motion 小节。",
+      "document_id": 146,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7732875347137451,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1147,
+      "text": " LinuxCNC\n可通过用户界面（UI）命令（Python示例：linuxcnc.command().load_tool_table()）或G代码：G10L0从数据源拉取\n刀具数据更新。\n随机位置刀具更换器\n随机位置刀具更换器（[EMCIO]RANDOM_TOOLCHANGER = 1）将主轴中的刀具与刀库中的刀具互换。 此类刀具更\n换器在每次换刀后，刀具总位于不同的刀位中。",
+      "document_id": 150,
+      "chunk_index": 35,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.33306655807529,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 129,
+      "text": "+\n更多信息请参见 HAL User Interface 章节。\n[HALUI] section\n• MDI_COMMAND = G53 G0 X0 Y0 Z0 -\n可通过使用 halui.mdi-command-00 执行 MDI 命令。对 [HALUI] 节中列出的每条命令，递增其编号。\n[APPLICATIONS] Section\nLinuxCNC 可在指定 GUI 启动前启动其他应用程序。",
+      "document_id": 137,
+      "chunk_index": 128,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.771762490272522,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1165,
+      "text": "A Typical Session \n• 启动 LinuxCNC 并选择一个配置文件。\n• 释放急停按钮（F1）并开启机床电源（F2）。\n• 对所有轴执行回零操作。\n• 加载 G 代码文件。\n• 使用预览绘图验证程序是否正确。\n• 装夹工件材料。\n• 通过点动及按需使用 Touch Off 按钮，为各轴设置正确的偏置。\n• 运行程序。\n• 若需再次加工同一文件，请返回至第 6 步。",
+      "document_id": 151,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7677487134933472,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 258,
+      "text": " 更多信息请参见 G-code Parameters\n和 G-code G30-G30.1。\n• RANDOM_TOOLCHANGER = 1 -\n此参数适用于无法将刀具放回其原始刀库槽位的机床。 例如，在活动刀库槽位中交换刀具与主轴中刀具的机床。",
+      "document_id": 137,
+      "chunk_index": 257,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 30.443392850657087,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 194,
+      "text": "\n 当指定 trivkins 运动学模块时，这些设置将在启动时验证。\n注意\n在回零完成前的关节模式点动过程中，强制执行 [JOINT_N]MIN_LIMIT/MAX_LIMIT 设置。 回零完成后，\n[AXIS_L]MIN_LIMIT/MAX_LIMIT 坐标限位将作为各轴（坐标字母）点动的约束条件，并被轨迹规划器用于 G 代码运动\n（程序和 MDI 命令）。",
+      "document_id": 137,
+      "chunk_index": 193,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7649645805358887,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 5276.538099977188
+}

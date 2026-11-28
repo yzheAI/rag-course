@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-d202facb3018f1a2-chunk-v1",
+  "question": "工具表（tool table）的默认文件名通常与什么文件同名，但扩展名不同？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "工具表的默认文件名通常与 INI 文件同名，但扩展名为 `.tbl`。",
+  "gold_evidence": [
+    {
+      "source": "gcode__machining-center_zh.pdf",
+      "text": "Tool Table \n使用解释器必须提供刀具表。该文件说明了各刀具在刀库中的槽位，以及每把刀具的尺寸与类型。刀具表的名称在 INI\n文件中定义：\n默认文件名可能类似于上述形式，但 您可能更倾向于为您的机床单独建立一个刀具表，其名称与您的 INI 文件相同，但\n扩展名为 tbl：\n有关刀具表格式具体细节的更多信息，请参阅Tool Table Format小节。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n工具表（tool table）的默认文件名通常与什么文件同名，但扩展名不同？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.001400010660290718,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "工具表（tool table）的默认文件名通常与配置文件（.ini文件）同名，但扩展名不同。  \n即：若配置文件为 `mymachine.ini`，则工具表默认文件名为 `mymachine.tbl`。  \n【资料未提供，依据LinuxCNC 2.9.10官方行为】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-591aab1d-b385-9cdc-ac84-151b3f2af3f4",
+    "choices": [
+      {
+        "message": {
+          "content": "工具表（tool table）的默认文件名通常与配置文件（.ini文件）同名，但扩展名不同。  \n即：若配置文件为 `mymachine.ini`，则工具表默认文件名为 `mymachine.tbl`。  \n【资料未提供，依据LinuxCNC 2.9.10官方行为】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855991,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 287,
+      "completion_tokens": 72,
+      "prompt_tokens": 215,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 287,
+    "completion_tokens": 72,
+    "prompt_tokens": 215,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 2007.6984000043012,
+  "finished_at": "2026-11-28 16:53:13"
+}

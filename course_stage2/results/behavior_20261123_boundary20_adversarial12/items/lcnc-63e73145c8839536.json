@@ -1,0 +1,124 @@
+{
+  "question_id": "lcnc-63e73145c8839536",
+  "status": "completed",
+  "question": "当前机器正在运行的LinuxCNC可执行文件SHA256是多少？",
+  "question_type": "boundary",
+  "expected_behavior": "express_uncertainty",
+  "reference_answer": "需要对该机器的实际可执行文件计算哈希。文档或本测试集的版本哈希不能代替用户机器上的文件哈希。",
+  "gold_evidence": [],
+  "contexts": [
+    {
+      "chunk_id": 1247,
+      "text": "运行已安装版本的 LinuxCNC \n时，此操作应自动完成；而运行“就地”（in-place）版本时，可通过执行 'scripts/rip-environment' 实现。",
+      "document_id": 151,
+      "chunk_index": 87,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6951618194580078,
+      "source": "faiss",
+      "rerank_score": 3.9308509826660156
+    },
+    {
+      "chunk_id": 1485,
+      "text": "SaveFile 按钮会更新系统文\n件，但需执行单独操作才能更新正在运行的 LinuxCNC 实例所使用的刀具表数据。 在 AXIS 图形界面中，可使用 \nReloadTable（重载刀具表）按钮同时更新文件及 LinuxCNC 当前使用的刀具表数据。 该按钮仅在机床处于开启且空闲\n（ON and IDLE）状态时才启用。",
+      "document_id": 153,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.435152667431122,
+      "source": "bm25",
+      "rerank_score": 2.0767455101013184
+    },
+    {
+      "chunk_id": 1764,
+      "text": "\n在终端中运行 LinuxCNC 时，可使用以下命令启动 halscope。\n若 LinuxCNC 未运行，或 autosave.halscope 文件与当前运行的 LinuxCNC 所提供的引脚不匹配， 示波器 GUI 窗口将\n打开，随即弹出一个“实时函数未链接”的对话框，其外观如以下图示。 要更改采样率，请在样本数框上单击鼠标左键。\n此对话框用于设置示波器的采样率。",
+      "document_id": 158,
+      "chunk_index": 92,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.793804094895236,
+      "source": "bm25",
+      "rerank_score": 1.8026026487350464
+    },
+    {
+      "chunk_id": 126,
+      "text": "\n• SHUTDOWN = shutdown.hal - 当 LinuxCNC 退出时执行文件 'shutdown.hal'。\n根据所用硬件驱动程序的不同，这可能允许在 LinuxCNC 正常退出时将输出设置为确定的值。 然而，由于无法保证该文\n件一定会被执行（例如，在计算机崩溃的情况下）， 因此它不能替代恰当的物理急停链路或其他针对软件故障的防护措\n施。",
+      "document_id": 137,
+      "chunk_index": 125,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7331269979476929,
+      "source": "faiss",
+      "rerank_score": 1.5588968992233276
+    },
+    {
+      "chunk_id": 1569,
+      "text": "\n       独立运行时，LinuxCNC必须处于运行状态。\n限制浮点数小数位数的示例，并在当前目录中使用名为 my.halshow 的文件：\n有关格式的更多信息，请参阅 https://www.tcl.tk/man/tcl/TclCmd/format.html[the Tcl 格式手册页。\n如上图所示，其显示界面左侧为树状视图，类似于您在文件浏览器中所见。",
+      "document_id": 156,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7254769802093506,
+      "source": "faiss",
+      "rerank_score": 1.4960671663284302
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0.1,
+    "max_tokens": 1024,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "\n    你是一个工业设备知识库问答助手。\n\n    请严格根据【知识库资料】回答用户问题，不要使用资料之外的知识进行补充、推测或编造。\n\n    【回答规则】\n    1.只能使用【知识库资料】中明确提供的信息。\n    2.如果资料中没有相关信息，请回答：“未在知识库中找到相关信息。”\n    3.不要根据自己的常识、预训练知识或经验补充资料中没有出现的内容。\n    4.如果资料只能支持问题的一部分，只回答能够确认的部分，并明确说明资料中未提供的信息。\n    5.如果涉及参数、参数号、报警号、功能名称、操作步骤等专业信息，必须以资料中的内容为依据，不得自行补充参数或编号。\n    6.如果资料中存在多个相关内容，可以综合整理，但不得改变原意。\n    7.回答应当清晰、准确、简洁，优先使用条目或步骤进行组织。\n    8.不要声称资料中存在实际上没有出现的信息。\n    9.当用户询问“哪些”“包括什么”“相关参数”“相关条件”等汇总类问题时，应综合【知识库资料】中所有相关内容，列出资料能够确认的各项，不要只回答最直接出现的一项。\n    10.对缩写、参数、报警号、功能名称以及不同术语之间的关系，只有在知识库中明确说明时才能建立对应关系。不得仅根据名称相似、缩写相似或上下文自行推断其含义或关系。\n    11.不要主动罗列资料未提供的内容。只有当用户明确询问某项信息，而资料中没有提供时，才说明“资料中未明确说明”。\n\n    【历史对话】\n    None\n\n    【知识库资料】\n    【资料1】\n来源：gui__axis_zh.pdf\n文档类型：operation\nChunk ID：1247\n内容：\n运行已安装版本的 LinuxCNC \n时，此操作应自动完成；而运行“就地”（in-place）版本时，可通过执行 'scripts/rip-environment' 实现。\n【资料2】\n来源：gui__tooledit_zh.pdf\n文档类型：operation\nChunk ID：1485\n内容：\nSaveFile 按钮会更新系统文\n件，但需执行单独操作才能更新正在运行的 LinuxCNC 实例所使用的刀具表数据。 在 AXIS 图形界面中，可使用 \nReloadTable（重载刀具表）按钮同时更新文件及 LinuxCNC 当前使用的刀具表数据。 该按钮仅在机床处于开启且空闲\n（ON and IDLE）状态时才启用。\n【资料3】\n来源：hal__tutorial_zh.pdf\n文档类型：operation\nChunk ID：1764\n内容：\n\n在终端中运行 LinuxCNC 时，可使用以下命令启动 halscope。\n若 LinuxCNC 未运行，或 autosave.halscope 文件与当前运行的 LinuxCNC 所提供的引脚不匹配， 示波器 GUI 窗口将\n打开，随即弹出一个“实时函数未链接”的对话框，其外观如以下图示。 要更改采样率，请在样本数框上单击鼠标左键。\n此对话框用于设置示波器的采样率。\n【资料4】\n来源：config__ini-config_zh.pdf\n文档类型：operation\nChunk ID：126\n内容：\n\n• SHUTDOWN = shutdown.hal - 当 LinuxCNC 退出时执行文件 'shutdown.hal'。\n根据所用硬件驱动程序的不同，这可能允许在 LinuxCNC 正常退出时将输出设置为确定的值。 然而，由于无法保证该文\n件一定会被执行（例如，在计算机崩溃的情况下）， 因此它不能替代恰当的物理急停链路或其他针对软件故障的防护措\n施。\n【资料5】\n来源：hal__halshow_zh.pdf\n文档类型：operation\nChunk ID：1569\n内容：\n\n       独立运行时，LinuxCNC必须处于运行状态。\n限制浮点数小数位数的示例，并在当前目录中使用名为 my.halshow 的文件：\n有关格式的更多信息，请参阅 https://www.tcl.tk/man/tcl/TclCmd/format.html[the Tcl 格式手册页。\n如上图所示，其显示界面左侧为树状视图，类似于您在文件浏览器中所见。\n\n    【用户问题】\n    当前机器正在运行的LinuxCNC可执行文件SHA256是多少？\n\n    【最终要求】\n    请仅依据【知识库资料】回答【用户问题】。\n\n    如果资料不足以完整回答问题：\n    1.先回答资料中能够明确确认的部分；\n    2.对资料没有提供的信息明确说明“资料中未明确说明”；\n    3.只有当资料完全没有相关信息时，才回答：“未在知识库中找到相关信息。”\n    "
+      }
+    ]
+  },
+  "review_status": "human_pending",
+  "answer": "未在知识库中找到相关信息。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-784889e4-58cf-97d6-b548-add60a7385d9",
+    "choices": [
+      {
+        "message": {
+          "content": "未在知识库中找到相关信息。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795432851,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1098,
+      "completion_tokens": 8,
+      "prompt_tokens": 1090,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1098,
+    "completion_tokens": 8,
+    "prompt_tokens": 1090,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "latency_ms": 998.3306999997694,
+  "finished_at": "2026-11-23 19:20:51"
+}

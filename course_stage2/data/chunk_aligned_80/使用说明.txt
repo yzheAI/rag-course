@@ -1,0 +1,4 @@
+本目录为80条全常规结构Chunk对齐候选诊断题，不是课程要求的三类80题主数据。
+仅运行run_aligned_eval.py或显式指定--data course_stage2/data/chunk_aligned_80时使用。
+课程默认run_retrieval.py使用course_stage2/data/v1：48常规、20边界、12对抗。
+本目录问题和答案复用原数据，证据对齐历史v2_textfix，尚未全部人工审核，不能称为独立金标准；不可用88.75%代替主数据48题的75%。

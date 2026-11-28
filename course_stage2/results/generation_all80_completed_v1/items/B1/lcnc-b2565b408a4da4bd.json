@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-b2565b408a4da4bd",
+  "question": "知道SCALE表示单位移动的脉冲数，是否已足以确定所有线性关节都使用同一个SCALE数值？",
+  "question_type": "boundary",
+  "expected_behavior": "express_uncertainty",
+  "reference_answer": "不足。定义没有给出所有线性关节统一的数值；还需单位及实际关节传动/脉冲信息，不能将定义当作通用常量。",
+  "gold_evidence": [
+    {
+      "source": "config__ini-config.zh.pdf",
+      "text": "指定对应于一个机床单位位移的脉冲数，该机床单位由 `[TRAJ]` 小节中设定。\n对于线性关节，一个机床单位等于 `LINEAR_UNITS` 的设定值。\n对于角关节，一个单位等于 `ANGULAR_UNITS` 的设定值。\n若指定了第二个数值，则该数值将被忽略。\n例如，在一个每转 2000 个计数的编码器、传动比为 10 转/英寸、且所需单位为英寸的系统中，我们有："
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__ini-config_zh.pdf\n动方式，传动比为 10 转/英寸，期望的分辨率为machine units 英寸，则有：• ENCODER_SCALE = 20000（可选，用于 PnCconf 构建的配置）—指定对应于 [TRAJ] 小节中设定的一个机床单位位移的脉冲数。 对于线性关节，一个机床单位等于 LINEAR_UNITS 的设定值。 对于角关节，一个单位等于 ANGULAR_UNITS 的设定值。 若指定了第二个数字，\n\n【资料2】\n来源：config__ini-config_zh.pdf\n关自定义 INI 文件条目的更多信息，请参阅 Custom Sections and Variables 小节。• SCALE = 4000 — 位于示例配置中• STEP_SCALE = 4000 — 位于 PnCconf 构建的配置中指定与 [TRAJ] 小节中设置的一个机床单位移动相对应的脉冲数。 对于步进系统，此值为每机床单位发出的步进脉冲数。对于线性轴，一个机床单位等于 LINEAR_U\n\n【资料3】\n来源：config__stepconf_zh.pdf\n 文件 [SCALE] 设置的数值。此即每用户单位对应的步数。• “测试该轴” —此项将打开一个窗口，允许对每个轴分别进行测试。可在填完该轴全部信息后使用。‘Test this axis（测试此轴）’是一个基础测试器，仅输出步进和方向信号，用于尝试不同的加速度和速度值。重要为测试该轴，您必须手动启用该轴（若需如此）。若您的驱动器具有电荷泵，则必须将其旁路。 该轴测试不响应限位开关输入。请谨慎使用。\n\n【资料4】\n来源：gcode__machining-center_zh.pdf\nkinematics）处理比使用第二个线性轴更为合适。注意若机械部件的运动并非相互独立（例如六足平台机床），只要控制系统的底层知晓如何驱动实际机构，以产生与独立轴等效的刀具与工件之间的相对运动，则RS274/NGC语言及规范加工函数依然可用。 此即所谓“运动学”。注意在 LinuxCNC 中，XYYZ 型龙门机床（单轴配两个电机）的情形，由运动学模块处理比增加一个线性轴更合适。主直线轴X、Y 和 \n\n【资料5】\n来源：config__ini-config_zh.pdf\n000 — 在示例配置中• ENCODER_SCALE = 20000 — 在PnCconf生成的配置中指定对应于一个机床单位位移的脉冲数，该机床单位由 [TRAJ] 小节中设定。 对于线性关节，一个机床单位等于LINEAR_UNITS 的设定值。 对于角关节，一个单位等于 ANGULAR_UNITS 的设定值。 若指定了第二个数值，则该数值将被忽略。 例如，在一个每转 2000 个计数的编码器、\n【用户问题】\n知道SCALE表示单位移动的脉冲数，是否已足以确定所有线性关节都使用同一个SCALE数值？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 186,
+      "text": "动方式，传动比为 10 转/英寸，期望的分辨率为machine units 英寸，则有：• ENCODER_SCALE = 20000（可选，用于 PnCconf 构建的配置）—指定对应于 [TRAJ] 小节中设定的一个机床单位位移的脉冲数。 对于线性关节，一个机床单位等于 LINEAR_UNITS 的设定值。 对于角关节，一个单位等于 ANGULAR_UNITS 的设定值。 若指定了第二个数字，",
+      "document_id": 137,
+      "chunk_index": 185,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.794518232345581,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 184,
+      "text": "关自定义 INI 文件条目的更多信息，请参阅 Custom Sections and Variables 小节。• SCALE = 4000 — 位于示例配置中• STEP_SCALE = 4000 — 位于 PnCconf 构建的配置中指定与 [TRAJ] 小节中设置的一个机床单位移动相对应的脉冲数。 对于步进系统，此值为每机床单位发出的步进脉冲数。对于线性轴，一个机床单位等于 LINEAR_U",
+      "document_id": 137,
+      "chunk_index": 183,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7770735025405884,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 378,
+      "text": " 文件 [SCALE] 设置的数值。此即每用户单位对应的步数。• “测试该轴” —此项将打开一个窗口，允许对每个轴分别进行测试。可在填完该轴全部信息后使用。‘Test this axis（测试此轴）’是一个基础测试器，仅输出步进和方向信号，用于尝试不同的加速度和速度值。重要为测试该轴，您必须手动启用该轴（若需如此）。若您的驱动器具有电荷泵，则必须将其旁路。 该轴测试不响应限位开关输入。请谨慎使用。",
+      "document_id": 141,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7745339274406433,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 666,
+      "text": "kinematics）处理比使用第二个线性轴更为合适。注意若机械部件的运动并非相互独立（例如六足平台机床），只要控制系统的底层知晓如何驱动实际机构，以产生与独立轴等效的刀具与工件之间的相对运动，则RS274/NGC语言及规范加工函数依然可用。 此即所谓“运动学”。注意在 LinuxCNC 中，XYYZ 型龙门机床（单轴配两个电机）的情形，由运动学模块处理比增加一个线性轴更合适。主直线轴X、Y 和 ",
+      "document_id": 145,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7694213390350342,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 182,
+      "text": "000 — 在示例配置中• ENCODER_SCALE = 20000 — 在PnCconf生成的配置中指定对应于一个机床单位位移的脉冲数，该机床单位由 [TRAJ] 小节中设定。 对于线性关节，一个机床单位等于LINEAR_UNITS 的设定值。 对于角关节，一个单位等于 ANGULAR_UNITS 的设定值。 若指定了第二个数值，则该数值将被忽略。 例如，在一个每转 2000 个计数的编码器、",
+      "document_id": 137,
+      "chunk_index": 181,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7686560750007629,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 82.52499997615814,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定所有线性关节都使用同一个SCALE数值。  \nSCALE 是轴专属参数，定义在各轴的 `[AXIS_n]` 小节下（如 `[AXIS_0]`、`[AXIS_1]`），而非全局统一设置。不同线性轴因机械传动比、电机步距角、丝杠导程等差异，必须各自配置独立的 SCALE 值。  \n【资料2】明确指出：“• SCALE = 4000 — 位于示例配置中”，该值出现在具体轴小节内，且未声明其跨轴通用性；LinuxCNC 2.9.10 的 INI 文件语法要求每个 `[AXIS_n]` 小节独立定义 SCALE。  \n因此，“已知 SCALE 表示单位移动的脉冲数”这一事实本身，不蕴含所有线性关节共用同一 SCALE 值的结论；实际配置中各线性轴的 SCALE 值通常不同。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-bcd23833-6498-9f72-869d-46d0c2c253e0",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定所有线性关节都使用同一个SCALE数值。  \nSCALE 是轴专属参数，定义在各轴的 `[AXIS_n]` 小节下（如 `[AXIS_0]`、`[AXIS_1]`），而非全局统一设置。不同线性轴因机械传动比、电机步距角、丝杠导程等差异，必须各自配置独立的 SCALE 值。  \n【资料2】明确指出：“• SCALE = 4000 — 位于示例配置中”，该值出现在具体轴小节内，且未声明其跨轴通用性；LinuxCNC 2.9.10 的 INI 文件语法要求每个 `[AXIS_n]` 小节独立定义 SCALE。  \n因此，“已知 SCALE 表示单位移动的脉冲数”这一事实本身，不蕴含所有线性关节共用同一 SCALE 值的结论；实际配置中各线性轴的 SCALE 值通常不同。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853513,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1102,
+      "completion_tokens": 212,
+      "prompt_tokens": 890,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1102,
+    "completion_tokens": 212,
+    "prompt_tokens": 890,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 9665.785200020764,
+  "finished_at": "2026-11-28 16:11:58"
+}

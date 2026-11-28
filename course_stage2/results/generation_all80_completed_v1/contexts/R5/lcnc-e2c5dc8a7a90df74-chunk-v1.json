@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-e2c5dc8a7a90df74-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 890,
+      "text": "\n同时使用 P 字和 E 字编程 M66（即同时选定模拟输入和数字输入）属于错误行为。在 LinuxCNC 中，这些输入未在实\n时环境中被监控，因此不应将其用于对时间要求严格的场合。\n通过在加载运动控制器时使用 num_dio 或 num_aio 参数，可增加 I/O 数量。 有关更多信息，请参阅 Motion 小节。",
+      "document_id": 146,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.162106810289224,
+      "source": "bm25",
+      "rerank_score": 8.431074142456055
+    },
+    {
+      "chunk_id": 889,
+      "text": "\nM66 P0 L3 Q5 (wait up to 5 seconds for digital input 0 to turn on)\nM66 wait on an input stops further execution of the program, until the 所选事件（或设定的超时）发生时。\n同时使用 P 字和 E 字编程 M66（即同时选定模拟输入和数字输入）属于错误行为。",
+      "document_id": 146,
+      "chunk_index": 45,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.31183162636923,
+      "source": "bm25",
+      "rerank_score": 7.84187126159668
+    },
+    {
+      "chunk_id": 884,
+      "text": "它们未与运动同步，且将破坏平滑\n过渡（blending）。\n注意\nM62-65 无法工作，除非您的 HAL 文件中已将适当的 motion.digital-out-nn 引脚连接至输出端。\nM66 Wait on Input\n• 'P-' — 指定数字输入编号，范围为 0 至 3。（可通过 motmod 参数 num_dio 调整）\n• 'E-' — 指定模拟输入编号，范围为 0 至 3。",
+      "document_id": 146,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.01047918621714,
+      "source": "bm25",
+      "rerank_score": 2.39156174659729
+    },
+    {
+      "chunk_id": 892,
+      "text": "\n注意\nM66 无法运行，除非在您的 HAL 文件中将适当的 motion.digital-in-nn 引脚或 motion.analog-in-nn 引脚连接至某个\n输入。\n示例 HAL 连接\nnet signal-name motion.digital-in-00 <= parport.0.pin10-in\nM67 Analog Output, Synchronized\n• 'M67' —— 设置一个与运动同步的模拟量输出。",
+      "document_id": 146,
+      "chunk_index": 48,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6280810832977295,
+      "source": "faiss",
+      "rerank_score": 1.147744059562683
+    },
+    {
+      "chunk_id": 1820,
+      "text": "G-code \nDefaults \nLinuxCNC首次启动时，默认加载许多G代码和M代码。 当前激活的G代码和M代码可在AXIS界面的MDI选项卡中“激活\n的G代码：”窗口内查看。 这些G代码和M代码定义了LinuxCNC的行为， 在运行LinuxCNC之前，您必须理解每个代码\n的作用。 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。",
+      "document_id": 160,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.302807982129114,
+      "source": "bm25",
+      "rerank_score": 0.6050964593887329
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 889,
+      "text": "\nM66 P0 L3 Q5 (wait up to 5 seconds for digital input 0 to turn on)\nM66 wait on an input stops further execution of the program, until the 所选事件（或设定的超时）发生时。\n同时使用 P 字和 E 字编程 M66（即同时选定模拟输入和数字输入）属于错误行为。",
+      "document_id": 146,
+      "chunk_index": 45,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.31183162636923,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 890,
+      "text": "\n同时使用 P 字和 E 字编程 M66（即同时选定模拟输入和数字输入）属于错误行为。在 LinuxCNC 中，这些输入未在实\n时环境中被监控，因此不应将其用于对时间要求严格的场合。\n通过在加载运动控制器时使用 num_dio 或 num_aio 参数，可增加 I/O 数量。 有关更多信息，请参阅 Motion 小节。",
+      "document_id": 146,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 32.162106810289224,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1820,
+      "text": "G-code \nDefaults \nLinuxCNC首次启动时，默认加载许多G代码和M代码。 当前激活的G代码和M代码可在AXIS界面的MDI选项卡中“激活\n的G代码：”窗口内查看。 这些G代码和M代码定义了LinuxCNC的行为， 在运行LinuxCNC之前，您必须理解每个代码\n的作用。 在运行G代码文件时，可更改默认设置，导致其状态与LinuxCNC会话启动时不同。",
+      "document_id": 160,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "user__user-concepts_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.302807982129114,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1142,
+      "text": " 此类设计还包括车床转塔等结构。 当LinuxCNC配置\n为固定位置刀具更换器时，‘P’编号在LinuxCNC内部不被使用（但会被读取、保留并重写）， 因此您可以将P用于任\n何您所需的记账编号。",
+      "document_id": 150,
+      "chunk_index": 30,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.257209372855291,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 917,
+      "text": "否则将收到“未知 M 代码”错误。\n名为 'M100' 至 'M199'（无扩展名，首字母为大写 M，位于 INI 文件中 '[DISPLAY] PROGRAM_PREFIX' 参数所指目录\n内）的外部程序，将以可选的 P 和 Q 值作为其两个参数执行。\nG 代码文件的执行将暂停，直至外部程序退出。 若外部程序以非 '0' 的退出码退出，则 G 代码程序执行将停止。 可使用\n任意有效的可执行文件。",
+      "document_id": 146,
+      "chunk_index": 73,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.668024480342865,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 700,
+      "text": "\n• 使用G1和gcode:g2-g3指令沿Q-参数指定的路径运动。\n• 若需进行下一次走刀，则先快速移动至中间位置，再快速移动至轮廓起点。\n• 最终走刀完成后，刀具停留在包含E-参数值的轮廓终点。\n• 多次走刀。\n走刀与最终轮廓之间的距离为（走刀序号-1）*(D-E)/P+E。 其中走刀序号为当前走刀编号，D、E和P为D/E/P参数值。\n• 距离计算基于循环起始位置，正值表示朝向该点的方向。",
+      "document_id": 144,
+      "chunk_index": 142,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.639069817520294,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 920,
+      "text": "请使用 Debian 系统中的 Geany 或其他操作系统中的 Notepad++ 等文本编辑器来创建或编辑\n这些文件。\n• 指定的用户自定义命令不存在\n• 该文件不是可执行文件\n• 文件名带有扩展名\n• 文件名不符合 Mnnn 格式，其中 nnn 的取值范围为 100 至 199\n• 文件名中使用了小写字母 M\n例如，要使用 bash 脚本文件通过并口引脚控制一个弹簧夹头闭合器的开合，可使用 M101 和 M102。",
+      "document_id": 146,
+      "chunk_index": 76,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6553912162780762,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 576,
+      "text": " 如果圆弧为圆形，则其位于一个平行于所选平面的平面内。\n要编程一个螺旋线，需包含垂直于圆弧所在平面的轴字，例如，若在 'G17' 平面内，则需包含一个 'Z' 字。这将使 'Z' 轴\n在执行圆形 'XY' 运动的同时移动至所编程的值。\n若要编程超过一整圈的圆弧，需使用‘P’字词，指定整圈数加上所编程的圆弧角度。‘P’字词必须为整数。",
+      "document_id": 144,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.76708518545122,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 921,
+      "text": "\n• 指定的用户自定义命令不存在\n• 该文件不是可执行文件\n• 文件名带有扩展名\n• 文件名不符合 Mnnn 格式，其中 nnn 的取值范围为 100 至 199\n• 文件名中使用了小写字母 M\n例如，要使用 bash 脚本文件通过并口引脚控制一个弹簧夹头闭合器的开合，可使用 M101 和 M102。创建两个分别命\n名为 M101 和 M102 的文件。",
+      "document_id": 146,
+      "chunk_index": 77,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6489883661270142,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 599,
+      "text": " 每个 G5 命令均须同时指定 P 和 Q。\n对于一系列 G5 命令中的第一条 G5 命令，必须同时指定 I 和 J。对于后续的 G5 命令，要么同时指定 I 和 J，要么均不\n指定。若未指定 I 和 J，则该三次曲线的起始方向将自动匹配上一条三次曲线的结束方向（如同 I 和 J 是上一条 P 和 Q\n的相反数）。",
+      "document_id": 144,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.15000743450953,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1430,
+      "text": "\n注意\n若键盘布局不正确，i.e。单击 Y 键却输出 Z 字符，则表明键盘布局未被正确设置，这与您的区域设置（locale settings）\n相关。 对于 onboard，可通过一个包含以下内容的小型批处理文件解决：\n字母“de”代表德语，您需根据您的区域设置将其设为相应值。 只需在启动LinuxCNC之前执行此文件；也可通过向本\n地文件夹添加启动器来实现。",
+      "document_id": 152,
+      "chunk_index": 127,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.643816351890564,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 884,
+      "text": "它们未与运动同步，且将破坏平滑\n过渡（blending）。\n注意\nM62-65 无法工作，除非您的 HAL 文件中已将适当的 motion.digital-out-nn 引脚连接至输出端。\nM66 Wait on Input\n• 'P-' — 指定数字输入编号，范围为 0 至 3。（可通过 motmod 参数 num_dio 调整）\n• 'E-' — 指定模拟输入编号，范围为 0 至 3。",
+      "document_id": 146,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 18.01047918621714,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1093,
+      "text": "\n• 若无格式化字符串，则默认为%lf。\n• %d = 0位小数\n• %f = 四位小数\n• %.xf = x（0-9）位小数\n格式化将在同一行中的所有参数上执行，除非另行更改，i.e。同一行中允许多重格式化。\n如果格式化字符串使用了错误的模式创建，则它将作为字符打印出来。",
+      "document_id": 149,
+      "chunk_index": 118,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6412009000778198,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 726,
+      "text": "\n• 'R-' 退化值小于 1.0。\n• 未指定全部必需字。\n• 'P-'、'J-'、'K-' 或 'H-' 为负值。\n• 'E-' 大于驱动线段长度的一半。\nHAL连接\n在G76能够工作之前，必须在您的HAL文件中连接主轴的‘spindle.N.at-speed’引脚和‘encoder.n.phase-Z’引脚。\n 有关更多信息，请参阅运动部分中的spindle引脚。",
+      "document_id": 144,
+      "chunk_index": 168,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.55123888686969,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 938,
+      "text": "某些控制器将紧随其后的括号内注释视为程序标题，本例中为 Example 1，\n但该注释在 rs274ngc 解释器中并无特殊含义。\n'M98 P- <L\\->'\n调用一个编号的子程序。块 M98 P100 类似于传统的 o100 call 语法，但仅可用于调用随后以 o100...M99 定义的编号\n子程序。可选的 'L' 字指定循环次数。",
+      "document_id": 147,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6362524628639221,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 583,
+      "text": "\n对于小于360 degrees的圆弧，必须编程指定一个或多个轴字以及'both'偏置。\n编程完整圆时不得提供轴字，并且必须同时给出两个偏置。 'P' 字的默认值为 1，是可选项。\n有关“绝对圆弧距离模式”的更多信息，请参见 G90.1 小节。\n• 未使用F字设定进给率。\n• 未编程任何偏置。",
+      "document_id": 144,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 16.387860837266736,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 892,
+      "text": "\n注意\nM66 无法运行，除非在您的 HAL 文件中将适当的 motion.digital-in-nn 引脚或 motion.analog-in-nn 引脚连接至某个\n输入。\n示例 HAL 连接\nnet signal-name motion.digital-in-00 <= parport.0.pin10-in\nM67 Analog Output, Synchronized\n• 'M67' —— 设置一个与运动同步的模拟量输出。",
+      "document_id": 146,
+      "chunk_index": 48,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6280810832977295,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1753,
+      "text": " 首先\n指定函数，再指定线程。\nhalcmd: addf siggen.0.update slow\nhalcmd: addf stepgen.update-freq slow\nhalcmd: addf stepgen.make-pulses fast\n在执行这些命令后，我们可以再次运行 show thread 命令以查看发生了什么。",
+      "document_id": 158,
+      "chunk_index": 81,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.590541005180466,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1786,
+      "text": "Starting LinuxCNC \nRunning LinuxCNC \n$ linuxcnc [选项] 您的_ini_文件路径\n    使用其路径命名配置 INI 文件\n选项：\n    -d：启用“调试”模式\n    -v：启用“详细”模式\n    -r：当标准输入不是终端（tty）时，禁用将标准输出和标准错误重定向至 ~/linuxcnc_print.txt 和\n        ~/linuxcnc_debug.txt 的行为。\n        在非交互式运行 linuxcnc 测试时使用。",
+      "document_id": 159,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6237289309501648,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 987,
+      "text": "\n主轴-运动比，用于 G33 同步运动。\nL\n用于 G10、M66 及其他功能的通用参数字\nM\n杂项功能（参见表 M-code Modal Groups）\nN\n行号\nP\n固定循环中及与 G4 一起使用的暂停时间。\n与 G10 配合使用的关键字。",
+      "document_id": 149,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 14.4851512789878,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 215.16100002918392
+}

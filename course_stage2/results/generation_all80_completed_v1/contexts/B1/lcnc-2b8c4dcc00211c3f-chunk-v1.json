@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-2b8c4dcc00211c3f-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 1044,
+      "text": "径中。运行已安装版本的 LinuxCNC 时，此操作应自动完成；而运行“就地”（in-place）版本时，可通过执行 'scripts/rip-environment' 实现。Using AXIS in Lathe Mode在 INI 文件的 [DISPLAY] 段中加入 'LATHE = 1' 行后，AXIS 将启用车床模式。坐标读数中不显示 Y 轴；视图更改为 Z 轴向右延伸、X 轴向下延伸至",
+      "document_id": 151,
+      "chunk_index": 76,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7542760372161865,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 43,
+      "text": "BOTTOM。更多信息请参见 PyVCP Chapter。• LATHE = 1 — 任何非空值（包括 \"0\"）均会使 AXIS 启用“车床模式”，采用顶视图并在数字读出器（DRO）上显示半径和直径。• BACK_TOOL_LATHE = 1 — 任何非空值（包括 \"0\"）均会使 AXIS 启用“后置刀架车床模式”，X 轴方向反转。• FOAM = 1 — 任何非空值（包括 \"0\"）均会使 AXI",
+      "document_id": 137,
+      "chunk_index": 42,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7370941042900085,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1014,
+      "text": "nd Selected LinesManual Control当机床通电但未运行程序时，可使用“手动控制”选项卡中的各项功能来移动机床或控制其主轴及冷却液。当机床未开启，或正在运行程序时，手动控制不可用。以下描述的许多项目并非在所有机床上均有用。 当AXIS检测到HAL中某特定引脚未连接时， 手动控制选项卡中对应的项目将被移除。 例如，若HAL引脚'spindle.0.brake'未连接， 则屏幕",
+      "document_id": 151,
+      "chunk_index": 46,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7345333099365234,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 253,
+      "text": "Lathe ConfigurationDefault PlaneLinuxCNC 解释器最初编写时是为铣床设计的。 因此默认平面为 XY (G17)。普通车床仅使用 XZ 平面 (G18)。要更改默认平面，请在 INI 文件的 RS274NGC 小节中添加以下行。上述设置可在 G 代码程序中被覆盖，因此务必在 G 代码文件的序言部分设置重要参数。INI Settings除或替代 INI 文件中的常",
+      "document_id": 139,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "config__lathe-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7305630445480347,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 976,
+      "text": "——允许您在INI文件设定的限值内设置点动速度。更多信息请参阅INI文件的Display Section部分。• “最大速度”——允许您限制所有编程运动（主轴同步运动除外）的最大速度。• 文本显示区域，显示已加载的G代码。• 状态栏，显示机床状态。在本截图中，机床已开启，未装入刀具，显示的位置模式为“相对”（显示所有偏置值）和“实际”（显示反馈位置）。Menu Items某些菜单项可能呈灰色不可用",
+      "document_id": 151,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7268139123916626,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.8831000123173
+}

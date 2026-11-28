@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-1babcb295596d5cf",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 1328,
+      "text": "Alone Use'tooledit' 程序也可作为独立程序调用。例如，若该程序位于用户 PATH 中，键入 'tooledit' 将显示用法语法：独立运行tooledit\n用法：\n       tooledit 文件名\n       tooledit [列_1 ... 列_n] 文件名为使独立运行的'tooledit'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC",
+      "document_id": 153,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8284415602684021,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1329,
+      "text": "'与正在运行的LinuxCNC应用程序同步，其文件名必须解析为与LinuxCNC INI文件中指定的[EMCIO]TOOL_TABLE文件名相同。当LinuxCNC正在运行时使用程序'tooledit'，G代码命令执行或其他程序可能会修改刀具表数据及刀具表文件。'tooledit'会检测到文件变更，并显示一条消息：'tooledit'刀具表显示界面可通过“重新读取”按钮更新，以读取修改后的文件。刀",
+      "document_id": 153,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "gui__tooledit_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7899327278137207,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1571,
+      "text": "号，一个非实时部分用于提供图形用户界面及显示。不过您无需担心此细节，因为非实时部分会在需要时自动加载实时部分。在终端中运行 LinuxCNC 时，可使用以下命令启动 halscope。若 LinuxCNC 未运行，或 autosave.halscope 文件与当前运行的 LinuxCNC 所提供的引脚不匹配， 示波器 GUI 窗口将打开，随即弹出一个“实时函数未链接”的对话框，其外观如以下图示。 ",
+      "document_id": 158,
+      "chunk_index": 98,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7430351376533508,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1155,
+      "text": "在本地还是通过网络界面。 如需帮助，请随时通过 nieson@web.de 与我联系。RequirementsGMOCCAPY 3 已在 Debian Jessie、Debian Stretch 及 MINT 18 上，配合 LinuxCNC master 分支与 2.8 版本进行了测试。 它完全支持 LinuxCNC 的关节/轴变更功能，因此适合作为 SCARA 机器人、各类机器人或任何其他具有",
+      "document_id": 152,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.723127007484436,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1034,
+      "text": "快速移动\n手动模式@\n切换实际位置/指令位置显示\n任意模式#\n切换相对坐标/机床坐标显示\n任意模式Show LinuxCNC Status (linuxcnctop)AXIS 包含一个名为 'linuxcnctop' 的程序，用于显示 LinuxCNC 状态的部分细节。您可通过执行“机器 > 显示 LinuxCNC 状态”来运行该程序。LinuxCNC 状态窗口LinuxCNC Status Wi",
+      "document_id": 151,
+      "chunk_index": 66,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7176243662834167,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 62.25249997805804
+}

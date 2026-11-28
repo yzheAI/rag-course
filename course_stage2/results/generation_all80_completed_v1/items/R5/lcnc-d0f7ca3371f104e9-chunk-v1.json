@@ -1,0 +1,375 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-d0f7ca3371f104e9-chunk-v1",
+  "question": "当工具长度偏置为零时，'受控点'（controlled point）位于机床的什么位置？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "位于主轴轴线上、距主轴末端固定距离的一点（常称量规点），通常靠近装入主轴的刀柄末端。",
+  "gold_evidence": [
+    {
+      "source": "gcode__machining-center_zh.pdf",
+      "text": "该值通常为正在使用的切削刀具的长度，从而使受控点位于切削刀具的末端。在车床上，可为 X\n和 Z 轴分别指定刀具长度偏置，此时受控点位于刀尖处或略超出刀尖处（即由刀具‘正面’与‘侧面’所接触的垂直于\n坐标轴的直线交点所在位置）。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gcode__machining-center_zh.pdf\nControlled Point \n受控点是指其位置与运动速率受到控制的点。当刀具长度偏置为零（默认值）时，该点位于主轴轴线上（常称为量规点）\n，且距主轴末端有一定固定距离，通常靠近装入主轴的刀柄末端。通过指定一个正值作为刀具长度偏置，可沿主轴轴线\n向外移动受控点位置。该值通常为正在使用的切削刀具的长度，从而使受控点位于切削刀具的末端。\n\n【资料2】\n来源：gcode__machining-center_zh.pdf\n该值通常为正在使用的切削刀具的长度，从而使受控点位于切削刀具的末端。在车床上，可为 X\n和 Z 轴分别指定刀具长度偏置，此时受控点位于刀尖处或略超出刀尖处（即由刀具‘正面’与‘侧面’所接触的垂直于\n坐标轴的直线交点所在位置）。\n\n【资料3】\n来源：gcode__machining-center_zh.pdf\nCurrent Position \n受控点始终位于某个称为“当前位置”的位置，控制器始终知晓该位置所在。若发生若干事件中的任一事件，且无任何\n轴运动，则表示当前位置的数值必须进行调整：\n• 长度单位已更改。\n• 刀具长度补偿已更改。\n• 坐标系偏置已更改。\n\n【资料4】\n来源：gcode__tool-compensation_zh.pdf\n\n2。若编程了 G49，则调用 USE_TOOL_LENGTH_OFFSET(0.0)，工具长度偏置在机床设置模板中被重置为 0.0， 并调整\n模型中 current_z 的当前值。 工具长度补偿的效果如下图所示。 请注意，工具长度从 Z 轴减去，以使编程的控制点对应\n于刀具尖端。 还请注意，当以相对坐标观察 Z 轴位置时，长度补偿的效果是立即显现的；\n\n【资料5】\n来源：gui__axis_zh.pdf\n\n参见G代码章节中的G10 L10。\n• '刀具触碰夹具' - 执行触碰设定时，输入的数值相对于第九个（'G59.3'）坐标系，且忽略轴偏置（'G92'）。当机床上\n存在固定位置的刀具触碰设定夹具时，此功能非常有用；此时第九个（'G59.3'）坐标系已设定，使得零长度刀具尖端\n位于夹具原点处时，相对坐标为0。参见G代码章节中的G10 L11。\n【用户问题】\n当工具长度偏置为零时，'受控点'（controlled point）位于机床的什么位置？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 820,
+      "text": "Controlled Point \n受控点是指其位置与运动速率受到控制的点。当刀具长度偏置为零（默认值）时，该点位于主轴轴线上（常称为量规点）\n，且距主轴末端有一定固定距离，通常靠近装入主轴的刀柄末端。通过指定一个正值作为刀具长度偏置，可沿主轴轴线\n向外移动受控点位置。该值通常为正在使用的切削刀具的长度，从而使受控点位于切削刀具的末端。",
+      "document_id": 145,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 43.675569628655985,
+      "source": "bm25",
+      "rerank_score": 7.260887622833252
+    },
+    {
+      "chunk_id": 821,
+      "text": "该值通常为正在使用的切削刀具的长度，从而使受控点位于切削刀具的末端。在车床上，可为 X\n和 Z 轴分别指定刀具长度偏置，此时受控点位于刀尖处或略超出刀尖处（即由刀具‘正面’与‘侧面’所接触的垂直于\n坐标轴的直线交点所在位置）。",
+      "document_id": 145,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 36.72576914847058,
+      "source": "bm25",
+      "rerank_score": 6.043997287750244
+    },
+    {
+      "chunk_id": 830,
+      "text": "Current Position \n受控点始终位于某个称为“当前位置”的位置，控制器始终知晓该位置所在。若发生若干事件中的任一事件，且无任何\n轴运动，则表示当前位置的数值必须进行调整：\n• 长度单位已更改。\n• 刀具长度补偿已更改。\n• 坐标系偏置已更改。",
+      "document_id": 145,
+      "chunk_index": 24,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.5596255039293,
+      "source": "bm25",
+      "rerank_score": 4.680989742279053
+    },
+    {
+      "chunk_id": 1151,
+      "text": "\n2。若编程了 G49，则调用 USE_TOOL_LENGTH_OFFSET(0.0)，工具长度偏置在机床设置模板中被重置为 0.0， 并调整\n模型中 current_z 的当前值。 工具长度补偿的效果如下图所示。 请注意，工具长度从 Z 轴减去，以使编程的控制点对应\n于刀具尖端。 还请注意，当以相对坐标观察 Z 轴位置时，长度补偿的效果是立即显现的；",
+      "document_id": 150,
+      "chunk_index": 39,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.550882804654066,
+      "source": "bm25",
+      "rerank_score": 4.31658935546875
+    },
+    {
+      "chunk_id": 1183,
+      "text": "\n参见G代码章节中的G10 L10。\n• '刀具触碰夹具' - 执行触碰设定时，输入的数值相对于第九个（'G59.3'）坐标系，且忽略轴偏置（'G92'）。当机床上\n存在固定位置的刀具触碰设定夹具时，此功能非常有用；此时第九个（'G59.3'）坐标系已设定，使得零长度刀具尖端\n位于夹具原点处时，相对坐标为0。参见G代码章节中的G10 L11。",
+      "document_id": 151,
+      "chunk_index": 23,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.489578881982847,
+      "source": "bm25",
+      "rerank_score": 4.147907733917236
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 820,
+      "text": "Controlled Point \n受控点是指其位置与运动速率受到控制的点。当刀具长度偏置为零（默认值）时，该点位于主轴轴线上（常称为量规点）\n，且距主轴末端有一定固定距离，通常靠近装入主轴的刀柄末端。通过指定一个正值作为刀具长度偏置，可沿主轴轴线\n向外移动受控点位置。该值通常为正在使用的切削刀具的长度，从而使受控点位于切削刀具的末端。",
+      "document_id": 145,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 43.675569628655985,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 287,
+      "text": "HOME_OFFSET \n此参数定义G53机床坐标系原点零点的位置。 它是从机床原点到回零开关触发点或索引脉冲位置的距离（偏移量），单\n位为关节单位。 在检测到开关触发点/索引脉冲后，LinuxCNC将关节坐标位置设为HOME_OFFSET，从而定义原点，软\n限位即以此原点为参考。 默认值为零。\n注意：由 HOME_OFFSET 变量指示的回零开关位置，可位于软限位之内或之外。",
+      "document_id": 138,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 22.529273851640113,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 489,
+      "text": " 若点动操作将越过软限位，则该点动操作将在软限位处终止。\n‘回零开关’可安装于行程内任意位置（即两硬限位之间）。只要外部硬件在触达限位开关时未使电机放大器失能，则\n任一限位开关皆可用作回零开关。\n‘零位’是轴上在机床坐标系中为 0 的位置。 通常，‘零位’位于‘软限位’范围内。 在车床上，恒定表面速度模式要\n求：当未启用刀具偏置时，机床的 ‘X=0’ 对应主轴旋转中心。",
+      "document_id": 141,
+      "chunk_index": 60,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7718480229377747,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 821,
+      "text": "该值通常为正在使用的切削刀具的长度，从而使受控点位于切削刀具的末端。在车床上，可为 X\n和 Z 轴分别指定刀具长度偏置，此时受控点位于刀尖处或略超出刀尖处（即由刀具‘正面’与‘侧面’所接触的垂直于\n坐标轴的直线交点所在位置）。",
+      "document_id": 145,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 36.72576914847058,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 402,
+      "text": "\n将轴移至原点。在可动滑板和不可动支座上标记参考点（使其对齐），然后将机床移至限位端。测量两标记之间的距离\n，即为一个行程距离。再将工作台移至另一行程端。再次测量两标记之间的距离，即为另一行程距离。若原点位于某一\n限位处，则该行程距离为零。\n(机床) 原点（ORIGIN）： 原点是机床零点。（并非您为刀具/材料设定的零点）。 LinuxCNC 使用该点作为所有其他位\n置的参考基准。",
+      "document_id": 140,
+      "chunk_index": 84,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7673190236091614,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 830,
+      "text": "Current Position \n受控点始终位于某个称为“当前位置”的位置，控制器始终知晓该位置所在。若发生若干事件中的任一事件，且无任何\n轴运动，则表示当前位置的数值必须进行调整：\n• 长度单位已更改。\n• 刀具长度补偿已更改。\n• 坐标系偏置已更改。",
+      "document_id": 145,
+      "chunk_index": 24,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 33.5596255039293,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 461,
+      "text": "请参阅 Finding Maximum Velocity 设置速度，以及 Finding Maximum\nAcceleration 设置加速度。\n• “回零位置” —\n该轴完成回零操作后机床所移动至的位置。对于无回零开关的机床，此即操作员在按下“回零”按钮前手动将机床移至\n的位置。若回零开关与限位开关共用，则必须从开关上移开至回零位置，否则将触发关节限位错误。",
+      "document_id": 141,
+      "chunk_index": 32,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.767247200012207,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1151,
+      "text": "\n2。若编程了 G49，则调用 USE_TOOL_LENGTH_OFFSET(0.0)，工具长度偏置在机床设置模板中被重置为 0.0， 并调整\n模型中 current_z 的当前值。 工具长度补偿的效果如下图所示。 请注意，工具长度从 Z 轴减去，以使编程的控制点对应\n于刀具尖端。 还请注意，当以相对坐标观察 Z 轴位置时，长度补偿的效果是立即显现的；",
+      "document_id": 150,
+      "chunk_index": 39,
+      "metadata": {
+        "source": "gcode__tool-compensation_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 28.550882804654066,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1201,
+      "text": "\n若某轴处于其限位开关上，则在坐标位置数字右侧显示限位符号图像：images/axis-limit.png[\"限位符号\"]。\n为正确解读坐标位置数值，请参阅状态栏中的“Position:（位置：）”指示器。若位置显示为“Machine Actual（机床\n实际）”，则所显示的数值处于机床坐标系中；若显示为“Relative Actual（相对实际）”，则所显示的数值处于偏置\n坐标系中。",
+      "document_id": 151,
+      "chunk_index": 41,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7565180063247681,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 788,
+      "text": " 参数值为INI文件中指定的原生\n机床“单位”下的“绝对”机床坐标。 当G92激活时，INI文件中定义的所有轴都将被偏置。 若某轴未按G92输入，则该\n轴的偏置值为零。\n例如，假设当前点位于 X=4，且当前未激活任何 'G92' 偏置。此时编程 'G92 X7'。 该指令使所有原点在 X 方向平移 -3\n，从而使当前点变为 X=7。 该 -3 将保存在参数 5211 中。",
+      "document_id": 144,
+      "chunk_index": 230,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.89683396710052,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 171,
+      "text": "\n• MAX_ACCELERATION = 20.0 - 此轴的最大加速度，单位为每秒平方的机床单位。\n• MIN_LIMIT = -1000 - 轴运动的最小限位（软限位），单位为机床单位。\n当超出此限位时，控制器将中止该轴运动。 在 MIN_LIMIT 生效前，该轴必须已完成回零操作。",
+      "document_id": 137,
+      "chunk_index": 170,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7560623288154602,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 787,
+      "text": "\n当执行'G92'时，所有坐标系的origins将发生移动。其移动方式为：使当前受控点在当前激活坐标系中的值变为指定值。\n所有坐标系的原点（G53-G59.3）均按相同距离偏移。\n'G92'使用存储在parameters 5211-5219中的值作为各轴的X Y Z A B C U V W偏置值。 参数值为INI文件中指定的原生\n机床“单位”下的“绝对”机床坐标。",
+      "document_id": 144,
+      "chunk_index": 229,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.601384885948892,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 492,
+      "text": "Operating without Home Switches \n机床可在不使用回零开关的情况下运行。 如果机床装有限位开关但没有回零开关， 则最好将限位开关用作回零开关 （\ne.g，在引脚分配中选择“最小限位 + X 回零”）。 如果机床完全没有开关，或因其他原因无法将限位 开关用作回零开\n关，则必须通过目测或使用对齐标记进行回零。目测回零的重复性不如使用开关回零，但仍可使软限位功能有效。",
+      "document_id": 141,
+      "chunk_index": 63,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7532000541687012,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1183,
+      "text": "\n参见G代码章节中的G10 L10。\n• '刀具触碰夹具' - 执行触碰设定时，输入的数值相对于第九个（'G59.3'）坐标系，且忽略轴偏置（'G92'）。当机床上\n存在固定位置的刀具触碰设定夹具时，此功能非常有用；此时第九个（'G59.3'）坐标系已设定，使得零长度刀具尖端\n位于夹具原点处时，相对坐标为0。参见G代码章节中的G10 L11。",
+      "document_id": 151,
+      "chunk_index": 23,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.489578881982847,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 302,
+      "text": "VOLATILE_HOME \n如果启用此设置，则每当机床进入 OFF 状态时，该关节即变为未回零状态。 对于驱动器断电后无法保持位置的任何关节\n，此设置均适用。 某些步进驱动器（尤其是微步驱动器）可能需要此设置。",
+      "document_id": 138,
+      "chunk_index": 43,
+      "metadata": {
+        "source": "config__ini-homing_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7513783574104309,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 680,
+      "text": "\n注意\n'G43 H0' 具有特殊性。其行为在随机刀库换刀机床与非随机刀库换刀机床上有所不同（参见 Tool Changers 章节）。在\n非随机刀库换刀机床上，'G43 H0' 应用主轴中当前所装刀具的刀具长度偏置（TLO），若主轴中未装刀具，则应用 0 的 \nTLO。在随机刀库换刀机床上，'G43 H0' 应用工具表文件中定义的 T0 刀具的 TLO（若工具表中未定义 T0，则报错）。",
+      "document_id": 144,
+      "chunk_index": 122,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 27.193192147331576,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 462,
+      "text": "若回零开关与限位开关共用，则必须从开关上移开至回零位置，否则将触发关节限位错误。\n• “工作台行程” —\n基于机床原点，该轴的行程范围。 回零位置必须位于“工作台行程”范围内，且不得等于“工作台行程”的任一端点值。\n• “回零开关位置” —\n回零开关触发或释放位置相对于机床原点的坐标。当在并口引脚配置中选择了回零开关时，此项及以下两项才会显示。",
+      "document_id": 141,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7510815262794495,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 672,
+      "text": "其行为在随机刀库换刀机床与非随机刀库换刀机床上有所不同 （参见 Tool Change 章\n节）。在非随机刀库换刀机床上，'G41/G42 D0' 应用当前主轴中刀具的刀具长度偏置（TLO），若主轴中无刀具，则应\n用 TLO 值 0。在随机刀库换刀机床上，'G41/G42 D0' 应用工具表文件中定义的 T0 刀具的 TLO（若工具表中未定义 T0\n，则触发错误）。",
+      "document_id": 144,
+      "chunk_index": 114,
+      "metadata": {
+        "source": "gcode__g-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.813687406792667,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 491,
+      "text": "Operating without Limit Switches \n机床可在不使用限位开关的情况下运行。此时，仅软限位可阻止机床到达硬限位。 软限位仅在机床回零后才生效。",
+      "document_id": 141,
+      "chunk_index": 62,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7490155100822449,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 857,
+      "text": "\n注意\n'T-' 字是一个整数，用于指定刀库（转塔）中的刀具刀位号（而非其索引）。\n警告\n工具长度偏置不会因 'M6' 而改变，需在 'M6' 后使用 'G43' 来更改工具长度偏置。\n换刀过程可能包含坐标轴运动。 编程更换当前主轴中已有的刀具是允许的（但无实际用途）。 所选刀位中无刀具也是允\n许的；此时换刀后主轴将为空。 若上次选定的是零号刀位，则换刀后主轴中必定无刀具。",
+      "document_id": 146,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.23301366435641,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 225.8999000187032,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "当工具长度偏置为零时，'受控点'位于主轴轴线上，且距主轴末端有一定固定距离，通常靠近装入主轴的刀柄末端。【资料1】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-c9e52ad5-25fa-9ddd-be47-24b863caed8e",
+    "choices": [
+      {
+        "message": {
+          "content": "当工具长度偏置为零时，'受控点'位于主轴轴线上，且距主轴末端有一定固定距离，通常靠近装入主轴的刀柄末端。【资料1】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856043,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 863,
+      "completion_tokens": 44,
+      "prompt_tokens": 819,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 863,
+    "completion_tokens": 44,
+    "prompt_tokens": 819,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 1420.1578000211157,
+  "finished_at": "2026-11-28 16:54:05"
+}

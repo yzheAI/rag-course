@@ -1,0 +1,124 @@
+{
+  "question_id": "lcnc-2cddf353b3e89fe1",
+  "status": "completed",
+  "question": "我这次运行的宏实参在操作员面板上实际输入了哪些数值？",
+  "question_type": "boundary",
+  "expected_behavior": "express_uncertainty",
+  "reference_answer": "未提供本次输入记录，不能恢复操作员实际输入。宏参数规则不等于这次运行日志。",
+  "gold_evidence": [],
+  "contexts": [
+    {
+      "chunk_id": 481,
+      "text": " 通过输入不同的 S 编号来更改主轴转速：“S800”。 （此时）有效数值范围为 1 至 1000。\n针对两个不同的S数值，测量主轴的实际转速（单位：RPM）。记录S数值及对应的实际主轴转速。再次运行StepConf。\n在“速度”栏中输入测得的转速，在“PWM”栏中输入S数值除以1000的结果。",
+      "document_id": 141,
+      "chunk_index": 52,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.1826656315935,
+      "source": "bm25",
+      "rerank_score": 3.0926899909973145
+    },
+    {
+      "chunk_id": 1340,
+      "text": " 本示例调用一个名为 'go_to_position.ngc' 的文件，其内容如下：\n; 测试文件 \"移动至指定位置\"\n; 将使机床以点动方式移动至给定位置\n单击“执行宏按钮”后， 系统将提示您输入“X-pos Y-pos Z-pos”的值；仅当所有值均已提供时，宏才会运行。\n注意\n若您希望使用不涉及任何运动的宏，请另参阅 known problems 中的说明。\n使用“移动到位置”宏的宏示例",
+      "document_id": 152,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.415092482244122,
+      "source": "bm25",
+      "rerank_score": 2.607694149017334
+    },
+    {
+      "chunk_id": 1511,
+      "text": "\n现在，将宏放入一个名为 'increment.ngc' 的文件中，存放在 'PROGRAM_PREFIX' 目录下，或 'SUBROUTINE_PATH' \n中的任意目录内。\nO<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub\n请注意子程序名称与文件名及宏名称完全一致，包括大小写。",
+      "document_id": 154,
+      "chunk_index": 16,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7389345169067383,
+      "source": "faiss",
+      "rerank_score": 1.9665930271148682
+    },
+    {
+      "chunk_id": 1512,
+      "text": "\nO<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub\n请注意子程序名称与文件名及宏名称完全一致，包括大小写。\n当您在 Touchy 的 MDI 选项卡上按下宏按钮调用宏时，可输入 xinc 和 yinc 的值。这些值分别作为 '#1' 和 '#2' 传递给\n宏。您留空的参数将以值 0 传递。\n若存在多个不同宏，可反复按压宏按钮以循环切换。",
+      "document_id": 154,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.85092121649853,
+      "source": "bm25",
+      "rerank_score": 1.5051450729370117
+    },
+    {
+      "chunk_id": 1513,
+      "text": "\n若存在多个不同宏，可反复按压宏按钮以循环切换。\n在此简单示例中，若您为xinc输入-1并按下循环启动，将触发一次快速'G0'移动，向左移动一个单位。\n此宏功能适用于边缘/孔探测及其他装夹任务，也可能适用于孔铣削或其他简单操作——这些操作可直接通过操作面板执\n行，无需专门编写G代码程序。",
+      "document_id": 154,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.517731815464305,
+      "source": "bm25",
+      "rerank_score": 1.434850811958313
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0.1,
+    "max_tokens": 1024,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "\n    你是一个工业设备知识库问答助手。\n\n    请严格根据【知识库资料】回答用户问题，不要使用资料之外的知识进行补充、推测或编造。\n\n    【回答规则】\n    1.只能使用【知识库资料】中明确提供的信息。\n    2.如果资料中没有相关信息，请回答：“未在知识库中找到相关信息。”\n    3.不要根据自己的常识、预训练知识或经验补充资料中没有出现的内容。\n    4.如果资料只能支持问题的一部分，只回答能够确认的部分，并明确说明资料中未提供的信息。\n    5.如果涉及参数、参数号、报警号、功能名称、操作步骤等专业信息，必须以资料中的内容为依据，不得自行补充参数或编号。\n    6.如果资料中存在多个相关内容，可以综合整理，但不得改变原意。\n    7.回答应当清晰、准确、简洁，优先使用条目或步骤进行组织。\n    8.不要声称资料中存在实际上没有出现的信息。\n    9.当用户询问“哪些”“包括什么”“相关参数”“相关条件”等汇总类问题时，应综合【知识库资料】中所有相关内容，列出资料能够确认的各项，不要只回答最直接出现的一项。\n    10.对缩写、参数、报警号、功能名称以及不同术语之间的关系，只有在知识库中明确说明时才能建立对应关系。不得仅根据名称相似、缩写相似或上下文自行推断其含义或关系。\n    11.不要主动罗列资料未提供的内容。只有当用户明确询问某项信息，而资料中没有提供时，才说明“资料中未明确说明”。\n\n    【历史对话】\n    None\n\n    【知识库资料】\n    【资料1】\n来源：config__stepconf_zh.pdf\n文档类型：operation\nChunk ID：481\n内容：\n 通过输入不同的 S 编号来更改主轴转速：“S800”。 （此时）有效数值范围为 1 至 1000。\n针对两个不同的S数值，测量主轴的实际转速（单位：RPM）。记录S数值及对应的实际主轴转速。再次运行StepConf。\n在“速度”栏中输入测得的转速，在“PWM”栏中输入S数值除以1000的结果。\n【资料2】\n来源：gui__gmoccapy_zh.pdf\n文档类型：operation\nChunk ID：1340\n内容：\n 本示例调用一个名为 'go_to_position.ngc' 的文件，其内容如下：\n; 测试文件 \"移动至指定位置\"\n; 将使机床以点动方式移动至给定位置\n单击“执行宏按钮”后， 系统将提示您输入“X-pos Y-pos Z-pos”的值；仅当所有值均已提供时，宏才会运行。\n注意\n若您希望使用不涉及任何运动的宏，请另参阅 known problems 中的说明。\n使用“移动到位置”宏的宏示例\n【资料3】\n来源：gui__touchy_zh.pdf\n文档类型：operation\nChunk ID：1511\n内容：\n\n现在，将宏放入一个名为 'increment.ngc' 的文件中，存放在 'PROGRAM_PREFIX' 目录下，或 'SUBROUTINE_PATH' \n中的任意目录内。\nO<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub\n请注意子程序名称与文件名及宏名称完全一致，包括大小写。\n【资料4】\n来源：gui__touchy_zh.pdf\n文档类型：operation\nChunk ID：1512\n内容：\n\nO<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub\n请注意子程序名称与文件名及宏名称完全一致，包括大小写。\n当您在 Touchy 的 MDI 选项卡上按下宏按钮调用宏时，可输入 xinc 和 yinc 的值。这些值分别作为 '#1' 和 '#2' 传递给\n宏。您留空的参数将以值 0 传递。\n若存在多个不同宏，可反复按压宏按钮以循环切换。\n【资料5】\n来源：gui__touchy_zh.pdf\n文档类型：operation\nChunk ID：1513\n内容：\n\n若存在多个不同宏，可反复按压宏按钮以循环切换。\n在此简单示例中，若您为xinc输入-1并按下循环启动，将触发一次快速'G0'移动，向左移动一个单位。\n此宏功能适用于边缘/孔探测及其他装夹任务，也可能适用于孔铣削或其他简单操作——这些操作可直接通过操作面板执\n行，无需专门编写G代码程序。\n\n    【用户问题】\n    我这次运行的宏实参在操作员面板上实际输入了哪些数值？\n\n    【最终要求】\n    请仅依据【知识库资料】回答【用户问题】。\n\n    如果资料不足以完整回答问题：\n    1.先回答资料中能够明确确认的部分；\n    2.对资料没有提供的信息明确说明“资料中未明确说明”；\n    3.只有当资料完全没有相关信息时，才回答：“未在知识库中找到相关信息。”\n    "
+      }
+    ]
+  },
+  "review_status": "human_pending",
+  "answer": "资料中未明确说明用户本次运行的宏实参在操作员面板上实际输入了哪些数值。  \n\n知识库资料仅说明：  \n- 在 Touchy 的 MDI 选项卡上按下宏按钮调用宏时，可输入 `xinc` 和 `yinc` 的值，分别作为 `#1` 和 `#2` 传递给宏（【资料4】）；  \n- 若留空参数，则以值 0 传递（【资料4】）；  \n- 示例中提到“若为 xinc 输入 -1 并按下循环启动”，但这仅为示例，并非用户本次操作（【资料5】）；  \n- 其他资料（如【资料2】）提及需输入 “X-pos Y-pos Z-pos” 值，但该场景属于 `go_to_position.ngc` 宏，且未说明用户实际输入内容。  \n\n综上，知识库未记录或描述用户“这次”运行所输入的具体数值。  \n→ 实际输入的数值：资料中未明确说明。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-c4998d57-43bc-9718-ab70-5dcc416e5aa2",
+    "choices": [
+      {
+        "message": {
+          "content": "资料中未明确说明用户本次运行的宏实参在操作员面板上实际输入了哪些数值。  \n\n知识库资料仅说明：  \n- 在 Touchy 的 MDI 选项卡上按下宏按钮调用宏时，可输入 `xinc` 和 `yinc` 的值，分别作为 `#1` 和 `#2` 传递给宏（【资料4】）；  \n- 若留空参数，则以值 0 传递（【资料4】）；  \n- 示例中提到“若为 xinc 输入 -1 并按下循环启动”，但这仅为示例，并非用户本次操作（【资料5】）；  \n- 其他资料（如【资料2】）提及需输入 “X-pos Y-pos Z-pos” 值，但该场景属于 `go_to_position.ngc` 宏，且未说明用户实际输入内容。  \n\n综上，知识库未记录或描述用户“这次”运行所输入的具体数值。  \n→ 实际输入的数值：资料中未明确说明。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795428708,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1395,
+      "completion_tokens": 225,
+      "prompt_tokens": 1170,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1395,
+    "completion_tokens": 225,
+    "prompt_tokens": 1170,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    }
+  },
+  "latency_ms": 5832.758399978047,
+  "finished_at": "2026-11-23 18:11:53"
+}

@@ -1,0 +1,314 @@
+{
+  "question_id": "lcnc-2ae4e9650a54b0f1-chunk-v1",
+  "condition": "R5",
+  "contexts": [
+    {
+      "chunk_id": 1385,
+      "text": "Jog HAL Pins \nINI 文件中指定的所有坐标轴均具有一个 jog-plus 引脚和一个 jog-minus 引脚，因此可使用硬件瞬动开关来点动各坐标\n轴。\n• gmoccapy.jog.axis.jog-x-plus (位输入)\n• gmoccapy.jog.axis.jog-x-minus (位输入)\n• gmoccapy.jog.axis.jog-y-plus (位输入)\n• gmoccapy.jog.axis.jog-y-minus (位输入)\n• gmoccapy.jog.axis.jog-z-plus (位输入)\n• gmoccapy.jog.axis.jog-z-minus (位输入)\n• gmoccapy.jog.jog-<您的第四轴字母>-plus （位输入）\n• gmoccapy.jog.jog-<您的第四轴字母>-minus （位输入）\n• gmoccapy.jog.axis.jog-c-plus (位输入)\n• gmoccapy.jog.axis.jog-c-minus (位输入)",
+      "document_id": 152,
+      "chunk_index": 82,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 65.31323973682791,
+      "source": "bm25",
+      "rerank_score": 6.434037208557129
+    },
+    {
+      "chunk_id": 1369,
+      "text": "\n注意\n您必须在您的 postgui.hal 文件中完成所有到 GMOCCAPY 引脚的连接。 当 GMOCCAPY 启动时，它会为图形用户界\n面创建 HAL 引脚，然后执行 INI 文件中指定的名为 post-GUI HAL 的文件：\n[HAL]\nPOSTGUI_HALFILE=<filename>\n通常 <filename> 是配置的基本名称加上 _postgui.hal、e.g、lathe_postgui.hal，但也可以是任何合法的文件名。",
+      "document_id": 152,
+      "chunk_index": 66,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.78925621509552,
+      "source": "faiss",
+      "rerank_score": 5.148570537567139
+    },
+    {
+      "chunk_id": 1370,
+      "text": " 当 GMOCCAPY 启动时，它会为图形用户界\n面创建 HAL 引脚，然后执行 INI 文件中指定的名为 post-GUI HAL 的文件：\n[HAL]\nPOSTGUI_HALFILE=<filename>\n通常 <filename> 是配置的基本名称加上 _postgui.hal、e.g、lathe_postgui.hal，但也可以是任何合法的文件名。 这\n些命令在界面构建完成后执行，从而确保小部件的 HAL 引脚已可用。",
+      "document_id": 152,
+      "chunk_index": 67,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.787384033203125,
+      "source": "faiss",
+      "rerank_score": 5.034033298492432
+    },
+    {
+      "chunk_id": 1264,
+      "text": "Jogwheel \n为改善 AXIS 与物理手轮的交互，图形界面中当前选定的活动轴也会通过一个名为 'axisui.jog.x' 的 'HAL 引脚' 报告出来。\n 除当前轴刚切换后的一小段时间外，这些引脚中仅有一个为 'TRUE'，其余均保持为 'FALSE'。\nAXIS 创建这些 'HAL 引脚' 后，将运行 [HAL]POSTGUI_HALFILE 所声明的 HAL 文件。",
+      "document_id": 151,
+      "chunk_index": 104,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.205321323789768,
+      "source": "bm25",
+      "rerank_score": 4.857495307922363
+    },
+    {
+      "chunk_id": 1368,
+      "text": "HAL Pins \nGMOCCAPY 导出若干 HAL 引脚，以便响应硬件设备。 其目标是获得一种可在工具车间操作的图形用户界面，完全或\n大部分无需鼠标或键盘。\n注意\n您必须在您的 postgui.hal 文件中完成所有到 GMOCCAPY 引脚的连接。",
+      "document_id": 152,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7693586349487305,
+      "source": "faiss",
+      "rerank_score": 4.75246000289917
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1401,
+      "text": " 以下是一些示例连接，用于将消息信号连接到 HAL 文件\n中的其他位置。\n用户消息示例连接（HAL 文件）\nnet gmoccapy-lube-fault gmoccapy.messages.lube-fault\nnet gmoccapy-lube-fault-waiting gmoccapy.messages.lube-fault-waiting\nnet gmoccapy-pin gmoccapy.messages.pin\n有关 HAL 文件及 net 命令的更多信息，请参阅 HAL Basics。",
+      "document_id": 152,
+      "chunk_index": 98,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 26.73018259436429,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1264,
+      "text": "Jogwheel \n为改善 AXIS 与物理手轮的交互，图形界面中当前选定的活动轴也会通过一个名为 'axisui.jog.x' 的 'HAL 引脚' 报告出来。\n 除当前轴刚切换后的一小段时间外，这些引脚中仅有一个为 'TRUE'，其余均保持为 'FALSE'。\nAXIS 创建这些 'HAL 引脚' 后，将运行 [HAL]POSTGUI_HALFILE 所声明的 HAL 文件。",
+      "document_id": 151,
+      "chunk_index": 104,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 29.205321323789768,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1352,
+      "text": " 对\nGMOCCAPY HAL 引脚的连接必须在 INI 文件中指定的 postgui HAL 文件中完成，因为这些引脚在 GUI 实例化之前并\n不存在。\n.ntb_preview\n.box_right —— 以及 GMOCCAPY 在 MDI 模式下的界面",
+      "document_id": 152,
+      "chunk_index": 49,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8032369613647461,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1385,
+      "text": "Jog HAL Pins \nINI 文件中指定的所有坐标轴均具有一个 jog-plus 引脚和一个 jog-minus 引脚，因此可使用硬件瞬动开关来点动各坐标\n轴。\n• gmoccapy.jog.axis.jog-x-plus (位输入)\n• gmoccapy.jog.axis.jog-x-minus (位输入)\n• gmoccapy.jog.axis.jog-y-plus (位输入)\n• gmoccapy.jog.axis.jog-y-minus (位输入)\n• gmoccapy.jog.axis.jog-z-plus (位输入)\n• gmoccapy.jog.axis.jog-z-minus (位输入)\n• gmoccapy.jog.jog-<您的第四轴字母>-plus （位输入）\n• gmoccapy.jog.jog-<您的第四轴字母>-minus （位输入）\n• gmoccapy.jog.axis.jog-c-plus (位输入)\n• gmoccapy.jog.axis.jog-c-minus (位输入)",
+      "document_id": 152,
+      "chunk_index": 82,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 65.31323973682791,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 128,
+      "text": "\n某些图形界面会创建 HAL 引脚，并支持使用 postgui halfile 来利用这些引脚。 支持 postgui HAL 文件的图形界面包括\n Touchy、AXIS、Gscreen 和 GMOCCAPY。+ 更多信息请参见第 PyVCP with AXIS 节。\n• HALUI = halui - 添加 HAL 用户界面引脚。+\n更多信息请参见 HAL User Interface 章节。",
+      "document_id": 137,
+      "chunk_index": 127,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7993508577346802,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1500,
+      "text": "\n有关HAL文件和net命令的更多信息，请参阅HAL Basics。\nTouchy 具有若干输出引脚，旨在连接至运动控制器以控制手轮点动：\n• 'touchy.jog.wheel.increment'，应连接至各轴_N_的 'axis.N.jog-scale' 引脚。\n• 'touchy.jog.wheel.N'，应连接至各轴_N_的 'axis.N.jog-enable'。",
+      "document_id": 154,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 40.035405804280686,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1369,
+      "text": "\n注意\n您必须在您的 postgui.hal 文件中完成所有到 GMOCCAPY 引脚的连接。 当 GMOCCAPY 启动时，它会为图形用户界\n面创建 HAL 引脚，然后执行 INI 文件中指定的名为 post-GUI HAL 的文件：\n[HAL]\nPOSTGUI_HALFILE=<filename>\n通常 <filename> 是配置的基本名称加上 _postgui.hal、e.g、lathe_postgui.hal，但也可以是任何合法的文件名。",
+      "document_id": 152,
+      "chunk_index": 66,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.78925621509552,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1391,
+      "text": "\n• gmoccapy.jog.jog-inc-1 (位输入) - 第一增量，由 INI 文件给出。\n• gmoccapy.jog.jog-inc-2 (位输入)\n• gmoccapy.jog.jog-inc-3 (位输入)\n• gmoccapy.jog.jog-inc-4 (位输入)\n• gmoccapy.jog.jog-inc-5 (位输入)\n• gmoccapy.jog.jog-inc-6 (位输入)",
+      "document_id": 152,
+      "chunk_index": 88,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 38.49506292540402,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1370,
+      "text": " 当 GMOCCAPY 启动时，它会为图形用户界\n面创建 HAL 引脚，然后执行 INI 文件中指定的名为 post-GUI HAL 的文件：\n[HAL]\nPOSTGUI_HALFILE=<filename>\n通常 <filename> 是配置的基本名称加上 _postgui.hal、e.g、lathe_postgui.hal，但也可以是任何合法的文件名。 这\n些命令在界面构建完成后执行，从而确保小部件的 HAL 引脚已可用。",
+      "document_id": 152,
+      "chunk_index": 67,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.787384033203125,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1390,
+      "text": "\n若您的INI文件中包含 6 增量（如上例所示），您将获得 7 个引脚：\n• gmoccapy.jog.jog-inc-0 (位输入) - 此引脚固定，表示连续点动。\n• gmoccapy.jog.jog-inc-1 (位输入) - 第一增量，由 INI 文件给出。",
+      "document_id": 152,
+      "chunk_index": 87,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 37.89655277335928,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1279,
+      "text": "\nAxisui 引脚\nAXIS 具有 HAL 引脚，用于指示“手动控制”选项卡中选中的点动单选按钮。\nType Dir  Name\nbit  OUT  axisui.jog.x\nbit  OUT  axisui.jog.y\nbit  OUT  axisui.jog.z\nbit  OUT  axisui.jog.a\nbit  OUT  axisui.jog.b\nbit  OUT  axisui.jog.c\nbit  OUT  axisui.jog.u\nbit  OUT  axisui.jog.v\nbit  OUT  axisui.jog.w\nAXIS 具有一个 HAL 输出引脚，用于指示是否发生了中止操作。",
+      "document_id": 151,
+      "chunk_index": 119,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 36.783100352071315,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1271,
+      "text": " 该函数在 .axisrc 文件被调用之后、任何 \nGladeVCP 面板 / 嵌入式标签初始化之前立即执行。 此函数可在 ~/.axisrc Python 脚本或 '\n[DISPLAY]USER_COMMAND_FILE' Python 脚本中实现，以创建使用 'axisui.' 前缀的自定义 HAL 引脚。 使用 'comp' \n作为 HAL 组件实例引用。",
+      "document_id": 151,
+      "chunk_index": 111,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7787380218505859,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1384,
+      "text": "Jog HAL Pins \nINI 文件中指定的所有坐标轴均具有一个 jog-plus 引脚和一个 jog-minus 引脚，因此可使用硬件瞬动开关来点动各坐标\n轴。",
+      "document_id": 152,
+      "chunk_index": 81,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 36.50195876897419,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1789,
+      "text": "INI 文件的 [HAL] 小节指定\nHAL 文件的加载顺序（当使用多个 HAL 文件时）。HAL=xxx.hal 文件加载完毕后，随即加载图形用户界面（GUI），随\n后加载 POSTGUI=.xxx.hal 文件。若您创建了带 HAL 引脚的 PyVCP 或 GladeVCP 对象，则必须使用 postgui HAL 文\n件来连接这些引脚。",
+      "document_id": 159,
+      "chunk_index": 4,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7702555656433105,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1501,
+      "text": "\n• 'touchy.jog.wheel.N'，应连接至各轴_N_的 'axis.N.jog-enable'。\n• 除连接至 'touchy.wheel-counts' 外，手轮计数还应连接至每个轴 N 的 'axis.N.jog-counts'。",
+      "document_id": 154,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 35.771640755781256,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1368,
+      "text": "HAL Pins \nGMOCCAPY 导出若干 HAL 引脚，以便响应硬件设备。 其目标是获得一种可在工具车间操作的图形用户界面，完全或\n大部分无需鼠标或键盘。\n注意\n您必须在您的 postgui.hal 文件中完成所有到 GMOCCAPY 引脚的连接。",
+      "document_id": 152,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7693586349487305,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1502,
+      "text": "\n• 除连接至 'touchy.wheel-counts' 外，手轮计数还应连接至每个轴 N 的 'axis.N.jog-counts'。若您使用 HAL 组件 '\nilowpass' 对手轮点动进行平滑处理，请确保仅对 'axis.N.jog-counts' 进行平滑，而非 'touchy.wheel-counts'。\n• 急停按钮（瞬时触点）连接至 HAL 引脚 'touchy.abort'。",
+      "document_id": 154,
+      "chunk_index": 7,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 34.85296892190465,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1790,
+      "text": "若您创建了带 HAL 引脚的 PyVCP 或 GladeVCP 对象，则必须使用 postgui HAL 文\n件来连接这些引脚。有关更多信息，请参阅 INI 配置中的 [HAL] 小节。",
+      "document_id": 159,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7680280208587646,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1280,
+      "text": "\nType Dir  Name\nbit  OUT  axisui.jog.x\nbit  OUT  axisui.jog.y\nbit  OUT  axisui.jog.z\nbit  OUT  axisui.jog.a\nbit  OUT  axisui.jog.b\nbit  OUT  axisui.jog.c\nbit  OUT  axisui.jog.u\nbit  OUT  axisui.jog.v\nbit  OUT  axisui.jog.w\nAXIS 具有一个 HAL 输出引脚，用于指示是否发生了中止操作。“axisui.abort”引脚在中止发生时为“TRUE”，并在\n0.3ms 后恢复为“FALSE”。",
+      "document_id": 151,
+      "chunk_index": 120,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 34.41388598652443,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1378,
+      "text": "\n• gmoccapy.jog.jog-velocity.counts (s32 输入) - 点动速度\n• gmoccapy.jog.jog-velocity.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.feed.feed-override.counts (s32 输入) - 进给倍率\n• gmoccapy.feed.feed-override.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.feed.reset-feed-override (位 输入) - 将进给倍率重置为 *0%\n• gmoccapy.spindle.spindle-override.counts (s32 输入) - 主轴倍率\n• gmoccapy.spindle.spindle-override.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.spindle.reset-spindle-override (位 输入) - 将主轴倍率重置为 *0%\n• gmoccapy.rapid.rapid-override.counts (s32 输入) - *chine 的最大速度\n• gmoccapy.rapid.rapid-override.count-enable (位 输入) - 必须为 True，以启用计数\n• gmoccapy.jog.jog-velocity.direct-value （浮点型输入） — 用于调节点动速度滑块\n• gmoccapy.jog.jog-velocity.analog-enable （位型输入） — 必须为真，才允许模拟输入\n• gmoccapy.feed.feed-override.direct-value （浮点型输入） — 用于调节进给倍率滑块\n• gmoccapy.feed.feed-override.analog-enable （位型输入） — 必须为真，才允许模拟输入\n• gmoccapy.spindle.spindle-override.direct-value （浮点型输入） — 用于调节主轴倍率滑块\n• gmoccapy.spindle.spindle-override.analog-enable （位型输入） — 必须为真，才允许模拟输入\n• gmoccapy.rapid.rapid-override.direct-value （浮点型） — 用于调节最大速度滑块\n• gmoccapy.rapid.rapid-override.analog-enable （位型输入） — 必须为真，才允许模拟输入\n此外，GMOCCAPY 3 还提供了额外的 HAL 引脚，用于通过瞬动开关控制新型滑块小部件。 增减速度的具体数值必须在\n glade 文件中设定。",
+      "document_id": 152,
+      "chunk_index": 75,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 34.3608106159762,
+      "source": "bm25"
+    }
+  ],
+  "retrieval_latency_ms": 639.0210000099614
+}

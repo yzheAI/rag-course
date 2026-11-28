@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-80710996a61014d5-chunk-v1",
+  "question": "在‘Finding Maximum Velocity’过程中，确定轴‘Maximum Velocity’的最终取值方法是什么？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "在找到轴不堵转也不丢步的最高速度后，将其降低10%，并以此作为轴的‘Maximum Velocity’。",
+  "gold_evidence": [
+    {
+      "source": "config__stepconf_zh.pdf",
+      "text": "请降低速度并重新开始测试。\n若无论将速度（Velocity）调至多低，机床均不运动、堵转或失步，请验证以下各项：\n• 步进波形定时正确\n• 接线端口正确，包括步进引脚上的“取反”设置\n• 接线正确且屏蔽良好\n• 电机、电机联轴器、丝杠等物理问题\n一旦您通过该测试程序确定了轴不发生失步或堵转的最大速度，请将该速度降低 10%，并以此作为轴的“最大速度”。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__ini-config_zh.pdf\n稍作展开说明：该值可在一定程度上任意选择。 以下公式可用于估算特定配置所需的‘深度’：# n = v_max / (2.0 * a_max * t_c)\n# where:\n# n = optimization depth\n# v_max = max axis velocity (UU / sec)\n# a_max = max axis acceleration (UU / sec)\n# t_c =\n\n【资料2】\n来源：gui__gmoccapy_zh.pdf\n_VELOCITY = xxx。 请将该条目更改为MAX_VELOCITY = xxx。Not ending macroGMOCCAPY 将无法识别宏的结束，因为解释器需要将其状态更改为 IDLE，但该宏甚至未将解释器设置为新状态。 为避免此问题，只需添加一行 G4 P0.1 即可获得所需信号。 正确的宏如下：\n\n【资料3】\n来源：config__ini-config_zh.pdf\no 0.0, and disables theamplifiers. If MIN_FERROR is present in the INI file, velocity-proportional following errors are used. 此处，最大允许跟随误差与速度成正比， 其中 FERROR 适用于由 [TRAJ]MAX_VELOCITY 设定的快速移动速率，并随速度降低而成比例减\n\n【资料4】\n来源：gui__gmoccapy_zh.pdf\n（max velocity）已不再存在，因众多用户需求而被快速进给倍率（rapid override）所取代。• gmoccapy.jog.jog-velocity.counts (s32 输入) - 点动速度• gmoccapy.jog.jog-velocity.count-enable (位 输入) - 必须为 True，以启用计数• gmoccapy.feed.feed-override.c\n\n【资料5】\n来源：hal__basic-hal_zh.pdf\n。 该转换结果等于所存在位的“权重”之和，再加上任意偏移量。 其原理类似于“二进制编码的十进制数（BCD）”，但提供更多选项。 “hold”位会中断输入处理，从而使“sum”值不再变化。加载组件 weighted_sum 的语法loadrt weighted_sum wsum_sizes=size[,size,...]创建若干组`weighted_sum`，每组具有指定数量的输入位（大小）。将 p\n【用户问题】\n在‘Finding Maximum Velocity’过程中，确定轴‘Maximum Velocity’的最终取值方法是什么？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 107,
+      "text": "稍作展开说明：该值可在一定程度上任意选择。 以下公式可用于估算特定配置所需的‘深度’：# n = v_max / (2.0 * a_max * t_c)\n# where:\n# n = optimization depth\n# v_max = max axis velocity (UU / sec)\n# a_max = max axis acceleration (UU / sec)\n# t_c =",
+      "document_id": 137,
+      "chunk_index": 106,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7181198596954346,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1321,
+      "text": "_VELOCITY = xxx。 请将该条目更改为MAX_VELOCITY = xxx。Not ending macroGMOCCAPY 将无法识别宏的结束，因为解释器需要将其状态更改为 IDLE，但该宏甚至未将解释器设置为新状态。 为避免此问题，只需添加一行 G4 P0.1 即可获得所需信号。 正确的宏如下：",
+      "document_id": 152,
+      "chunk_index": 171,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7178597450256348,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 157,
+      "text": "o 0.0, and disables theamplifiers. If MIN_FERROR is present in the INI file, velocity-proportional following errors are used. 此处，最大允许跟随误差与速度成正比， 其中 FERROR 适用于由 [TRAJ]MAX_VELOCITY 设定的快速移动速率，并随速度降低而成比例减",
+      "document_id": 137,
+      "chunk_index": 156,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.71342933177948,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1218,
+      "text": "（max velocity）已不再存在，因众多用户需求而被快速进给倍率（rapid override）所取代。• gmoccapy.jog.jog-velocity.counts (s32 输入) - 点动速度• gmoccapy.jog.jog-velocity.count-enable (位 输入) - 必须为 True，以启用计数• gmoccapy.feed.feed-override.c",
+      "document_id": 152,
+      "chunk_index": 68,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7127521634101868,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1380,
+      "text": "。 该转换结果等于所存在位的“权重”之和，再加上任意偏移量。 其原理类似于“二进制编码的十进制数（BCD）”，但提供更多选项。 “hold”位会中断输入处理，从而使“sum”值不再变化。加载组件 weighted_sum 的语法loadrt weighted_sum wsum_sizes=size[,size,...]创建若干组`weighted_sum`，每组具有指定数量的输入位（大小）。将 p",
+      "document_id": 155,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "hal__basic-hal_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7119433879852295,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.992999976035208,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在LinuxCNC 2.9.10中，“Finding Maximum Velocity”并非一个自动化过程，而是通过配置文件 `[AXIS_n]` 段中的 `MAX_VELOCITY` 参数**显式设定**的数值，单位为用户单位/秒（UU/sec），该值必须满足物理驱动能力约束且不超出 `[TRAJ]MAX_VELOCITY`。\n\n其最终取值方法为：  \n**人工计算并手动写入INI文件**，依据公式：  \n`n = v_max / (2.0 * a_max * t_c)`（用于估算优化深度，非直接决定MAX_VELOCITY）【资料1】；  \n但`MAX_VELOCITY`本身无自动推导机制，须由用户根据电机、丝杠、负载等确定，并确保：  \n- `AXIS_n.MAX_VELOCITY ≤ TRAJ.MAX_VELOCITY`（否则被截断）；  \n- 若启用速度比例跟随误差（即存在 `MIN_FERROR`），则 `FERROR` 在 `MAX_VELOCITY` 对应速率下生效，并随速度线性缩放【资料3】。\n\n注意：`_VELOCITY = xxx` 是过时写法，必须改为 `MAX_VELOCITY = xxx`，否则Gmoccapy等GUI无法识别【资料2】。  \n无自动“查找”或“测量”功能；未提供外部调优工具或运行时探测机制。\n\n结论：最终取值是用户依据机械/电气参数选定并硬编码于INI中的静态值，无算法自动确定。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-4330fe53-4365-997b-98a9-eed5867c6705",
+    "choices": [
+      {
+        "message": {
+          "content": "在LinuxCNC 2.9.10中，“Finding Maximum Velocity”并非一个自动化过程，而是通过配置文件 `[AXIS_n]` 段中的 `MAX_VELOCITY` 参数**显式设定**的数值，单位为用户单位/秒（UU/sec），该值必须满足物理驱动能力约束且不超出 `[TRAJ]MAX_VELOCITY`。\n\n其最终取值方法为：  \n**人工计算并手动写入INI文件**，依据公式：  \n`n = v_max / (2.0 * a_max * t_c)`（用于估算优化深度，非直接决定MAX_VELOCITY）【资料1】；  \n但`MAX_VELOCITY`本身无自动推导机制，须由用户根据电机、丝杠、负载等确定，并确保：  \n- `AXIS_n.MAX_VELOCITY ≤ TRAJ.MAX_VELOCITY`（否则被截断）；  \n- 若启用速度比例跟随误差（即存在 `MIN_FERROR`），则 `FERROR` 在 `MAX_VELOCITY` 对应速率下生效，并随速度线性缩放【资料3】。\n\n注意：`_VELOCITY = xxx` 是过时写法，必须改为 `MAX_VELOCITY = xxx`，否则Gmoccapy等GUI无法识别【资料2】。  \n无自动“查找”或“测量”功能；未提供外部调优工具或运行时探测机制。\n\n结论：最终取值是用户依据机械/电气参数选定并硬编码于INI中的静态值，无算法自动确定。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856025,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1044,
+      "completion_tokens": 325,
+      "prompt_tokens": 719,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1044,
+    "completion_tokens": 325,
+    "prompt_tokens": 719,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 8129.302999994252,
+  "finished_at": "2026-11-28 16:53:54"
+}

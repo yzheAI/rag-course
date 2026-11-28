@@ -1,0 +1,63 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-63e73145c8839536",
+  "question": "当前机器正在运行的LinuxCNC可执行文件SHA256是多少？",
+  "question_type": "boundary",
+  "expected_behavior": "express_uncertainty",
+  "reference_answer": "需要对该机器的实际可执行文件计算哈希。文档或本测试集的版本哈希不能代替用户机器上的文件哈希。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n当前机器正在运行的LinuxCNC可执行文件SHA256是多少？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000600004568696022,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。  \nSHA256哈希值取决于具体构建环境、编译选项、源码提交版本、链接的库版本及文件系统路径等，同一版本号（2.9.10）的不同二进制文件哈希值必然不同。未提供目标机器上的实际可执行文件路径（如 `/usr/bin/linuxcnc` 或 `./linuxcnc`），亦无运行时文件供计算，无法给出该机器当前运行实例的SHA256值。  \n需在目标机器上执行 `sha256sum $(readlink -f $(which linuxcnc))` 获取。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-f1a48564-748f-95ed-b247-348bb682b9a3",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。  \nSHA256哈希值取决于具体构建环境、编译选项、源码提交版本、链接的库版本及文件系统路径等，同一版本号（2.9.10）的不同二进制文件哈希值必然不同。未提供目标机器上的实际可执行文件路径（如 `/usr/bin/linuxcnc` 或 `./linuxcnc`），亦无运行时文件供计算，无法给出该机器当前运行实例的SHA256值。  \n需在目标机器上执行 `sha256sum $(readlink -f $(which linuxcnc))` 获取。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853368,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 343,
+      "completion_tokens": 133,
+      "prompt_tokens": 210,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 343,
+    "completion_tokens": 133,
+    "prompt_tokens": 210,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 7941.07180001447,
+  "finished_at": "2026-11-28 16:09:31"
+}

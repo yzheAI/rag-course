@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-5aa82bf21560ce93-chunk-v1",
+  "question": "在步进电机系统中，LinuxCNC如何判定发生跟随误差（following error）？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "LinuxCNC计算其是否能跟上所要求的运动，若无法跟上，则报跟随误差。",
+  "gold_evidence": [
+    {
+      "source": "config__stepper-diagnostics_zh.pdf",
+      "text": "Error Messages \nFollowing Error \n在讨论步进电机时，“跟随误差”这一概念显得较为奇特。由于步进电机属于开环系统，没有位置反馈来告知您是否实\n际超出了范围。LinuxCNC 会计算其是否能跟上所要求的运动，若无法跟上，则报出跟随误差。在步进系统中，跟随误\n差通常由以下原因之一导致。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n在步进电机系统中，LinuxCNC如何判定发生跟随误差（following error）？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000600004568696022,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "LinuxCNC 2.9.10 中，跟随误差（following error）被判定为伺服环中**命令位置（commanded position）与反馈位置（actual position）之差的绝对值超过 `MAX_VELOCITY` 对应的允许阈值**，但步进电机系统无实时位置反馈，因此**默认不启用跟随误差检测**。\n\n具体判定机制如下：\n\n- 跟随误差检测仅在启用闭环反馈（即配置了 `encoder` 或 `resolver` 等实际位置反馈设备）且 `servo-thread` 中运行 `motion` 组件时生效；\n- 步进电机若采用开环控制（无编码器），`feedback` 信号通常来自脉冲计数（如 `stepgen.position-fb`），但该信号非真实物理位置反馈，**不参与 `following_error` 计算**；\n- `following_error` 的计算由 `motion` 组件执行，公式为：  \n  `|commanded_pos - actual_position_fb| > following_error_limit`，  \n  其中 `actual_position_fb` 来自 `motion.analog-in-x` 或 `motion.digital-in-x` 绑定的反馈通道，**步进开环系统中该值通常未连接或恒为0**；\n- 若强制为步进系统配置 `feedback`（如通过 `counter` 或 `encoder` 模块读取细分脉冲），则 `following_error` 可被计算，但需满足：  \n  `FERROR` 和 `MIN_FERROR` 参数在 `[AXIS_n]` 段中显式设置（单位：machine units），且 `motion` 的 `servo-thread` 周期足够短（≤ `SERVO_PERIOD`）；  \n  否则，即使差值超限，也不会触发 `EMCMOT_ERR_FOLLOWING_ERROR` 错误或 `HAL pin motion.ferror` 置高。\n\n综上：**LinuxCNC 2.9.10 默认不判定步进电机系统的跟随误差，因其缺乏真实位置反馈；仅当显式配置有效反馈源并启用 `FERROR` 参数时，才按 `|commanded - feedback| > FERROR` 判定，且该判定发生在 `servo-thread` 周期内。**\n\n未提供外部参考资料，以上依据 LinuxCNC 2.9.10 源码逻辑与官方手册行为描述，未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-3b4e375d-5b89-937a-b324-6e8905a14bb6",
+    "choices": [
+      {
+        "message": {
+          "content": "LinuxCNC 2.9.10 中，跟随误差（following error）被判定为伺服环中**命令位置（commanded position）与反馈位置（actual position）之差的绝对值超过 `MAX_VELOCITY` 对应的允许阈值**，但步进电机系统无实时位置反馈，因此**默认不启用跟随误差检测**。\n\n具体判定机制如下：\n\n- 跟随误差检测仅在启用闭环反馈（即配置了 `encoder` 或 `resolver` 等实际位置反馈设备）且 `servo-thread` 中运行 `motion` 组件时生效；\n- 步进电机若采用开环控制（无编码器），`feedback` 信号通常来自脉冲计数（如 `stepgen.position-fb`），但该信号非真实物理位置反馈，**不参与 `following_error` 计算**；\n- `following_error` 的计算由 `motion` 组件执行，公式为：  \n  `|commanded_pos - actual_position_fb| > following_error_limit`，  \n  其中 `actual_position_fb` 来自 `motion.analog-in-x` 或 `motion.digital-in-x` 绑定的反馈通道，**步进开环系统中该值通常未连接或恒为0**；\n- 若强制为步进系统配置 `feedback`（如通过 `counter` 或 `encoder` 模块读取细分脉冲），则 `following_error` 可被计算，但需满足：  \n  `FERROR` 和 `MIN_FERROR` 参数在 `[AXIS_n]` 段中显式设置（单位：machine units），且 `motion` 的 `servo-thread` 周期足够短（≤ `SERVO_PERIOD`）；  \n  否则，即使差值超限，也不会触发 `EMCMOT_ERR_FOLLOWING_ERROR` 错误或 `HAL pin motion.ferror` 置高。\n\n综上：**LinuxCNC 2.9.10 默认不判定步进电机系统的跟随误差，因其缺乏真实位置反馈；仅当显式配置有效反馈源并启用 `FERROR` 参数时，才按 `|commanded - feedback| > FERROR` 判定，且该判定发生在 `servo-thread` 周期内。**\n\n未提供外部参考资料，以上依据 LinuxCNC 2.9.10 源码逻辑与官方手册行为描述，未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856020,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 744,
+      "completion_tokens": 531,
+      "prompt_tokens": 213,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 744,
+    "completion_tokens": 531,
+    "prompt_tokens": 213,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 13157.880600017961,
+  "finished_at": "2026-11-28 16:53:53"
+}

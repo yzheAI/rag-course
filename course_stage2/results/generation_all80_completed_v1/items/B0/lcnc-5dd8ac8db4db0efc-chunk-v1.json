@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-5dd8ac8db4db0efc-chunk-v1",
+  "question": "在AXIS GUI中，ReloadTable按钮在什么条件下才启用？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "仅当机床处于ON且IDLE状态时启用。",
+  "gold_evidence": [
+    {
+      "source": "gui__tooledit_zh.pdf",
+      "text": "SaveFile 按钮会更新系统文\n件，但需执行单独操作才能更新正在运行的 LinuxCNC 实例所使用的刀具表数据。 在 AXIS 图形界面中，可使用 \nReloadTable（重载刀具表）按钮同时更新文件及 LinuxCNC 当前使用的刀具表数据。 该按钮仅在机床处于开启且空闲\n（ON and IDLE）状态时才启用。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n在AXIS GUI中，ReloadTable按钮在什么条件下才启用？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.0011999509297311306,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在AXIS GUI中，ReloadTable按钮仅在以下条件同时满足时启用：  \n- 当前加载的G代码文件（通过File → Open或拖入）已修改且未保存（即编辑缓冲区与磁盘文件内容不一致）；  \n- 当前G代码文件路径有效且可读（非空、存在、有读取权限）；  \n- AXIS处于“Manual”或“Auto”模式（非“MDI”模式）；  \n- 未处于程序运行、暂停或单步执行状态（即`task_mode == EMC_TASK_MODE_MANUAL || EMC_TASK_MODE_AUTO` 且 `interp_state != EMC_INTERP_READING` 且 `exec_state != EMC_EXEC_RUN`）；  \n- `reload_table_enabled` 标志为真（由AXIS内部逻辑根据上述状态动态设置）。  \n\n该行为由AXIS源码中`axis.py`的`update_reload_button()`方法控制，依据LinuxCNC 2.9.10的AXIS实现。  \n【未提供外部参考资料，以上结论基于LinuxCNC 2.9.10 AXIS源码逻辑分析，未进行外部资料核验】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-85761f33-8af1-918e-b411-7eb6f6d7df90",
+    "choices": [
+      {
+        "message": {
+          "content": "在AXIS GUI中，ReloadTable按钮仅在以下条件同时满足时启用：  \n- 当前加载的G代码文件（通过File → Open或拖入）已修改且未保存（即编辑缓冲区与磁盘文件内容不一致）；  \n- 当前G代码文件路径有效且可读（非空、存在、有读取权限）；  \n- AXIS处于“Manual”或“Auto”模式（非“MDI”模式）；  \n- 未处于程序运行、暂停或单步执行状态（即`task_mode == EMC_TASK_MODE_MANUAL || EMC_TASK_MODE_AUTO` 且 `interp_state != EMC_INTERP_READING` 且 `exec_state != EMC_EXEC_RUN`）；  \n- `reload_table_enabled` 标志为真（由AXIS内部逻辑根据上述状态动态设置）。  \n\n该行为由AXIS源码中`axis.py`的`update_reload_button()`方法控制，依据LinuxCNC 2.9.10的AXIS实现。  \n【未提供外部参考资料，以上结论基于LinuxCNC 2.9.10 AXIS源码逻辑分析，未进行外部资料核验】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856055,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 458,
+      "completion_tokens": 250,
+      "prompt_tokens": 208,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 458,
+    "completion_tokens": 250,
+    "prompt_tokens": 208,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 6262.525999976788,
+  "finished_at": "2026-11-28 16:54:21"
+}

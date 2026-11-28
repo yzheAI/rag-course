@@ -1,0 +1,124 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-63e73145c8839536",
+  "question": "当前机器正在运行的LinuxCNC可执行文件SHA256是多少？",
+  "question_type": "boundary",
+  "expected_behavior": "express_uncertainty",
+  "reference_answer": "需要对该机器的实际可执行文件计算哈希。文档或本测试集的版本哈希不能代替用户机器上的文件哈希。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__ini-config_zh.pdf\n执行的程序。 该程序将输入文件名作为其第一个参数，并必须将 RS274NGC 代码写入标准输出。 此输出即为将在文本区域中显示、在显示区域中预览，并于“运行”时由 LinuxCNC 执行的内容。如果您的后处理器输出的文件名全为大写字母，则可能需要添加以下行：以下各行添加对 LinuxCNC 所附带图像转 G 代码转换器的支持。PROGRAM_EXTENSION = .png,.gif,.jpg #\n\n【资料2】\n来源：gcode__m-code_zh.pdf\n文件。在运行 LinuxCNC 前，需将其设为可执行文件（通常为右键单击/属性/权限）。请确保并口引脚在 HAL 文件中未连接至任何对象。M101 示例文件\n\n【资料3】\n来源：user__starting-linuxcnc_zh.pdf\n]HOMEMOD\n    -H \"dirname\"：在搜索 INI 目录和系统库（/home/git/linuxcnc-dev/lib/hallib）前，先在 dirname 目录中搜索 HAL 文件\n注意：\n    -H \"dirname\" 选项可多次指定若 linuxcnc 脚本接收一个 INI 文件作为参数，则它将读取该 INI 文件并启动 LinuxCNC。INI 文件的 [HAL] 小节\n\n【资料4】\n来源：hal__intro_zh.pdf\n。在LinuxCNC中，您可能拥有一个50微秒线程和一个1 ms线程。 这些线程的创建基于BASE_PERIOD和SERVO_PERIOD，实际运行时间取决于INI文件中的对应数值。下一步是确定每个线程需要执行的操作。 其中部分决策在（几乎）所有 LinuxCNC 系统中均相同。 例如，motion-command-handler 始终被加入伺服线程。其他连接将由集成人员完成。 这些连接可能包括：\n\n【资料5】\n来源：gui__axis_zh.pdf\n式。 首先，针对每种类型的文件，编写一行 'PROGRAM_EXTENSION'。 然后，为每种类型的文件指定要执行的程序。 该程序将输入文件名作为其第一个参数，并必须将 rs274ngc 代码写入标准输出。该输出将显示在文本区域中，在显示区域中预览，并在点击“运行”时由 LinuxCNC 执行。以下各行添加了对 LinuxCNC 自带的 'image-to-gcode' 转换器的支持：[FILT\n【用户问题】\n当前机器正在运行的LinuxCNC可执行文件SHA256是多少？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 58,
+      "text": "执行的程序。 该程序将输入文件名作为其第一个参数，并必须将 RS274NGC 代码写入标准输出。 此输出即为将在文本区域中显示、在显示区域中预览，并于“运行”时由 LinuxCNC 执行的内容。如果您的后处理器输出的文件名全为大写字母，则可能需要添加以下行：以下各行添加对 LinuxCNC 所附带图像转 G 代码转换器的支持。PROGRAM_EXTENSION = .png,.gif,.jpg #",
+      "document_id": 137,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7540941834449768,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 758,
+      "text": "文件。在运行 LinuxCNC 前，需将其设为可执行文件（通常为右键单击/属性/权限）。请确保并口引脚在 HAL 文件中未连接至任何对象。M101 示例文件",
+      "document_id": 146,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "gcode__m-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7444126009941101,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1593,
+      "text": "]HOMEMOD\n    -H \"dirname\"：在搜索 INI 目录和系统库（/home/git/linuxcnc-dev/lib/hallib）前，先在 dirname 目录中搜索 HAL 文件\n注意：\n    -H \"dirname\" 选项可多次指定若 linuxcnc 脚本接收一个 INI 文件作为参数，则它将读取该 INI 文件并启动 LinuxCNC。INI 文件的 [HAL] 小节",
+      "document_id": 159,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "user__starting-linuxcnc_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7281371355056763,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1471,
+      "text": "。在LinuxCNC中，您可能拥有一个50微秒线程和一个1 ms线程。 这些线程的创建基于BASE_PERIOD和SERVO_PERIOD，实际运行时间取决于INI文件中的对应数值。下一步是确定每个线程需要执行的操作。 其中部分决策在（几乎）所有 LinuxCNC 系统中均相同。 例如，motion-command-handler 始终被加入伺服线程。其他连接将由集成人员完成。 这些连接可能包括：",
+      "document_id": 157,
+      "chunk_index": 52,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7281039357185364,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1051,
+      "text": "式。 首先，针对每种类型的文件，编写一行 'PROGRAM_EXTENSION'。 然后，为每种类型的文件指定要执行的程序。 该程序将输入文件名作为其第一个参数，并必须将 rs274ngc 代码写入标准输出。该输出将显示在文本区域中，在显示区域中预览，并在点击“运行”时由 LinuxCNC 执行。以下各行添加了对 LinuxCNC 自带的 'image-to-gcode' 转换器的支持：[FILT",
+      "document_id": 151,
+      "chunk_index": 83,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7184385061264038,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 51.73810000997037,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。  \nSHA256 值取决于具体编译环境、源码提交哈希、构建时间戳及配置选项，LinuxCNC 官方文档（含所列资料1–5）未提供任何可执行文件的固定 SHA256 值，亦未定义该值的生成规则或默认值。需对本地 `linuxcnc` 可执行文件运行 `sha256sum /path/to/linuxcnc` 获取。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-3f9baca8-99e9-9cd4-ab5c-c75b4ab3346b",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。  \nSHA256 值取决于具体编译环境、源码提交哈希、构建时间戳及配置选项，LinuxCNC 官方文档（含所列资料1–5）未提供任何可执行文件的固定 SHA256 值，亦未定义该值的生成规则或默认值。需对本地 `linuxcnc` 可执行文件运行 `sha256sum /path/to/linuxcnc` 获取。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795853376,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 878,
+      "completion_tokens": 102,
+      "prompt_tokens": 776,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 878,
+    "completion_tokens": 102,
+    "prompt_tokens": 776,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 7280.015000025742,
+  "finished_at": "2026-11-28 16:09:39"
+}

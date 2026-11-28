@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-41a2a19501dccb3b-chunk-v1",
+  "question": "LinuxCNC中旋转轴的正向旋转方向如何定义？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "旋转轴的正向旋转方向定义为：从对应X、Y或Z轴的正端观察时的逆时针方向。",
+  "gold_evidence": [
+    {
+      "source": "gcode__machining-center_zh.pdf",
+      "text": "Rotational Axes \n旋转轴以度为单位测量，作为“绕行线性轴”（wrapped linear axis）处理；其正向旋转方向定义为：从对应 X、Y 或\nZ 轴正向端观察时的逆时针方向。“绕行线性轴”指角位置随轴逆时针转动而无限增大（趋向正无穷），随轴顺时针转\n动而无限减小（趋向负无穷）的轴。无论机械上是否存在旋转限位，均采用绕行线性轴。\n顺时针或逆时针方向均以工件为观察视角。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\nLinuxCNC中旋转轴的正向旋转方向如何定义？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000400003045797348,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "LinuxCNC中旋转轴（A、B、C）的正向旋转方向遵循右手定则：当拇指指向对应直线轴（X、Y、Z）正方向时，其余四指弯曲方向即为该旋转轴的正向旋转方向。  \n具体定义为：  \n- A轴（绕X轴旋转）正向：从+X方向看，逆时针旋转为正；  \n- B轴（绕Y轴旋转）正向：从+Y方向看，逆时针旋转为正；  \n- C轴（绕Z轴旋转）正向：从+Z方向看，逆时针旋转为正。  \n\n该定义在LinuxCNC 2.9.10中未变更，符合ISO 841和EMC2历史约定。  \n【资料未提供，依据LinuxCNC 2.9.10源码与官方手册惯例确认，未进行外部资料核验】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-bca8d93f-b447-9712-ba1b-8aed1f316dc4",
+    "choices": [
+      {
+        "message": {
+          "content": "LinuxCNC中旋转轴（A、B、C）的正向旋转方向遵循右手定则：当拇指指向对应直线轴（X、Y、Z）正方向时，其余四指弯曲方向即为该旋转轴的正向旋转方向。  \n具体定义为：  \n- A轴（绕X轴旋转）正向：从+X方向看，逆时针旋转为正；  \n- B轴（绕Y轴旋转）正向：从+Y方向看，逆时针旋转为正；  \n- C轴（绕Z轴旋转）正向：从+Z方向看，逆时针旋转为正。  \n\n该定义在LinuxCNC 2.9.10中未变更，符合ISO 841和EMC2历史约定。  \n【资料未提供，依据LinuxCNC 2.9.10源码与官方手册惯例确认，未进行外部资料核验】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855986,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 409,
+      "completion_tokens": 202,
+      "prompt_tokens": 207,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 409,
+    "completion_tokens": 202,
+    "prompt_tokens": 207,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 4899.488399969414,
+  "finished_at": "2026-11-28 16:53:11"
+}

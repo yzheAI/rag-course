@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-d0f7ca3371f104e9-chunk-v1",
+  "question": "当工具长度偏置为零时，'受控点'（controlled point）位于机床的什么位置？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "位于主轴轴线上、距主轴末端固定距离的一点（常称量规点），通常靠近装入主轴的刀柄末端。",
+  "gold_evidence": [
+    {
+      "source": "gcode__machining-center_zh.pdf",
+      "text": "该值通常为正在使用的切削刀具的长度，从而使受控点位于切削刀具的末端。在车床上，可为 X\n和 Z 轴分别指定刀具长度偏置，此时受控点位于刀尖处或略超出刀尖处（即由刀具‘正面’与‘侧面’所接触的垂直于\n坐标轴的直线交点所在位置）。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n当工具长度偏置为零时，'受控点'（controlled point）位于机床的什么位置？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.000500003807246685,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "当工具长度偏置为零时，'受控点'（controlled point）位于机床坐标系中刀具当前实际安装位置的刀位点（tool tip point），即：**该刀具在无长度补偿状态下的几何末端点（如钻头尖、铣刀底面中心等）与机床Z轴（或对应主轴轴向）方向上的物理接触点重合的位置**。\n\n在LinuxCNC 2.9.10中，'受控点'始终定义为G-code程序中由G54–G59.3工件坐标系原点经所有激活的坐标系变换（含G92、G10 L2/L20、G54–G59.3、G500/G501）及**当前生效的刀具长度偏置（TLO）叠加后所指向的空间点**。当TLO = 0（即G43 H0 或 G43 Hx 后Hx寄存器值为0，或未启用任何TLO），则TLO不引入额外偏移，受控点即为刀具在机床坐标系中其标称刀位点（tool table中定义的X/Y/Z offset均为0时的刀尖位置）的原始物理位置。\n\n该位置**不固定于某机床固定点（如主轴端面、Z机械零点）**，而取决于：\n- 当前加载的刀具号（T）；\n- tool_table中该刀号对应的ZOFFSET值（若TLO启用且Hx≠0，则TLO = ZOFFSET；但题设为TLO=0，故ZOFFSET是否为0不影响TLO值）；\n- 主轴实际安装的刀具物理长度和刀位点定义。\n\n因此，TLO=0时，受控点位于：**当前刀具在机床坐标系下、以其自身刀位点为基准、未施加任何Z向长度补偿时的自然延伸端点位置**。\n\n未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-275f3cf4-89cb-9bdc-9522-4576005b338b",
+    "choices": [
+      {
+        "message": {
+          "content": "当工具长度偏置为零时，'受控点'（controlled point）位于机床坐标系中刀具当前实际安装位置的刀位点（tool tip point），即：**该刀具在无长度补偿状态下的几何末端点（如钻头尖、铣刀底面中心等）与机床Z轴（或对应主轴轴向）方向上的物理接触点重合的位置**。\n\n在LinuxCNC 2.9.10中，'受控点'始终定义为G-code程序中由G54–G59.3工件坐标系原点经所有激活的坐标系变换（含G92、G10 L2/L20、G54–G59.3、G500/G501）及**当前生效的刀具长度偏置（TLO）叠加后所指向的空间点**。当TLO = 0（即G43 H0 或 G43 Hx 后Hx寄存器值为0，或未启用任何TLO），则TLO不引入额外偏移，受控点即为刀具在机床坐标系中其标称刀位点（tool table中定义的X/Y/Z offset均为0时的刀尖位置）的原始物理位置。\n\n该位置**不固定于某机床固定点（如主轴端面、Z机械零点）**，而取决于：\n- 当前加载的刀具号（T）；\n- tool_table中该刀号对应的ZOFFSET值（若TLO启用且Hx≠0，则TLO = ZOFFSET；但题设为TLO=0，故ZOFFSET是否为0不影响TLO值）；\n- 主轴实际安装的刀具物理长度和刀位点定义。\n\n因此，TLO=0时，受控点位于：**当前刀具在机床坐标系下、以其自身刀位点为基准、未施加任何Z向长度补偿时的自然延伸端点位置**。\n\n未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856043,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 655,
+      "completion_tokens": 438,
+      "prompt_tokens": 217,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 655,
+    "completion_tokens": 438,
+    "prompt_tokens": 217,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 12074.464400007855,
+  "finished_at": "2026-11-28 16:54:15"
+}

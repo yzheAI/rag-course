@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-efa001c42c10dd71-chunk-v1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 1499,
+      "text": "行一个步骤。 HAL 首次启动时，线程实际上并未运行。 这是为了允许您在实时代码启动前完全配置系统。 当您对配置满意后，可按如下方式启动实时代码：组件引脚：\n所有者   类型  方向         值  名称\n     3  float IN              1  siggen.0.amplitude\n     3  bit   OUT         FALSE  siggen.0.",
+      "document_id": 158,
+      "chunk_index": 26,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7384296655654907,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1434,
+      "text": "该值将持续有效，直至向同一命名引脚发送新信号以替换先前的值。 HAL 的核心消息交换系统对 CNC 不敏感，但 HAL 随附大量组件，这些组件深度理解 CNC，并透过引脚呈现相关信息。 存在代表• 关于机床的静态信息• 机床当前状态• 行程开关• 步进电机计数或编码器测量的位置• 指令接收方• 手动控制机床位置（“点动”）• 步进电机下一步应到达的位置类比电子电缆，引脚可以布线，因此一个引脚中变化",
+      "document_id": 157,
+      "chunk_index": 15,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7372026443481445,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 915,
+      "text": "状态，主轴与冷却液可能仍处于开启状态，而G90/91等设置也将维持上一程序最后设定的值。若未使用恰当的程序首部，下一程序可能在危险状态下启动。注意该文件必须使用 Gedit 等文本编辑器创建，而不能使用 Open Office 文字处理器等文字处理软件。File Size解释器和任务程序经过精心编写，因此零件程序大小的唯一限制仅为磁盘容量。TkLinuxCNC 和 Axis 界面均需将程序文本加载",
+      "document_id": 149,
+      "chunk_index": 105,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7346312403678894,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 360,
+      "text": "测试运行期间，您应‘滥用’计算机：在屏幕上拖动窗口、浏览网页、在磁盘上复制大文件、播放音乐、运行 OpenGL程序（例如 glxgears）。其目的在于让 PC 在延迟测试监测最差情况数值的同时承受全面压力。至少需运行测试数分钟。测试运行时间越长，越能捕获发生频率较低的事件。本测试仅针对您的计算机，因此无需连接任何硬件即可运行。延迟是指PC停止当前任务并响应外部请求所需的时间。在本例中，该请求是作",
+      "document_id": 141,
+      "chunk_index": 13,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7334654331207275,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 996,
+      "text": "在加载新 G 代码程序，或检查需多少工件偏置才能使 G 代码程序处于机床行程限位范围内时，此功能十分有用。 若无需此功能，可将其关闭。• '显示速度' — 有时显示速度有助于了解机床运行速度与其设计速度的接近程度。可依需禁用。• '显示剩余距离' — 运行未知 G 代码程序首次运行时，'剩余距离' 是一项非常实用的信息。结合快速倍率和进给率倍率控制，可避免意外的刀具及机床损坏。 待 G 代码程序调",
+      "document_id": 151,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7326009273529053,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.498400004114956
+}

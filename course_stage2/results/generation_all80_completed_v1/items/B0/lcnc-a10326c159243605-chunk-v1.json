@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-a10326c159243605-chunk-v1",
+  "question": "用于测试Z轴配置的G代码程序TestZ.ngc中，Z轴的运动范围和次数是多少？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "该程序使Z轴在0.5英寸到1英寸之间往返运动共200次。",
+  "gold_evidence": [
+    {
+      "source": "config__stepper-diagnostics_zh.pdf",
+      "text": "\n以下程序将测试Z轴配置是否设置正确。将该程序复制到您的~/emc2/nc_files目录中，并将其命名为TestZ.ngc或类似名\n称。将机床归零，使Z = 0.000位于工作台表面。加载并运行该程序。它将在0.5至1之间来回移动200次。如果您存在配\n置问题，则最终位置将不会与轴窗口所显示的数值一致为0.500。如需测试其他轴，只需在G0行中将Z替换为对应轴即可。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n用于测试Z轴配置的G代码程序TestZ.ngc中，Z轴的运动范围和次数是多少？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.001100008375942707,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。  \n问题中未提供TestZ.ngc文件内容，LinuxCNC 2.9.10官方发行版不包含名为TestZ.ngc的预置测试程序，亦无文档定义其Z轴运动范围和次数。  \n需用户提供该NGC文件的具体G代码内容方可分析。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-b56316cb-958b-9643-877c-6d81909cc738",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。  \n问题中未提供TestZ.ngc文件内容，LinuxCNC 2.9.10官方发行版不包含名为TestZ.ngc的预置测试程序，亦无文档定义其Z轴运动范围和次数。  \n需用户提供该NGC文件的具体G代码内容方可分析。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855950,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 284,
+      "completion_tokens": 67,
+      "prompt_tokens": 217,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 284,
+    "completion_tokens": 67,
+    "prompt_tokens": 217,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 2173.846899997443,
+  "finished_at": "2026-11-28 16:52:32"
+}

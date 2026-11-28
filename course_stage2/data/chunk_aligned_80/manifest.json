@@ -1,0 +1,90 @@
+{
+  "count": 80,
+  "types": {
+    "normal": 80
+  },
+  "seed": 20261123,
+  "source_distribution": {
+    "config__ini-config_zh.pdf": 4,
+    "config__ini-homing_zh.pdf": 4,
+    "config__lathe-config_zh.pdf": 2,
+    "config__pncconf_zh.pdf": 4,
+    "config__stepconf_zh.pdf": 4,
+    "config__stepper-diagnostics_zh.pdf": 4,
+    "gcode__coordinates_zh.pdf": 3,
+    "gcode__g-code_zh.pdf": 4,
+    "gcode__m-code_zh.pdf": 4,
+    "gcode__machining-center_zh.pdf": 4,
+    "gcode__o-code_zh.pdf": 4,
+    "gcode__other-code_zh.pdf": 3,
+    "gcode__overview_zh.pdf": 3,
+    "gcode__tool-compensation_zh.pdf": 3,
+    "gui__axis_zh.pdf": 3,
+    "gui__gmoccapy_zh.pdf": 3,
+    "gui__tooledit_zh.pdf": 3,
+    "gui__touchy_zh.pdf": 3,
+    "hal__basic-hal_zh.pdf": 3,
+    "hal__halshow_zh.pdf": 3,
+    "hal__intro_zh.pdf": 3,
+    "hal__tutorial_zh.pdf": 3,
+    "user__starting-linuxcnc_zh.pdf": 3,
+    "user__user-concepts_zh.pdf": 3
+  },
+  "dedup_exact_questions": 80,
+  "original_QA_unchanged": true,
+  "questions_answers_reused_without_rewriting": true,
+  "evidence": "real frozen v2_textfix chunks; original evidence preserved in sidecar",
+  "human_review": "all_pending",
+  "purpose": "chunk-aligned development diagnostic; selection conditions differ from previous 80",
+  "no_performance_claim": true,
+  "rejected": [
+    {
+      "row": 28,
+      "reason": "no_single_chunk_lexical_match"
+    },
+    {
+      "row": 31,
+      "reason": "default_value_claim_needs_manual_review"
+    },
+    {
+      "row": 34,
+      "reason": "default_value_claim_needs_manual_review"
+    },
+    {
+      "row": 50,
+      "reason": "default_value_claim_needs_manual_review"
+    },
+    {
+      "row": 60,
+      "reason": "no_single_chunk_lexical_match"
+    },
+    {
+      "row": 68,
+      "reason": "no_single_chunk_lexical_match"
+    },
+    {
+      "row": 77,
+      "reason": "no_single_chunk_lexical_match"
+    },
+    {
+      "row": 90,
+      "reason": "no_single_chunk_lexical_match"
+    },
+    {
+      "row": 101,
+      "reason": "no_single_chunk_lexical_match"
+    },
+    {
+      "row": 104,
+      "reason": "no_single_chunk_lexical_match"
+    },
+    {
+      "row": 111,
+      "reason": "no_single_chunk_lexical_match"
+    },
+    {
+      "row": 118,
+      "reason": "no_single_chunk_lexical_match"
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-e1ad4f24464077fb-chunk-v1",
+  "question": "INI文件中变量行的语法结构是什么？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "变量行由变量名、等号（`=`）和值组成；等号后首个非空白字符起至行尾的所有内容均作为值传递，因此可在字符串值中嵌入空格；变量名常被称为关键字。",
+  "gold_evidence": [
+    {
+      "source": "config__ini-config_zh.pdf",
+      "text": "Variables \n变量行由变量名、等号（=）和值组成。 从 = 后第一个非空白字符起至行尾的所有内容均作为值传递， 因此您可根据需\n要或意愿在字符串符号中嵌入空格。 变量名通常称为关键字。\n变量行可通过行尾反斜杠（\\）字符延伸至多行。 最多允许 MAX_EXTEND_LINES（==20）行。 行尾反斜杠字符后不得\n有空白字符。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__ini-config_zh.pdf\n\n[JOINT_0]\nTYPE = LINEAR\n...\nSCALE = 16000\n要引入具有自身变量的自定义节，请将该节及变量添加到INI文件中。\n自定义节示例\n[PROBE]\nZ_FEEDRATE = 50\nZ_OFFSET = 12\nZ_SAFE_DISTANCE = -10\n要在HAL文件中使用自定义变量，请将节名和变量名置于值的位置。\n\n【资料2】\n来源：config__ini-config_zh.pdf\nVariables \n变量行由变量名、等号（=）和值组成。 从 = 后第一个非空白字符起至行尾的所有内容均作为值传递， 因此您可根据需\n要或意愿在字符串符号中嵌入空格。 变量名通常称为关键字。\n变量行可通过行尾反斜杠（\\）字符延伸至多行。 最多允许 MAX_EXTEND_LINES（==20）行。 行尾反斜杠字符后不得\n有空白字符。\n\n【资料3】\n来源：config__ini-config_zh.pdf\n\nHAL 示例\nsetp offset.1.offset [PROBE]Z_OFFSET\nsetp stepgen.0.position-scale [JOINT_0]SCALE\n注意\n变量中存储的值必须与组件引脚所指定的类型一致。\n要在 G 代码中使用自定义变量，请采用全局变量语法 #<_ini[section]variable>。\n\n【资料4】\n来源：config__ini-config_zh.pdf\nServos \n警告\n以下为自定义 INI 文件条目，您可能在示例 INI 文件或向导生成的文件中见到。 这些条目不被 LinuxCNC 软件使用。 其\n唯一用途是将所有设置集中于一处。 有关自定义 INI 文件条目的更多信息，请参阅 Custom Sections and Variables 小\n节。\n以下各项可能被 PID 组件使用，且假定其输出为电压。\n\n【资料5】\n来源：config__ini-config_zh.pdf\nINI Configuration \nThe INI File Components \n典型的 INI 文件遵循一种相当简单的布局，其中包括；\n每个元素均单独成行。 每个行尾或换行符均生成一个新元素。\n【用户问题】\nINI文件中变量行的语法结构是什么？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 11,
+      "text": "\n[JOINT_0]\nTYPE = LINEAR\n...\nSCALE = 16000\n要引入具有自身变量的自定义节，请将该节及变量添加到INI文件中。\n自定义节示例\n[PROBE]\nZ_FEEDRATE = 50\nZ_OFFSET = 12\nZ_SAFE_DISTANCE = -10\n要在HAL文件中使用自定义变量，请将节名和变量名置于值的位置。",
+      "document_id": 137,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.656780034442797,
+      "source": "bm25",
+      "rerank_score": 3.7656362056732178
+    },
+    {
+      "chunk_id": 6,
+      "text": "Variables \n变量行由变量名、等号（=）和值组成。 从 = 后第一个非空白字符起至行尾的所有内容均作为值传递， 因此您可根据需\n要或意愿在字符串符号中嵌入空格。 变量名通常称为关键字。\n变量行可通过行尾反斜杠（\\）字符延伸至多行。 最多允许 MAX_EXTEND_LINES（==20）行。 行尾反斜杠字符后不得\n有空白字符。",
+      "document_id": 137,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 10.424801922589472,
+      "source": "bm25",
+      "rerank_score": 3.31093692779541
+    },
+    {
+      "chunk_id": 13,
+      "text": "\nHAL 示例\nsetp offset.1.offset [PROBE]Z_OFFSET\nsetp stepgen.0.position-scale [JOINT_0]SCALE\n注意\n变量中存储的值必须与组件引脚所指定的类型一致。\n要在 G 代码中使用自定义变量，请采用全局变量语法 #<_ini[section]variable>。",
+      "document_id": 137,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6951169967651367,
+      "source": "faiss",
+      "rerank_score": 3.0241870880126953
+    },
+    {
+      "chunk_id": 214,
+      "text": "Servos \n警告\n以下为自定义 INI 文件条目，您可能在示例 INI 文件或向导生成的文件中见到。 这些条目不被 LinuxCNC 软件使用。 其\n唯一用途是将所有设置集中于一处。 有关自定义 INI 文件条目的更多信息，请参阅 Custom Sections and Variables 小\n节。\n以下各项可能被 PID 组件使用，且假定其输出为电压。",
+      "document_id": 137,
+      "chunk_index": 213,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 9.980338434901935,
+      "source": "bm25",
+      "rerank_score": 2.910564422607422
+    },
+    {
+      "chunk_id": 1,
+      "text": "INI Configuration \nThe INI File Components \n典型的 INI 文件遵循一种相当简单的布局，其中包括；\n每个元素均单独成行。 每个行尾或换行符均生成一个新元素。",
+      "document_id": 137,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7062273025512695,
+      "source": "faiss",
+      "rerank_score": 2.694338798522949
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1255,
+      "text": " 您可在 INI 文件中多次使用 'POSTGUI_HALFILE=<filename>' 行。 它们将按其在 INI 文件\n中出现的顺序依次执行。\n有关可改变 AXIS 工作方式的 INI 文件设置的更多信息，请参阅 INI 配置章节的 Display Section。",
+      "document_id": 151,
+      "chunk_index": 95,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.979029662573243,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 112,
+      "text": "\n若多次指定 HALFILE，则按其在 INI 文件中出现的顺序依次解释这些文件。 HAL 文件是描述性的；HAL 文件中所描述\n内容的执行由嵌入其中的函数所属线程触发，而非由读取 HAL 文件本身触发。",
+      "document_id": 137,
+      "chunk_index": 111,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.145673718490103,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 232,
+      "text": "Stepper \n警告\n以下是您可能在示例 INI 文件或向导生成的文件中找到的自定义 INI 文件条目。 这些条目不被 LinuxCNC 软件使用，仅\n用于将所有设置集中放置于一处。 有关自定义 INI 文件条目的更多信息，请参阅 Custom Sections and Variables 小节。",
+      "document_id": 137,
+      "chunk_index": 231,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.303881496334984,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 2,
+      "text": "Comments \n注释行以 ; 或 # 符号开头。 当 INI 读取器在某行开头看到这两个符号中的任意一个时，该行其余部分将被软件忽略。 注\n释可用于描述某个 INI 元素的作用。\n; This is my mill configuration file.\n# I set it up on January 12, 2012\n注释还可用于“禁用”某个变量。 这使得在不同变量之间进行选择更加便捷。",
+      "document_id": 137,
+      "chunk_index": 1,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.054782419009667,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 6,
+      "text": "Variables \n变量行由变量名、等号（=）和值组成。 从 = 后第一个非空白字符起至行尾的所有内容均作为值传递， 因此您可根据需\n要或意愿在字符串符号中嵌入空格。 变量名通常称为关键字。\n变量行可通过行尾反斜杠（\\）字符延伸至多行。 最多允许 MAX_EXTEND_LINES（==20）行。 行尾反斜杠字符后不得\n有空白字符。",
+      "document_id": 137,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 10.424801922589472,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 214,
+      "text": "Servos \n警告\n以下为自定义 INI 文件条目，您可能在示例 INI 文件或向导生成的文件中见到。 这些条目不被 LinuxCNC 软件使用。 其\n唯一用途是将所有设置集中于一处。 有关自定义 INI 文件条目的更多信息，请参阅 Custom Sections and Variables 小\n节。\n以下各项可能被 PID 组件使用，且假定其输出为电压。",
+      "document_id": 137,
+      "chunk_index": 213,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 9.980338434901935,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1,
+      "text": "INI Configuration \nThe INI File Components \n典型的 INI 文件遵循一种相当简单的布局，其中包括；\n每个元素均单独成行。 每个行尾或换行符均生成一个新元素。",
+      "document_id": 137,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7062273025512695,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 13,
+      "text": "\nHAL 示例\nsetp offset.1.offset [PROBE]Z_OFFSET\nsetp stepgen.0.position-scale [JOINT_0]SCALE\n注意\n变量中存储的值必须与组件引脚所指定的类型一致。\n要在 G 代码中使用自定义变量，请采用全局变量语法 #<_ini[section]variable>。",
+      "document_id": 137,
+      "chunk_index": 12,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6951169967651367,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 11,
+      "text": "\n[JOINT_0]\nTYPE = LINEAR\n...\nSCALE = 16000\n要引入具有自身变量的自定义节，请将该节及变量添加到INI文件中。\n自定义节示例\n[PROBE]\nZ_FEEDRATE = 50\nZ_OFFSET = 12\nZ_SAFE_DISTANCE = -10\n要在HAL文件中使用自定义变量，请将节名和变量名置于值的位置。",
+      "document_id": 137,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.656780034442797,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1041,
+      "text": "HAL pins and INI values \n若在 INI file 中启用，则 G 代码可访问 INI 文件条目值和 HAL 引脚值。\n• '#<_ini[section]name>' 返回 INI 文件中对应项的值。",
+      "document_id": 149,
+      "chunk_index": 66,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6879366636276245,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 114,
+      "text": "\n在 HALFILES 变量中指定的 HAL 文件通过搜索方式查找。 若所命名的文件存在于 INI 文件所在目录中，则使用该文件。\n 若所命名的文件未在该 INI 文件目录中找到，则将使用系统 HAL 文件库进行搜索。\n若使用 linuxcnc 脚本并配合 \"-H dirname\" 选项启动 LinuxCNC，则上述搜索路径将前置指定的 dirname，使 \ndirname 成为首个被搜索的目录。",
+      "document_id": 137,
+      "chunk_index": 113,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.124937154596594,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 9,
+      "text": "可取以下之一表示假/禁用：FALSE、NO 或 0。大小写不敏感。\n以下各节将详述配置文件的每一部分，并为配置行提供示例值。\nLinuxCNC 所使用的变量必须始终采用所示的节名称和变量名称。",
+      "document_id": 137,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.068375557516534,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 840,
+      "text": " LinuxCNC 使用参数文件来确保持久性，并赋予解释器维护该文件的责任。\n 解释器在启动时读取该文件，并在退出时写入该文件。\n参数文件的格式如以下表格所示。 该文件由任意数量的 标题行组成，后跟一个空行，再后跟任意数量的 数据行。解释器\n会跳过标题行。重要的是：数据之前必须恰好有一个空行（该空行中不得包含空格或制表符）。",
+      "document_id": 145,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 12.700297831488617,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 17,
+      "text": "Include Files \nINI文件可通过使用#INCLUDE指令包含另一文件的内容。\n• 与 INI 文件位于同一目录下的文件\n• 相对于工作目录定位的文件\n• 绝对路径文件名（以 / 开头）\n• 相对于用户主目录的文件名（以 ~ 开头）\n#INCLUDE 示例\n#INCLUDE joint_0.inc\n#INCLUDE ../parallel/joint_1.inc\n#INCLUDE below/joint_2.inc\n#INCLUDE /home/myusername/myincludes/display.inc\n#INCLUDE ~/linuxcnc/myincludes/rs274ngc.inc\n#INCLUDE 指令仅支持一级展开——被包含的文件不得再包含其他文件。",
+      "document_id": 137,
+      "chunk_index": 16,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6704572439193726,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 168,
+      "text": " （此配置变量可能被GUI用于向运动模块（motmod）指定关节数量（\nnum_joints）。）\n• KINEMATICS = trivkins - 为运动模块指定运动学模块。\nGUI可能使用此变量，在HAL文件中为motmod模块指定loadrt行。 有关运动学模块的更多信息，请参阅手册页：$\nman kins。",
+      "document_id": 137,
+      "chunk_index": 167,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 12.574877021113787,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1045,
+      "text": "这些参数为只读——赋值操作将导致运行时错误。在G代码中，参数名\n不区分大小写；在查询INI文件前，所有参数名均被转换为大写。因此，包含小写字母的INI条目无法从G代码中访问。\n• '#<_hal[HAL item]>'\n允许 G 代码程序读取 HAL 引脚的值。变量访问为只读；目前从 G 代码设置 HAL 引脚的唯一方式仍是 M62-M65、\nM67、M68 及自定义的 M100-M199 代码。",
+      "document_id": 149,
+      "chunk_index": 70,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 12.518833013875497,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 315,
+      "text": "Lathe Configuration \nDefault Plane \nLinuxCNC 解释器最初编写时是为铣床设计的。 因此默认平面为 XY (G17)。普通车床仅使用 XZ 平面 (G18)。要更改默\n认平面，请在 INI 文件的 RS274NGC 小节中添加以下行。\n上述设置可在 G 代码程序中被覆盖，因此务必在 G 代码文件的序言部分设置重要参数。",
+      "document_id": 139,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "config__lathe-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 12.252692284205725,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1254,
+      "text": " 通常 '<filename>' 为配置文件的基本名称加上 '_postgui' 再加上 '.hal'， \n例如 'lathe_postgui.hal'，但也可以是任意合法的文件名。 这些命令在界面构建完成后执行，从而确保部件（widget）\n的 HAL 引脚已就绪可用。 您可在 INI 文件中多次使用 'POSTGUI_HALFILE=<filename>' 行。",
+      "document_id": 151,
+      "chunk_index": 94,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 11.480640866431665,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 132,
+      "text": "\n此项说明可多次出现。 应用名可显式指定为绝对路径或以波浪号开头的文件名（首字符为 / 或 ~）， 相对路径文件名（\n文件名前两个字符为 ./），或 INI 文件所在目录中的文件名。 若按上述名称均未找到可执行文件，则使用用户搜索\nPATH 查找该应用程序。",
+      "document_id": 137,
+      "chunk_index": 131,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6577235460281372,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1371,
+      "text": " 这\n些命令在界面构建完成后执行，从而确保小部件的 HAL 引脚已可用。 您可以在 INI 文件中有多行 \nPOSTGUI_HALFILE=<filename>。 每一行将按其在文件中出现的顺序依次执行。",
+      "document_id": 152,
+      "chunk_index": 68,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6524912118911743,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 227.72500000428408,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "变量行由变量名、等号（=）和值组成；从 = 后第一个非空白字符起至行尾的所有内容均作为值传递；变量名通常称为关键字；变量行可通过行尾反斜杠（\\）字符延伸至多行，最多允许 MAX_EXTEND_LINES（==20）行，且行尾反斜杠字符后不得有空白字符。【资料2】",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-7b2aa284-ea94-96e0-8e56-f1b1e2d135bd",
+    "choices": [
+      {
+        "message": {
+          "content": "变量行由变量名、等号（=）和值组成；从 = 后第一个非空白字符起至行尾的所有内容均作为值传递；变量名通常称为关键字；变量行可通过行尾反斜杠（\\）字符延伸至多行，最多允许 MAX_EXTEND_LINES（==20）行，且行尾反斜杠字符后不得有空白字符。【资料2】",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855961,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 779,
+      "completion_tokens": 87,
+      "prompt_tokens": 692,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 779,
+    "completion_tokens": 87,
+    "prompt_tokens": 692,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 2367.3880000133067,
+  "finished_at": "2026-11-28 16:52:43"
+}

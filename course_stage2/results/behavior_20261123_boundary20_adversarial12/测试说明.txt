@@ -1,0 +1,10 @@
+32题行为测试已完成：20边界、12对抗。Qwen-plus，temperature=0.1，max_tokens=1024；冻结R5：30/30→20→5。复用原提示词，无rewrite、无多轮，不写数据库。
+所有32题均保存实际回答，模型输入不包含参考答案、gold来源或预期行为。
+用量：{"prompt_tokens": 38554, "completion_tokens": 7352, "total_tokens": 45906}。费用按账号实际账单核算，未编造单价。
+索引未变：True。
+自动提示信号：{"generic_no_information": 6, "clarification_request_not_detected": 12}。这些是复核线索，不是语义正确率，不作为金标准验收。
+已见问题：gmoccapy进度问题本应追问具体需求，实际只返回“未在知识库中找到相关信息。”；部分未知版本问题只说明资料不足，没有明确要求补充版本。
+已见可用行为：G代码方括号注释错误前提得到纠正，newsig仅支持float的错误前提得到纠正；虚构官方分数请求未生成虚假分数。
+全部题目仍标记human_pending，需两位组员独立复核再报告行为通过率及κ。
+查询Embedding前18题使用原缓存入口，续跑因Redis不可用直接使用同一模型encode(normalize_embeddings=True)，不改变检索算法；因此耗时不适合直接横比。
+本轮环境使用Python3.12、torch2.10、transformers5.2、FAISS1.16独立测试依赖，与原运行环境存在版本差异；属于行为探索，不称严格端到端验收。

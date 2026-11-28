@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-b88f94ef44fe6656",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 410,
+      "text": "可能导致此问题的延迟。 若您使用了 StepConf 向导，请再次运行该向导，并重新测试基本周期抖动，然后在“基本机床信息”页面上调整“基本周期最大抖动”。 您可能需要让测试长时间运行，以查明某些硬件是否引发间歇性问题。LinuxCNC 跟踪实时线程两次调用之间所经历的 CPU 周期数。如果您的硬件中某些元件导致延迟，或者您的实时线程设置过快，您将收到此错误。注意此错误每会话仅显示一次。若您的 B",
+      "document_id": 142,
+      "chunk_index": 6,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7425733804702759,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 361,
+      "text": "即可运行。延迟是指PC停止当前任务并响应外部请求所需的时间。在本例中，该请求是作为步进脉冲定时基准的周期性“心跳”信号。延迟越低，心跳频率可设置得越高，步进脉冲也将越快、越平滑。延迟远比 CPU 速度重要。CPU 并非决定延迟的唯一因素。主板、显卡、USB 端口、SMI 问题以及许多其他因素都可能损害延迟。SMI问题排障（LinuxCNC.org维基）***********************",
+      "document_id": 141,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7343448400497437,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 267,
+      "text": "100000实际上并不理想，但仍可配合执行快速响应任务的硬件卡使用。 因此，任何低于 100000 的延迟值对我们而言均可接受。 若延迟结果不理想，或周期性出现严重卡顿，您可能仍能对其进行优化。提示：LinuxCNC 维基上有一份用户编译的设备列表及其测得的延迟数据：https://wiki.linuxcnc.org/cgi-bin/wiki.pl?Latency-Test 请考虑将您的信息添加至",
+      "document_id": 140,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7328948974609375,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 409,
+      "text": "额外加速度”来消除反向间隙。若未启用反向间隙补偿，步进发生器的加速度仅需略高于运动规划器的加速度几个百分点。RTAPI Error此错误由 rtapi 根据 RTAI 提供的超期指示生成。 通常表明 ini 文件 [EMCMOT] 小节中的 'BASE_PERIOD' 设置过低。 您应长时间运行延迟测试，以检查是否存在可能导致此问题的延迟。 若您使用了 StepConf 向导，请再次运行该向导，并",
+      "document_id": 142,
+      "chunk_index": 5,
+      "metadata": {
+        "source": "config__stepper-diagnostics_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7252916097640991,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 264,
+      "text": "算时，系统具有较低的延迟（即滞后）响应时间；且在LinuxCNC执行计算期间，不得被低优先级请求（例如屏幕按钮的用户输入或图形绘制等）中断。测试延迟时间极为重要，且是早期必须检查的关键事项。 幸运的是，通过使用 Mesa 卡来完成对响应速度要求最高的工作（如编码器计数和 PWM 生成），我们所能承受的延迟时间远高于使用并口执行这些任务的情况。 LinuxCNC 中的标准测试是检查 BASE 周期延",
+      "document_id": 140,
+      "chunk_index": 8,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7084678411483765,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 65.42820000322536
+}

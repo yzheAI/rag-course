@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-a605004f2292ec72-chunk-v1",
+  "question": "在Touchy的INI文件中，配置O字宏应在哪一节添加MACRO行？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "在'[TOUCHY]'节中添加。",
+  "gold_evidence": [
+    {
+      "source": "gui__touchy_zh.pdf",
+      "text": "Macros \nTouchy 可通过 MDI 接口调用 O 字宏。要配置此功能，请在 INI 文件的 '[TOUCHY]' 小节中添加一行或多行 'MACRO'。\n每行格式如下：\n在此示例中，increment 是宏的名称，它接受两个参数，分别命名为 xinc 和 yinc。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gui__touchy_zh.pdf\n”中。若屏幕底部被截断，请降低 DPI 设置。MacrosTouchy 可通过 MDI 接口调用 O 字宏。要配置此功能，请在 INI 文件的 '[TOUCHY]' 小节中添加一行或多行 'MACRO'。每行格式如下：在此示例中，increment 是宏的名称，它接受两个参数，分别命名为 xinc 和 yinc。现在，将宏放入一个名为 'increment.ngc' 的文件中，存放在 'PROGR\n\n【资料2】\n来源：gui__gmoccapy_zh.pdf\ns您可向GMOCCAPY添加宏，方式类似于Touchy。 宏本质上就是一个NGC文件。 您只需按下一个按钮，即可在MDI模式下执行完整的CNC程序。 为此，您首先必须指定宏的搜索路径：配置五个将在 MDI 按钮列表中显示的宏[MACROS]\nMACRO = i_am_lost\nMACRO = hello_world\nMACRO = jog_around\nMACRO = increment xinc\n\n【资料3】\n来源：gui__gmoccapy_zh.pdf\n下的一个名为 'macros' 的文件夹中找到示例宏。 若您指定了多个子程序路径，则将按所给路径的顺序依次搜索。 首个被找到的文件将被采用。GMOCCAPY 还可接受请求参数的宏，例如：[MACROS]\nMACRO = go_to_position X-pos Y-pos Z-pos各参数之间须以空格分隔。 本示例调用一个名为 'go_to_position.ngc' 的文件，其内容如下：; 测试\n\n【资料4】\n来源：gui__touchy_zh.pdf\n将宏放入一个名为 'increment.ngc' 的文件中，存放在 'PROGRAM_PREFIX' 目录下，或 'SUBROUTINE_PATH' 中的任意目录内。O<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub请注意子程序名称与文件名及宏名称完全一致，包括大小写。当您在 Touchy 的 MDI 选项卡上按下宏按钮调用宏时，可输入 \n\n【资料5】\n来源：config__stepconf_zh.pdf\n次构建的 lastconf。• “导入”——导入一个 Mach 配置文件，并尝试将其转换为 LinuxCNC 配置文件。导入完成后，您将依次浏览 StepConf 的各页面，以确认或修改各项条目。 原始的 Mach XML 文件不会被更改。接下来的这些选项将被记录到偏好设置文件中，供StepConf下次运行时使用。• “创建桌面快捷方式”——这将在您的桌面上放置一个指向这些文件的链接。• “创建桌\n【用户问题】\n在Touchy的INI文件中，配置O字宏应在哪一节添加MACRO行？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1342,
+      "text": "”中。若屏幕底部被截断，请降低 DPI 设置。MacrosTouchy 可通过 MDI 接口调用 O 字宏。要配置此功能，请在 INI 文件的 '[TOUCHY]' 小节中添加一行或多行 'MACRO'。每行格式如下：在此示例中，increment 是宏的名称，它接受两个参数，分别命名为 xinc 和 yinc。现在，将宏放入一个名为 'increment.ngc' 的文件中，存放在 'PROGR",
+      "document_id": 154,
+      "chunk_index": 10,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8542540073394775,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1175,
+      "text": "s您可向GMOCCAPY添加宏，方式类似于Touchy。 宏本质上就是一个NGC文件。 您只需按下一个按钮，即可在MDI模式下执行完整的CNC程序。 为此，您首先必须指定宏的搜索路径：配置五个将在 MDI 按钮列表中显示的宏[MACROS]\nMACRO = i_am_lost\nMACRO = hello_world\nMACRO = jog_around\nMACRO = increment xinc",
+      "document_id": 152,
+      "chunk_index": 25,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8050020933151245,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1179,
+      "text": "下的一个名为 'macros' 的文件夹中找到示例宏。 若您指定了多个子程序路径，则将按所给路径的顺序依次搜索。 首个被找到的文件将被采用。GMOCCAPY 还可接受请求参数的宏，例如：[MACROS]\nMACRO = go_to_position X-pos Y-pos Z-pos各参数之间须以空格分隔。 本示例调用一个名为 'go_to_position.ngc' 的文件，其内容如下：; 测试",
+      "document_id": 152,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7889810800552368,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1343,
+      "text": "将宏放入一个名为 'increment.ngc' 的文件中，存放在 'PROGRAM_PREFIX' 目录下，或 'SUBROUTINE_PATH' 中的任意目录内。O<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub请注意子程序名称与文件名及宏名称完全一致，包括大小写。当您在 Touchy 的 MDI 选项卡上按下宏按钮调用宏时，可输入 ",
+      "document_id": 154,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7630943059921265,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 350,
+      "text": "次构建的 lastconf。• “导入”——导入一个 Mach 配置文件，并尝试将其转换为 LinuxCNC 配置文件。导入完成后，您将依次浏览 StepConf 的各页面，以确认或修改各项条目。 原始的 Mach XML 文件不会被更改。接下来的这些选项将被记录到偏好设置文件中，供StepConf下次运行时使用。• “创建桌面快捷方式”——这将在您的桌面上放置一个指向这些文件的链接。• “创建桌",
+      "document_id": 141,
+      "chunk_index": 3,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.761568546295166,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 22.506400011479855,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "在Touchy的INI文件中，配置O字宏应在`[TOUCHY]`小节中添加`MACRO`行。  \n【资料1】明确指出：“要配置此功能，请在 INI 文件的 '[TOUCHY]' 小节中添加一行或多行 'MACRO'。”",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-af8967a9-89b2-9cff-a9f9-df03dfe260a0",
+    "choices": [
+      {
+        "message": {
+          "content": "在Touchy的INI文件中，配置O字宏应在`[TOUCHY]`小节中添加`MACRO`行。  \n【资料1】明确指出：“要配置此功能，请在 INI 文件的 '[TOUCHY]' 小节中添加一行或多行 'MACRO'。”",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855996,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 895,
+      "completion_tokens": 66,
+      "prompt_tokens": 829,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 895,
+    "completion_tokens": 66,
+    "prompt_tokens": 829,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 1966.0369000048377,
+  "finished_at": "2026-11-28 16:53:18"
+}

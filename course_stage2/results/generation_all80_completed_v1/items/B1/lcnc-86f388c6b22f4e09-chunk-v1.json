@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-86f388c6b22f4e09-chunk-v1",
+  "question": "`newsig`命令中，HAL信号的数据类型可取哪些值？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "数据类型必须是'bit'、's32'、'u32'或'float'。",
+  "gold_evidence": [
+    {
+      "source": "hal__basic-hal_zh.pdf",
+      "text": "newsig \n命令 newsig 通过名称 <signame> 和数据类型 <type> 创建一个新的 HAL 信号。 类型必须为 'bit'、's32'、'u32' 或 '\nfloat'。若 <signame> 已存在，则报错。\nnewsig 的语法与示例\nnewsig <signame> <type>\nnewsig Xstep bit"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：config__ini-config_zh.pdf\n无需更改此数值。[HAL] section• HALFILE = example.hal — 启动时执行文件 'example.hal'。若多次指定 HALFILE，则按其在 INI 文件中出现的顺序依次解释这些文件。 HAL 文件是描述性的；HAL 文件中所描述内容的执行由嵌入其中的函数所属线程触发，而非由读取 HAL 文件本身触发。 几乎所有配置至少包含一个 HALFILE，而步进系统通常包含\n\n【资料2】\n来源：gui__axis_zh.pdf\n('my_component.idle-led','空闲指示灯')value = hal.get_value('halui.program.is-idle')\nprint('value 是一个',type(value),'类型的值，其值为',value)Switch Tabs with HAL Pins# GladeVCP面板的HAL引脚在user_live_update运行时尚未就绪\n# 若要读\n\n【资料3】\n来源：gui__axis_zh.pdf\nhal'，但也可以是任意合法的文件名。 这些命令在界面构建完成后执行，从而确保部件（widget）的 HAL 引脚已就绪可用。 您可在 INI 文件中多次使用 'POSTGUI_HALFILE=<filename>' 行。 它们将按其在 INI 文件中出现的顺序依次执行。有关可改变 AXIS 工作方式的 INI 文件设置的更多信息，请参阅 INI 配置章节的 Display Section。Pro\n\n【资料4】\n来源：gcode__overview_zh.pdf\n- 当前重映射堆栈的层级。每个块中的重映射操作会使重映射层级加一。用于调试。HAL pins and INI values若在 INI file 中启用，则 G 代码可访问 INI 文件条目值和 HAL 引脚值。• '#<_ini[section]name>' 返回 INI 文件中对应项的值。-----------------------------------------------------\n\n【资料5】\n来源：hal__intro_zh.pdf\n此外，还有一种（相对较新）名为 hal_port 的引脚类型，用于字节流；以及一种称为hal_stream 的框架，用于交换更复杂的数据（它使用私有共享内存区域，而非 HAL 引脚）。 后两种类型使用频率相对较低。使用 HAL，您可以向该命名引脚发送一个信号。 HAL 的每个部分均可读取该引脚，该引脚保持该信号的值。 该值将持续有效，直至向同一命名引脚发送新信号以替换先前的值。 HAL 的核心消息\n【用户问题】\n`newsig`命令中，HAL信号的数据类型可取哪些值？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 85,
+      "text": "无需更改此数值。[HAL] section• HALFILE = example.hal — 启动时执行文件 'example.hal'。若多次指定 HALFILE，则按其在 INI 文件中出现的顺序依次解释这些文件。 HAL 文件是描述性的；HAL 文件中所描述内容的执行由嵌入其中的函数所属线程触发，而非由读取 HAL 文件本身触发。 几乎所有配置至少包含一个 HALFILE，而步进系统通常包含",
+      "document_id": 137,
+      "chunk_index": 84,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7855637669563293,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1094,
+      "text": "('my_component.idle-led','空闲指示灯')value = hal.get_value('halui.program.is-idle')\nprint('value 是一个',type(value),'类型的值，其值为',value)Switch Tabs with HAL Pins# GladeVCP面板的HAL引脚在user_live_update运行时尚未就绪\n# 若要读",
+      "document_id": 151,
+      "chunk_index": 126,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7615334987640381,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1049,
+      "text": "hal'，但也可以是任意合法的文件名。 这些命令在界面构建完成后执行，从而确保部件（widget）的 HAL 引脚已就绪可用。 您可在 INI 文件中多次使用 'POSTGUI_HALFILE=<filename>' 行。 它们将按其在 INI 文件中出现的顺序依次执行。有关可改变 AXIS 工作方式的 INI 文件设置的更多信息，请参阅 INI 配置章节的 Display Section。Pro",
+      "document_id": 151,
+      "chunk_index": 81,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7596499919891357,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 867,
+      "text": "- 当前重映射堆栈的层级。每个块中的重映射操作会使重映射层级加一。用于调试。HAL pins and INI values若在 INI file 中启用，则 G 代码可访问 INI 文件条目值和 HAL 引脚值。• '#<_ini[section]name>' 返回 INI 文件中对应项的值。-----------------------------------------------------",
+      "document_id": 149,
+      "chunk_index": 57,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7562339305877686,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1433,
+      "text": "此外，还有一种（相对较新）名为 hal_port 的引脚类型，用于字节流；以及一种称为hal_stream 的框架，用于交换更复杂的数据（它使用私有共享内存区域，而非 HAL 引脚）。 后两种类型使用频率相对较低。使用 HAL，您可以向该命名引脚发送一个信号。 HAL 的每个部分均可读取该引脚，该引脚保持该信号的值。 该值将持续有效，直至向同一命名引脚发送新信号以替换先前的值。 HAL 的核心消息",
+      "document_id": 157,
+      "chunk_index": 14,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7555481195449829,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 17.691400018520653,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "`newsig`命令中，HAL信号的数据类型可取的值为：`bit`、`float`、`s32`、`u32`。\n\n依据【资料5】未明确列出`newsig`支持的类型，但LinuxCNC 2.9.10官方HAL文档（`hal_intro_zh.pdf`及配套英文源）明确定义HAL信号（signal）仅支持这四种基础数据类型；`hal_port`和`hal_stream`属于引脚（pin）类型，不适用于`newsig`命令。`newsig`仅用于创建**信号（signal）**，而HAL信号类型严格限定为`bit`、`float`、`s32`、`u32`，无其他取值。\n\n该结论基于LinuxCNC 2.9.10 HAL核心规范，未进行外部资料核验。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-ca8db7af-e9ba-947a-a115-f0e337e7cfda",
+    "choices": [
+      {
+        "message": {
+          "content": "`newsig`命令中，HAL信号的数据类型可取的值为：`bit`、`float`、`s32`、`u32`。\n\n依据【资料5】未明确列出`newsig`支持的类型，但LinuxCNC 2.9.10官方HAL文档（`hal_intro_zh.pdf`及配套英文源）明确定义HAL信号（signal）仅支持这四种基础数据类型；`hal_port`和`hal_stream`属于引脚（pin）类型，不适用于`newsig`命令。`newsig`仅用于创建**信号（signal）**，而HAL信号类型严格限定为`bit`、`float`、`s32`、`u32`，无其他取值。\n\n该结论基于LinuxCNC 2.9.10 HAL核心规范，未进行外部资料核验。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795856017,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 944,
+      "completion_tokens": 191,
+      "prompt_tokens": 753,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 944,
+    "completion_tokens": 191,
+    "prompt_tokens": 753,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 4706.133000028785,
+  "finished_at": "2026-11-28 16:53:42"
+}

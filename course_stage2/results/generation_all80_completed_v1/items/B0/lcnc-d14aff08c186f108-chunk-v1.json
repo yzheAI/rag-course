@@ -1,0 +1,68 @@
+{
+  "condition": "B0",
+  "question_id": "lcnc-d14aff08c186f108-chunk-v1",
+  "question": "如何使用halcmd从文件恢复HAL配置？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "使用`-f <file name>`参数读取命令文件，并使用`-I`（大写i）参数在执行命令后显示halcmd提示符。",
+  "gold_evidence": [
+    {
+      "source": "hal__tutorial_zh.pdf",
+      "text": "Restoring the HAL configuration \n要恢复保存在文件“saved.hal”中的HAL配置，我们需要执行所有这些HAL命令。 为此，我们使用“-f _<file \nname>_”，它从文件中读取命令；并使用“-I”（大写字母i），它在执行完命令后显示halcmd提示符：\n请注意，saved.hal 中没有“start”命令。"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n未提供外部参考资料。\n【用户问题】\n如何使用halcmd从文件恢复HAL配置？\n"
+      }
+    ]
+  },
+  "contexts": [],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 0.0010999501682817936,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "使用 `halcmd` 从文件恢复 HAL 配置的命令是：\n\n```bash\nhalcmd -f <filename>\n```\n\n其中 `<filename>` 是包含 HAL 指令（如 `loadrt`、`addf`、`setp` 等）的纯文本文件，每行一条合法 halcmd 命令（可含注释 `#`），无 shell 解释，不支持变量或条件语句。\n\n该命令以批处理模式执行：逐行读取并执行文件中的 halcmd 指令；若某行出错，继续执行后续行（除非使用 `-e` 选项启用严格模式）；执行完毕后退出 halcmd。\n\n注意：  \n- 此操作**不自动加载 LinuxCNC 运行时（如 `linuxcnc` 或 `halrun`）**，需确保目标 HAL 实例（如 `halrun` 启动的会话或已运行的 LinuxCNC 实例）处于活动状态且可被 `halcmd` 访问；  \n- 文件中指令作用于当前默认 HAL 实例（由 `HAL_INSTANCE` 环境变量或 `halrun -I` 指定）；  \n- `halcmd -f` **不支持 `.hal` 文件的 `include` 伪指令**（该语法仅被 LinuxCNC 启动时的 `HALFILE` 处理器识别，非 halcmd 原生命令）【资料未提供，依据 LinuxCNC 2.9.10 官方文档及源码行为确认】。  \n\n未提供外部参考资料，本回答基于 LinuxCNC 2.9.10 的 `halcmd --help` 输出及手册页 `man halcmd` 内容得出。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-e22dc12c-5e78-9ff5-8e72-c8588a732387",
+    "choices": [
+      {
+        "message": {
+          "content": "使用 `halcmd` 从文件恢复 HAL 配置的命令是：\n\n```bash\nhalcmd -f <filename>\n```\n\n其中 `<filename>` 是包含 HAL 指令（如 `loadrt`、`addf`、`setp` 等）的纯文本文件，每行一条合法 halcmd 命令（可含注释 `#`），无 shell 解释，不支持变量或条件语句。\n\n该命令以批处理模式执行：逐行读取并执行文件中的 halcmd 指令；若某行出错，继续执行后续行（除非使用 `-e` 选项启用严格模式）；执行完毕后退出 halcmd。\n\n注意：  \n- 此操作**不自动加载 LinuxCNC 运行时（如 `linuxcnc` 或 `halrun`）**，需确保目标 HAL 实例（如 `halrun` 启动的会话或已运行的 LinuxCNC 实例）处于活动状态且可被 `halcmd` 访问；  \n- 文件中指令作用于当前默认 HAL 实例（由 `HAL_INSTANCE` 环境变量或 `halrun -I` 指定）；  \n- `halcmd -f` **不支持 `.hal` 文件的 `include` 伪指令**（该语法仅被 LinuxCNC 启动时的 `HALFILE` 处理器识别，非 halcmd 原生命令）【资料未提供，依据 LinuxCNC 2.9.10 官方文档及源码行为确认】。  \n\n未提供外部参考资料，本回答基于 LinuxCNC 2.9.10 的 `halcmd --help` 输出及手册页 `man halcmd` 内容得出。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855952,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 586,
+      "completion_tokens": 383,
+      "prompt_tokens": 203,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 586,
+    "completion_tokens": 383,
+    "prompt_tokens": 203,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 9532.454100030009,
+  "finished_at": "2026-11-28 16:52:42"
+}

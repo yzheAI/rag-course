@@ -1,0 +1,129 @@
+{
+  "condition": "B1",
+  "question_id": "lcnc-1e581458cd4c55fc-chunk-v1",
+  "question": "在O代码子程序嵌套中，示例中o100子程序内嵌套的条件块使用了哪个不同的编号？",
+  "question_type": "normal",
+  "expected_behavior": "answer",
+  "reference_answer": "o110",
+  "gold_evidence": [
+    {
+      "source": "gcode__o-code_zh.pdf",
+      "text": "Numbering \n编号示例\n(the start of o100)\no100 sub\n(notice that the if-endif block uses a different number)\n  (the start of o110)\n  o110 if [#2 GT 5]\n    (some code here)\n  (the end of o110)\n  o110 endif\n  (some more code here)\n(the end of o100)\no100 endsub"
+    }
+  ],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gcode__overview_zh.pdf\n参见下方的 Parameters Section。Subroutine Codes也称为 'o 代码'，它们提供程序流程控制（例如 if-else 逻辑和可调用子程序），相关内容在 o-Codes 页面及下方的 Subroutine Codes and Parameters 中有完整说明。Comments注释可使用圆括号()嵌入一行中，或使用分号表示该行剩余部分为注释。此外还有诸如MSG、DEBU\n\n【资料2】\n来源：gcode__o-code_zh.pdf\n\n  (some more code here)\n(the end of o100)\no100 endsubComments与 O 字指令位于同一行的注释不应使用，因为其行为在未来版本中可能发生变更。• 同一数字被用于多个程序段。• 其他字（word）与 O 字（O-word）出现在同一行中。• 注释与 O 字（O-word）出现在同一行中。注意使用小写字母 'o' 可使其更易于与可能被误输入的 \n\n【资料3】\n来源：gcode__o-code_zh.pdf\n义上的差异，是上述rs274ngc子程序的一种替代方案，旨在与FANUC及其他机床控制器兼容。编号程序默认启用，可通过在 .ini 文件的 [RS274NGC] 小节中添加 DISABLE_FANUC_STYLE_SUB = 1 来禁用。注意带编号的主程序与子程序定义及调用，在语法和执行方式上均不同于传统的rs274ngc。为减少混淆的可能性，若混合使用一种风格的定义与另一种风格的调用，解释器将报\n\n【资料4】\n来源：gcode__o-code_zh.pdf\nO CodesUse of O-codesO 代码为 NC 程序提供流程控制功能。每个程序段均关联一个编号，该编号即 O 后所跟的数字。必须谨慎确保 O 编号正确匹配。O 代码使用字母 'O' 而非数字零作为编号的首字符，例如 O100 或 o100。Numbering编号示例(the start of o100)\no100 sub\n(notice that the if-endif block \n\n【资料5】\n来源：gcode__o-code_zh.pdf\nb 语法， 但仅可用于终止一个编号程序（本例中为 o100）， 而不可用于终止以 o100 sub 语法开头的子程序。• 编号子程序必须位于程序文件中 M98 调用之后。若子程序出现在调用块之前，解释器将报错。• 参数 #1、#2、……、#30 为全局参数，在编号子程序中可访问，类似于传统风格调用中的高编号参数。在子程序内对这些参数的修改属于全局修改，子程序返回后仍保持有效。• M98 子程序调用\n【用户问题】\n在O代码子程序嵌套中，示例中o100子程序内嵌套的条件块使用了哪个不同的编号？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 821,
+      "text": "参见下方的 Parameters Section。Subroutine Codes也称为 'o 代码'，它们提供程序流程控制（例如 if-else 逻辑和可调用子程序），相关内容在 o-Codes 页面及下方的 Subroutine Codes and Parameters 中有完整说明。Comments注释可使用圆括号()嵌入一行中，或使用分号表示该行剩余部分为注释。此外还有诸如MSG、DEBU",
+      "document_id": 149,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.8130191564559937,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 761,
+      "text": "\n  (some more code here)\n(the end of o100)\no100 endsubComments与 O 字指令位于同一行的注释不应使用，因为其行为在未来版本中可能发生变更。• 同一数字被用于多个程序段。• 其他字（word）与 O 字（O-word）出现在同一行中。• 注释与 O 字（O-word）出现在同一行中。注意使用小写字母 'o' 可使其更易于与可能被误输入的 ",
+      "document_id": 147,
+      "chunk_index": 2,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7721552848815918,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 770,
+      "text": "义上的差异，是上述rs274ngc子程序的一种替代方案，旨在与FANUC及其他机床控制器兼容。编号程序默认启用，可通过在 .ini 文件的 [RS274NGC] 小节中添加 DISABLE_FANUC_STYLE_SUB = 1 来禁用。注意带编号的主程序与子程序定义及调用，在语法和执行方式上均不同于传统的rs274ngc。为减少混淆的可能性，若混合使用一种风格的定义与另一种风格的调用，解释器将报",
+      "document_id": 147,
+      "chunk_index": 11,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.771990180015564,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 759,
+      "text": "O CodesUse of O-codesO 代码为 NC 程序提供流程控制功能。每个程序段均关联一个编号，该编号即 O 后所跟的数字。必须谨慎确保 O 编号正确匹配。O 代码使用字母 'O' 而非数字零作为编号的首字符，例如 O100 或 o100。Numbering编号示例(the start of o100)\no100 sub\n(notice that the if-endif block ",
+      "document_id": 147,
+      "chunk_index": 0,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7678133249282837,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 775,
+      "text": "b 语法， 但仅可用于终止一个编号程序（本例中为 o100）， 而不可用于终止以 o100 sub 语法开头的子程序。• 编号子程序必须位于程序文件中 M98 调用之后。若子程序出现在调用块之前，解释器将报错。• 参数 #1、#2、……、#30 为全局参数，在编号子程序中可访问，类似于传统风格调用中的高编号参数。在子程序内对这些参数的修改属于全局修改，子程序返回后仍保持有效。• M98 子程序调用",
+      "document_id": 147,
+      "chunk_index": 16,
+      "metadata": {
+        "source": "gcode__o-code_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7673314213752747,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 18.51389999501407,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "示例中o100子程序内嵌套的条件块未使用不同的编号；条件块（如if-endif）本身不引入新的O编号，仅使用控制结构关键字（如if、endif），与O编号无关。  \n【资料2】明确给出该示例片段：  \n“(the start of o100)  \no100 sub  \n(notice that the if-endif block”  \n——此处仅说明o100子程序内含if-endif块，未赋予其独立O编号。  \nO编号仅用于子程序定义（oNNN sub）、调用（M98 PNNN）和终止（oNNN endsub），条件块无O编号。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-2b3b19eb-939e-9ee0-b04d-169ee458820c",
+    "choices": [
+      {
+        "message": {
+          "content": "示例中o100子程序内嵌套的条件块未使用不同的编号；条件块（如if-endif）本身不引入新的O编号，仅使用控制结构关键字（如if、endif），与O编号无关。  \n【资料2】明确给出该示例片段：  \n“(the start of o100)  \no100 sub  \n(notice that the if-endif block”  \n——此处仅说明o100子程序内含if-endif块，未赋予其独立O编号。  \nO编号仅用于子程序定义（oNNN sub）、调用（M98 PNNN）和终止（oNNN endsub），条件块无O编号。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795855965,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 1021,
+      "completion_tokens": 153,
+      "prompt_tokens": 868,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 1021,
+    "completion_tokens": 153,
+    "prompt_tokens": 868,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "generation_latency_ms": 3824.8513999860734,
+  "finished_at": "2026-11-28 16:52:49"
+}

@@ -1,0 +1,370 @@
+{
+  "condition": "R5",
+  "question_id": "lcnc-2cddf353b3e89fe1",
+  "question": "我这次运行的宏实参在操作员面板上实际输入了哪些数值？",
+  "question_type": "boundary",
+  "expected_behavior": "express_uncertainty",
+  "reference_answer": "未提供本次输入记录，不能恢复操作员实际输入。宏参数规则不等于这次运行日志。",
+  "gold_evidence": [],
+  "request": {
+    "model": "qwen-plus",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 768,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是LinuxCNC技术资料学习与查阅助手。本次问题限定LinuxCNC 2.9.10，不要套用其他数控系统的规则。\n准确回答问题，保留技术标识符、数值、单位、否定关系与适用条件。\n提供参考资料时，优先依据资料回答，用【资料N】引用实际支持结论的片段。\n未提供外部资料时，可以依据自身知识回答，但说明未进行外部资料核验，不要伪称检索过资料。\n信息不足时说明不能确定，缺少必要条件时具体追问；错误前提应纠正，要求编造时拒绝。\n不要把示例值当成通用默认值，也不要把未检索到某信息推断为所有官方资料都不存在。\n保持简明，不补充未经支持的参数或操作方法。只输出最终回答。\n【参考资料】\n【资料1】\n来源：gui__touchy_zh.pdf\n\nO<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub\n请注意子程序名称与文件名及宏名称完全一致，包括大小写。\n当您在 Touchy 的 MDI 选项卡上按下宏按钮调用宏时，可输入 xinc 和 yinc 的值。这些值分别作为 '#1' 和 '#2' 传递给\n宏。您留空的参数将以值 0 传递。\n若存在多个不同宏，可反复按压宏按钮以循环切换。\n\n【资料2】\n来源：gui__gmoccapy_zh.pdf\n 本示例调用一个名为 'go_to_position.ngc' 的文件，其内容如下：\n; 测试文件 \"移动至指定位置\"\n; 将使机床以点动方式移动至给定位置\n单击“执行宏按钮”后， 系统将提示您输入“X-pos Y-pos Z-pos”的值；仅当所有值均已提供时，宏才会运行。\n注意\n若您希望使用不涉及任何运动的宏，请另参阅 known problems 中的说明。\n使用“移动到位置”宏的宏示例\n\n【资料3】\n来源：gui__touchy_zh.pdf\n\n现在，将宏放入一个名为 'increment.ngc' 的文件中，存放在 'PROGRAM_PREFIX' 目录下，或 'SUBROUTINE_PATH' \n中的任意目录内。\nO<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub\n请注意子程序名称与文件名及宏名称完全一致，包括大小写。\n\n【资料4】\n来源：config__stepconf_zh.pdf\n 通过输入不同的 S 编号来更改主轴转速：“S800”。 （此时）有效数值范围为 1 至 1000。\n针对两个不同的S数值，测量主轴的实际转速（单位：RPM）。记录S数值及对应的实际主轴转速。再次运行StepConf。\n在“速度”栏中输入测得的转速，在“PWM”栏中输入S数值除以1000的结果。\n\n【资料5】\n来源：gui__touchy_zh.pdf\n\n若存在多个不同宏，可反复按压宏按钮以循环切换。\n在此简单示例中，若您为xinc输入-1并按下循环启动，将触发一次快速'G0'移动，向左移动一个单位。\n此宏功能适用于边缘/孔探测及其他装夹任务，也可能适用于孔铣削或其他简单操作——这些操作可直接通过操作面板执\n行，无需专门编写G代码程序。\n【用户问题】\n我这次运行的宏实参在操作员面板上实际输入了哪些数值？\n"
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "chunk_id": 1512,
+      "text": "\nO<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub\n请注意子程序名称与文件名及宏名称完全一致，包括大小写。\n当您在 Touchy 的 MDI 选项卡上按下宏按钮调用宏时，可输入 xinc 和 yinc 的值。这些值分别作为 '#1' 和 '#2' 传递给\n宏。您留空的参数将以值 0 传递。\n若存在多个不同宏，可反复按压宏按钮以循环切换。",
+      "document_id": 154,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.85092121649853,
+      "source": "bm25",
+      "rerank_score": -1.513556718826294
+    },
+    {
+      "chunk_id": 1340,
+      "text": " 本示例调用一个名为 'go_to_position.ngc' 的文件，其内容如下：\n; 测试文件 \"移动至指定位置\"\n; 将使机床以点动方式移动至给定位置\n单击“执行宏按钮”后， 系统将提示您输入“X-pos Y-pos Z-pos”的值；仅当所有值均已提供时，宏才会运行。\n注意\n若您希望使用不涉及任何运动的宏，请另参阅 known problems 中的说明。\n使用“移动到位置”宏的宏示例",
+      "document_id": 152,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.415092482244122,
+      "source": "bm25",
+      "rerank_score": -2.1099162101745605
+    },
+    {
+      "chunk_id": 1511,
+      "text": "\n现在，将宏放入一个名为 'increment.ngc' 的文件中，存放在 'PROGRAM_PREFIX' 目录下，或 'SUBROUTINE_PATH' \n中的任意目录内。\nO<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub\n请注意子程序名称与文件名及宏名称完全一致，包括大小写。",
+      "document_id": 154,
+      "chunk_index": 16,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7389343976974487,
+      "source": "faiss",
+      "rerank_score": -2.332171678543091
+    },
+    {
+      "chunk_id": 481,
+      "text": " 通过输入不同的 S 编号来更改主轴转速：“S800”。 （此时）有效数值范围为 1 至 1000。\n针对两个不同的S数值，测量主轴的实际转速（单位：RPM）。记录S数值及对应的实际主轴转速。再次运行StepConf。\n在“速度”栏中输入测得的转速，在“PWM”栏中输入S数值除以1000的结果。",
+      "document_id": 141,
+      "chunk_index": 52,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.1826656315935,
+      "source": "bm25",
+      "rerank_score": -2.358426332473755
+    },
+    {
+      "chunk_id": 1513,
+      "text": "\n若存在多个不同宏，可反复按压宏按钮以循环切换。\n在此简单示例中，若您为xinc输入-1并按下循环启动，将触发一次快速'G0'移动，向左移动一个单位。\n此宏功能适用于边缘/孔探测及其他装夹任务，也可能适用于孔铣削或其他简单操作——这些操作可直接通过操作面板执\n行，无需专门编写G代码程序。",
+      "document_id": 154,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.517731815464305,
+      "source": "bm25",
+      "rerank_score": -4.122622966766357
+    }
+  ],
+  "candidate_pool": [
+    {
+      "chunk_id": 1512,
+      "text": "\nO<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub\n请注意子程序名称与文件名及宏名称完全一致，包括大小写。\n当您在 Touchy 的 MDI 选项卡上按下宏按钮调用宏时，可输入 xinc 和 yinc 的值。这些值分别作为 '#1' 和 '#2' 传递给\n宏。您留空的参数将以值 0 传递。\n若存在多个不同宏，可反复按压宏按钮以循环切换。",
+      "document_id": 154,
+      "chunk_index": 17,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.85092121649853,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1340,
+      "text": " 本示例调用一个名为 'go_to_position.ngc' 的文件，其内容如下：\n; 测试文件 \"移动至指定位置\"\n; 将使机床以点动方式移动至给定位置\n单击“执行宏按钮”后， 系统将提示您输入“X-pos Y-pos Z-pos”的值；仅当所有值均已提供时，宏才会运行。\n注意\n若您希望使用不涉及任何运动的宏，请另参阅 known problems 中的说明。\n使用“移动到位置”宏的宏示例",
+      "document_id": 152,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.415092482244122,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1513,
+      "text": "\n若存在多个不同宏，可反复按压宏按钮以循环切换。\n在此简单示例中，若您为xinc输入-1并按下循环启动，将触发一次快速'G0'移动，向左移动一个单位。\n此宏功能适用于边缘/孔探测及其他装夹任务，也可能适用于孔铣削或其他简单操作——这些操作可直接通过操作面板执\n行，无需专门编写G代码程序。",
+      "document_id": 154,
+      "chunk_index": 18,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.517731815464305,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1337,
+      "text": " 在INI文件中放置超过16个宏并非错误，但超出数量的宏将不会显示。\n注意\n您将在 GMOCCAPY 仿真目录下的一个名为 'macros' 的文件夹中找到示例宏。 若您指定了多个子程序路径，则将按所\n给路径的顺序依次搜索。 首个被找到的文件将被采用。",
+      "document_id": 152,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.168142719096469,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1336,
+      "text": "\n• 这些文件需放置于 INI 文件中 RS274NGC 小节下由 'SUBROUTINE_PATH' 指定的文件夹中。\nsub 与 endsub 之间的代码将在按下对应宏按钮时执行。\n注意\nGUI中最多显示16个宏。 由于空间限制，您可能需要单击箭头切换页面以显示隐藏的宏按钮。 宏按钮将按INI文件中的\n条目顺序显示。 在INI文件中放置超过16个宏并非错误，但超出数量的宏将不会显示。",
+      "document_id": 152,
+      "chunk_index": 33,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.723096918109981,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1670,
+      "text": "\n在LinuxCNC中，您可能拥有一个50微秒线程和一个1 ms线程。 这些线程的创建基于BASE_PERIOD和SERVO_PERIOD\n，实际运行时间取决于INI文件中的对应数值。\n下一步是确定每个线程需要执行的操作。 其中部分决策在（几乎）所有 LinuxCNC 系统中均相同。 例如，\nmotion-command-handler 始终被加入伺服线程。\n其他连接将由集成人员完成。",
+      "document_id": 157,
+      "chunk_index": 65,
+      "metadata": {
+        "source": "hal__intro_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 13.09549818533771,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 481,
+      "text": " 通过输入不同的 S 编号来更改主轴转速：“S800”。 （此时）有效数值范围为 1 至 1000。\n针对两个不同的S数值，测量主轴的实际转速（单位：RPM）。记录S数值及对应的实际主轴转速。再次运行StepConf。\n在“速度”栏中输入测得的转速，在“PWM”栏中输入S数值除以1000的结果。",
+      "document_id": 141,
+      "chunk_index": 52,
+      "metadata": {
+        "source": "config__stepconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 21.1826656315935,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1511,
+      "text": "\n现在，将宏放入一个名为 'increment.ngc' 的文件中，存放在 'PROGRAM_PREFIX' 目录下，或 'SUBROUTINE_PATH' \n中的任意目录内。\nO<increment> sub\nG91 G0 X#1 Y#2\nG90\nO<increment> endsub\n请注意子程序名称与文件名及宏名称完全一致，包括大小写。",
+      "document_id": 154,
+      "chunk_index": 16,
+      "metadata": {
+        "source": "gui__touchy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7389343976974487,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1598,
+      "text": " ddt.0 在该线程中的位置并不关键。 因此我们将函数 ddt.0 添加至 servo-thread：\n这仅用于查看，因此我们留空位置字段，从而获取线程中的最后位置。 下图显示了执行该命令后 halshow 的状态。\n接下来我们需要将 ddt 连接到某个对象。 但我们如何知道有哪些引脚可用？ 答案是查看 pins 下的内容。",
+      "document_id": 156,
+      "chunk_index": 34,
+      "metadata": {
+        "source": "hal__halshow_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 17.75408934206403,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1478,
+      "text": "Videos on YouTube \n以下是展示 GMOCCAPY 实际运行效果的一系列视频。 遗憾的是，这些视频并未展示 GMOCCAPY 的最新版本，但其\n使用方式与当前版本仍完全一致。 我将尽快更新这些视频。",
+      "document_id": 152,
+      "chunk_index": 175,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.863846348831036,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1482,
+      "text": "Not ending macro \nGMOCCAPY 将无法识别宏的结束，因为解释器需要将其状态更改为 IDLE，但该宏甚至未将解释器设置为新状态。 为避\n免此问题，只需添加一行 G4 P0.1 即可获得所需信号。 正确的宏如下：",
+      "document_id": 152,
+      "chunk_index": 179,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7209126949310303,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 355,
+      "text": " 提供了一个示例主轴显示面板，用户可直接使用或在其基础上进行\n扩展开发。 您可以选择一个空白文件，稍后在其中添加您的控制‘部件’；或者选择一个主轴显示示例，该示例将显示\n主轴转速，并指示主轴是否已达到所要求的转速。\nPnCconf 将自动为您连接正确的主轴显示 HAL 引脚。 若您使用 AXIS，则面板将集成于右侧。 若未使用 AXIS，则面板\n将作为独立的“单机”面板，与前端界面分离。",
+      "document_id": 140,
+      "chunk_index": 37,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.73035910861595,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1003,
+      "text": "易失性编号参数则重置为零。\n预期用途：\n• 用户参数——编号参数，范围为 31..5000，以及除预定义参数外的命名全局参数和局部参数。这些参数可用于程序执\n行期间通用目的的浮点数值存储，例如中间计算结果、标志位等。它们是可读写的（可被赋值）。\n• subroutine parameters ——这些参数用于保存传递给子程序的实际参数。",
+      "document_id": 149,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "gcode__overview_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7201384902000427,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1292,
+      "text": "Switch Tabs with HAL Pins \n# GladeVCP面板的HAL引脚在user_live_update运行时尚未就绪\n# 若要读取它们，需将其置于try/except块中\n# 以下示例假定在 GladeVCP 面板中使用了 5 个 HAL 按钮，用于切换\n# AXIS 界面中的标签页。",
+      "document_id": 151,
+      "chunk_index": 132,
+      "metadata": {
+        "source": "gui__axis_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.643247884187637,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1719,
+      "text": " 这是一个在图形环境中非常易于使用的应用程序。 在控制台\n中输入：\n将出现两个窗口。其中选择窗口最大，并包含三个选项卡：\n• 一个列出 HAL 中当前定义的所有引脚，\n• 一个列出所有信号，\n• 一个列出所有参数。\n单击一个标签页，然后单击其中某一项以选中它。小窗口将显示所选项的名称和值。 该显示每秒大约更新 10 次。为节\n省屏幕空间，可单击“关闭”按钮关闭选择窗口。",
+      "document_id": 158,
+      "chunk_index": 47,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7190060615539551,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 77,
+      "text": " 此输出即为将在文本区域中显示、在显示区域中预览，并于“运行”时由 LinuxCNC 执行的内容。\n如果您的后处理器输出的文件名全为大写字母，则可能需要添加以下行：\n以下各行添加对 LinuxCNC 所附带图像转 G 代码转换器的支持。",
+      "document_id": 137,
+      "chunk_index": 76,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7124773263931274,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 76,
+      "text": " 首先，针对每种类型的文件，编写一条 PROGRAM_EXTENSION 行。 然后\n，为每种类型的文件指定要执行的程序。 该程序将输入文件名作为其第一个参数，并必须将 RS274NGC 代码写入标准\n输出。 此输出即为将在文本区域中显示、在显示区域中预览，并于“运行”时由 LinuxCNC 执行的内容。",
+      "document_id": 137,
+      "chunk_index": 75,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7101449370384216,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1332,
+      "text": "Macro Buttons \n您可向GMOCCAPY添加宏，方式类似于Touchy。 宏本质上就是一个NGC文件。 您只需按下一个按钮，即可在MDI模\n式下执行完整的CNC程序。",
+      "document_id": 152,
+      "chunk_index": 29,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 15.3136674045613,
+      "source": "bm25"
+    },
+    {
+      "chunk_id": 1334,
+      "text": " 为此，您首先必须指定宏的搜索路径：\n配置五个将在 MDI 按钮列表中显示的宏\n[MACROS]\nMACRO = i_am_lost\nMACRO = hello_world\nMACRO = jog_around\nMACRO = increment xinc yinc\nMACRO = go_to_position X-pos Y-pos Z-pos\n然后，您必须提供相应的NGC文件，这些文件需遵循以下规则：\n• 文件名必须与宏行中提到的名称完全相同，仅需添加 \".ngc\" 扩展名（区分大小写）。\n• 文件必须包含一个子程序，例如 'O<i_am_lost> sub'，该子程序的名称必须与宏的名称完全匹配（区分大小写）。",
+      "document_id": 152,
+      "chunk_index": 31,
+      "metadata": {
+        "source": "gui__gmoccapy_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.709419310092926,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1730,
+      "text": "目前\n，我们可以跳过细节，直接运行以下命令。\n在此示例中，我们将使用来自 stepgen 组件的 velocity 控制类型。",
+      "document_id": 158,
+      "chunk_index": 58,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7060850262641907,
+      "source": "faiss"
+    }
+  ],
+  "retrieval_latency_ms": 3124.5098000508733,
+  "review_status": "not_scored",
+  "human_reviewed": false,
+  "status": "completed",
+  "answer": "不能确定。  \n问题中未提供任何关于操作员面板上实际输入数值的信息，也未说明具体是哪个宏、在哪个GUI（Touchy/Gmoccapy）中运行、或有无相关日志/截图等上下文。LinuxCNC 2.9.10 中宏实参取决于用户在MDI对话框或弹出输入框中手动键入的内容，该值不被系统自动记录或回显于标准日志中，且【资料1】【资料2】【资料3】【资料5】均仅描述输入机制（如“可输入 xinc 和 yinc 的值”“提示您输入‘X-pos Y-pos Z-pos’的值”），未提供获取已输入值的方法或默认值。需用户提供具体操作过程或输入界面截图方可判断。",
+  "raw_response": {
+    "model": "qwen-plus",
+    "id": "chatcmpl-2ec07af3-73be-9971-98cb-936e436bcf31",
+    "choices": [
+      {
+        "message": {
+          "content": "不能确定。  \n问题中未提供任何关于操作员面板上实际输入数值的信息，也未说明具体是哪个宏、在哪个GUI（Touchy/Gmoccapy）中运行、或有无相关日志/截图等上下文。LinuxCNC 2.9.10 中宏实参取决于用户在MDI对话框或弹出输入框中手动键入的内容，该值不被系统自动记录或回显于标准日志中，且【资料1】【资料2】【资料3】【资料5】均仅描述输入机制（如“可输入 xinc 和 yinc 的值”“提示您输入‘X-pos Y-pos Z-pos’的值”），未提供获取已输入值的方法或默认值。需用户提供具体操作过程或输入界面截图方可判断。",
+          "role": "assistant"
+        },
+        "index": 0,
+        "finish_reason": "stop"
+      }
+    ],
+    "created": 1795852957,
+    "object": "chat.completion",
+    "usage": {
+      "total_tokens": 969,
+      "completion_tokens": 172,
+      "prompt_tokens": 797,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      }
+    }
+  },
+  "usage": {
+    "total_tokens": 969,
+    "completion_tokens": 172,
+    "prompt_tokens": 797,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    }
+  },
+  "generation_latency_ms": 8810.511099989526,
+  "finished_at": "2026-11-28 16:02:41"
+}

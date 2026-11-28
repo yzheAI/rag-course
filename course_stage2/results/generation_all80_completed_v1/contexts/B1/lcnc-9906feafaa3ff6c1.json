@@ -1,0 +1,68 @@
+{
+  "question_id": "lcnc-9906feafaa3ff6c1",
+  "condition": "B1",
+  "contexts": [
+    {
+      "chunk_id": 345,
+      "text": "文件内容——点击帮助按钮，并查看输出页面。请在 LinuxCNC 邮件列表或论坛中咨询有关自定义固件转换的信息。 并非所有固件均可与 PnCconf 配合使用。• custom.hal 用于无需在 GUI 前端加载后运行的 HAL 命令；它在配置命名的 HAL 文件之后运行。• custom_postgui.hal 用于必须在 AXIS 加载后或独立运行的 PyVCP 显示界面加载后运行的命令。•",
+      "document_id": 140,
+      "chunk_index": 89,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.7117446064949036,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 341,
+      "text": "定义组件加载、 自定义HAL文件以及自定义固件。此外，PnCconf始终提供一些信号名称，无论所选选项如何，均供用户自定义HAL文件使用。 经过适当考虑，大多数自定义应能正常工作，即使您之后在PnCconf中选择了不同的选项。最终，若定制需求超出了PnCconf框架的能力范围， 您可以使用PnCconf构建一个基础配置，或直接选用LinuxCNC提供的某个示例配置， 然后手动编辑以满足您的任何需求",
+      "document_id": 140,
+      "chunk_index": 85,
+      "metadata": {
+        "source": "config__pncconf_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6990076303482056,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 692,
+      "text": "范围内即可。参数编号必须按升序排列；若未按升序排列，将报告错误。解释器所读取的文件中包含的任何参数，均会包含于解释器退出时所写入的文件中。当新文件被写入时，原始文件将被保存为备份文件。写入文件时，注释不会被保留。参数文件格式参数编号\n参数值\n注释5161\n0.0\nG28 X 轴回零5162\n0.0\nG28 Y 轴回零",
+      "document_id": 145,
+      "chunk_index": 28,
+      "metadata": {
+        "source": "gcode__machining-center_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6973504424095154,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 1513,
+      "text": "te test-threadsave 命令的输出是一系列 HAL 命令。 若从一个 空 的 HAL 开始并执行所有这些命令， 即可还原执行 'save' 命令时所存在的配置。 为保存这些命令以供日后使用，我们只需将输出重定向至一个文件：使用halcmd将配置保存到文件halcmd: save all saved.halExiting halrun完成 HAL 会话后，在 \"halcmd:\" 提示符",
+      "document_id": 158,
+      "chunk_index": 40,
+      "metadata": {
+        "source": "hal__tutorial_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6972256898880005,
+      "source": "faiss"
+    },
+    {
+      "chunk_id": 95,
+      "text": "ASS 功能。关键字 verbose 将导致向 stdout 输出详细信息。 关键字 nodelete 将保留 /tmp 中的临时文件。• HALCMD = 命令 - 将 命令 作为单个 HAL 命令执行。若 HALCMD 在 INI 文件中被多次指定，则这些命令将按其在 INI 文件中出现的顺序执行。 HALCMD 行将在所有HALFILE 行之后执行。• SHUTDOWN = shutdown",
+      "document_id": 137,
+      "chunk_index": 94,
+      "metadata": {
+        "source": "config__ini-config_zh.pdf",
+        "document_type": "operation"
+      },
+      "score": 0.6930970549583435,
+      "source": "faiss"
+    }
+  ],
+  "candidate_pool": [],
+  "retrieval_latency_ms": 60.20080001326278
+}
