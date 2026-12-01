@@ -9,6 +9,7 @@ from app.services.upload_service import file_delete
 import shutil
 from app.cache.retrieval_cache import RetrievalCache
 from app.crud.conversation_crud import delete_conversation_by_kb
+from app.crud.task_crud import get_tasks, delete_task
 
 
 async def create(db, kb_name, owner_id):
@@ -119,6 +120,12 @@ async def delete_kb_service(db, kb_name, owner_id):
             kb.name,
             owner_id
         )
+
+    tasks = get_tasks(db, owner_id, kb.id)
+
+    for task in tasks:
+
+        delete_task(db, task.task_id, owner_id)
 
     delete_kb(db, kb.id)
 
