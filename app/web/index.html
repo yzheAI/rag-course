@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>RAG 知识库工作台</title>
+    <link rel="stylesheet" href="/workspace-assets/workspace.css">
+    <script src="/workspace-assets/workspace.js" defer></script>
+</head>
+<body>
+    <section id="auth" class="auth-screen">
+        <div class="auth-aside">
+            <div class="brand"><span class="brand-mark" aria-hidden="true">R</span> RAG 知识库</div>
+            <div class="auth-intro">
+                <div class="book-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+                <h1>让技术资料<br>更容易查证</h1>
+                <p>在同一个工作台整理文档、查找证据，并基于原文提问。</p>
+            </div>
+            <small>数控技术文档问答系统</small>
+        </div>
+        <div class="auth-form-wrap">
+            <form id="authForm" class="auth-form">
+                <span class="eyebrow">知识库工作台</span>
+                <h2 id="authTitle">登录</h2>
+                <label>用户名 <input id="username" name="username" required autocomplete="username"></label>
+                <label>密码 <input id="password" name="password" type="password" required autocomplete="current-password"></label>
+                <p id="authStatus" role="status" class="form-status"></p>
+                <button id="authSubmit" class="primary" type="submit">登录</button>
+                <button id="authToggle" type="button" class="quiet">没有账号？注册</button>
+            </form>
+        </div>
+    </section>
+
+    <div id="app" class="app" hidden>
+        <button id="dismissSidebar" class="shade" aria-label="关闭侧栏" hidden></button>
+        <aside id="sidebar" class="sidebar" aria-label="工作台导航">
+            <div class="brand"><span class="brand-mark" aria-hidden="true">R</span> RAG 知识库</div>
+            <button id="newChat" class="new-chat" type="button"><span aria-hidden="true">＋</span> 新对话</button>
+
+            <label class="sidebar-label" for="kbSelect">当前知识库</label>
+            <select id="kbSelect" class="kb-select"></select>
+
+            <nav id="navigation" aria-label="功能">
+                <button data-view="chat" aria-current="page"><span aria-hidden="true">◈</span> 知识库问答</button>
+                <button data-view="library"><span aria-hidden="true">▤</span> 知识库与文档</button>
+                <button data-view="retrieval"><span aria-hidden="true">⌕</span> 证据检索</button>
+                <button data-view="tasks"><span aria-hidden="true">≡</span> 处理记录</button>
+                <button data-view="agent"><span aria-hidden="true">✧</span> Agent 工具</button>
+                <button data-view="evaluation"><span aria-hidden="true">▥</span> 自动评测</button>
+            </nav>
+
+            <div class="history">
+                <div class="history-head"><span class="sidebar-label">知识库会话</span><button type="button" id="refreshHistory" title="刷新会话" aria-label="刷新会话">↻</button></div>
+                <div id="historyList" class="history-list"></div>
+            </div>
+            <div class="sidebar-footer">
+                <span id="avatar" class="avatar" aria-hidden="true"></span>
+                <span id="account" class="account"></span>
+                <button id="logout" type="button" class="logout">退出</button>
+            </div>
+        </aside>
+
+        <main class="workspace">
+            <header class="topbar">
+                <button id="openSidebar" class="secondary mobile-menu" type="button" aria-label="打开侧栏" aria-expanded="false">☰</button>
+                <span id="viewTitle" class="view-title">知识库问答</span>
+                <span id="kbBadge" class="kb-badge"></span>
+                <a class="api-link" href="/docs" target="_blank" rel="noopener">API 文档 ↗</a>
+            </header>
+            <div id="notice" class="notice" role="status" hidden></div>
+
+            <section id="view-chat" class="view chat-view" aria-label="知识库问答">
+                <div id="chatScroll" class="chat-scroll">
+                    <div id="chatWelcome" class="chat-welcome">
+                        <div class="book-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+                        <h1>今天想查什么技术资料？</h1>
+                        <p id="chatHint"></p>
+                        <button id="welcomeLibrary" class="secondary" type="button" hidden>管理知识库</button>
+                    </div>
+                    <div id="messageList" class="messages" aria-label="对话消息"></div>
+                </div>
+                <form id="chatForm" class="composer-wrap">
+                    <div class="composer">
+                        <label class="sr-only" for="chatQuery">输入问题</label>
+                        <textarea id="chatQuery" placeholder="输入技术问题…" rows="2" required></textarea>
+                        <div class="composer-actions">
+                            <label class="sr-only" for="chatMode">问答模式</label>
+                            <select id="chatMode" title="问答模式"><option value="multi">多轮会话</option><option value="single">单轮问答</option></select>
+                            <button id="showFilters" class="quiet" type="button" aria-expanded="false" aria-controls="chatFilters">来源筛选</button>
+                            <button id="sendChat" class="primary send" type="submit">发送 <span aria-hidden="true">↑</span></button>
+                        </div>
+                        <div id="chatFilters" class="filters" hidden>
+                            <label>来源文件名 <input id="chatSource" placeholder="输入完整文件名，可留空"></label>
+                            <label>文件格式 <input id="chatFileType" placeholder="如 .pdf，可留空"></label>
+                        </div>
+                    </div>
+                    <p class="composer-hint">Enter 发送，Shift + Enter 换行。回答由 Qwen 生成，请核对来源。</p>
+                </form>
+            </section>
+
+            <section id="view-library" class="view content-view" aria-labelledby="libraryTitle" hidden>
+                <div class="page-header"><div><span class="eyebrow">资料管理</span><h1 id="libraryTitle">知识库与文档</h1><p id="kbDetail" class="muted"></p></div>
+                    <div class="actions"><button id="refreshLibrary" type="button" class="secondary">刷新</button><button id="deleteKb" type="button" class="danger">删除当前库</button></div>
+                </div>
+                <form id="createKbForm" class="panel form-row">
+                    <label>新知识库名称 <input id="kbName" name="kb_name" required></label>
+                    <button class="primary" type="submit">创建知识库</button>
+                </form>
+                <form id="uploadForm" class="panel upload-panel">
+                    <h2>上传 PDF</h2>
+                    <div class="form-row">
+                        <label>类别 <select id="docType">
+                            <option value="operation">操作说明</option><option value="programming">编程</option>
+                            <option value="parameter">参数</option><option value="diagnosis">诊断</option>
+                            <option value="equipment">设备</option><option value="commissioning">调试</option>
+                            <option value="function">功能</option><option value="safety">安全</option><option value="installation">安装</option>
+                        </select></label>
+                        <label>选择文件 <input id="files" type="file" accept=".pdf,application/pdf" multiple required></label>
+                        <button id="uploadButton" class="primary" type="submit">上传并处理</button>
+                    </div>
+                    <p id="uploadStatus" class="form-status" role="status"></p>
+                </form>
+                <div class="section-head"><h2>文档与 Chunk</h2><span id="docCount" class="muted"></span></div>
+                <div id="documentList" class="result-list"></div>
+            </section>
+
+            <section id="view-retrieval" class="view content-view" aria-labelledby="retrievalTitle" hidden>
+                <div class="page-header"><div><span class="eyebrow">证据定位</span><h1 id="retrievalTitle">知识库检索</h1><p class="muted">查看召回片段、来源文件和排序分数，无模型生成调用。</p></div></div>
+                <form id="retrievalForm" class="panel query-form">
+                    <label>检索问题 <textarea id="retrievalQuery" required rows="3" placeholder="输入关键词或自然语言问题"></textarea></label>
+                    <button class="primary" type="submit">开始检索</button>
+                </form>
+                <div id="retrievalResults" class="result-list"></div>
+            </section>
+
+            <section id="view-tasks" class="view content-view" aria-labelledby="tasksTitle" hidden>
+                <div class="page-header"><div><span class="eyebrow">文档处理</span><h1 id="tasksTitle">处理记录</h1><p class="muted">查看当前知识库的处理状态，或重试失败文件。</p></div><button id="refreshTasks" type="button" class="secondary">刷新记录</button></div>
+                <div id="taskList" class="result-list"></div>
+            </section>
+
+            <section id="view-agent" class="view content-view" aria-labelledby="agentTitle" hidden>
+                <div class="page-header"><div><span class="eyebrow">工具问答</span><h1 id="agentTitle">Agent 工具</h1><p class="muted">由 Qwen 选择按内容查询或查找文档，提交后会调用模型。</p></div></div>
+                <form id="agentForm" class="panel query-form">
+                    <label>查询需求 <textarea id="agentQuery" required rows="3" placeholder="描述你要查找的文档或技术知识"></textarea></label>
+                    <button class="primary" type="submit">运行 Agent</button>
+                </form>
+                <article id="agentResult" class="panel prose" hidden></article>
+            </section>
+
+            <section id="view-evaluation" class="view content-view" aria-labelledby="evaluationTitle" hidden>
+                <div class="page-header"><div><span class="eyebrow">课程对照实验</span><h1 id="evaluationTitle">六组纯检索评测</h1><p class="muted">固定索引 v2_textfix · 48 条常规题 · 与当前知识库选择无关</p></div><button id="startEvaluation" type="button" class="primary">启动评测</button></div>
+                <div class="panel evaluation-summary">
+                    <div class="section-head"><strong id="evaluationStatus" role="status">尚未启动</strong><button id="refreshEvaluation" class="secondary" type="button">刷新结果</button></div>
+                    <p id="evaluationOutput" class="muted"></p>
+                    <details><summary>运行日志</summary><pre id="evaluationLog" class="log"></pre></details>
+                </div>
+                <div class="panel table-wrap"><table>
+                    <caption class="sr-only">按汇报编号排序的纯检索指标</caption>
+                    <thead><tr><th>组别</th><th>方案</th><th>题数</th><th>Hit@1</th><th>Hit@3</th><th>Hit@5</th><th>MRR@5</th><th>平均耗时 (ms)</th></tr></thead>
+                    <tbody id="evaluationRows"></tbody>
+                </table></div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
